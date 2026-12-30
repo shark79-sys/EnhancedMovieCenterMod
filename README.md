@@ -6,6 +6,30 @@ A modified version of the [Enhanced Movie Center](https://github.com/oe-mirrors/
 This is not the original EMC. Please report problems with this version here and not to the
 original authors.
 
+## Preview
+
+Two lines per movie (default):
+
+![Movie list with two lines per movie](docs/movie-list-two-lines.png)
+
+One line per movie:
+
+![Movie list with one line per movie](docs/movie-list-one-line.png)
+
+Player:
+
+![Info bar of the player](docs/player.png)
+
+<details>
+<summary>Front displays</summary>
+
+![Front display screens in six sizes](docs/front-displays.png)
+
+</details>
+
+The pictures are drawn from the skins with invented movies. Fonts look a little different on each
+receiver.
+
 ## What is different
 
 * New look for all EMC screens, with own icons: movie list with **two lines** per movie (default)
