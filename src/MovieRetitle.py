@@ -94,7 +94,7 @@ class MovieRetitle(Screen, ConfigListScreenExt):
 			self.original_file = basename(path)
 		else:
 			self.original_file = basename(splitext(path)[0])
-		if config.EMC.movie_show_format.value:
+		if config.EMCMod.movie_show_format.value:
 			ext = splitext(service.getPath())[1]
 			self.original_name = info.getName(service)[:-(len(ext) + 2)]
 		else:

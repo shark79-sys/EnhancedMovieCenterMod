@@ -46,7 +46,7 @@ from .EMCTasker import emcDebugOut
 from .DelayedFunction import DelayedFunction
 from .CutListSupport import CUTS_EXT, CutList, E2_NATIVE_CUTFILE
 from .InfoBarSupport import InfoBarSupport
-from Components.Sources.EMCCurrentService import EMCCurrentService
+from Components.Sources.EMCModCurrentService import EMCModCurrentService
 from .ServiceSupport import ServiceCenter
 
 # Cover
@@ -92,7 +92,7 @@ class EMCMoviePlayerSummary(Screen, PositionRefresh):
 	def __init__(self, session, parent):
 		Screen.__init__(self, session, parent)
 		LineSkin.applyToDisplay(self, "EMCMoviePlayerSummary")
-		self["Service"] = EMCCurrentService(session.nav, parent)
+		self["Service"] = EMCModCurrentService(session.nav, parent)
 		PositionRefresh.__init__(self)
 
 
@@ -100,9 +100,9 @@ def getSkin():
 	skin = None
 	CoolWide = getDesktop(0).size().width()
 	if CoolWide == 1280:
-		skin = "/usr/lib/enigma2/python/Plugins/Extensions/EnhancedMovieCenter/CoolSkin/EMCMediaCenter.xml"
+		skin = "/usr/lib/enigma2/python/Plugins/Extensions/EMCMod/CoolSkin/EMCMediaCenter.xml"
 	elif CoolWide == 1920:
-		skin = "/usr/lib/enigma2/python/Plugins/Extensions/EnhancedMovieCenter/CoolSkin/EMCMediaCenter_1080.xml"
+		skin = "/usr/lib/enigma2/python/Plugins/Extensions/EMCMod/CoolSkin/EMCMediaCenter_1080.xml"
 	return skin
 
 # Just a dummy to prevent crash
@@ -131,7 +131,7 @@ class EMCMediaCenter(CutList, Screen, HelpableScreen, InfoBarTimeshift, InfoBarS
 		InfoBarSupport.__init__(self)
 
 		# Skin
-		if config.EMC.use_orig_skin.value:
+		if config.EMCMod.use_orig_skin.value:
 			self.skinName = "EMCMediaCenterOwn"
 		else:
 			self.skinName = "EMCMediaCenter"
@@ -145,7 +145,7 @@ class EMCMediaCenter(CutList, Screen, HelpableScreen, InfoBarTimeshift, InfoBarS
 		self.serviceHandler = ServiceCenter.getInstance()
 
 		# EMC Source
-		self["Service"] = EMCCurrentService(session.nav, self)
+		self["Service"] = EMCModCurrentService(session.nav, self)
 		PositionRefresh.__init__(self)
 
 		# Events
@@ -181,18 +181,18 @@ class EMCMediaCenter(CutList, Screen, HelpableScreen, InfoBarTimeshift, InfoBarS
 	#		self["NumberActions"] = NumberActionMap( [ "NumberActions"],											0 Set by EMC to 2 very lower priority
 	#		self["TeletextActions"] = HelpableActionMap(self, "InfobarTeletextActions",				0 Set by EMC to 2 very lower priority
 	#		self["MenuActions"] = HelpableActionMap(self, "InfobarMenuActions",  							0 Set by EMC to 2 very lower priority
-		if config.EMC.movie_exit.value:
-			self["actions"] = HelpableActionMap(self, "CoolPlayerActions",
+		if config.EMCMod.movie_exit.value:
+			self["actions"] = HelpableActionMap(self, "EMCModCoolPlayerActions",
 				{
 					"leavePlayer": (self.leavePlayer, _("Stop playback")),
 				}, -1)
 		else:
-			self["actions"] = HelpableActionMap(self, "CoolPlayerActions2",
+			self["actions"] = HelpableActionMap(self, "EMCModCoolPlayerActions2",
 				{
 					"leavePlayer": (self.leavePlayer, _("Stop playback")),
 				}, -1)
 
-		self["DVDPlayerPlaybackActions"] = HelpableActionMap(self, "EMCDVDPlayerActions",
+		self["DVDPlayerPlaybackActions"] = HelpableActionMap(self, "EMCModDVDPlayerActions",
 			{
 				"dvdMenu": (self.enterDVDMenu, _("show DVD main menu")),
 				#"showInfo": (self.showInfo, _("toggle time, chapter, audio, subtitle info")),
@@ -220,7 +220,7 @@ class EMCMediaCenter(CutList, Screen, HelpableScreen, InfoBarTimeshift, InfoBarS
 		# Only enabled during DVD Menu
 		self["DVDMenuActions"].setEnabled(False)
 
-		self["GeneralPlayerPlaybackActions"] = HelpableActionMap(self, "EMCGeneralPlayerActions",
+		self["GeneralPlayerPlaybackActions"] = HelpableActionMap(self, "EMCModGeneralPlayerActions",
 			{
 				"showExtensions": (self.openExtensions, _("view extensions...")),
 				"EMCGreen": (self.CoolAVSwitch, _("Format AVSwitch")),
@@ -301,7 +301,7 @@ class EMCMediaCenter(CutList, Screen, HelpableScreen, InfoBarTimeshift, InfoBarS
 			sc = AVSwitch().getFramebufferScale()  # Maybe save during init
 			size = self["Cover"].instance.size()
 			if self.picload:
-				self.picload.setPara((size.width(), size.height(), sc[0], sc[1], False, 1, config.EMC.movie_cover_background.value))  # Background dynamically
+				self.picload.setPara((size.width(), size.height(), sc[0], sc[1], False, 1, config.EMCMod.movie_cover_background.value))  # Background dynamically
 				self.picload.startDecode(jpgpath)
 
 	def showCoverCallback(self, picInfo=None):
@@ -441,7 +441,7 @@ class EMCMediaCenter(CutList, Screen, HelpableScreen, InfoBarTimeshift, InfoBarS
 					self["DVDPlayerPlaybackActions"].setEnabled(False)
 
 				# Check if the video preview is active and already running
-		#				if config.EMC.movie_preview.value:
+		#				if config.EMCMod.movie_preview.value:
 		#					ref = self.session.nav.getCurrentlyPlayingServiceReference()
 		#					if ref and service and ref.getPath() == service.getPath():
 		#						#s = self.session.nav.getCurrentService()
@@ -509,7 +509,7 @@ class EMCMediaCenter(CutList, Screen, HelpableScreen, InfoBarTimeshift, InfoBarS
 #			self.recordings.returnService = self.service
 			if self.stopped:
 				emcDebugOut("[EMCPlayer] Player closed by user")
-				if config.EMC.movie_reopen.value:
+				if config.EMCMod.movie_reopen.value:
 					#self.recordings.show()
 					reopen = True
 			elif self.closedByDelete:
@@ -519,7 +519,7 @@ class EMCMediaCenter(CutList, Screen, HelpableScreen, InfoBarTimeshift, InfoBarS
 			else:
 				emcDebugOut("[EMCPlayer] closed due to playlist EOF")
 				if self.closeAll:
-					if config.EMC.record_eof_zap.value == "1":
+					if config.EMCMod.record_eof_zap.value == "1":
 						AddPopup(
 									_("EMC\nZap to Live TV of record"),
 									MessageBox.TYPE_INFO,
@@ -527,7 +527,7 @@ class EMCMediaCenter(CutList, Screen, HelpableScreen, InfoBarTimeshift, InfoBarS
 									"EMCCloseAllAndZap"
 								)
 				else:
-					if config.EMC.movie_reopenEOF.value:  # did the player close while movie list was open?
+					if config.EMCMod.movie_reopenEOF.value:  # did the player close while movie list was open?
 						#self.recordings.show()
 						reopen = True
 			#self.service = None
@@ -583,7 +583,7 @@ class EMCMediaCenter(CutList, Screen, HelpableScreen, InfoBarTimeshift, InfoBarS
 	def getLength(self):
 		# Running recording: recorded file length plus the time left until the timer ends.
 		length = self.getRecordPosition()
-		if length and config.EMC.record_show_real_length.value:
+		if length and config.EMCMod.record_show_real_length.value:
 			record = self.getRunningRecord()
 			if record:
 				length += max(0, int((record[1] - time()) * 90000))
@@ -651,7 +651,7 @@ class EMCMediaCenter(CutList, Screen, HelpableScreen, InfoBarTimeshift, InfoBarS
 	def setAudioTrack(self):
 		try:
 			print("###############################################audio")
-			if not config.EMC.autoaudio.value:
+			if not config.EMCMod.autoaudio.value:
 				return
 			service = self.session.nav.getCurrentService()
 			tracks = service and self.getServiceInterface("audioTracks")
@@ -672,13 +672,13 @@ class EMCMediaCenter(CutList, Screen, HelpableScreen, InfoBarTimeshift, InfoBarS
 				trackList += [track]
 			seltrack = tracks.getCurrentTrack()
 			# we need default selected language from image
-			# to set the audiotrack if "config.EMC.autoaudio.value" are not set
+			# to set the audiotrack if "config.EMCMod.autoaudio.value" are not set
 			syslang = language.getLanguage()[:2]
-			if config.EMC.autoaudio.value:
-				audiolang = [config.EMC.audlang1.value, config.EMC.audlang2.value, config.EMC.audlang3.value]
+			if config.EMCMod.autoaudio.value:
+				audiolang = [config.EMCMod.audlang1.value, config.EMCMod.audlang2.value, config.EMCMod.audlang3.value]
 			else:
 				audiolang = syslang
-			useAc3 = config.EMC.autoaudio_ac3.value  # emc has new value, in some images it gives different values for that
+			useAc3 = config.EMCMod.autoaudio_ac3.value  # emc has new value, in some images it gives different values for that
 			if useAc3:
 				matchedAc3 = self.tryAudioTrack(tracks, audiolang, trackList, seltrack, useAc3)
 				if matchedAc3:
@@ -754,7 +754,7 @@ class EMCMediaCenter(CutList, Screen, HelpableScreen, InfoBarTimeshift, InfoBarS
 
 	def setSubtitleState(self, enabled):
 		try:
-			if not config.EMC.autosubs.value or not enabled:
+			if not config.EMCMod.autosubs.value or not enabled:
 				return
 
 			subs = self.getCurrentServiceSubtitle() or self.getServiceInterface("subtitle")
@@ -766,7 +766,7 @@ class EMCMediaCenter(CutList, Screen, HelpableScreen, InfoBarTimeshift, InfoBarS
 					l = [[e[0], e[1], e[0][4] in langC and langC[e[0][4]][0] or e[0][4]] for e in lt]
 					if l:
 						print(l)
-						for sublang in [config.EMC.sublang1.value, config.EMC.sublang2.value, config.EMC.sublang3.value]:
+						for sublang in [config.EMCMod.sublang1.value, config.EMCMod.sublang2.value, config.EMCMod.sublang3.value]:
 							if self.trySubEnable(l, sublang):
 								break
 		except Exception as e:
@@ -1070,7 +1070,7 @@ class EMCMediaCenter(CutList, Screen, HelpableScreen, InfoBarTimeshift, InfoBarS
 
 		if self.in_menu:
 			self.hide()
-		val = config.EMC.record_eof_zap.value
+		val = config.EMCMod.record_eof_zap.value
 		if val == "0" or val == "1" and self.service:
 			#TEST
 			# get path from iPlayableService

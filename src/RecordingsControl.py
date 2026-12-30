@@ -123,7 +123,7 @@ class RecordingsControl:
 			if timer.state == timer.StatePrepared:
 				pass
 			elif timer.state == timer.StateRunning:  # timer.isRunning()
-				if config.EMC.files_cache.value:
+				if config.EMCMod.files_cache.value:
 					cutfilename = "/" + filename
 					realpath = timer.Filename.replace(cutfilename, '')
 					ext = ".ts"
@@ -151,10 +151,10 @@ class RecordingsControl:
 							emcDebugOut("[emcRC] File had been moved while recording was in progress, moving left over files..")
 					except:
 						pass
-				if config.EMC.timer_autocln.value:
+				if config.EMCMod.timer_autocln.value:
 					DelayedFunction(2000, self.timerCleanup)  # postpone to avoid crash in basic timer delete by user
 			if inform:
-				if config.EMC.remote_recordings.value:
+				if config.EMCMod.remote_recordings.value:
 					self.recFileUpdate()
 				self.recStateChange(timer)
 		except Exception as e:
@@ -244,11 +244,11 @@ class RecordingsControl:
 
 	def remoteInit(self, ip):
 		try:
-			if not os.path.exists(config.EMC.folder.value):
-				emcTasker.shellExecute("mkdir " + config.EMC.folder.value)
+			if not os.path.exists(config.EMCMod.folder.value):
+				emcTasker.shellExecute("mkdir " + config.EMCMod.folder.value)
 			if ip is not None:
 				rec = f"/db_{str(ip).replace(', ', '.')[1:-1]}.rec"
-				self.recFile = os.path.join(config.EMC.folder.value, rec)
+				self.recFile = os.path.join(config.EMCMod.folder.value, rec)
 		except Exception as e:
 			emcDebugOut("[emcRC] remoteInit exception:\n" + str(e))
 
@@ -275,9 +275,9 @@ class RecordingsControl:
 		self.recRemoteList = []
 		recf = None
 		try:
-			if config.EMC.folder.value and os.path.exists(config.EMC.folder.value):
-				for x in os.listdir(config.EMC.folder.value):
-					path = os.path.join(config.EMC.folder.value, x)
+			if config.EMCMod.folder.value and os.path.exists(config.EMCMod.folder.value):
+				for x in os.listdir(config.EMCMod.folder.value):
+					path = os.path.join(config.EMCMod.folder.value, x)
 					if x.lower().endswith(".rec") and path != self.recFile:
 						recf = open(path, "rb")
 						self.recRemoteList += pickle.load(recf)

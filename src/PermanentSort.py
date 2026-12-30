@@ -31,9 +31,9 @@ from Tools.XMLTools import stringToXML
 import xml.etree.cElementTree
 
 global CFG_FILE
-CFG_FILE = "/etc/enigma2/emc-permsort.cfg"
+CFG_FILE = "/etc/enigma2/emcmod-permsort.cfg"
 global XML_FILE
-XML_FILE = "/etc/enigma2/emc-permsort.xml"
+XML_FILE = "/etc/enigma2/emcmod-permsort.xml"
 
 # PermanentSort class
 
@@ -160,9 +160,9 @@ class PermanentSort():
 				for key, value in data.items():
 					if not isinstance(value, tuple):
 						# There is only the sorting stored, add the default order
-						#data[key] = (value, config.EMC.moviecenter_sort.value[1])
+						#data[key] = (value, config.EMCMod.moviecenter_sort.value[1])
 						from .plugin import sort_modes
-						data[key] = (value, sort_modes.get(config.EMC.moviecenter_sort.value)[1][1])
+						data[key] = (value, sort_modes.get(config.EMCMod.moviecenter_sort.value)[1][1])
 			except Exception as e:
 				emcDebugOut("[EMC] Exception in readPermanentSortCfgFile Parse: " + str(e))
 

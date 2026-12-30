@@ -1,4 +1,4 @@
-# EMCShortInfo
+# EMCModShortInfo
 # Copyright (C) 2026 shark79. GPL-3.0-or-later, see LICENSE.
 #
 # The short description of a movie in one line. Recordings often repeat the title at its beginning.
@@ -8,7 +8,7 @@ import re
 from Components.Converter.MovieInfo import MovieInfo
 
 
-class EMCShortInfo(MovieInfo):
+class EMCModShortInfo(MovieInfo):
 	def __init__(self, type):
 		MovieInfo.__init__(self, type)
 

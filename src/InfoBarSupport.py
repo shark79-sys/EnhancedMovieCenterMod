@@ -126,7 +126,7 @@ class InfoBarSupport(InfoBarBase,
 		self.downloadCuesheet()
 
 		# From Merlin2 InfoBarCueSheetSupport __serviceStarted
-		if config.usage.on_movie_start.value == "beginning" and config.EMC.movie_jump_first_mark.value is True:
+		if config.usage.on_movie_start.value == "beginning" and config.EMCMod.movie_jump_first_mark.value is True:
 			self.jumpToFirstMark()
 			return
 
@@ -147,9 +147,9 @@ class InfoBarSupport(InfoBarBase,
 					AddNotificationWithCallback(self.playLastCB, MessageBox, _("Do you want to resume this playback?") + "\n" + (_("Resume position at %s") % ("%d:%02d:%02d" % (seconds / 3600, seconds % 3600 / 60, seconds % 60))), timeout=10, default=False)
 				elif val == "resume":
 					AddNotificationWithCallback(self.playLastCB, MessageBox, _("Resuming playback"), timeout=2, type=MessageBox.TYPE_INFO)
-			elif config.EMC.movie_jump_first_mark.value is True:
+			elif config.EMCMod.movie_jump_first_mark.value is True:
 				self.jumpToFirstMark()
-		elif config.EMC.movie_jump_first_mark.value is True:
+		elif config.EMCMod.movie_jump_first_mark.value is True:
 			self.jumpToFirstMark()
 
 	def playLastCB(self, answer):
@@ -159,7 +159,7 @@ class InfoBarSupport(InfoBarBase,
 		if answer is True:
 			self.doSeek(self.resume_point)
 		# From Merlin2
-		elif config.EMC.movie_jump_first_mark.value is True:
+		elif config.EMCMod.movie_jump_first_mark.value is True:
 			self.jumpToFirstMark()
 		elif self.service and self.service.type == eServiceReference.idServiceDVD:
 			DelayedFunction(50, boundFunction(self.dvdPlayerWorkaround))

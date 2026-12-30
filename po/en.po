@@ -531,7 +531,7 @@ msgstr ""
 msgid "Does not contain any scripts."
 msgstr ""
 
-msgid "Don't auto scan size of dirs from emc-noscan.cfg"
+msgid "Don't auto scan size of dirs from emcmod-noscan.cfg"
 msgstr ""
 
 msgid "Download Movie Info"
@@ -761,7 +761,7 @@ msgstr ""
 msgid "HELP_Check for dead links"
 msgstr ""
 
-msgid "HELP_Configure in etc/enigma2/emc-topdir.cfg"
+msgid "HELP_Configure in etc/enigma2/emcmod-topdir.cfg"
 msgstr ""
 
 msgid "HELP_Cover background"
@@ -820,7 +820,7 @@ msgstr "Disable the EMC (MovieList) completely. Some special functions like [Tim
 msgid "HELP_Display directory reading text"
 msgstr "Display the message \"Reading directory...\" during the directory reading."
 
-msgid "HELP_Don't auto scan size of dirs from emc-noscan.cfg"
+msgid "HELP_Don't auto scan size of dirs from emcmod-noscan.cfg"
 msgstr ""
 
 msgid "HELP_Download cutlist from Cutlist.at"
@@ -923,13 +923,13 @@ msgstr "Speed of resending the button when keeping the button pressed."
 msgid "HELP_Latest Recordings directory limit"
 msgstr ""
 
-msgid "HELP_Latest Recordings directory use emc-noscan.cfg"
+msgid "HELP_Latest Recordings directory use emcmod-noscan.cfg"
 msgstr ""
 
 msgid "HELP_Leave Movie with Exit"
 msgstr "The playback of a recording can be stopped with the EXIT button, additional to the Stop button."
 
-msgid "HELP_Limit file operations in dirs from emc-noscan.cfg"
+msgid "HELP_Limit file operations in dirs from emcmod-noscan.cfg"
 msgstr ""
 
 msgid "HELP_List entries to skip"
@@ -1183,7 +1183,7 @@ msgstr ""
 msgid "HELP_Use original EMC-skin (needs reopen)"
 msgstr ""
 
-msgid "HELP_Wake device when entering dir from emc-noscan.cfg"
+msgid "HELP_Wake device when entering dir from emcmod-noscan.cfg"
 msgstr ""
 
 msgid "HELP_Yellow button function"
@@ -1200,18 +1200,18 @@ msgstr ""
 
 msgid "HELP_cfghide_enable"
 msgstr ""
-"Hide files and directories listed in '/etc/enigma2/emc-hide.cfg'.\n"
+"Hide files and directories listed in '/etc/enigma2/emcmod-hide.cfg'.\n"
 "Changing this setting requires a Enigma2 restart!"
 
 msgid "HELP_cfgscan_suppress"
 msgstr ""
-"Don't parse for DVD-structures in subdirectories from paths listed in '/etc/enigma2/emc-noscan.cfg'. This avoids unwanted wake up of (network)disks.\n"
+"Don't parse for DVD-structures in subdirectories from paths listed in '/etc/enigma2/emcmod-noscan.cfg'. This avoids unwanted wake up of (network)disks.\n"
 "Changing this setting requires a Enigma2 restart!"
 
 #, fuzzy
 msgid "HELP_hide_MiniTV"
 msgstr ""
-"Hide files and directories listed in '/etc/enigma2/emc-hide.cfg'.\n"
+"Hide files and directories listed in '/etc/enigma2/emcmod-hide.cfg'.\n"
 "Changing this setting requires a Enigma2 restart!"
 
 msgid "HELP_hide_MiniTV cover"
@@ -1313,7 +1313,7 @@ msgstr ""
 msgid "Latest Recordings directory limit"
 msgstr ""
 
-msgid "Latest Recordings directory use emc-noscan.cfg"
+msgid "Latest Recordings directory use emcmod-noscan.cfg"
 msgstr ""
 
 msgid "Leave Movie with Exit"
@@ -1331,7 +1331,7 @@ msgstr ""
 msgid "Light red"
 msgstr ""
 
-msgid "Limit file operations in dirs from emc-noscan.cfg"
+msgid "Limit file operations in dirs from emcmod-noscan.cfg"
 msgstr ""
 
 msgid "Link"
@@ -2139,7 +2139,7 @@ msgstr ""
 msgid "WD YYYY/MM/DD HH:MM"
 msgstr ""
 
-msgid "Wake device when entering dir from emc-noscan.cfg"
+msgid "Wake device when entering dir from emcmod-noscan.cfg"
 msgstr ""
 
 msgid "Week"

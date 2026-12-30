@@ -37,8 +37,8 @@ from .EMCTasker import emcDebugOut, emcTasker
 
 def purgeExpired(currentPath=None, postFileOp=None, emptyTrash=False):
 	try:
-		movie_trashpath = config.EMC.movie_trashcan_path.value
-		movie_homepath = os.path.realpath(config.EMC.movie_homepath.value)
+		movie_trashpath = config.EMCMod.movie_trashcan_path.value
+		movie_homepath = os.path.realpath(config.EMCMod.movie_homepath.value)
 
 		# Avoid cleaning the movie home folder
 		for root, dirs, files in os.walk(movie_trashpath):
@@ -54,7 +54,7 @@ def purgeExpired(currentPath=None, postFileOp=None, emptyTrash=False):
 		if os.path.exists(movie_trashpath):
 			movieFileCache.delPathFromCache(movie_trashpath)
 			movieFileCache.delcacheCountSizeListEntriesOnFileOp(movie_trashpath)
-			if config.EMC.movie_trashcan_clean.value is True or emptyTrash:
+			if config.EMCMod.movie_trashcan_clean.value is True or emptyTrash:
 				# Trashcan cleanup
 				purgeCmd = ""
 				currTime = localtime()
@@ -65,7 +65,7 @@ def purgeExpired(currentPath=None, postFileOp=None, emptyTrash=False):
 						if ext in extMedia:
 							fullpath = os.path.join(root, movie)
 							if os.path.exists(fullpath):
-								if emptyTrash or currTime > localtime(os.stat(fullpath).st_mtime + 24 * 60 * 60 * int(config.EMC.movie_trashcan_limit.value)):
+								if emptyTrash or currTime > localtime(os.stat(fullpath).st_mtime + 24 * 60 * 60 * int(config.EMCMod.movie_trashcan_limit.value)):
 									#purgeCmd += '; rm -f "'+ os.path.splitext(fullpath)[0] +'."*'
 
 									#TEST_E2DELETE
@@ -102,7 +102,7 @@ def purgeExpired(currentPath=None, postFileOp=None, emptyTrash=False):
 					emcDebugOut("[EMCMS] trashcan cleanup activated")
 				else:
 					emcDebugOut("[EMCMS] trashcan cleanup: nothing to delete...")
-			if config.EMC.movie_finished_clean.value is True:
+			if config.EMCMod.movie_finished_clean.value is True:
 				#TODO very slow
 				# Movie folder cleanup
 				# Start only if dreambox is in standby
@@ -123,12 +123,12 @@ def purgeExpired(currentPath=None, postFileOp=None, emptyTrash=False):
 								fullpath = os.path.join(root, movie)
 								fullpathcuts = fullpath + ".cuts"
 								if os.path.exists(fullpathcuts):
-									if currTime > localtime(os.stat(fullpathcuts).st_mtime + 24 * 60 * 60 * int(config.EMC.movie_finished_limit.value)):
+									if currTime > localtime(os.stat(fullpathcuts).st_mtime + 24 * 60 * 60 * int(config.EMCMod.movie_finished_limit.value)):
 										# Check progress
 										from .MovieCenter import getPlayerService, getProgress
 										service = getPlayerService(fullpath, movie, ext)
 										progress, length = getProgress(service, forceRecalc=True)
-										if progress >= int(config.EMC.movie_finished_percent.value):
+										if progress >= int(config.EMCMod.movie_finished_percent.value):
 											# cut file extension
 											fullpath = os.path.splitext(fullpath)[0]
 											# create a time stamp with touch for all corresponding files

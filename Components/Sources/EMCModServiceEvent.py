@@ -1,5 +1,4 @@
-﻿# EMCServicePosition
-# Copyright (C) 2011 betonme
+﻿# Copyright (C) 2011 betonme
 #
 # In case of reuse of this source code please do not remove this copyright.
 #
@@ -17,34 +16,17 @@
 #	<http://www.gnu.org/licenses/>.
 #
 
-from Components.Converter.ServicePosition import ServicePosition
 from Components.Element import cached
+from Components.Sources.ServiceEvent import ServiceEvent
 
 
-class EMCServicePosition(ServicePosition):
-	def __init__(self, type):
-		ServicePosition.__init__(self, type)
+class EMCModServiceEvent(ServiceEvent):
+	def __init__(self, servicecenter):
+		ServiceEvent.__init__(self)
+		self.servicecenter = servicecenter
 
 	@cached
-	def getCutlist(self):
-		service = self.source.service
-		if service is not None:
-			cut = service and service.cutList()
-			return cut and cut.getCutList()
-		else:
-			return []
+	def getInfo(self):
+		return self.service and self.servicecenter and self.servicecenter.info(self.service)
 
-	cutlist = property(getCutlist)
-
-	def getLength(self):
-		try:
-			player = self.source.player
-			length = player and player.getLength()
-			if length:
-				return length
-		except:
-			return ServicePosition.getLength(self)
-		# Fallback
-		return ServicePosition.getLength(self)
-
-	length = property(getLength)
+	info = property(getInfo)

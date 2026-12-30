@@ -562,7 +562,7 @@ msgstr "Wilt u het afspelen voortzetten?"
 msgid "Does not contain any scripts."
 msgstr "Bevat geen scripts."
 
-msgid "Don't auto scan size of dirs from emc-noscan.cfg"
+msgid "Don't auto scan size of dirs from emcmod-noscan.cfg"
 msgstr "Niet auto scannen naar map grootte van mappen in de EMC-noscan.cfg"
 
 msgid "Download Movie Info"
@@ -805,8 +805,8 @@ msgstr "Functie van de Bouquet knop"
 msgid "HELP_Check for dead links"
 msgstr "Controleer op niet werkende links"
 
-msgid "HELP_Configure in etc/enigma2/emc-topdir.cfg"
-msgstr "Dit kan worden ingesteld in etc/enigma2/emc-topdir.cfg"
+msgid "HELP_Configure in etc/enigma2/emcmod-topdir.cfg"
+msgstr "Dit kan worden ingesteld in etc/enigma2/emcmod-topdir.cfg"
 
 msgid "HELP_Cover background"
 msgstr "Cover achtergrond"
@@ -860,7 +860,7 @@ msgstr "EMC (opnamelijst) uitschakelen. Bepaalde speciale functies zoals [Timers
 msgid "HELP_Display directory reading text"
 msgstr "Toon bericht \"Mappen inlezen...\" tijdens het inlezen van mappen."
 
-msgid "HELP_Don't auto scan size of dirs from emc-noscan.cfg"
+msgid "HELP_Don't auto scan size of dirs from emcmod-noscan.cfg"
 msgstr "Niet auto scannen naar map grootte van mappen in de EMC-noscan.cfg"
 
 msgid "HELP_Download cutlist from Cutlist.at"
@@ -963,14 +963,14 @@ msgstr "Snelheid waarmee de knopdruk herhaald wordt bij blijvend indrukken van d
 msgid "HELP_Latest Recordings directory limit"
 msgstr "Nieuwste opnames map limiet"
 
-msgid "HELP_Latest Recordings directory use emc-noscan.cfg"
-msgstr "Nieuwste opnames map gebruik emc-noscan.cfg"
+msgid "HELP_Latest Recordings directory use emcmod-noscan.cfg"
+msgstr "Nieuwste opnames map gebruik emcmod-noscan.cfg"
 
 msgid "HELP_Leave Movie with Exit"
 msgstr "Het afspelen van een opname kan afgebroken worden met de EXIT knop, als alternatief voor de STOP knop."
 
-msgid "HELP_Limit file operations in dirs from emc-noscan.cfg"
-msgstr "Limiteer de bestandsbewerkingen van mappen in de emc-noscan.cfg"
+msgid "HELP_Limit file operations in dirs from emcmod-noscan.cfg"
+msgstr "Limiteer de bestandsbewerkingen van mappen in de emcmod-noscan.cfg"
 
 msgid "HELP_List entries to skip"
 msgstr ""
@@ -1222,8 +1222,8 @@ msgstr "Gebruikt cache voor bestanden en mappen"
 msgid "HELP_Use original EMC-skin (needs reopen)"
 msgstr "Hiermee wordt de originele EMC-skin gebruikt en niet de variant uit de Enigma2 skin. Matrix-HD, Karven enz."
 
-msgid "HELP_Wake device when entering dir from emc-noscan.cfg"
-msgstr "Apparaat ontwaken bij het openen van map uit emc-noscan.cfg"
+msgid "HELP_Wake device when entering dir from emcmod-noscan.cfg"
+msgstr "Apparaat ontwaken bij het openen van map uit emcmod-noscan.cfg"
 
 msgid "HELP_Yellow button function"
 msgstr "Functie van de Gele knop"
@@ -1239,12 +1239,12 @@ msgstr "Stel de eind tijd in"
 
 msgid "HELP_cfghide_enable"
 msgstr ""
-"Verberg bestanden en mappen die opgenomen zijn in '/etc/enigma2/emc-hide.cfg'.\n"
+"Verberg bestanden en mappen die opgenomen zijn in '/etc/enigma2/emcmod-hide.cfg'.\n"
 "Het aanpassen van deze instelling vereist een herstart van Enigma2!"
 
 msgid "HELP_cfgscan_suppress"
 msgstr ""
-"Niet zoeken naar DVD-structuren in mappen waarvan de locaties opgenomen zijn in '/etc/enigma2/emc-hide.cfg'.  Dit voorkomt het ongewenst opstarten van andere dragers zoals harde schijven, NAS e.d.\n"
+"Niet zoeken naar DVD-structuren in mappen waarvan de locaties opgenomen zijn in '/etc/enigma2/emcmod-hide.cfg'.  Dit voorkomt het ongewenst opstarten van andere dragers zoals harde schijven, NAS e.d.\n"
 "Het aanpassen van deze instelling vereist een herstart van Enigma2!"
 
 msgid "HELP_hide_MiniTV"
@@ -1353,8 +1353,8 @@ msgstr "Recente opnames"
 msgid "Latest Recordings directory limit"
 msgstr "Nieuwste opnames map limiet"
 
-msgid "Latest Recordings directory use emc-noscan.cfg"
-msgstr "Nieuwste opnames map gebruik emc-noscan.cfg"
+msgid "Latest Recordings directory use emcmod-noscan.cfg"
+msgstr "Nieuwste opnames map gebruik emcmod-noscan.cfg"
 
 msgid "Leave Movie with Exit"
 msgstr "Stop afspelen met Exit?"
@@ -1371,8 +1371,8 @@ msgstr "Licht Oranje"
 msgid "Light red"
 msgstr "Licht Rood"
 
-msgid "Limit file operations in dirs from emc-noscan.cfg"
-msgstr "Limiteer de bestandsbewerkingen van mappen in de emc-noscan.cfg"
+msgid "Limit file operations in dirs from emcmod-noscan.cfg"
+msgstr "Limiteer de bestandsbewerkingen van mappen in de emcmod-noscan.cfg"
 
 msgid "Link"
 msgstr "Link"
@@ -2193,8 +2193,8 @@ msgstr "WD YYYY/MM/DD"
 msgid "WD YYYY/MM/DD HH:MM"
 msgstr "WD YYYY/MM/DD HH:MM"
 
-msgid "Wake device when entering dir from emc-noscan.cfg"
-msgstr "Apparaat ontwaken bij het openen van map uit emc-noscan.cfg"
+msgid "Wake device when entering dir from emcmod-noscan.cfg"
+msgstr "Apparaat ontwaken bij het openen van map uit emcmod-noscan.cfg"
 
 msgid "Week"
 msgstr "Week"

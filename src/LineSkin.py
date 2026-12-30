@@ -29,7 +29,7 @@ try:
 except ImportError:
 	DISPLAY_SKIN_ID = 1
 
-PLUGIN_DIR = "/usr/lib/enigma2/python/Plugins/Extensions/EnhancedMovieCenter/"
+PLUGIN_DIR = "/usr/lib/enigma2/python/Plugins/Extensions/EMCMod/"
 
 MOD = "Mod by shark79"
 
@@ -57,7 +57,7 @@ BOTTOM = H - 58
 def isActive():
 	"""The style belongs to the EMC skins, so it is off when the skin of the image is used."""
 	# The original styles exist for HD and Full HD only.
-	return config.EMC.use_orig_skin.value and (config.EMC.skinstyle.value in STYLES or getDesktop(0).size().width() > 1920)
+	return config.EMCMod.use_orig_skin.value and (config.EMCMod.skinstyle.value in STYLES or getDesktop(0).size().width() > 1920)
 
 
 def scale():
@@ -247,11 +247,11 @@ def movieList(sb, x, y, w, h, compact):
 		"CoolHighlightColor": 1,
 		"DateColor": DATE,
 		"DefaultColor": TXT,
-		"UnwatchedColor": themeColor(config.EMC.color_unwatched, TXT),
-		"WatchingColor": themeColor(config.EMC.color_watching, YELLOW),
-		"FinishedColor": themeColor(config.EMC.color_finished, GREEN),
-		"RecordingColor": themeColor(config.EMC.color_recording, "#ff7b76"),
-		"FrontColorSel": themeColor(config.EMC.color_highlight, "#ffffff"),
+		"UnwatchedColor": themeColor(config.EMCMod.color_unwatched, TXT),
+		"WatchingColor": themeColor(config.EMCMod.color_watching, YELLOW),
+		"FinishedColor": themeColor(config.EMCMod.color_finished, GREEN),
+		"RecordingColor": themeColor(config.EMCMod.color_recording, "#ff7b76"),
+		"FrontColorSel": themeColor(config.EMCMod.color_highlight, "#ffffff"),
 	}
 	sb.rows(x, y, w, h, rowHeight, 'name="list"', " ".join(f'{key}="{value}"' for key, value in values.items()))
 
@@ -262,7 +262,7 @@ def selectionSkin():
 	height = BOTTOM - TOP
 	listWidth = 740
 	sb.card(M, TOP, listWidth, height)
-	movieList(sb, M + 6, TOP + 6, listWidth - 12, height - 12, config.EMC.skinstyle.value == STYLE_COMPACT)
+	movieList(sb, M + 6, TOP + 6, listWidth - 12, height - 12, config.EMCMod.skinstyle.value == STYLE_COMPACT)
 	sb.text("wait", M + 6, TOP + 6, listWidth - 12, height - 12, 24, SUB, 'halign="center" valign="center"')
 
 	x = M + listWidth + GAP
@@ -283,10 +283,10 @@ def selectionSkin():
 	sb.label("Service", [("EventName", "Name")], x, y, width, 30, 22, TXT, 'wrap="ellipsis"')
 	third = width // 3
 	sb.label("Service", [("ServiceTime", "StartTime"), ("ClockToText", "Format:%a %d.%m.%Y")], x, y + 33, third + 24, 24, 17, SUB)
-	sb.label("Service", [("ServiceTime", "Duration"), ("EMCClockToText", "Format:%Hh:%Mmin")], x + third + 24, y + 33, third - 24, 24, 17, SUB, 'halign="center"')
+	sb.label("Service", [("ServiceTime", "Duration"), ("EMCModClockToText", "Format:%Hh:%Mmin")], x + third + 24, y + 33, third - 24, 24, 17, SUB, 'halign="center"')
 	sb.label("Service", [("MovieInfo", "FileSize")], x + 2 * third, y + 33, width - 2 * third, 24, 17, SUB, 'halign="right"')
 	sb.label("Service", [("MovieInfo", "RecordServiceName")], x, y + 60, width, 24, 17, HILITE, 'wrap="ellipsis"')
-	sb.label("Service", [("EMCShortInfo", "ShortDescription")], x, y + 86, width, 24, 17, YELLOW, 'wrap="ellipsis"')
+	sb.label("Service", [("EMCModShortInfo", "ShortDescription")], x, y + 86, width, 24, 17, YELLOW, 'wrap="ellipsis"')
 	textY = y + 114
 	sb.label("Service", [("EventName", "ExtendedDescription")], x, textY, width, (BOTTOM - 8 - textY) // 24 * 24 - 1, 17, TXT)
 	# Music. EMC fills either these or the ones above.
@@ -321,30 +321,30 @@ def playerSkin():
 	left = x + 140
 	right = x + w - 22
 	sb.label("session.CurrentService", [("ServiceName", "Name")], left, y + 12, right - left - 170, 36, 26, TXT, 'wrap="ellipsis" valign="center"')
-	sb.label("global.CurrentTime", [("EMCClockToText", "Format:%H:%M:%S")], right - 120, y + 12, 120, 36, 22, SUB, 'halign="right" valign="center"')
+	sb.label("global.CurrentTime", [("EMCModClockToText", "Format:%H:%M:%S")], right - 120, y + 12, 120, 36, 22, SUB, 'halign="right" valign="center"')
 	sb.bar(left, y + 54, right - left, 1, LINE)
 
 	sb.text("chapterLabel", left + 110, y + 58, right - left - 220, 22, 16, SUB, 'halign="center"')
 	timeY = y + 80
-	sb.label("Service", [("EMCServicePosition", "Position,ShowHours")], left, timeY, 100, 30, 20, TXT, 'valign="center"')
-	sb.label("Service", [("EMCServicePosition", "Remaining,Negate,ShowHours")], right - 100, timeY, 100, 30, 20, TXT, 'halign="right" valign="center"')
+	sb.label("Service", [("EMCModServicePosition", "Position,ShowHours")], left, timeY, 100, 30, 20, TXT, 'valign="center"')
+	sb.label("Service", [("EMCModServicePosition", "Remaining,Negate,ShowHours")], right - 100, timeY, 100, 30, 20, TXT, 'halign="right" valign="center"')
 	# The whole length, with a caption: it looks like a clock that stands still otherwise
 	middle = (left + right) // 2
 	caption = _("Runtime:").replace("&", "&amp;").replace("<", "&lt;").replace('"', "&quot;")
 	sb.add(f'<eLabel text="{caption}" position="{S(middle - 204)},{S(y + 107)}" size="{S(200)},{S(24)}" font="Regular;{S(17)}" foregroundColor="{SUB}" halign="right" transparent="1" zPosition="1" />')
-	sb.label("Service", [("EMCServicePosition", "Length,ShowHours")], middle + 4, y + 107, 200, 24, 17, SUB)
+	sb.label("Service", [("EMCModServicePosition", "Length,ShowHours")], middle + 4, y + 107, 200, 24, 17, SUB)
 	gaugeX, gaugeWidth = left + 110, right - left - 220
 	# The gauge draws its pointer 10 real pixels high around the middle, see ePositionGauge.
 	barHeight = max(10, S(7))
 	barY = S(timeY + 15) - barHeight // 2
 	sb.add(f'<eLabel position="{S(gaugeX)},{barY}" size="{S(gaugeWidth)},{barHeight}" backgroundColor="{LINE}" zPosition="-1" />')
 	offset = (barHeight - 10) // 2
-	for z, picture, converter in ((1, "progress_rec.png", "EMCRecordPosition"), (2, "progress.png", "EMCServicePosition")):
+	for z, picture, converter in ((1, "progress_rec.png", "EMCModRecordPosition"), (2, "progress.png", "EMCModServicePosition")):
 		sb.add(f'<widget source="Service" render="PositionGauge" pointer="{imagePath(picture)}:{POINTER_WIDTH},{offset}" position="{S(gaugeX)},{barY}" '
 			f'size="{S(gaugeWidth)},{barHeight}" transparent="1" zPosition="{z}"><convert type="{converter}">Gauge</convert></widget>')
 	# Cut marks
 	sb.add(f'<widget source="Service" render="PositionGauge" position="{S(gaugeX)},{barY - 5}" size="{S(gaugeWidth)},{barHeight + 10}" transparent="1" zPosition="3">'
-		'<convert type="EMCServicePosition">Gauge</convert></widget>')
+		'<convert type="EMCModServicePosition">Gauge</convert></widget>')
 
 	sb.bar(left, y + 134, right - left, 1, LINE)
 	lineY = y + 141

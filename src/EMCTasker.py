@@ -35,11 +35,11 @@ from Screens.Standby import Standby, TryQuitMainloop
 
 def emcDebugOut(outtxt, outfile=None, fmode="a", forced=False):
 	try:  # fails if called too early during Enigma startup
-		if config.EMC.debug.value or forced:
-			if not exists(config.EMC.folder.value):
-				emcTasker.shellExecute("mkdir " + config.EMC.folder.value)
+		if config.EMCMod.debug.value or forced:
+			if not exists(config.EMCMod.folder.value):
+				emcTasker.shellExecute("mkdir " + config.EMCMod.folder.value)
 			if outfile is None:
-				outfile = join(config.EMC.folder.value, config.EMC.debugfile.value)
+				outfile = join(config.EMCMod.folder.value, config.EMCMod.debugfile.value)
 				ltim = localtime()
 				headerstr = "%04d%02d%02d %02d:%02d " % (ltim[0], ltim[1], ltim[2], ltim[3], ltim[4])
 				outtxt = headerstr + outtxt
@@ -180,13 +180,13 @@ class EMCTasker:
 
 	def Initialize(self, session):
 		self.session = session
-		if config.EMC.restart.value != "":
+		if config.EMCMod.restart.value != "":
 			from .DelayedFunction import DelayedFunction
 			DelayedFunction(60 * 1000, self.RestartTimerStart, True)  # delay auto restart timer to make sure there's time for clock init
 
 	def ShowAutoRestartInfo(self):
 		# call the Execute/Stop function to update minutes
-		if config.EMC.restart.value != "":
+		if config.EMCMod.restart.value != "":
 			self.RestartTimerStart(True)
 		else:
 			self.RestartTimerStop()
@@ -208,11 +208,11 @@ class EMCTasker:
 		if standbyScreens.inStandby:
 			self.LaunchRestart(True)  # no need to query if in standby mode
 		else:
-			if config.EMC.restart.value == "0":  # Standby
+			if config.EMCMod.restart.value == "0":  # Standby
 				stri = _("Your Box is about to go into Standby, continue?\n Select no to delay one hour")
-			elif config.EMC.restart.value == "1":  # DeepStandby
+			elif config.EMCMod.restart.value == "1":  # DeepStandby
 				stri = _("Your Box is about to go into DeepStandby, continue?\n Select no to delay one hour")
-			elif config.EMC.restart.value == "2":  # Reboot
+			elif config.EMCMod.restart.value == "2":  # Reboot
 				stri = _("Your Box is about to go into Reboot, continue?\n Select no to delay one hour")
 			else:  # E2 Restart
 				stri = _("Your Box is about to go into E2 Restart, continue?\n Select no to delay one hour")
@@ -220,21 +220,21 @@ class EMCTasker:
 
 	def LaunchRestart(self, confirmFlag=True):
 		if confirmFlag:
-			if config.EMC.restart.value == "0" and standbyScreens.inStandby:
+			if config.EMCMod.restart.value == "0" and standbyScreens.inStandby:
 				emcDebugOut("+++ Automatic standby skipped: receiver is already in standby")
 				return "true"
 			emcDebugOut("+++ Enigma restart NOW")
-			flag = join(config.EMC.folder.value, "EMC_standby_flag.tmp")
-			if standbyScreens.inStandby or config.EMC.restart_stby.value:
+			flag = join(config.EMCMod.folder.value, "EMC_standby_flag.tmp")
+			if standbyScreens.inStandby or config.EMCMod.restart_stby.value:
 				emcDebugOut("!", flag, fmode="w", forced=True)
 			else:
 				self.shellExecute("rm -rf " + flag)
-			if config.EMC.restart.value == "0":  # Standby
+			if config.EMCMod.restart.value == "0":  # Standby
 				self.session.open(Standby)
 				return "true"
-			elif config.EMC.restart.value == "1":
+			elif config.EMCMod.restart.value == "1":
 				CoolRestart = 1  # DeepStandby
-			elif config.EMC.restart.value == "2":
+			elif config.EMCMod.restart.value == "2":
 				CoolRestart = 2  # Reboot
 			else:
 				CoolRestart = 3  # E2 Restart
@@ -249,8 +249,8 @@ class EMCTasker:
 			self.timerActive = False
 
 			lotime = localtime()
-			wbegin = config.EMC.restart_begin.value
-			wend = config.EMC.restart_end.value
+			wbegin = config.EMCMod.restart_begin.value
+			wend = config.EMCMod.restart_end.value
 			xtimem = lotime[3] * 60 + lotime[4]
 			ytimem = wbegin[0] * 60 + wbegin[1]
 			ztimem = wend[0] * 60 + wend[1]

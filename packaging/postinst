@@ -1,0 +1,12 @@
+#!/bin/sh
+# Own lists: the first time a copy of the ones of the original EMC, or the defaults. Never overwritten.
+D=/usr/lib/enigma2/python/Plugins/Extensions/EMCMod/defaults
+for n in hide noscan permsort topdir bookmarks; do
+	new=/etc/enigma2/emcmod-$n.cfg
+	[ -e "$new" ] && continue
+	if [ -e "/etc/enigma2/emc-$n.cfg" ]; then cp "/etc/enigma2/emc-$n.cfg" "$new"
+	elif [ -e "$D/emcmod-$n.cfg" ]; then cp "$D/emcmod-$n.cfg" "$new"
+	fi
+done
+echo "EMC Mod Standalone installed. Restart the GUI."
+exit 0

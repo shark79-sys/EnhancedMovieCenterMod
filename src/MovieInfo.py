@@ -31,16 +31,16 @@ from . import LineSkin
 # Keep the tmdb module reference: its shared API_KEY is set when the screen opens.
 
 # Cover
-config.EMC.movieinfo = ConfigSubsection()
-config.EMC.movieinfo.language = ConfigSelection(default=defaultlang, choices=[('en', _('English')), ('de', _('German')), ('it', _('Italian')), ('es', _('Spanish')), ('fr', _('French')), ('pt', _('Portuguese')), ('cs', _('Czech'))])
-config.EMC.movieinfo.ldruntime = ConfigSelection(default='1', choices=[('1', _('Yes')), ('0', _('No'))])
-config.EMC.movieinfo.ldcountries = ConfigSelection(default='1', choices=[('1', _('Yes')), ('0', _('No'))])
-config.EMC.movieinfo.ldreleasedate = ConfigSelection(default='1', choices=[('1', _('Yes')), ('0', _('No'))])
-config.EMC.movieinfo.ldvote = ConfigSelection(default='1', choices=[('1', _('Yes')), ('0', _('No'))])
-config.EMC.movieinfo.ldgenre = ConfigSelection(default='1', choices=[('1', _('Yes')), ('0', _('No'))])
-config.EMC.movieinfo.coversave = ConfigYesNo(default=False)
-config.EMC.movieinfo.coversize = ConfigSelection(default="w185", choices=["w92", "w185", "w500", "original"])
-config.EMC.movieinfo.cover_delay = ConfigSelectionNumber(50, 60000, 50, default=500)
+config.EMCMod.movieinfo = ConfigSubsection()
+config.EMCMod.movieinfo.language = ConfigSelection(default=defaultlang, choices=[('en', _('English')), ('de', _('German')), ('it', _('Italian')), ('es', _('Spanish')), ('fr', _('French')), ('pt', _('Portuguese')), ('cs', _('Czech'))])
+config.EMCMod.movieinfo.ldruntime = ConfigSelection(default='1', choices=[('1', _('Yes')), ('0', _('No'))])
+config.EMCMod.movieinfo.ldcountries = ConfigSelection(default='1', choices=[('1', _('Yes')), ('0', _('No'))])
+config.EMCMod.movieinfo.ldreleasedate = ConfigSelection(default='1', choices=[('1', _('Yes')), ('0', _('No'))])
+config.EMCMod.movieinfo.ldvote = ConfigSelection(default='1', choices=[('1', _('Yes')), ('0', _('No'))])
+config.EMCMod.movieinfo.ldgenre = ConfigSelection(default='1', choices=[('1', _('Yes')), ('0', _('No'))])
+config.EMCMod.movieinfo.coversave = ConfigYesNo(default=False)
+config.EMCMod.movieinfo.coversize = ConfigSelection(default="w185", choices=["w92", "w185", "w500", "original"])
+config.EMCMod.movieinfo.cover_delay = ConfigSelectionNumber(50, 60000, 50, default=500)
 
 sz_w = getDesktop(0).size().width()
 
@@ -48,7 +48,7 @@ sz_w = getDesktop(0).size().width()
 def getMovieList(moviename):
 	import tmdbsimple as tmdb  # Imported here, see the note at the imports.
 	from requests import exceptions  # Imported here, see the note at the imports.
-	lang = config.EMC.movieinfo.language.value
+	lang = config.EMCMod.movieinfo.language.value
 	movielist = []
 	m = match(r'^(.*) \((19\d\d|20\d\d)\)$', moviename)
 	year = None
@@ -75,7 +75,7 @@ def getMovieList(moviename):
 
 def getMovieInfo(movieID, cat, getAll=True, onlyPoster=False):
 	import tmdbsimple as tmdb  # Imported here, see the note at the imports.
-	lang = config.EMC.movieinfo.language.value
+	lang = config.EMCMod.movieinfo.language.value
 	posterUrl = None
 	MI = {}
 	try:
@@ -97,17 +97,17 @@ def getMovieInfo(movieID, cat, getAll=True, onlyPoster=False):
 	blurb = MI["overview"]
 
 	if cat == "movie":
-		if config.EMC.movieinfo.ldruntime.value == '1':
+		if config.EMCMod.movieinfo.ldruntime.value == '1':
 			runtime = MI["runtime"]
 			if runtime == 0:
 				runtime = ""
 			runtime = str(runtime)
 		else:
 			runtime = ""
-		releasedate = MI["release_date"] if config.EMC.movieinfo.ldreleasedate.value == '1' else ""
-		vote = str(MI["vote_average"]) if config.EMC.movieinfo.ldvote.value == '1' else ""
+		releasedate = MI["release_date"] if config.EMCMod.movieinfo.ldreleasedate.value == '1' else ""
+		vote = str(MI["vote_average"]) if config.EMCMod.movieinfo.ldvote.value == '1' else ""
 
-		if config.EMC.movieinfo.ldgenre.value == '1':
+		if config.EMCMod.movieinfo.ldgenre.value == '1':
 			genrelist = MI["genres"]
 			genres = ""
 			for i in genrelist:
@@ -115,7 +115,7 @@ def getMovieInfo(movieID, cat, getAll=True, onlyPoster=False):
 		else:
 			genres = ""
 
-		if config.EMC.movieinfo.ldcountries.value == '1':
+		if config.EMCMod.movieinfo.ldcountries.value == '1':
 			countrylist = MI["production_countries"]
 			countries = ""
 			for i in countrylist:
@@ -132,7 +132,7 @@ def getMovieInfo(movieID, cat, getAll=True, onlyPoster=False):
 			return blurb, runtime, genres, countries, releasedate, vote
 
 	if cat == "tvshows":
-		if config.EMC.movieinfo.ldruntime.value == '1':
+		if config.EMCMod.movieinfo.ldruntime.value == '1':
 			runtime = MI["episode_run_time"]
 			if runtime and isinstance(runtime, list):
 				runtime = runtime[0]
@@ -141,10 +141,10 @@ def getMovieInfo(movieID, cat, getAll=True, onlyPoster=False):
 			runtime = str(runtime)
 		else:
 			runtime = ""
-		releasedate = MI["first_air_date"] if config.EMC.movieinfo.ldreleasedate.value == '1' else ""
-		vote = str(MI["vote_average"]) if config.EMC.movieinfo.ldvote.value == '1' else ""
+		releasedate = MI["first_air_date"] if config.EMCMod.movieinfo.ldreleasedate.value == '1' else ""
+		vote = str(MI["vote_average"]) if config.EMCMod.movieinfo.ldvote.value == '1' else ""
 
-		if config.EMC.movieinfo.ldgenre.value == '1':
+		if config.EMCMod.movieinfo.ldgenre.value == '1':
 			genrelist = MI["genres"]
 			genres = ""
 			for i in genrelist:
@@ -152,7 +152,7 @@ def getMovieInfo(movieID, cat, getAll=True, onlyPoster=False):
 		else:
 			genres = ""
 
-		if config.EMC.movieinfo.ldcountries.value == '1':
+		if config.EMCMod.movieinfo.ldcountries.value == '1':
 			countrylist = MI["origin_country"]
 			countries = ""
 			for i in countrylist:
@@ -184,7 +184,7 @@ def getTempCover(posterUrl):
 			if fileExists("/tmp/previewCover.jpg"):
 				remove("/tmp/previewCover.jpg")
 			coverpath = "/tmp/previewCover.jpg"
-			url = f"https://image.tmdb.org/t/p/{config.EMC.movieinfo.coversize.value}{posterUrl}"
+			url = f"https://image.tmdb.org/t/p/{config.EMCMod.movieinfo.coversize.value}{posterUrl}"
 			callInThread(DownloadPage, url, coverpath, None, fail=dataError)
 		except Exception as e:
 			print(f'[EMC] MovieInfo getTempCover exception failure: {str(e)}')
@@ -228,13 +228,13 @@ class MovieInfoTMDb(Screen):
 		<widget name="releasetxt" position="850,640" size="340,35" font="Regular;28" />
 		<widget name="rating" position="20,690" size="160,35" font="Regular;28" foregroundColor="#000066FF" />
 		<widget name="ratingtxt" position="190,690" size="330,35" font="Regular;28" />
-		<widget name="starsbg" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/EnhancedMovieCenter/img_fhd/starsbar_empty.png" position="550,690" size="300,30" alphatest="blend"/>
-		<widget name="stars" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/EnhancedMovieCenter/img_fhd/starsbar_filled.png" position="550,690" size="300,30" transparent="1" zPosition="1"/>
+		<widget name="starsbg" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/EMCMod/img_fhd/starsbar_empty.png" position="550,690" size="300,30" alphatest="blend"/>
+		<widget name="stars" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/EMCMod/img_fhd/starsbar_filled.png" position="550,690" size="300,30" transparent="1" zPosition="1"/>
 		<eLabel backgroundColor="#818181" position="10,740" size="1180,1" />
-		<ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/EnhancedMovieCenter/img_fhd/menu.png" position="10,770" size="80,40" alphatest="blend"/>
+		<ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/EMCMod/img_fhd/menu.png" position="10,770" size="80,40" alphatest="blend"/>
 		<widget name="setup" position="110,772" size="380,40" font="Regular;30" valign="center" />
-		<ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/EnhancedMovieCenter/img_fhd/ok.png" position="510,770" size="80,40" zPosition="1" alphatest="blend"/>
-		<widget name="key_green" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/EnhancedMovieCenter/img_fhd/key_green.png" position="510,770" size="80,40" zPosition="2" alphatest="blend"/>
+		<ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/EMCMod/img_fhd/ok.png" position="510,770" size="80,40" zPosition="1" alphatest="blend"/>
+		<widget name="key_green" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/EMCMod/img_fhd/key_green.png" position="510,770" size="80,40" zPosition="2" alphatest="blend"/>
 		<widget name="save" position="620,772" size="290,40" font="Regular;30" valign="center" />
 		</screen>"""
 	else:
@@ -255,12 +255,12 @@ class MovieInfoTMDb(Screen):
 		<widget name="releasetxt" position="820,480" size="360,25" font="Regular;20" />
 		<widget name="rating" position="20,510" size="120,25" font="Regular;20" foregroundColor="#000066FF" />
 		<widget name="ratingtxt" position="160,510" size="360,25" font="Regular;20" />
-		<widget name="starsbg" position="595,510" size="250,25" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/EnhancedMovieCenter/img/starsbar_empty.png" alphatest="blend"/>
-		<widget name="stars" position="595,510" size="250,25" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/EnhancedMovieCenter/img/starsbar_filled.png" transparent="1" zPosition="1"/>
-		<ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/EnhancedMovieCenter/img/menu.png" position="20,570" size="60,30" alphatest="blend"/>
+		<widget name="starsbg" position="595,510" size="250,25" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/EMCMod/img/starsbar_empty.png" alphatest="blend"/>
+		<widget name="stars" position="595,510" size="250,25" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/EMCMod/img/starsbar_filled.png" transparent="1" zPosition="1"/>
+		<ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/EMCMod/img/menu.png" position="20,570" size="60,30" alphatest="blend"/>
 		<widget name="setup" position="100,571" size="200,30" font="Regular;22" valign="center" />
-		<ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/EnhancedMovieCenter/img/ok.png" position="320,570" size="60,30" zPosition="1" alphatest="blend"/>
-		<widget name="key_green" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/EnhancedMovieCenter/img/key_green.png" position="320,570" size="60,30" zPosition="2" alphatest="blend"/>
+		<ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/EMCMod/img/ok.png" position="320,570" size="60,30" zPosition="1" alphatest="blend"/>
+		<widget name="key_green" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/EMCMod/img/key_green.png" position="320,570" size="60,30" zPosition="2" alphatest="blend"/>
 		<widget name="save" position="400,571" size="200,30" font="Regular;22" valign="center" />
 		</screen>"""
 
@@ -333,7 +333,7 @@ class MovieInfoTMDb(Screen):
 		self.jpgsaved = False
 		self.mpath = None
 		self.onLayoutFinish.append(self.layoutFinished)
-		self["actions"] = HelpableActionMap(self, "EMCMovieInfo",
+		self["actions"] = HelpableActionMap(self, "EMCModMovieInfo",
 		{
 			"EMCEXIT": self.exit,
 			"EMCUp": self.pageUp,
@@ -348,14 +348,14 @@ class MovieInfoTMDb(Screen):
 
 	def selectionChanged(self):
 		if self.page == 1:
-			self.selectionTimer.start(int(config.EMC.movieinfo.cover_delay.value), True)
+			self.selectionTimer.start(int(config.EMCMod.movieinfo.cover_delay.value), True)
 
 	def updateSelection(self):
 		if self.page == 1:
 			sel = self["previewlist"].l.getCurrentSelection()
 			if sel is not None:
 				getMovieInfo(sel[1], sel[2], False, True)
-				self.previewTimer.start(int(config.EMC.movieinfo.cover_delay.value), True)
+				self.previewTimer.start(int(config.EMCMod.movieinfo.cover_delay.value), True)
 
 	def layoutFinished(self):
 		self.setTitle(_("Movie Information TMDb"))
@@ -422,7 +422,7 @@ class MovieInfoTMDb(Screen):
 					self["stars"].hide()
 				self["save"].show()
 				self["key_green"].show()
-				self.previewTimer.start(int(config.EMC.movieinfo.cover_delay.value), True)
+				self.previewTimer.start(int(config.EMCMod.movieinfo.cover_delay.value), True)
 
 	def showMsg(self, askNo=False):
 		txtpath = f"{self.mpath}.txt"
@@ -431,7 +431,7 @@ class MovieInfoTMDb(Screen):
 		if self.txtsaved and self.jpgsaved:
 			msg = (_('Movie Information and Cover downloaded successfully!'))
 		elif self.txtsaved and not self.jpgsaved:
-			if config.EMC.movieinfo.coversave.value:
+			if config.EMCMod.movieinfo.coversave.value:
 				msg = (_('Movie Information downloaded successfully!')) if askNo else (_('Movie Information downloaded successfully!\n\nCan not write Movie Cover File\n\n%s') % coverpath)
 			else:
 				msg = (_('Movie Information downloaded successfully!'))
@@ -439,7 +439,7 @@ class MovieInfoTMDb(Screen):
 			msg = (_('Movie Cover downloaded successfully!\n\nCan not write Movie Information File\n\n%s') % txtpath)
 		elif not self.jpgsaved and not self.txtsaved:
 			msg = (_('Can not write Movie Information and Cover File\n\n%(info)s\n%(file)s') % {'info': txtpath, 'file': coverpath})
-		elif not self.txtsaved and not config.EMC.movieinfo.coversave.value:
+		elif not self.txtsaved and not config.EMCMod.movieinfo.coversave.value:
 			msg = (_('Can not write Movie Information File\n\n%s') % txtpath)
 		self.session.open(MessageBox, msg, MessageBox.TYPE_INFO, 5)
 
@@ -455,7 +455,7 @@ class MovieInfoTMDb(Screen):
 			except Exception as e:
 				print(f'[EMC] MovieInfo saveTxt exception failure: {str(e)}')
 
-			if config.EMC.movieinfo.coversave.value:
+			if config.EMCMod.movieinfo.coversave.value:
 				self.getPoster()
 			else:
 				self.showMsg()
@@ -526,7 +526,7 @@ class MovieInfoTMDb(Screen):
 			self["previewcover"].hide()
 
 	def showPreviewCover(self):
-		previewpath = "/tmp/previewCover.jpg" if fileExists("/tmp/previewCover.jpg") else getNoPosterPath()  # "/usr/lib/enigma2/python/Plugins/Extensions/EnhancedMovieCenter/img/no_poster.png"
+		previewpath = "/tmp/previewCover.jpg" if fileExists("/tmp/previewCover.jpg") else getNoPosterPath()  # "/usr/lib/enigma2/python/Plugins/Extensions/EMCMod/img/no_poster.png"
 		sc = AVSwitch().getFramebufferScale()
 		self.picload.setPara((self["previewcover"].instance.size().width(), self["previewcover"].instance.size().height(), sc[0], sc[1], False, 1, "#00000000"))
 		self.picload.startDecode(previewpath)
@@ -556,5 +556,5 @@ class MovieInfoTMDb(Screen):
 
 class MovieInfoSetup(Setup):
 	def __init__(self, session):
-		Setup.__init__(self, session, "MovieInfoSetup", plugin="Extensions/EnhancedMovieCenter", PluginLanguageDomain="EnhancedMovieCenter")
+		Setup.__init__(self, session, "MovieInfoSetup", plugin="Extensions/EMCMod", PluginLanguageDomain="EMCMod")
 		LineSkin.applyTo(self, LineSkin.pluginSetupSkin)

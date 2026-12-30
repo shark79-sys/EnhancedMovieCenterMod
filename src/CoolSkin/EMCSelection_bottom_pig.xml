@@ -1,8 +1,8 @@
 	<screen name="EMCSelection" position="center,80" size="1200,610" title=" " >
-		<ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/EnhancedMovieCenter/img/red.png" position="10,5" size="200,40" alphatest="blend"/>
-		<ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/EnhancedMovieCenter/img/green.png" position="210,5" size="200,40" alphatest="blend"/>
-		<ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/EnhancedMovieCenter/img/yellow.png" position="410,5" size="200,40" alphatest="blend"/>
-		<ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/EnhancedMovieCenter/img/blue.png" position="610,5" size="200,40" alphatest="blend"/>
+		<ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/EMCMod/img/red.png" position="10,5" size="200,40" alphatest="blend"/>
+		<ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/EMCMod/img/green.png" position="210,5" size="200,40" alphatest="blend"/>
+		<ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/EMCMod/img/yellow.png" position="410,5" size="200,40" alphatest="blend"/>
+		<ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/EMCMod/img/blue.png" position="610,5" size="200,40" alphatest="blend"/>
 		<widget name="key_red" position="10,5" size="200,40" zPosition="1" font="Regular;20" halign="center" valign="center" backgroundColor="#9f1313" transparent="1" foregroundColor="white" shadowColor="black" shadowOffset="-2,-2" />
 		<widget name="key_green" position="210,5" size="200,40" zPosition="1" font="Regular;20" halign="center" valign="center" backgroundColor="#1f771f" transparent="1" foregroundColor="white" shadowColor="black" shadowOffset="-2,-2" />
 		<widget name="key_yellow" position="410,5" size="200,40" zPosition="1" font="Regular;20" halign="center" valign="center" backgroundColor="#a08500" transparent="1" foregroundColor="white" shadowColor="black" shadowOffset="-2,-2" />
@@ -22,19 +22,19 @@
         <widget name="Cover" position="75,455" size="150,150" alphatest="blend" zPosition="3"/>
         <widget font="Regular;22" position="300,460" render="Label" size="200,27" source="Service">
             <convert type="ServiceTime">StartTime</convert>
-            <convert type="EMCClockToText">Format:%a. %d. %b %y</convert>
+            <convert type="EMCModClockToText">Format:%a. %d. %b %y</convert>
         </widget>
         <widget font="Regular;22" position="500,460" render="Label" size="65,27" source="Service">
             <convert type="ServiceTime">StartTime</convert>
-	     	<convert type="EMCClockToText">Format:%H:%M </convert>
+	     	<convert type="EMCModClockToText">Format:%H:%M </convert>
         </widget>
         <widget font="Regular;22" position="565,460" render="Label" size="80,27" source="Service">
 	    	<convert type="ServiceTime">EndTime</convert>
-	    	<convert type="EMCClockToText">Format:- %H:%M </convert>
+	    	<convert type="EMCModClockToText">Format:- %H:%M </convert>
         </widget>
         <widget font="Regular;22" halign="right" position="900,460" render="Label" size="140,27" source="Service">
             <convert type="ServiceTime">Duration</convert>
-	     	<convert type="EMCClockToText">Format:%Hh:%Mmin</convert>
+	     	<convert type="EMCModClockToText">Format:%Hh:%Mmin</convert>
         </widget>
         <widget font="Regular;22" halign="right" position="1050,460" render="Label" size="140,27" source="Service">
             <convert type="MovieInfo">FileSize</convert>

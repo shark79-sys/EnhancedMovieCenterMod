@@ -1,5 +1,5 @@
-Enhanced Movie Center (EMC), modified version
-=============================================
+EMC Mod Standalone, a modified version of the Enhanced Movie Center (EMC)
+=========================================================================
 
 Copyright (C) 2011-2021 Coolman, betonme, Swiss-MAD and the many other volunteers
 Modifications Copyright (C) 2026 shark79
@@ -23,6 +23,7 @@ The Python files in the package are the source code.
 
 Changes by shark79, December 2026
 ---------------------------------
+* Plugin of its own in the folder EMCMod, with own settings, key maps, helper files and lists.
 * New skins with two lines or one line per movie for all EMC screens, with own icons, from HD to 4K (LineSkin.py).
   Design and parts of the skin builder come from the plugin CronTimer by shark79.
 * Front display screens for 800x480, 480x320, 400x240, 220x176, 132x64 and 96x64, chosen by the

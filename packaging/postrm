@@ -1,0 +1,5 @@
+#!/bin/sh
+[ "$1" = upgrade ] && exit 0
+rm -rf /usr/lib/enigma2/python/Plugins/Extensions/EMCMod
+echo "EMC Mod Standalone removed. The original Enhanced Movie Center is not changed."
+exit 0

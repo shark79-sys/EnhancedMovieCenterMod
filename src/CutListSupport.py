@@ -159,7 +159,7 @@ class CutList:
 				movieFileCache.noteFile(service.getPath() + CUTS_EXT)
 
 			# print "CUTSTEST0 ", self.cut_list
-			if config.EMC.cutlist_at_download.value and service and hasCutlistDownloader:
+			if config.EMCMod.cutlist_at_download.value and service and hasCutlistDownloader:
 				try:
 					bestCutlist(service, self.cutlistDownloaded)
 				except Exception as e:
@@ -183,7 +183,7 @@ class CutList:
 			self.__noteCutFile()
 			if hasattr(self, "service") and self.service:
 				movieFileCache.noteFile(self.service.getPath() + CUTS_EXT)
-			if config.EMC.movie_save_lastplayed.value:
+			if config.EMCMod.movie_save_lastplayed.value:
 				self.__saveOldLast()
 
 			if E2_NATIVE_CUTFILE:
@@ -339,7 +339,7 @@ class CutList:
 	# Calculate in pts
 	# Without saving changes
 	def __verifyCutList(self):
-		if config.EMC.movie_ignore_firstcuts.value is True:
+		if config.EMCMod.movie_ignore_firstcuts.value is True:
 			# Don't care about the first 10 seconds
 			if self.cut_list:
 				for cp in self.cut_list[:]:

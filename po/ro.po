@@ -540,7 +540,7 @@ msgstr "Doriti sa reluati vizionarea"
 msgid "Does not contain any scripts."
 msgstr "Nu conține nici un script."
 
-msgid "Don't auto scan size of dirs from emc-noscan.cfg"
+msgid "Don't auto scan size of dirs from emcmod-noscan.cfg"
 msgstr ""
 
 msgid "Download Movie Info"
@@ -773,8 +773,8 @@ msgstr "HELP_Bouquet buton"
 msgid "HELP_Check for dead links"
 msgstr "HELP_Cover întârziere în ms"
 
-msgid "HELP_Configure in etc/enigma2/emc-topdir.cfg"
-msgstr "Help etc/enigma2/emc-topdir.cfg"
+msgid "HELP_Configure in etc/enigma2/emcmod-topdir.cfg"
+msgstr "Help etc/enigma2/emcmod-topdir.cfg"
 
 msgid "HELP_Cover background"
 msgstr "HELP_Cover fundal"
@@ -826,7 +826,7 @@ msgstr "HELP_Dezactivare EMC"
 msgid "HELP_Display directory reading text"
 msgstr "HELP_Display textului lectură director"
 
-msgid "HELP_Don't auto scan size of dirs from emc-noscan.cfg"
+msgid "HELP_Don't auto scan size of dirs from emcmod-noscan.cfg"
 msgstr ""
 
 msgid "HELP_Download cutlist from Cutlist.at"
@@ -907,13 +907,13 @@ msgstr "Valoarea repeta HELP_Key (250-900)"
 msgid "HELP_Latest Recordings directory limit"
 msgstr ""
 
-msgid "HELP_Latest Recordings directory use emc-noscan.cfg"
+msgid "HELP_Latest Recordings directory use emcmod-noscan.cfg"
 msgstr ""
 
 msgid "HELP_Leave Movie with Exit"
 msgstr "HELP_Leave film cu Exit"
 
-msgid "HELP_Limit file operations in dirs from emc-noscan.cfg"
+msgid "HELP_Limit file operations in dirs from emcmod-noscan.cfg"
 msgstr ""
 
 msgid "HELP_List entries to skip"
@@ -1132,7 +1132,7 @@ msgstr "Cache HELP_Use pentru fișiere și directoare"
 msgid "HELP_Use original EMC-skin (needs reopen)"
 msgstr ""
 
-msgid "HELP_Wake device when entering dir from emc-noscan.cfg"
+msgid "HELP_Wake device when entering dir from emcmod-noscan.cfg"
 msgstr ""
 
 msgid "HELP_Yellow button function"
@@ -1254,7 +1254,7 @@ msgstr "Ultimele inregistrari"
 msgid "Latest Recordings directory limit"
 msgstr ""
 
-msgid "Latest Recordings directory use emc-noscan.cfg"
+msgid "Latest Recordings directory use emcmod-noscan.cfg"
 msgstr ""
 
 msgid "Leave Movie with Exit"
@@ -1272,7 +1272,7 @@ msgstr ""
 msgid "Light red"
 msgstr ""
 
-msgid "Limit file operations in dirs from emc-noscan.cfg"
+msgid "Limit file operations in dirs from emcmod-noscan.cfg"
 msgstr ""
 
 msgid "Link"
@@ -2084,7 +2084,7 @@ msgstr "YYYY/MM/DD"
 msgid "WD YYYY/MM/DD HH:MM"
 msgstr "MM/DD HH:MM"
 
-msgid "Wake device when entering dir from emc-noscan.cfg"
+msgid "Wake device when entering dir from emcmod-noscan.cfg"
 msgstr ""
 
 msgid "Week"

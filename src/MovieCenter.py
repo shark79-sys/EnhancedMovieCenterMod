@@ -83,7 +83,7 @@ virVLC = frozenset([cmtVLC, vlcSrv, vlcDir])
 virAll = frozenset([cmtBME2, cmtBMEMC, cmtVLC, cmtLRec, cmtTrash, cmtUp, cmtDir, vlcSrv, vlcDir])
 virToE = frozenset([cmtBME2, cmtBMEMC, cmtVLC, cmtLRec, cmtTrash, cmtUp, vlcSrv, vlcDir])
 
-if config.EMC.directories_ontop.value:
+if config.EMCMod.directories_ontop.value:
 	virToD = virToE
 else:
 	virToD = virAll
@@ -106,7 +106,7 @@ def getPosterPath(searchPath):
 	else:
 		searchname = searchPath.rstrip('/.')
 
-	foldercoverconfig = config.EMC.imdb.singlesearch_foldercoverpath.value
+	foldercoverconfig = config.EMCMod.imdb.singlesearch_foldercoverpath.value
 
 	if isFile:
 		paths.extend([searchname])									# /dir/mediafolder/mediafile.ext
@@ -161,23 +161,23 @@ def getPosterPath(searchPath):
 
 def getNoPosterPath():
 	if sz_w == 1920:
-		if config.EMC.use_orig_skin.value:
-			return "/usr/lib/enigma2/python/Plugins/Extensions/EnhancedMovieCenter/img_fhd/no_poster.png"
+		if config.EMCMod.use_orig_skin.value:
+			return "/usr/lib/enigma2/python/Plugins/Extensions/EMCMod/img_fhd/no_poster.png"
 		else:
 			img = resolveFilename(SCOPE_CURRENT_SKIN, 'emc/no_poster.png')
 			if fileExists(img):
 				return img
 			else:
-				return "/usr/lib/enigma2/python/Plugins/Extensions/EnhancedMovieCenter/img_fhd/no_poster.png"
+				return "/usr/lib/enigma2/python/Plugins/Extensions/EMCMod/img_fhd/no_poster.png"
 	else:
-		if config.EMC.use_orig_skin.value:
-			return "/usr/lib/enigma2/python/Plugins/Extensions/EnhancedMovieCenter/img/no_poster.png"
+		if config.EMCMod.use_orig_skin.value:
+			return "/usr/lib/enigma2/python/Plugins/Extensions/EMCMod/img/no_poster.png"
 		else:
 			img = resolveFilename(SCOPE_CURRENT_SKIN, 'emc/no_poster.png')
 			if fileExists(img):
 				return img
 			else:
-				return "/usr/lib/enigma2/python/Plugins/Extensions/EnhancedMovieCenter/img/no_poster.png"
+				return "/usr/lib/enigma2/python/Plugins/Extensions/EMCMod/img/no_poster.png"
 
 #-------------------------------------------------
 # func: readBasicCfgFile( file )
@@ -256,7 +256,7 @@ def updatePlayerService(service, name):
 
 
 def getMovieNameWithoutExt(moviename=""):
-	if config.EMC.movie_show_format.value:
+	if config.EMCMod.movie_show_format.value:
 		for rem in extVideo:
 			rem = rem.replace(".", " ")
 			if moviename.lower().endswith(rem):
@@ -397,7 +397,7 @@ def toggleProgressService(service, preparePlayback, forceProgress=-1, first=Fals
 			cuts.toggleLastCutList(cuts.CUT_TOGGLE_FINISHED, True)
 	else:
 		# The movie is not running yet, so write its file and not the cut list of the current service
-		if progress >= 100 or config.EMC.movie_rewind_finished.value is True and progress >= int(config.EMC.movie_finished_percent.value):
+		if progress >= 100 or config.EMCMod.movie_rewind_finished.value is True and progress >= int(config.EMCMod.movie_finished_percent.value):
 			# 100% -> 0 or
 			# Start playback and rewind is set and movie progress > finished -> 0
 			# Don't save SavedMarker
@@ -414,8 +414,8 @@ def dirInfo(folder, bsize=False):
 	count = 0
 	size = 0
 	structlist = ["video_ts", "bdmv"]
-	if config.EMC.cfghide_enable.value:
-		hideitemlist = readBasicCfgFile("/etc/enigma2/emc-hide.cfg") or []
+	if config.EMCMod.cfghide_enable.value:
+		hideitemlist = readBasicCfgFile("/etc/enigma2/emcmod-hide.cfg") or []
 	else:
 		hideitemlist = []
 
@@ -458,7 +458,7 @@ def dirInfo(folder, bsize=False):
 
 def detectDVDStructure(checkPath, isDir=False):
 	# isDir: the caller already knows that checkPath is a directory
-	if isDir or os.path.isdir(checkPath) or (os.path.islink(checkPath) and config.EMC.scan_linked.value):
+	if isDir or os.path.isdir(checkPath) or (os.path.islink(checkPath) and config.EMCMod.scan_linked.value):
 		dvdpath = os.path.join(checkPath, "VIDEO_TS.IFO")
 		if fileExists(dvdpath):
 			return dvdpath
@@ -472,7 +472,7 @@ def detectDVDStructure(checkPath, isDir=False):
 
 
 def detectMOVStructure(checkPath, isDir=False):
-	if isDir or os.path.isdir(checkPath) or (os.path.islink(checkPath) and config.EMC.scan_linked.value):
+	if isDir or os.path.isdir(checkPath) or (os.path.islink(checkPath) and config.EMCMod.scan_linked.value):
 		extMovie = extVideo - extBlu
 		for ext in extMovie:
 			movpath = os.path.join(checkPath, os.path.basename(checkPath)) + ext
@@ -482,7 +482,7 @@ def detectMOVStructure(checkPath, isDir=False):
 
 
 def detectBLUStructure(checkPath, isDir=False):
-	if isDir or os.path.isdir(checkPath) or (os.path.islink(checkPath) and config.EMC.scan_linked.value):
+	if isDir or os.path.isdir(checkPath) or (os.path.islink(checkPath) and config.EMCMod.scan_linked.value):
 		blupath = os.path.join(checkPath, "BDMV/index.bdmv")
 		if fileExists(blupath):
 			return blupath
@@ -625,11 +625,11 @@ class MovieCenterData(VlcPluginInterfaceList, PermanentSort, E2Bookmarks, EMCBoo
 		VlcPluginInterfaceList.__init__(self)
 		PermanentSort.__init__(self)
 
-		self.currentPath = config.EMC.movie_homepath.value
+		self.currentPath = config.EMCMod.movie_homepath.value
 
 		self.list = []
-		from Plugins.Extensions.EnhancedMovieCenter.plugin import sort_modes
-		self.actualSort = sort_modes.get(config.EMC.moviecenter_sort.value)[1]
+		from Plugins.Extensions.EMCMod.plugin import sort_modes
+		self.actualSort = sort_modes.get(config.EMCMod.moviecenter_sort.value)[1]
 		self.returnSort = None
 		self.selectionList = None
 
@@ -639,12 +639,12 @@ class MovieCenterData(VlcPluginInterfaceList, PermanentSort, E2Bookmarks, EMCBoo
 		self.highlightsMov = []
 		self.highlightsDel = []
 		self.highlightsCpy = []
-		self.hideitemlist = readBasicCfgFile("/etc/enigma2/emc-hide.cfg") or []
-		self.nostructscan = readBasicCfgFile("/etc/enigma2/emc-noscan.cfg") or []
-		self.topdirlist = readBasicCfgFile("/etc/enigma2/emc-topdir.cfg") or []
+		self.hideitemlist = readBasicCfgFile("/etc/enigma2/emcmod-hide.cfg") or []
+		self.nostructscan = readBasicCfgFile("/etc/enigma2/emcmod-noscan.cfg") or []
+		self.topdirlist = readBasicCfgFile("/etc/enigma2/emcmod-topdir.cfg") or []
 		self.serviceHandler = eServiceCenter.getInstance()
 
-		config.EMC.cfghide_enable.addNotifier(self.changedCfgHideEnable, initial_call=False, immediate_feedback=True)
+		config.EMCMod.cfghide_enable.addNotifier(self.changedCfgHideEnable, initial_call=False, immediate_feedback=True)
 
 	def getList(self):
 		return self.list
@@ -660,8 +660,8 @@ class MovieCenterData(VlcPluginInterfaceList, PermanentSort, E2Bookmarks, EMCBoo
 		return self.actualSort
 
 	def resetSorting(self):
-		from Plugins.Extensions.EnhancedMovieCenter.plugin import sort_modes
-		self.actualSort = sort_modes.get(config.EMC.moviecenter_sort.value)[1]
+		from Plugins.Extensions.EMCMod.plugin import sort_modes
+		self.actualSort = sort_modes.get(config.EMCMod.moviecenter_sort.value)[1]
 
 	def isEqualPermanentSort(self):
 		isperm = False
@@ -676,11 +676,11 @@ class MovieCenterData(VlcPluginInterfaceList, PermanentSort, E2Bookmarks, EMCBoo
 		# But is not as fast as the second implementation
 		# If [2] = date = None then it is a directory or special folder entry
 		# tmplist = [i for i in sortlist if i[7] in virAll]
-		if config.EMC.directories_ontop.value:
+		if config.EMCMod.directories_ontop.value:
 			virToD = virToE
 		else:
 			virToD = virAll
-		topdirlist = self.topdirlist if config.EMC.cfgtopdir_enable.value else ()
+		topdirlist = self.topdirlist if config.EMCMod.cfgtopdir_enable.value else ()
 		# Split the list in one pass. Looking up every entry in the list of the unsortable
 		# ones compares service references and takes minutes for a few thousand entries.
 		tmplist = []
@@ -709,7 +709,7 @@ class MovieCenterData(VlcPluginInterfaceList, PermanentSort, E2Bookmarks, EMCBoo
 		if order is None:
 			order = self.actualSort[1]
 
-		movie_metaload = config.EMC.movie_metaload.value
+		movie_metaload = config.EMCMod.movie_metaload.value
 		if mode == "D":  # Date sort
 			if not order:
 				if movie_metaload:
@@ -839,7 +839,7 @@ class MovieCenterData(VlcPluginInterfaceList, PermanentSort, E2Bookmarks, EMCBoo
 		for directory in dirstack:
 
 			# Avoid trashcan subdirectories
-			if directory.find(config.EMC.movie_trashcan_path.value) == -1:
+			if directory.find(config.EMCMod.movie_trashcan_path.value) == -1:
 
 				# Get entries
 				subdirlist, subfilelist = self.createDirList(directory, useCache)
@@ -869,14 +869,14 @@ class MovieCenterData(VlcPluginInterfaceList, PermanentSort, E2Bookmarks, EMCBoo
 		subdirlist, filelist = [], []
 
 		# Improve performance and avoid dots
-		movie_trashpath = config.EMC.movie_trashcan_enable.value and os.path.realpath(config.EMC.movie_trashcan_path.value)
-		noscan = config.EMC.cfgscan_suppress.value and path in self.nostructscan
-		check_dvdstruct = config.EMC.check_dvdstruct.value and not noscan
-		check_moviestruct = config.EMC.check_moviestruct.value and not noscan
-		check_blustruct = config.EMC.check_blustruct.value and not noscan
+		movie_trashpath = config.EMCMod.movie_trashcan_enable.value and os.path.realpath(config.EMCMod.movie_trashcan_path.value)
+		noscan = config.EMCMod.cfgscan_suppress.value and path in self.nostructscan
+		check_dvdstruct = config.EMCMod.check_dvdstruct.value and not noscan
+		check_moviestruct = config.EMCMod.check_moviestruct.value and not noscan
+		check_blustruct = config.EMCMod.check_blustruct.value and not noscan
 		check_struct = check_dvdstruct or check_moviestruct or check_blustruct
-		directories_show = config.EMC.directories_show.value
-		symlinks_show = config.EMC.symlinks_show.value
+		directories_show = config.EMCMod.directories_show.value
+		symlinks_show = config.EMCMod.symlinks_show.value
 
 		localExtList = extList - extBlu - extDir
 
@@ -890,11 +890,11 @@ class MovieCenterData(VlcPluginInterfaceList, PermanentSort, E2Bookmarks, EMCBoo
 		# whether something was added to a directory since it was looked into.
 		# New and changed .meta files are read along the way if the list shows what is in them.
 		onMeta = None
-		if config.EMC.movie_metaload.value or config.EMC.movie_picons.value:
-			if not (config.EMC.limit_fileops_noscan.value and mountPoints.isExtHDDSleeping(path, self)):
+		if config.EMCMod.movie_metaload.value or config.EMCMod.movie_picons.value:
+			if not (config.EMCMod.limit_fileops_noscan.value and mountPoints.isExtHDDSleeping(path, self)):
 				onMeta = metaCache.prefetch
 		automounts = mountPoints.hasAutomounts()
-		snapshot = scanDirectory(path, localExtList, check_struct or config.EMC.directories_ontop.value, onMeta, mountPoints.isIdleAutomount if automounts else None)
+		snapshot = scanDirectory(path, localExtList, check_struct or config.EMCMod.directories_ontop.value, onMeta, mountPoints.isIdleAutomount if automounts else None)
 		movieFileCache.setSnapshot(snapshot)
 		links = snapshot.links
 		noStructs = movieFileCache.noStructs
@@ -988,17 +988,17 @@ class MovieCenterData(VlcPluginInterfaceList, PermanentSort, E2Bookmarks, EMCBoo
 		# walk through entire tree below movie home. Might take a bit long on huge disks...
 		# think about breaking at 2nd level,
 		# but include folders used in timers, auto timers and bookmarks
-		dirstack.append(config.EMC.movie_homepath.value)
+		dirstack.append(config.EMCMod.movie_homepath.value)
 
 		# Search files through all given paths
 		for directory in dirstack:
 
-			# first we check entrys in "emc-noscan.cfg",
+			# first we check entrys in "emcmod-noscan.cfg",
 			# to load the list faster and dont wakeup any devices
-			if not ((config.EMC.latest_recordings_noscan.value or config.EMC.dir_info_usenoscan.value) and self.checkNoScanPath(directory)):
+			if not ((config.EMCMod.latest_recordings_noscan.value or config.EMCMod.dir_info_usenoscan.value) and self.checkNoScanPath(directory)):
 
 				# Avoid trashcan subdirectories
-				if directory.find(config.EMC.movie_trashcan_path.value) == -1:
+				if directory.find(config.EMCMod.movie_trashcan_path.value) == -1:
 
 					# Get entries
 					subdirlist, subfilelist = self.createDirList(directory, False)
@@ -1016,7 +1016,7 @@ class MovieCenterData(VlcPluginInterfaceList, PermanentSort, E2Bookmarks, EMCBoo
 					# Store the media files
 					fextend([(p, f, e) for p, f, e in subfilelist if e in extTS])
 
-		val = int(config.EMC.latest_recordings_limit.value)
+		val = int(config.EMCMod.latest_recordings_limit.value)
 		if val != -1:
 			for path, name, ext in filelist:
 				fdate = self.checkDate(path)
@@ -1083,30 +1083,30 @@ class MovieCenterData(VlcPluginInterfaceList, PermanentSort, E2Bookmarks, EMCBoo
 
 		currentPath = pathreal(currentPath)
 
-		if currentPath != "" and currentPath != pathreal(config.EMC.movie_pathlimit.value):
+		if currentPath != "" and currentPath != pathreal(config.EMCMod.movie_pathlimit.value):
 			append((pathjoin(currentPath, ".."),
 								"..",
 								cmtUp))
 
 		if extend:
 			# Insert these entries always at last
-			if currentPath == pathreal(config.EMC.movie_homepath.value):
-				if trashcan and config.EMC.movie_trashcan_enable.value and config.EMC.movie_trashcan_show.value:
-					append((config.EMC.movie_trashcan_path.value,
-										_(os.path.basename(config.EMC.movie_trashcan_path.value)) or _("trashcan"),
+			if currentPath == pathreal(config.EMCMod.movie_homepath.value):
+				if trashcan and config.EMCMod.movie_trashcan_enable.value and config.EMCMod.movie_trashcan_show.value:
+					append((config.EMCMod.movie_trashcan_path.value,
+										_(os.path.basename(config.EMCMod.movie_trashcan_path.value)) or _("trashcan"),
 										cmtTrash))
 
-				if config.EMC.latest_recordings.value:
+				if config.EMCMod.latest_recordings.value:
 					append((pathjoin(currentPath, "Latest Recordings"),
 										_("Latest Recordings"),
 										cmtLRec))
 
-				if config.EMC.vlc.value and os.path.exists("/usr/lib/enigma2/python/Plugins/Extensions/VlcPlayer"):
+				if config.EMCMod.vlc.value and os.path.exists("/usr/lib/enigma2/python/Plugins/Extensions/VlcPlayer"):
 					append((pathjoin(currentPath, "VLC servers"),
 										"VLC servers",
 										cmtVLC))
 
-				if config.EMC.bookmarks.value == "Both" or config.EMC.bookmarks.value == "E2":
+				if config.EMCMod.bookmarks.value == "Both" or config.EMCMod.bookmarks.value == "E2":
 					bookmarks = self.getE2Bookmarks()
 					if bookmarks:
 						for bookmark in bookmarks:
@@ -1114,7 +1114,7 @@ class MovieCenterData(VlcPluginInterfaceList, PermanentSort, E2Bookmarks, EMCBoo
 												os.path.basename(bookmark) or bookmark,
 												cmtBME2))
 
-				if config.EMC.bookmarks.value == "Both" or config.EMC.bookmarks.value == "EMC":
+				if config.EMCMod.bookmarks.value == "Both" or config.EMCMod.bookmarks.value == "EMC":
 					bookmarks = self.getEMCBookmarks()
 					if bookmarks:
 						for bookmark in bookmarks:
@@ -1133,7 +1133,7 @@ class MovieCenterData(VlcPluginInterfaceList, PermanentSort, E2Bookmarks, EMCBoo
 		resetlist = True
 		nextSort = None
 
-		if config.EMC.remote_recordings.value:
+		if config.EMCMod.remote_recordings.value:
 			# get a list of current remote recordings
 			self.recControl.recFilesRead()
 
@@ -1185,17 +1185,17 @@ class MovieCenterData(VlcPluginInterfaceList, PermanentSort, E2Bookmarks, EMCBoo
 				return False
 
 		# Local variables
-		movie_hide_mov = config.EMC.movie_hide_mov.value
-		movie_hide_del = config.EMC.movie_hide_del.value
-		movie_show_cutnr = config.EMC.movie_show_cutnr.value
-		movie_show_format = config.EMC.movie_show_format.value
-		title_replace_special_chars = config.EMC.replace_specialchars.value
+		movie_hide_mov = config.EMCMod.movie_hide_mov.value
+		movie_hide_del = config.EMCMod.movie_hide_del.value
+		movie_show_cutnr = config.EMCMod.movie_show_cutnr.value
+		movie_show_format = config.EMCMod.movie_show_format.value
+		title_replace_special_chars = config.EMCMod.replace_specialchars.value
 
 		# Avoid dots
 		append = tmplist.append
 		pathexists = os.path.exists
 		pathsplitext = os.path.splitext
-		hideitemlist = config.EMC.cfghide_enable.value and self.hideitemlist
+		hideitemlist = config.EMCMod.cfghide_enable.value and self.hideitemlist
 
 		service = None
 		title, sorttitle = "", ""
@@ -1210,9 +1210,9 @@ class MovieCenterData(VlcPluginInterfaceList, PermanentSort, E2Bookmarks, EMCBoo
 		customlist += subdirlist
 		if customlist is not None:
 			# The date of a directory is only a sort key, and only if directories are sorted like files
-			directories_ontop = config.EMC.directories_ontop.value
-			cfgtopdir_enable = config.EMC.cfgtopdir_enable.value
-			files_cache = config.EMC.files_cache.value
+			directories_ontop = config.EMCMod.directories_ontop.value
+			cfgtopdir_enable = config.EMCMod.cfgtopdir_enable.value
+			files_cache = config.EMCMod.files_cache.value
 			for path, filename, ext in customlist:
 				if hideitemlist:
 					if filename in hideitemlist or (filename[0:1] == "." and filename[0:2] != ".." and ".*" in hideitemlist):
@@ -1257,14 +1257,14 @@ class MovieCenterData(VlcPluginInterfaceList, PermanentSort, E2Bookmarks, EMCBoo
 		# Add file entries to the list
 		if filelist is not None:
 			#TODO extract the function to retrieve the correct title
-			movie_metaload = config.EMC.movie_metaload.value
-			movie_eitload = config.EMC.movie_eitload.value
-			movie_metaload_all = config.EMC.movie_metaload_all.value
-			movie_picons = config.EMC.movie_picons.value
-			movie_picons_path_own = config.EMC.movie_picons_path_own.value
-			files_cache = config.EMC.files_cache.value
+			movie_metaload = config.EMCMod.movie_metaload.value
+			movie_eitload = config.EMCMod.movie_eitload.value
+			movie_metaload_all = config.EMCMod.movie_metaload_all.value
+			movie_picons = config.EMCMod.movie_picons.value
+			movie_picons_path_own = config.EMCMod.movie_picons_path_own.value
+			files_cache = config.EMCMod.files_cache.value
 			# The state of the disk does not change while the list is built
-			isExtHDDSleeping = config.EMC.limit_fileops_noscan.value and mountPoints.isExtHDDSleeping(str(currentPath), self)
+			isExtHDDSleeping = config.EMCMod.limit_fileops_noscan.value and mountPoints.isExtHDDSleeping(str(currentPath), self)
 			getSnapshot = movieFileCache.getSnapshot
 			needMeta = (movie_metaload or movie_picons) and not isExtHDDSleeping
 			for path, filename, ext in filelist:
@@ -1442,7 +1442,7 @@ class MovieCenterData(VlcPluginInterfaceList, PermanentSort, E2Bookmarks, EMCBoo
 								metaref = metaref[:pos].rstrip(':').replace(':', '_')
 						# now we need to check if picon-file exists
 						if movie_picons_path_own:
-							picon = config.EMC.movie_picons_path.value + "/" + metaref + '.png'
+							picon = config.EMCMod.movie_picons_path.value + "/" + metaref + '.png'
 						else:
 							picon = getPiconName(metaref)
 						if fileExists(picon):
@@ -1600,7 +1600,7 @@ class MovieCenterData(VlcPluginInterfaceList, PermanentSort, E2Bookmarks, EMCBoo
 					DelayedFunction(500, self.mergeCutListAfterRecording, filename)
 
 	def changedCfgHideEnable(self, addNotifierDummy=None):
-		config.EMC.needsreload.value = True
+		config.EMCMod.needsreload.value = True
 
 	def mergeCutListAfterRecording(self, path):
 		emcDebugOut("[Cutlist.Workaround] MovieCenter.mergeCutListAfterRecording: " + str(path))
@@ -1627,7 +1627,7 @@ class MovieCenterData(VlcPluginInterfaceList, PermanentSort, E2Bookmarks, EMCBoo
 			#IDEA: Optionally play also the following movielist items (folders and movies)
 			path = self.list[idx][4]
 			# Don't play movies from the trash folder or ".."
-			if os.path.realpath(path) != os.path.realpath(config.EMC.movie_trashcan_path.value) and path != "..":
+			if os.path.realpath(path) != os.path.realpath(config.EMCMod.movie_trashcan_path.value) and path != "..":
 				#TODO Reuse the reload and createdirlist function
 					# Then the files are sorted and played in their correct order
 					# So we don't have the whole dir and file recognition handling twice
@@ -1674,7 +1674,7 @@ class MovieCenterData(VlcPluginInterfaceList, PermanentSort, E2Bookmarks, EMCBoo
 			#IDEA: Optionally play also the following movielist items (folders and movies)
 			path = self.list[idx][4]
 			# Don't play movies from the trash folder or ".."
-			if os.path.realpath(path) != os.path.realpath(config.EMC.movie_trashcan_path.value) and path != "..":
+			if os.path.realpath(path) != os.path.realpath(config.EMCMod.movie_trashcan_path.value) and path != "..":
 				#IDEA Is there a way to reuse the reload or createdirlist function
 					#TODO Then the files are sorted and played in their correct order
 					# So we don't have the whole dir and file recognition handling twice
@@ -1800,8 +1800,8 @@ def loadPix(name):
 	if image:
 		return LoadPixmap(cached=True, path=image)
 	if sz_w == 1920:
-		plugindir = '/usr/lib/enigma2/python/Plugins/Extensions/EnhancedMovieCenter/img_fhd/'
-		if config.EMC.use_orig_skin.value:
+		plugindir = '/usr/lib/enigma2/python/Plugins/Extensions/EMCMod/img_fhd/'
+		if config.EMCMod.use_orig_skin.value:
 			pic = LoadPixmap(cached=True, path=plugindir + name)
 			return pic
 		else:
@@ -1811,8 +1811,8 @@ def loadPix(name):
 				pic = LoadPixmap(cached=True, path=plugindir + name)
 			return pic
 	else:
-		plugindir = '/usr/lib/enigma2/python/Plugins/Extensions/EnhancedMovieCenter/img/'
-		if config.EMC.use_orig_skin.value:
+		plugindir = '/usr/lib/enigma2/python/Plugins/Extensions/EMCMod/img/'
+		if config.EMCMod.use_orig_skin.value:
 			pic = LoadPixmap(cached=True, path=plugindir + name)
 			return pic
 		else:
@@ -1912,11 +1912,11 @@ class MovieCenter(GUIComponent):
 		self.DateColor = 0xFFFFFF
 		self.BackColor = None
 		self.BackColorSel = None
-		self.FrontColorSel = parseColor(config.EMC.color_highlight.value).argb()
-		self.UnwatchedColor = parseColor(config.EMC.color_unwatched.value).argb()
-		self.WatchingColor = parseColor(config.EMC.color_watching.value).argb()
-		self.FinishedColor = parseColor(config.EMC.color_finished.value).argb()
-		self.RecordingColor = parseColor(config.EMC.color_recording.value).argb()
+		self.FrontColorSel = parseColor(config.EMCMod.color_highlight.value).argb()
+		self.UnwatchedColor = parseColor(config.EMCMod.color_unwatched.value).argb()
+		self.WatchingColor = parseColor(config.EMCMod.color_watching.value).argb()
+		self.FinishedColor = parseColor(config.EMCMod.color_finished.value).argb()
+		self.RecordingColor = parseColor(config.EMCMod.color_recording.value).argb()
 		#IDEA self.CutColor
 
 		self.l = eListboxPythonMultiContent()
@@ -2099,9 +2099,9 @@ class MovieCenter(GUIComponent):
 			append = res.append
 
 			isLink = movieFileCache.isLink(path)
-			isExtHDDSleeping = config.EMC.limit_fileops_noscan.value and mountPoints.isExtHDDSleeping(path, self)
-			#usedFont = int(config.EMC.skin_able.value)
-			if int(config.EMC.skin_able.value):
+			isExtHDDSleeping = config.EMCMod.limit_fileops_noscan.value and mountPoints.isExtHDDSleeping(path, self)
+			#usedFont = int(config.EMCMod.skin_able.value)
+			if int(config.EMCMod.skin_able.value):
 				usedFont = 1
 				usedDateFont = 4
 			else:
@@ -2117,7 +2117,7 @@ class MovieCenter(GUIComponent):
 				selnumtxt = None
 
 				bluiso = False
-				checkIso = config.EMC.check_blustruct_iso.value
+				checkIso = config.EMCMod.check_blustruct_iso.value
 				if checkIso and ext in extIso and isBluISO(service.getPath()):
 					bluiso = True
 
@@ -2133,14 +2133,14 @@ class MovieCenter(GUIComponent):
 					isRecording = True
 					progress = 100
 
-				elif latest and config.EMC.remote_recordings.value and self.recControl.isRemoteRecording(path):
+				elif latest and config.EMCMod.remote_recordings.value and self.recControl.isRemoteRecording(path):
 					datetext = "-- rec --"
 					pixmap = self.pic_movie_recrem
 					color = self.RecordingColor
 					isRecording = True
 					progress = 100
 
-				#IDEA elif config.EMC.check_movie_cutting.value:
+				#IDEA elif config.EMCMod.check_movie_cutting.value:
 				elif self.recControl.isCutting(path):
 					datetext = "-- CUT --"
 					pixmap = self.pic_movie_cut
@@ -2153,17 +2153,17 @@ class MovieCenter(GUIComponent):
 
 				else:
 					# Media file
-					if config.EMC.movie_date_format.value:
-						datetext = date.strftime(config.EMC.movie_date_format.value)
+					if config.EMCMod.movie_date_format.value:
+						datetext = date.strftime(config.EMCMod.movie_date_format.value)
 
-					if config.EMC.movie_progress.value and not isExtHDDSleeping:
+					if config.EMCMod.movie_progress.value and not isExtHDDSleeping:
 						# Calculate progress and state
 						progress, updlen = getProgress(service, length, isFile=ext not in extDvd and ext not in extBlu) or 0
 						if updlen:
 							self.updateLength(service, updlen)
-						movieUnwatched = config.EMC.movie_progress.value and progress < int(config.EMC.movie_watching_percent.value)
-						movieWatching = config.EMC.movie_progress.value and progress >= int(config.EMC.movie_watching_percent.value) and progress < int(config.EMC.movie_finished_percent.value)
-						movieFinished = config.EMC.movie_progress.value and progress >= int(config.EMC.movie_finished_percent.value)
+						movieUnwatched = config.EMCMod.movie_progress.value and progress < int(config.EMCMod.movie_watching_percent.value)
+						movieWatching = config.EMCMod.movie_progress.value and progress >= int(config.EMCMod.movie_watching_percent.value) and progress < int(config.EMCMod.movie_finished_percent.value)
+						movieFinished = config.EMCMod.movie_progress.value and progress >= int(config.EMCMod.movie_finished_percent.value)
 					else:
 						progress = 0
 						movieUnwatched = False
@@ -2171,11 +2171,11 @@ class MovieCenter(GUIComponent):
 						movieFinished = False
 
 					# Icon
-					if config.EMC.movie_icons.value:
+					if config.EMCMod.movie_icons.value:
 						# video
 						if ext in extVideo and ext not in extDvd and ext not in extBlu:
 							if movieUnwatched:
-								if config.EMC.mark_latest_files.value and latest:
+								if config.EMCMod.mark_latest_files.value and latest:
 									pixmap = self.pic_latest
 								else:
 									pixmap = self.pic_movie_unwatched
@@ -2244,13 +2244,13 @@ class MovieCenter(GUIComponent):
 					selnumtxt = "%02d" % selnum
 
 				if selnumtxt is None:
-					if config.EMC.movie_icons.value:
+					if config.EMCMod.movie_icons.value:
 						# hide symlink arrow
-						if isLink and config.EMC.link_icons.value:
+						if isLink and config.EMCMod.link_icons.value:
 							selPic = self.pic_link
 						else:
 							selPic = pixmap
-						if not config.EMC.skin_able.value:
+						if not config.EMCMod.skin_able.value:
 							append(MultiContentEntryPixmapAlphaBlend(pos=(5, 2), size=(24, 24), png=selPic, flags=BT_SCALE | BT_KEEP_ASPECT_RATIO, **{}))
 							offset = 35
 						else:
@@ -2259,30 +2259,30 @@ class MovieCenter(GUIComponent):
 					else:
 						offset = 5
 				else:
-					if not config.EMC.skin_able.value:
+					if not config.EMCMod.skin_able.value:
 						append(MultiContentEntryText(pos=(0, self.CoolMovieHPos), size=(self.CoolSelNumTxtWidth, globalHeight), font=3, flags=RT_HALIGN_CENTER, text=selnumtxt))
 						offset += 5 + self.CoolSelNumTxtWidth + 4
 					else:
 						append(MultiContentEntryText(pos=(self.CoolIconPos, self.CoolMovieHPos), size=(self.CoolSelNumTxtWidth, globalHeight), font=3, flags=RT_HALIGN_CENTER, text=selnumtxt))
 						offset += 5 + self.CoolSelNumTxtWidth + 4
 
-				movie_metaload = config.EMC.movie_metaload.value
-				if not config.EMC.skin_able.value:
+				movie_metaload = config.EMCMod.movie_metaload.value
+				if not config.EMCMod.skin_able.value:
 
 					# TODO: Progress.value for blue structure
 					if ext not in extBlu and not bluiso:
-						if config.EMC.movie_progress.value == "PB":
+						if config.EMCMod.movie_progress.value == "PB":
 							append(MultiContentEntryProgress(pos=(offset, self.CoolBarHPos), size=(self.CoolBarSize.width(), self.CoolBarSize.height()), percent=progress, borderWidth=1, foreColor=color, foreColorSelected=colorhighlight, backColor=self.BackColor, backColorSelected=None))
 							offset += self.CoolBarSize.width() + 10
 
-						elif config.EMC.movie_progress.value == "P":
+						elif config.EMCMod.movie_progress.value == "P":
 							append(MultiContentEntryText(pos=(offset, 0), size=(progressWidth, globalHeight), font=usedFont, flags=RT_HALIGN_CENTER, text=progressText, color=color, color_sel=colorhighlight, backcolor=self.BackColor, backcolor_sel=self.BackColorSel))
 							offset += progressWidth + 5
 
-					if config.EMC.movie_date_format.value:
-						if config.EMC.movie_date_format.value == "%d.%m.%Y %H:%M":
+					if config.EMCMod.movie_date_format.value:
+						if config.EMCMod.movie_date_format.value == "%d.%m.%Y %H:%M":
 							self.CoolDateWidth = 160
-						elif config.EMC.movie_date_format.value == "%Y/%m/%d %H:%M":
+						elif config.EMCMod.movie_date_format.value == "%Y/%m/%d %H:%M":
 							self.CoolDateWidth = 162
 						else:
 							self.CoolDateWidth = 115
@@ -2298,22 +2298,22 @@ class MovieCenter(GUIComponent):
 					textY = 2
 					textSizeY = globalHeight
 					if ext in extTS:
-						if config.EMC.movie_picons.value:
-							piconPos = config.EMC.movie_picons_pos.value
+						if config.EMCMod.movie_picons.value:
+							piconPos = config.EMCMod.movie_picons_pos.value
 							if piconpath:
 								picon = loadPNG(piconpath)
 								piconH = self.l.getItemSize().height() - 6
 								piconW = round(piconH * 1.666)
 								piconY = 3
 								if piconPos == "nr":
-									if config.EMC.movie_date_format.value != "":
+									if config.EMCMod.movie_date_format.value != "":
 										piconX = self.l.getItemSize().width() - self.CoolDateWidth - piconW - 5
 										textSizeX = self.l.getItemSize().width() - textX - self.CoolDateWidth - piconW - 15
 									else:
 										piconX = self.l.getItemSize().width() - piconW - 5
 										textSizeX = self.l.getItemSize().width() - textX - 15 - piconW
 								else:
-									if config.EMC.movie_date_format.value != "":
+									if config.EMCMod.movie_date_format.value != "":
 										piconX = offset
 										textX += piconW + 5
 										textSizeX = self.l.getItemSize().width() - textX - self.CoolDateWidth - 10
@@ -2326,24 +2326,24 @@ class MovieCenter(GUIComponent):
 								append(MultiContentEntryText(pos=(textX, textY), size=(textSizeX, textSizeY), font=usedFont, flags=RT_HALIGN_LEFT, text=title, color=colortitle, color_sel=colorhighlight, backcolor=self.BackColor, backcolor_sel=self.BackColorSel))
 							else:
 								if piconPos == "nr":
-									if config.EMC.movie_date_format.value != "":
+									if config.EMCMod.movie_date_format.value != "":
 										textSizeX = self.l.getItemSize().width() - textX - self.CoolDateWidth - 10
 									else:
 										textSizeX = self.l.getItemSize().width() - textX - 5
 								else:
-									if config.EMC.movie_date_format.value != "":
+									if config.EMCMod.movie_date_format.value != "":
 										textSizeX = self.l.getItemSize().width() - textX - self.CoolDateWidth - 10
 									else:
 										textSizeX = self.l.getItemSize().width() - textX - 5
 								append(MultiContentEntryText(pos=(textX, textY), size=(textSizeX, textSizeY), font=usedFont, flags=RT_HALIGN_LEFT, text=title, color=colortitle, color_sel=colorhighlight, backcolor=self.BackColor, backcolor_sel=self.BackColorSel))
 						else:
-							if config.EMC.movie_date_format.value != "":
+							if config.EMCMod.movie_date_format.value != "":
 								textSizeX = self.l.getItemSize().width() - textX - self.CoolDateWidth - 10
 							else:
 								textSizeX = self.l.getItemSize().width() - textX - 5
 							append(MultiContentEntryText(pos=(textX, textY), size=(textSizeX, textSizeY), font=usedFont, flags=RT_HALIGN_LEFT, text=title, color=colortitle, color_sel=colorhighlight, backcolor=self.BackColor, backcolor_sel=self.BackColorSel))
 					else:
-						if config.EMC.movie_date_format.value != "":
+						if config.EMCMod.movie_date_format.value != "":
 							textSizeX = self.l.getItemSize().width() - textX - self.CoolDateWidth - 10
 						else:
 							textSizeX = self.l.getItemSize().width() - textX - 5
@@ -2362,19 +2362,19 @@ class MovieCenter(GUIComponent):
 						colorhighlight = self.FrontColorSel
 
 					# If no date format is specified, the date column is switched off
-					#print "EMC skinable date " + str(config.EMC.movie_date_format.value)
-					if config.EMC.movie_date_format.value:
+					#print "EMC skinable date " + str(config.EMCMod.movie_date_format.value)
+					if config.EMCMod.movie_date_format.value:
 						CoolDatePos = self.CoolDatePos
 					else:
 						CoolDatePos = -1
 
 					#If show movie progress is off, the progress columns are switched off
-					#print "EMC skinable prog " + str(config.EMC.movie_progress.value)
-					if config.EMC.movie_progress.value == "PB":
+					#print "EMC skinable prog " + str(config.EMCMod.movie_progress.value)
+					if config.EMCMod.movie_progress.value == "PB":
 						CoolBarPos = self.CoolBarPos
 					else:
 						CoolBarPos = -1
-					if config.EMC.movie_progress.value == "P":
+					if config.EMCMod.movie_progress.value == "P":
 						CoolProgressPos = self.CoolProgressPos
 					else:
 						CoolProgressPos = -1
@@ -2385,7 +2385,7 @@ class MovieCenter(GUIComponent):
 						CoolBarPos = -1
 
 					if CoolBarPos != -1:
-						if config.EMC.movie_icons.value:
+						if config.EMCMod.movie_icons.value:
 							append(MultiContentEntryProgress(pos=(CoolBarPos, self.CoolBarHPos - 2), size=(self.CoolBarSizeSa.width(), self.CoolBarSizeSa.height()), percent=progress, borderWidth=1, foreColor=color, foreColorSelected=colorhighlight, backColor=self.BackColor, backColorSelected=None))
 						else:
 							if self.CoolBarPos < self.CoolMoviePos:
@@ -2394,7 +2394,7 @@ class MovieCenter(GUIComponent):
 								iconsub = 0
 							append(MultiContentEntryProgress(pos=(CoolBarPos - iconsub, self.CoolBarHPos - 2), size=(self.CoolBarSizeSa.width(), self.CoolBarSizeSa.height()), percent=progress, borderWidth=1, foreColor=color, foreColorSelected=colorhighlight, backColor=self.BackColor, backColorSelected=None))
 					if CoolProgressPos != -1:
-						if config.EMC.movie_icons.value:
+						if config.EMCMod.movie_icons.value:
 							append(MultiContentEntryText(pos=(CoolProgressPos, self.CoolMovieHPos), size=(progressWidth, globalHeight), font=usedFont, flags=RT_HALIGN_LEFT, text=progressText, color=colortitle, color_sel=colorhighlight))
 						else:
 							if self.CoolProgressPos < self.CoolMoviePos:
@@ -2405,15 +2405,15 @@ class MovieCenter(GUIComponent):
 					if CoolDatePos != -1:
 						if self.CoolDateAlign:
 							halign = {"left": RT_HALIGN_LEFT, "right": RT_HALIGN_RIGHT}.get(self.CoolDateAlign, RT_HALIGN_CENTER)
-						elif config.EMC.movie_date_position.value == '1':
+						elif config.EMCMod.movie_date_position.value == '1':
 							halign = RT_HALIGN_RIGHT
-						elif config.EMC.movie_date_position.value == '2':
+						elif config.EMCMod.movie_date_position.value == '2':
 							halign = RT_HALIGN_LEFT
 						else:
 							halign = RT_HALIGN_CENTER
-						if self.CoolDateBelowTitle and selnumtxt is None and not config.EMC.movie_icons.value:
+						if self.CoolDateBelowTitle and selnumtxt is None and not config.EMCMod.movie_icons.value:
 							CoolDatePos -= self.CoolIconSize.width()		# the title moves to the left as well
-						if self.CoolDateBelowTitle and piconpath and config.EMC.movie_picons.value and ext in extTS and self.CoolPiconPos != -1 and self.CoolMoviePiconPos != -1:
+						if self.CoolDateBelowTitle and piconpath and config.EMCMod.movie_picons.value and ext in extTS and self.CoolPiconPos != -1 and self.CoolMoviePiconPos != -1:
 							CoolDatePos += self.CoolMoviePiconPos - self.CoolMoviePos		# next to the picon, like the title
 						append(MultiContentEntryText(pos=(CoolDatePos, self.CoolDateHPos), size=(self.CoolDateWidth, globalHeight), font=usedDateFont, text=datetext, color=colordate, color_sel=colorhighlight, flags=halign))
 
@@ -2423,7 +2423,7 @@ class MovieCenter(GUIComponent):
 							title = title + " | " + eventtitle
 
 					# show picons only, if we have piconpath
-					if config.EMC.movie_picons.value:
+					if config.EMCMod.movie_picons.value:
 						if piconpath:
 							CoolPiconPos = self.CoolPiconPos
 							CoolMoviePiconPos = self.CoolMoviePiconPos
@@ -2434,7 +2434,7 @@ class MovieCenter(GUIComponent):
 						CoolPiconPos = -1
 						CoolMoviePiconPos = -1
 
-					progressval = config.EMC.movie_progress.value
+					progressval = config.EMCMod.movie_progress.value
 					if ext in extTS:
 						if CoolPiconPos != -1 and CoolMoviePiconPos != -1:
 							picon = loadPNG(piconpath)
@@ -2447,7 +2447,7 @@ class MovieCenter(GUIComponent):
 
 							progresssub = 0
 							numsub = 0
-							if config.EMC.movie_icons.value:
+							if config.EMCMod.movie_icons.value:
 								if progressval == "MC" or progressval == "":
 									if self.CoolBarPos < CoolPiconPos:
 										progresssub = self.CoolBarSizeSa.width() + 5
@@ -2462,7 +2462,7 @@ class MovieCenter(GUIComponent):
 							progresssub = 0
 							progressadd = 0
 							numsub = 0
-							if config.EMC.movie_icons.value:
+							if config.EMCMod.movie_icons.value:
 								if progressval == "MC" or progressval == "":
 									progressadd = self.CoolBarSizeSa.width()
 									if self.CoolBarPos < self.CoolMoviePiconPos:
@@ -2479,7 +2479,7 @@ class MovieCenter(GUIComponent):
 							progresssub = 0
 							progressadd = 0
 							numsub = 0
-							if config.EMC.movie_icons.value:
+							if config.EMCMod.movie_icons.value:
 								if progressval == "MC" or progressval == "":
 									progressadd = self.CoolBarSizeSa.width()
 									if self.CoolBarPos < self.CoolMoviePos:
@@ -2496,7 +2496,7 @@ class MovieCenter(GUIComponent):
 						progresssub = 0
 						progressadd = 0
 						numsub = 0
-						if config.EMC.movie_icons.value:
+						if config.EMCMod.movie_icons.value:
 							if progressval == "MC" or progressval == "":
 								progressadd = self.CoolBarSizeSa.width()
 								if self.CoolBarPos < self.CoolMoviePos:
@@ -2515,55 +2515,55 @@ class MovieCenter(GUIComponent):
 
 				#TODO Is there any way to combine it for both files and directories?
 				#TODO Color not used yet for folders color = self.DefaultColor
-				#TODO config.EMC.movie_icons.value not used here // try: line ~1827
-				#TODO Skin config.EMC.skin_able.value not used here
-				#TODO config.EMC.movie_date_format.value not used here
+				#TODO config.EMCMod.movie_icons.value not used here // try: line ~1827
+				#TODO Skin config.EMCMod.skin_able.value not used here
+				#TODO config.EMCMod.movie_date_format.value not used here
 
 				if ext == cmtVLC:
 					pixmap = self.pic_vlc
 					datepic = None
-					if config.EMC.directories_info.value == "D":
+					if config.EMCMod.directories_info.value == "D":
 						datetext = _("VLC")
 
 				elif ext == vlcSrv:
 					pixmap = self.pic_vlc
 					datepic = None
-					if config.EMC.directories_info.value == "D":
+					if config.EMCMod.directories_info.value == "D":
 						datetext = _("VLC-Server")
 
 				elif ext == vlcDir:
 					pixmap = self.pic_vlc_dir
 					datepic = None
-					if config.EMC.directories_info.value == "D":
+					if config.EMCMod.directories_info.value == "D":
 						datetext = _("VLC-Dir")
 
 				elif ext == cmtLRec:
 					pixmap = self.pic_latest
 					datepic = None
-					if config.EMC.directories_info.value == "D":
+					if config.EMCMod.directories_info.value == "D":
 						datetext = _("Latest")
 
 				elif ext == cmtUp:
 					pixmap = self.pic_back
 					datepic = None
-					if config.EMC.directories_info.value == "D":
+					if config.EMCMod.directories_info.value == "D":
 						datetext = _("Up")
 
 				elif ext == cmtBME2:
 					pixmap = self.pic_e2bookmark
 					datepic = None
-					if config.EMC.directories_info.value == "D":
+					if config.EMCMod.directories_info.value == "D":
 						datetext = _("Bookmark")
 
 				elif ext == cmtBMEMC:
 					pixmap = self.pic_emcbookmark
 					datepic = None
-					if config.EMC.directories_info.value == "D":
+					if config.EMCMod.directories_info.value == "D":
 						datetext = _("Bookmark")
 
 				elif ext == cmtTrash:
-					if config.EMC.movie_trashcan_enable.value:
-						(count, size, datetext, datepic, dummy_pixmap) = self.getValues_startWorker(path, config.EMC.movie_trashcan_info.value, datetext, datepic, pixmap, isLink, True, title)
+					if config.EMCMod.movie_trashcan_enable.value:
+						(count, size, datetext, datepic, dummy_pixmap) = self.getValues_startWorker(path, config.EMCMod.movie_trashcan_info.value, datetext, datepic, pixmap, isLink, True, title)
 						if count:
 							# Trashcan contains garbage
 							pixmap = self.pic_trashcan_full
@@ -2582,42 +2582,42 @@ class MovieCenter(GUIComponent):
 					else:
 						pixmap = self.pic_directory
 
-					if config.EMC.directories_ontop.value and title not in self.topdirlist:
+					if config.EMCMod.directories_ontop.value and title not in self.topdirlist:
 						pixmap = self.pic_col_dir
 
-					(count, size, datetext, datepic, pixmap) = self.getValues_startWorker(path, config.EMC.directories_info.value, datetext, datepic, pixmap, isLink, False, title)
+					(count, size, datetext, datepic, pixmap) = self.getValues_startWorker(path, config.EMCMod.directories_info.value, datetext, datepic, pixmap, isLink, False, title)
 
 				else:
 					# Should never happen
 					pixmap = self.pic_directory
 					datepic = None
-					if config.EMC.directories_info.value == 'D':
+					if config.EMCMod.directories_info.value == 'D':
 						datetext = _("UNKNOWN")
 
 				# Is there any way to combine it for both files and directories?
 				# it is, but not with this hole code
-				if config.EMC.movie_icons.value:
+				if config.EMCMod.movie_icons.value:
 					# hide symlink arrow
-					if isLink and config.EMC.link_icons.value:
+					if isLink and config.EMCMod.link_icons.value:
 						dirPic = self.pic_link
 					else:
 						dirPic = pixmap
-					if not config.EMC.skin_able.value:
+					if not config.EMCMod.skin_able.value:
 						append(MultiContentEntryPixmapAlphaBlend(pos=(5, 2), size=(24, 24), png=dirPic, flags=BT_SCALE | BT_KEEP_ASPECT_RATIO, **{}))
 					else:
 						append(MultiContentEntryPixmapAlphaBlend(pos=(self.CoolIconPos, self.CoolIconHPos), size=(self.CoolIconSize.width(), self.CoolIconSize.height()), png=dirPic, flags=BT_SCALE | BT_KEEP_ASPECT_RATIO, **{}))
 
 				folderHPos = self.CoolMovieHPos if self.CoolFolderHPos is None else self.CoolFolderHPos
-				infoHPos = self.CoolDateHPos if self.CoolDirInfoHPos is None or not config.EMC.skin_able.value else self.CoolDirInfoHPos
+				infoHPos = self.CoolDateHPos if self.CoolDirInfoHPos is None or not config.EMCMod.skin_able.value else self.CoolDirInfoHPos
 				# Directory left side
-				if not config.EMC.skin_able.value:
+				if not config.EMCMod.skin_able.value:
 					dirTitleSize = (self.CoolFolderSize, globalHeight)   # this is not realy mutable ?!
-					if config.EMC.movie_icons.value:
+					if config.EMCMod.movie_icons.value:
 						dirTitlePos = (35, 2)
 					else:
 						dirTitlePos = (5, 2)
 				else:
-					if config.EMC.movie_icons.value:
+					if config.EMCMod.movie_icons.value:
 						dirTitlePos = (self.CoolIconPos + self.CoolIconSize.width() + 5, folderHPos)
 						dirTitleSize = (self.CoolFolderSize, globalHeight)
 					else:
@@ -2629,7 +2629,7 @@ class MovieCenter(GUIComponent):
 				#append(MultiContentEntryText(pos=(self.CoolMoviePos, 0), size=(self.CoolFolderSize, globalHeight), font=usedFont, flags=RT_HALIGN_LEFT, text=title))
 				# Directory right side
 				if self.fullhd:
-					if not config.EMC.skin_able.value:
+					if not config.EMCMod.skin_able.value:
 						CoolCSWidth = int(self.CoolCSWidth * 1.5)
 					else:
 						if self.CoolDirInfoWidth != -1:
@@ -2637,7 +2637,7 @@ class MovieCenter(GUIComponent):
 						else:
 							CoolCSWidth = int(self.CoolCSWidth * 1.5)
 				else:
-					if not config.EMC.skin_able.value:
+					if not config.EMCMod.skin_able.value:
 						CoolCSWidth = self.CoolCSWidth
 					else:
 						if self.CoolDirInfoWidth != -1:
@@ -2646,22 +2646,22 @@ class MovieCenter(GUIComponent):
 							CoolCSWidth = self.CoolCSWidth
 				listW = self.l.getItemSize().width()
 				posH = dirTitlePos[0] + dirTitleSize[0] + 5
-				if not config.EMC.skin_able.value or self.CoolCSPos == -1 or posH + CoolCSWidth > listW:
+				if not config.EMCMod.skin_able.value or self.CoolCSPos == -1 or posH + CoolCSWidth > listW:
 					posH = listW - CoolCSWidth
 				else:
 					posH = self.CoolCSPos
-				if config.EMC.count_size_position.value == "1":
+				if config.EMCMod.count_size_position.value == "1":
 					halign = RT_HALIGN_RIGHT
-				elif config.EMC.count_size_position.value == '2':
+				elif config.EMCMod.count_size_position.value == '2':
 					halign = RT_HALIGN_LEFT
 				else:
 					halign = RT_HALIGN_CENTER
-				val = config.EMC.directories_info.value
+				val = config.EMCMod.directories_info.value
 				if val == "C" or val == "CS" or val == "S":
 					if datetext != "":
 						append(MultiContentEntryText(pos=(posH, infoHPos), size=(CoolCSWidth, globalHeight), font=usedDateFont, flags=halign, text=datetext))
 					else:
-						useIcon = config.EMC.count_size_default_icon.value
+						useIcon = config.EMCMod.count_size_default_icon.value
 						if useIcon:
 							if datepic is not None:
 								datepicH = self.l.getItemSize().height() - 6
@@ -2670,9 +2670,9 @@ class MovieCenter(GUIComponent):
 								append(MultiContentEntryPixmapAlphaBlend(pos=(listW - datepicW, datepicY), size=(datepicW, datepicH), png=self.pic_directory_search, flags=BT_SCALE | BT_KEEP_ASPECT_RATIO, **{}))
 						else:
 							if datepic is not None:
-								count = config.EMC.count_default_text.value
-								countsize = config.EMC.count_size_default_text.value
-								size = config.EMC.size_default_text.value
+								count = config.EMCMod.count_default_text.value
+								countsize = config.EMCMod.count_size_default_text.value
+								size = config.EMCMod.size_default_text.value
 								if val == "C":
 									datetext = count
 								elif val == "CS":
@@ -2740,7 +2740,7 @@ class MovieCenter(GUIComponent):
 					else:
 						self.addCountsizeworker(path)
 				else:
-					if config.EMC.directories_size_skin.value:
+					if config.EMCMod.directories_size_skin.value:
 						if getValues is not None:
 							if self.startWorker:
 								self.addCountsizeworker(path)
@@ -2749,7 +2749,7 @@ class MovieCenter(GUIComponent):
 					datetext = _("Directory")
 					if isLink:
 						datetext = _("Link")
-					if config.EMC.directories_ontop.value and title not in self.topdirlist:
+					if config.EMCMod.directories_ontop.value and title not in self.topdirlist:
 						datetext = _("Collection")
 			else:
 				# Should never happen
@@ -2766,7 +2766,7 @@ class MovieCenter(GUIComponent):
 			else:
 				self.addCountsizeworker(path)
 		else:  # config_EMC_info_value == ""
-			if config.EMC.directories_size_skin.value:
+			if config.EMCMod.directories_size_skin.value:
 				if getValues is not None:
 					if self.startWorker:
 						self.addCountsizeworker(path)
@@ -2776,7 +2776,7 @@ class MovieCenter(GUIComponent):
 		return (count, size, datetext, datepic, pixmap)
 
 	def addCountsizeworker(self, path):
-		if config.EMC.dir_info_usenoscan.value:
+		if config.EMCMod.dir_info_usenoscan.value:
 			if self.checkNoScanPath(self.currentPath):  # always scan sub-dirs of active no-scan dir
 				countsizeworker.add(path)
 			elif not self.checkNoScanPath(path):
@@ -2997,7 +2997,7 @@ class MovieCenter(GUIComponent):
 		self.toggleSelectionInternal(entry, index, overrideNum, self.l.invalidateEntry)
 
 	def toggleSortingMode(self):
-		from Plugins.Extensions.EnhancedMovieCenter.plugin import sort_modes
+		from Plugins.Extensions.EMCMod.plugin import sort_modes
 		#sorts = list( set( [sort for sort, desc in sort_choices] ) )
 		sorts = [v[1] for v in sort_modes.values()]
 		#print sorts

@@ -20,7 +20,7 @@ from os import access, R_OK
 from .EMCTasker import emcDebugOut
 
 global CFG_FILE
-CFG_FILE = "/etc/enigma2/emc-bookmarks.cfg"
+CFG_FILE = "/etc/enigma2/emcmod-bookmarks.cfg"
 
 
 class EMCBookmarks():

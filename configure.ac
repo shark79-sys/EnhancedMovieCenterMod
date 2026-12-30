@@ -1,4 +1,4 @@
-AC_INIT([e2openplugin-EnhancedMovieCenter],[20170408],[https://github.com/betonme/e2openplugin-EnhancedMovieCenter/issues])
+AC_INIT([EMCMod],[5.0.0],[https://github.com/shark79-sys/EnhancedMovieCenterMod/issues])
 AM_INIT_AUTOMAKE([foreign])
 
 AC_PATH_PROG(MSGFMT, msgfmt, AC_MSG_ERROR(Could not find msgfmt))

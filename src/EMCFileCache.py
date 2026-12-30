@@ -20,7 +20,7 @@ from time import localtime, time
 
 from Components.config import config
 
-MinCacheLimit = config.EMC.min_file_cache_limit.getValue()
+MinCacheLimit = config.EMCMod.min_file_cache_limit.getValue()
 
 SLIM_NAMES = (".meta", ".eit")
 
@@ -346,7 +346,7 @@ class EMCFileCache():
 			return False
 
 	def addPathToCache(self, path, subdirlist, filelist, MovieCenterInst):
-		if config.EMC.files_cache.value:
+		if config.EMCMod.files_cache.value:
 			print(f"EMC addPathToCache {path}")
 			if (len(subdirlist) > MinCacheLimit) or (len(filelist) > MinCacheLimit):
 				# What the listing of the directory already told is not asked again per entry.
@@ -397,7 +397,7 @@ class EMCFileCache():
 #		self.debugPrintFileAttributeCache()
 
 	def addRecToCacheFileList(self, path, rec):
-		if config.EMC.files_cache.value:
+		if config.EMCMod.files_cache.value:
 			if path in self.cacheFileList:
 				filelist = self.cacheFileList[path]
 				filelist.append(rec)
@@ -406,7 +406,7 @@ class EMCFileCache():
 
 	def getCacheForPath(self, path):
 		print(f"EMC getCacheForPath {path}")
-		if config.EMC.files_cache.value and path in self.cacheDirectoryList and path in self.cacheFileList:
+		if config.EMCMod.files_cache.value and path in self.cacheDirectoryList and path in self.cacheFileList:
 			subdirlist = self.cacheDirectoryList[path]
 			filelist = self.cacheFileList[path]
 #			self.debugPrintDirCache()
@@ -418,7 +418,7 @@ class EMCFileCache():
 
 	def isLink(self, path):
 		isLink = None
-		if config.EMC.files_cache.value and (path in self.cacheAttributeList):
+		if config.EMCMod.files_cache.value and (path in self.cacheAttributeList):
 			isLink = self.cacheAttributeList[path][idx_isLink]
 		if isLink is None:
 			# The listing of the directory told which entries are links
@@ -431,7 +431,7 @@ class EMCFileCache():
 
 	def isDir(self, path):
 		isDir = None
-		if (config.EMC.check_dead_links.value != "always") and config.EMC.files_cache.value and (path in self.cacheAttributeList):
+		if (config.EMCMod.check_dead_links.value != "always") and config.EMCMod.files_cache.value and (path in self.cacheAttributeList):
 			isDir = self.cacheAttributeList[path][idx_isDir]
 		if isDir is None:
 			isDir = isdir(path)
@@ -439,7 +439,7 @@ class EMCFileCache():
 
 	def isFile(self, path):
 		isFile = None
-		if (config.EMC.check_dead_links.value != "always") and config.EMC.files_cache.value and (path in self.cacheAttributeList):
+		if (config.EMCMod.check_dead_links.value != "always") and config.EMCMod.files_cache.value and (path in self.cacheAttributeList):
 			isFile = self.cacheAttributeList[path][idx_isFile]
 		if isFile is None:
 			isFile = isfile(path)
@@ -447,7 +447,7 @@ class EMCFileCache():
 
 	def realPath(self, path):
 		_realpath = None
-		if config.EMC.files_cache.value and (path in self.cacheAttributeList):
+		if config.EMCMod.files_cache.value and (path in self.cacheAttributeList):
 			_realpath = self.cacheAttributeList[path][idx_realpath]
 		if _realpath is None:
 			# Below a directory that was listed only links have to be resolved
@@ -459,39 +459,39 @@ class EMCFileCache():
 		return _realpath
 
 	def getDateInfoFromCacheForPath(self, path):
-		if config.EMC.files_cache.value and (path in self.cacheAttributeList):
+		if config.EMCMod.files_cache.value and (path in self.cacheAttributeList):
 			return self.cacheAttributeList[path][idx_Date]
 		else:
 			return None
 
 	def getDirsFromCacheForPath(self, path):
-		if config.EMC.files_cache.value and path in self.cacheDirectoryList:
+		if config.EMCMod.files_cache.value and path in self.cacheDirectoryList:
 			subdirlist = self.cacheDirectoryList[path]
 			return subdirlist
 		else:
 			return None
 
 	def getFilesFromCacheForPath(self, path):
-		if config.EMC.files_cache.value and path in self.cacheFileList:
+		if config.EMCMod.files_cache.value and path in self.cacheFileList:
 			filelist = self.cacheFileList[path]
 			return filelist
 		else:
 			return None
 
 	def IsPathInCache(self, path):
-		if config.EMC.files_cache.value and path in self.cacheDirectoryList and path in self.cacheFileList:
+		if config.EMCMod.files_cache.value and path in self.cacheDirectoryList and path in self.cacheFileList:
 			return True
 		else:
 			return False
 
 	def IsPathWithDirsInCache(self, path):
-		if config.EMC.files_cache.value and path in self.cacheDirectoryList:
+		if config.EMCMod.files_cache.value and path in self.cacheDirectoryList:
 			return True
 		else:
 			return False
 
 	def IsPathWithFilesInCache(self, path):
-		if config.EMC.files_cache.value and path in self.cacheFileList:
+		if config.EMCMod.files_cache.value and path in self.cacheFileList:
 			return True
 		else:
 			return False
@@ -547,7 +547,7 @@ class EMCFileCache():
 
 	def deleteAssociatedListEntries(self, list):
 		for p, n, e in list:
-			if p in self.cacheAttributeList and (config.EMC.check_dead_links.value != "only_initially"):
+			if p in self.cacheAttributeList and (config.EMCMod.check_dead_links.value != "only_initially"):
 				del self.cacheAttributeList[p]
 
 

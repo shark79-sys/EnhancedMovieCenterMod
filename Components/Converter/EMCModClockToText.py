@@ -4,7 +4,7 @@ from Components.Converter.Converter import Converter
 from Components.Element import cached
 
 
-class EMCClockToText(Converter, object):
+class EMCModClockToText(Converter, object):
 	DEFAULT = 0
 	WITH_SECONDS = 1
 	IN_MINUTES = 2

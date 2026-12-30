@@ -549,7 +549,7 @@ msgstr "Chcete se vrátit na původní pozici přehrávání ?"
 msgid "Does not contain any scripts."
 msgstr "Neobsahuje žádné skripty!"
 
-msgid "Don't auto scan size of dirs from emc-noscan.cfg"
+msgid "Don't auto scan size of dirs from emcmod-noscan.cfg"
 msgstr ""
 
 msgid "Download Movie Info"
@@ -786,8 +786,8 @@ msgstr "Nápověda - chování tlačítka Bouquet - skok na začátek/konec sezn
 msgid "HELP_Check for dead links"
 msgstr "Nápověda - zpoždění zobrazení \"obalu\" v ms"
 
-msgid "HELP_Configure in etc/enigma2/emc-topdir.cfg"
-msgstr "Nápověda - konfigurace v etc/enigma2/emc-topdir.cfg"
+msgid "HELP_Configure in etc/enigma2/emcmod-topdir.cfg"
+msgstr "Nápověda - konfigurace v etc/enigma2/emcmod-topdir.cfg"
 
 msgid "HELP_Cover background"
 msgstr "Nápověda - změna pozadí, které je pod obaly"
@@ -839,7 +839,7 @@ msgstr "Nápověda - deaktivace EMC jako celku. Speciální funkce, jako vypráz
 msgid "HELP_Display directory reading text"
 msgstr "Nápověda - zvýraznění textu \"čtené\" složky "
 
-msgid "HELP_Don't auto scan size of dirs from emc-noscan.cfg"
+msgid "HELP_Don't auto scan size of dirs from emcmod-noscan.cfg"
 msgstr ""
 
 msgid "HELP_Download cutlist from Cutlist.at"
@@ -920,13 +920,13 @@ msgstr "Nápověda - rychlost opakování při přidržení tlačítka (50-900) 
 msgid "HELP_Latest Recordings directory limit"
 msgstr ""
 
-msgid "HELP_Latest Recordings directory use emc-noscan.cfg"
+msgid "HELP_Latest Recordings directory use emcmod-noscan.cfg"
 msgstr ""
 
 msgid "HELP_Leave Movie with Exit"
 msgstr "Nápověda - přerušení přehrávání také tlačítkem Exit"
 
-msgid "HELP_Limit file operations in dirs from emc-noscan.cfg"
+msgid "HELP_Limit file operations in dirs from emcmod-noscan.cfg"
 msgstr ""
 
 msgid "HELP_List entries to skip"
@@ -1147,7 +1147,7 @@ msgstr "Nápověda - využívat přednačtení souborů a složek."
 msgid "HELP_Use original EMC-skin (needs reopen)"
 msgstr ""
 
-msgid "HELP_Wake device when entering dir from emc-noscan.cfg"
+msgid "HELP_Wake device when entering dir from emcmod-noscan.cfg"
 msgstr ""
 
 msgid "HELP_Yellow button function"
@@ -1163,14 +1163,14 @@ msgid "HELP_auto-start window end"
 msgstr "Nápověda - automatický start okna ukončení"
 
 msgid "HELP_cfghide_enable"
-msgstr "Nápověda - soubory a složky, které chcete skrýt, zapisujte do '/etc/enigma2/emc-hide.cfg' Při změně nastavení je nutný restart Enigmy2."
+msgstr "Nápověda - soubory a složky, které chcete skrýt, zapisujte do '/etc/enigma2/emcmod-hide.cfg' Při změně nastavení je nutný restart Enigmy2."
 
 msgid "HELP_cfgscan_suppress"
-msgstr "Nápověda - zápis seznamu cest ke složkám (umístění) do souboru '/etc/enigma2/emc-noscan.cfg'  (např. DVD). Lze tady zamezit probuzení harddisku nebo jednotek v síti."
+msgstr "Nápověda - zápis seznamu cest ke složkám (umístění) do souboru '/etc/enigma2/emcmod-noscan.cfg'  (např. DVD). Lze tady zamezit probuzení harddisku nebo jednotek v síti."
 
 #, fuzzy
 msgid "HELP_hide_MiniTV"
-msgstr "Nápověda - soubory a složky, které chcete skrýt, zapisujte do '/etc/enigma2/emc-hide.cfg' Při změně nastavení je nutný restart Enigmy2."
+msgstr "Nápověda - soubory a složky, které chcete skrýt, zapisujte do '/etc/enigma2/emcmod-hide.cfg' Při změně nastavení je nutný restart Enigmy2."
 
 msgid "HELP_hide_MiniTV cover"
 msgstr ""
@@ -1275,7 +1275,7 @@ msgstr "Poslední nahrávky"
 msgid "Latest Recordings directory limit"
 msgstr ""
 
-msgid "Latest Recordings directory use emc-noscan.cfg"
+msgid "Latest Recordings directory use emcmod-noscan.cfg"
 msgstr ""
 
 msgid "Leave Movie with Exit"
@@ -1293,7 +1293,7 @@ msgstr ""
 msgid "Light red"
 msgstr ""
 
-msgid "Limit file operations in dirs from emc-noscan.cfg"
+msgid "Limit file operations in dirs from emcmod-noscan.cfg"
 msgstr ""
 
 msgid "Link"
@@ -2107,7 +2107,7 @@ msgstr "YYYY/MM/DD"
 msgid "WD YYYY/MM/DD HH:MM"
 msgstr "MM/DD HH:MM"
 
-msgid "Wake device when entering dir from emc-noscan.cfg"
+msgid "Wake device when entering dir from emcmod-noscan.cfg"
 msgstr ""
 
 msgid "Week"

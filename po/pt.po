@@ -566,8 +566,8 @@ msgstr "Pretende retomar esta reprodução?"
 msgid "Does not contain any scripts."
 msgstr "Não contém quaisquer outros scripts."
 
-msgid "Don't auto scan size of dirs from emc-noscan.cfg"
-msgstr "Não auto procurar tamanho de pastas de emc-noscan.cfg"
+msgid "Don't auto scan size of dirs from emcmod-noscan.cfg"
+msgstr "Não auto procurar tamanho de pastas de emcmod-noscan.cfg"
 
 msgid "Download Movie Info"
 msgstr "Descarregar Informações do Filme"
@@ -809,8 +809,8 @@ msgstr "Comportamento de teclas de AJUDA_Bouquet"
 msgid "HELP_Check for dead links"
 msgstr "AJUDA_Cover atraso em ms"
 
-msgid "HELP_Configure in etc/enigma2/emc-topdir.cfg"
-msgstr "AJUDA_Definir em etc/enigma2/emc-topdir.cfg"
+msgid "HELP_Configure in etc/enigma2/emcmod-topdir.cfg"
+msgstr "AJUDA_Definir em etc/enigma2/emcmod-topdir.cfg"
 
 msgid "HELP_Cover background"
 msgstr "AJUDA_Cover fundo"
@@ -862,8 +862,8 @@ msgstr "Ajuda_Desativar EMC"
 msgid "HELP_Display directory reading text"
 msgstr "Texto de leitura da pasta AJUDA_Visor"
 
-msgid "HELP_Don't auto scan size of dirs from emc-noscan.cfg"
-msgstr "AJUDA_Não auto procurar tamanho de pastas de emc-noscan.cfg"
+msgid "HELP_Don't auto scan size of dirs from emcmod-noscan.cfg"
+msgstr "AJUDA_Não auto procurar tamanho de pastas de emcmod-noscan.cfg"
 
 msgid "HELP_Download cutlist from Cutlist.at"
 msgstr "Lista de cortes de AJUDA_Download de Cutlist.at"
@@ -943,15 +943,15 @@ msgstr "AJUDA_Key repetir o valor (250-900)"
 msgid "HELP_Latest Recordings directory limit"
 msgstr "Limite da pasta AJUDA_Últimas gravações"
 
-msgid "HELP_Latest Recordings directory use emc-noscan.cfg"
-msgstr "AJUDA_Últimas gravações pasta usa emc-noscan.cfg"
+msgid "HELP_Latest Recordings directory use emcmod-noscan.cfg"
+msgstr "AJUDA_Últimas gravações pasta usa emcmod-noscan.cfg"
 
 msgid "HELP_Leave Movie with Exit"
 msgstr "AJUDA_Leave filme com saída"
 
 #, fuzzy
-msgid "HELP_Limit file operations in dirs from emc-noscan.cfg"
-msgstr "AJUDA_Não auto procurar tamanho de pastas de emc-noscan.cfg"
+msgid "HELP_Limit file operations in dirs from emcmod-noscan.cfg"
+msgstr "AJUDA_Não auto procurar tamanho de pastas de emcmod-noscan.cfg"
 
 msgid "HELP_List entries to skip"
 msgstr "AJUDA_Lista entradas para ignorar"
@@ -1170,8 +1170,8 @@ msgstr "AJUDA_Usar cache para arquivos e pastas"
 msgid "HELP_Use original EMC-skin (needs reopen)"
 msgstr "AJUDA_Usar skin_EMC original (precisa reabrir)"
 
-msgid "HELP_Wake device when entering dir from emc-noscan.cfg"
-msgstr "Dispositivo de AJUDA_Acordar ao digitar dir de emc-noscan.cfg"
+msgid "HELP_Wake device when entering dir from emcmod-noscan.cfg"
+msgstr "Dispositivo de AJUDA_Acordar ao digitar dir de emcmod-noscan.cfg"
 
 msgid "HELP_Yellow button function"
 msgstr "Função do botão de AJUDA_Amarelo"
@@ -1296,8 +1296,8 @@ msgstr "Últimas Gravações"
 msgid "Latest Recordings directory limit"
 msgstr "Últimas Gravações limite da pasta"
 
-msgid "Latest Recordings directory use emc-noscan.cfg"
-msgstr "Pasta de gravações mais recente usam emc-noscan.cfg"
+msgid "Latest Recordings directory use emcmod-noscan.cfg"
+msgstr "Pasta de gravações mais recente usam emcmod-noscan.cfg"
 
 msgid "Leave Movie with Exit"
 msgstr "Abandonar o filme com a tecla <EXIT>"
@@ -1315,8 +1315,8 @@ msgid "Light red"
 msgstr ""
 
 #, fuzzy
-msgid "Limit file operations in dirs from emc-noscan.cfg"
-msgstr "Não auto procurar tamanho de pastas de emc-noscan.cfg"
+msgid "Limit file operations in dirs from emcmod-noscan.cfg"
+msgstr "Não auto procurar tamanho de pastas de emcmod-noscan.cfg"
 
 msgid "Link"
 msgstr "Ligação"
@@ -2150,8 +2150,8 @@ msgstr "YYYY/MM/DD"
 msgid "WD YYYY/MM/DD HH:MM"
 msgstr "YYYY/MM/DD HH:MM"
 
-msgid "Wake device when entering dir from emc-noscan.cfg"
-msgstr "Acordar dispositivo quando entrar na pasta de emc-noscan.cfg"
+msgid "Wake device when entering dir from emcmod-noscan.cfg"
+msgstr "Acordar dispositivo quando entrar na pasta de emcmod-noscan.cfg"
 
 msgid "Week"
 msgstr "Semana"

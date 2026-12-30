@@ -1,4 +1,4 @@
-﻿# EMCEventName
+﻿# EMCModServicePosition
 # Copyright (C) 2011 betonme
 #
 # In case of reuse of this source code please do not remove this copyright.
@@ -17,11 +17,34 @@
 #	<http://www.gnu.org/licenses/>.
 #
 
+from Components.Converter.ServicePosition import ServicePosition
+from Components.Element import cached
 
-from Components.Converter.EventName import EventName
 
-
-# DEPRECATED use core EventName
-class EMCEventName(EventName):
+class EMCModServicePosition(ServicePosition):
 	def __init__(self, type):
-		EventName.__init__(self, type)
+		ServicePosition.__init__(self, type)
+
+	@cached
+	def getCutlist(self):
+		service = self.source.service
+		if service is not None:
+			cut = service and service.cutList()
+			return cut and cut.getCutList()
+		else:
+			return []
+
+	cutlist = property(getCutlist)
+
+	def getLength(self):
+		try:
+			player = self.source.player
+			length = player and player.getLength()
+			if length:
+				return length
+		except:
+			return ServicePosition.getLength(self)
+		# Fallback
+		return ServicePosition.getLength(self)
+
+	length = property(getLength)

@@ -25,10 +25,10 @@ from . import LineSkin
 
 sz_w = getDesktop(0).size().width()
 
-config.EMC.playlist = ConfigSubsection()
-config.EMC.playlist.default_playlist_path = ConfigDirectory(default="/media/hdd/")
-config.EMC.playlist.default_playlist_name = ConfigText(default="EmcPlaylist")
-config.EMC.playlist.save_default_list = ConfigYesNo(default=False)
+config.EMCMod.playlist = ConfigSubsection()
+config.EMCMod.playlist.default_playlist_path = ConfigDirectory(default="/media/hdd/")
+config.EMCMod.playlist.default_playlist_name = ConfigText(default="EmcPlaylist")
+config.EMCMod.playlist.save_default_list = ConfigYesNo(default=False)
 
 
 class EMCPlaylist():
@@ -74,10 +74,10 @@ class EMCPlaylistScreen(Screen):
 	if sz_w == 1920:
 		skin = """
 		<screen position="center,170" size="1200,820" title="EMC Playlist" >
-		<ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/EnhancedMovieCenter/img_fhd/red.png" position="10,5" size="295,70" alphatest="blend"/>
-		<ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/EnhancedMovieCenter/img_fhd/green.png" position="305,5" size="295,70" alphatest="blend"/>
-		<ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/EnhancedMovieCenter/img_fhd/yellow.png" position="600,5" size="295,70" alphatest="blend"/>
-		<ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/EnhancedMovieCenter/img_fhd/blue.png" position="895,5" size="295,70" alphatest="blend"/>
+		<ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/EMCMod/img_fhd/red.png" position="10,5" size="295,70" alphatest="blend"/>
+		<ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/EMCMod/img_fhd/green.png" position="305,5" size="295,70" alphatest="blend"/>
+		<ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/EMCMod/img_fhd/yellow.png" position="600,5" size="295,70" alphatest="blend"/>
+		<ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/EMCMod/img_fhd/blue.png" position="895,5" size="295,70" alphatest="blend"/>
 		<widget backgroundColor="#9f1313" font="Regular;30" halign="center" name="cancel" position="10,5" foregroundColor="white" shadowColor="black" shadowOffset="-2,-2" size="295,70" transparent="1" valign="center" zPosition="1" />
 		<widget backgroundColor="#1f771f" font="Regular;30" halign="center" name="save" position="305,5" foregroundColor="white" shadowColor="black" shadowOffset="-2,-2" size="295,70" transparent="1" valign="center" zPosition="1" />
 		<widget backgroundColor="#a08500" font="Regular;30" halign="center" name="delete" position="600,5" foregroundColor="white" shadowColor="black" shadowOffset="-2,-2" size="295,70" transparent="1" valign="center" zPosition="1" />
@@ -88,10 +88,10 @@ class EMCPlaylistScreen(Screen):
 	else:
 		skin = """
 		<screen position="center,120" size="820,520" title="EMC Playlist" >
-		<ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/EnhancedMovieCenter/img/red.png" position="10,5" size="200,40" alphatest="blend"/>
-		<ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/EnhancedMovieCenter/img/green.png" position="210,5" size="200,40" alphatest="blend"/>
-		<ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/EnhancedMovieCenter/img/yellow.png" position="410,5" size="200,40" alphatest="blend"/>
-		<ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/EnhancedMovieCenter/img/blue.png" position="610,5" size="200,40" alphatest="blend"/>
+		<ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/EMCMod/img/red.png" position="10,5" size="200,40" alphatest="blend"/>
+		<ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/EMCMod/img/green.png" position="210,5" size="200,40" alphatest="blend"/>
+		<ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/EMCMod/img/yellow.png" position="410,5" size="200,40" alphatest="blend"/>
+		<ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/EMCMod/img/blue.png" position="610,5" size="200,40" alphatest="blend"/>
 		<widget name="cancel" position="10,5" size="200,40" zPosition="1" font="Regular;20" halign="center" valign="center" backgroundColor="#9f1313" transparent="1" foregroundColor="white" shadowColor="black" shadowOffset="-2,-2" />
 		<widget name="save" position="210,5" size="200,40" zPosition="1" font="Regular;20" halign="center" valign="center" backgroundColor="#1f771f" transparent="1" foregroundColor="white" shadowColor="black" shadowOffset="-2,-2" />
 		<widget name="delete" position="410,5" size="200,40" zPosition="1" font="Regular;20" halign="center" valign="center" backgroundColor="#a08500" transparent="1" foregroundColor="white" shadowColor="black" shadowOffset="-2,-2" />
@@ -111,7 +111,7 @@ class EMCPlaylistScreen(Screen):
 		self["delete"] = Button(_("Delete Entry"))
 		self["deleteall"] = Button(_("Delete All"))
 
-		self["actions"] = HelpableActionMap(self, "PluginMovieSelectionActions",
+		self["actions"] = HelpableActionMap(self, "EMCModPluginMovieSelectionActions",
 		{
 			"EMCOK": self.keyOk,
 			"EMCEXIT": self.keyRed,
@@ -158,7 +158,7 @@ class EMCPlaylistScreen(Screen):
 			self.openPlaylist()
 
 	def openPlaylist(self):
-		val = config.EMC.playlist.default_playlist_path.value
+		val = config.EMCMod.playlist.default_playlist_path.value
 		self.session.openWithCallback(self.openPlaylistCB, EMCFileBrowser, currDir=val)
 
 	def openPlaylistCB(self, path):
@@ -193,7 +193,7 @@ class EMCPlaylistScreen(Screen):
 
 	def keyGreen(self):
 		if emcplaylist.getCurrentPlaylist() != {}:
-			self.spath = config.EMC.playlist.default_playlist_path.value + config.EMC.playlist.default_playlist_name.value
+			self.spath = config.EMCMod.playlist.default_playlist_path.value + config.EMCMod.playlist.default_playlist_name.value
 			self.checkPlaylistExist()
 
 	def checkPlaylistExist(self, path=None):
@@ -346,7 +346,7 @@ class PlayList(GUIComponent):
 		entrys = [service]
 		pos = str(pos)
 		metastring = ""
-		movie_metaload = config.EMC.movie_metaload.value
+		movie_metaload = config.EMCMod.movie_metaload.value
 		if movie_metaload:
 			path = service.getPath()
 			ext = splitext(path)[1].lower()
@@ -387,19 +387,19 @@ class PlayList(GUIComponent):
 
 class EMCPlaylistSetup(Setup):
 	def __init__(self, session):
-		Setup.__init__(self, session, "EMCPlaylistSetup", plugin="Extensions/EnhancedMovieCenter", PluginLanguageDomain="EnhancedMovieCenter")
+		Setup.__init__(self, session, "EMCPlaylistSetup", plugin="Extensions/EMCMod", PluginLanguageDomain="EMCMod")
 		LineSkin.applyTo(self, LineSkin.pluginSetupSkin)
 
 	def keySelect(self):
 		item = self.getCurrentItem()
-		if item == config.EMC.playlist.default_playlist_path:
+		if item == config.EMCMod.playlist.default_playlist_path:
 			try:
 				self.session.openWithCallback(
 					self.keySelectCallback,
 					LocationBox,
 						windowTitle=_("Choose Directory:"),
 						text=_("Choose directory"),
-						currDir=str(config.EMC.playlist.default_playlist_path.value),
+						currDir=str(config.EMCMod.playlist.default_playlist_path.value),
 						bookmarks=config.movielist.videodirs,
 						autoAdd=False,
 						editDir=True,
@@ -412,7 +412,7 @@ class EMCPlaylistSetup(Setup):
 
 	def keySelectCallback(self, path):
 		if path is not None:
-			config.EMC.playlist.default_playlist_path.setValue(path)
+			config.EMCMod.playlist.default_playlist_path.setValue(path)
 		self["config"].invalidateCurrent()
 		self.changedEntry()
 
@@ -421,8 +421,8 @@ class EMCFileBrowser(Screen, HelpableScreen):
 	if sz_w == 1920:
 		skin = """
 		<screen name="EMCFilebrowser" position="center,170" size="1200,820" title="EMC Filebrowser">
-    		<ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/EnhancedMovieCenter/img_fhd/red.png" position="10,5" size="300,70" alphatest="blend"/>
-		<ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/EnhancedMovieCenter/img_fhd/green.png" position="310,5" size="300,70" alphatest="blend"/>
+    		<ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/EMCMod/img_fhd/red.png" position="10,5" size="300,70" alphatest="blend"/>
+		<ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/EMCMod/img_fhd/green.png" position="310,5" size="300,70" alphatest="blend"/>
 		<widget backgroundColor="#9f1313" font="Regular;30" halign="center" name="cancel" position="10,5" foregroundColor="white" shadowColor="black" shadowOffset="-2,-2" size="300,70" transparent="1" valign="center" zPosition="1" />
 		<widget backgroundColor="#1f771f" font="Regular;30" halign="center" name="open" position="310,5" foregroundColor="white" shadowColor="black" shadowOffset="-2,-2" size="300,70" transparent="1" valign="center" zPosition="1" />
 		<widget font="Regular;34" halign="right" position="1050,25" render="Label" size="120,40" source="global.CurrentTime">
@@ -437,8 +437,8 @@ class EMCFileBrowser(Screen, HelpableScreen):
 	else:
 		skin = """
 		<screen name="EMCFilebrowser" position="center,120" size="820,520" title="EMC Filebrowser">
-		<ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/EnhancedMovieCenter/img/red.png" position="10,5" size="200,40" alphatest="blend"/>
-		<ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/EnhancedMovieCenter/img/green.png" position="210,5" size="200,40" alphatest="blend"/>
+		<ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/EMCMod/img/red.png" position="10,5" size="200,40" alphatest="blend"/>
+		<ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/EMCMod/img/green.png" position="210,5" size="200,40" alphatest="blend"/>
 		<widget name="cancel" position="10,5" size="200,40" zPosition="1" font="Regular;20" halign="center" valign="center" backgroundColor="#9f1313" transparent="1" foregroundColor="white" shadowColor="black" shadowOffset="-2,-2" />
 		<widget name="open" position="210,5" size="200,40" zPosition="1" font="Regular;20" halign="center" valign="center" backgroundColor="#1f771f" transparent="1" foregroundColor="white" shadowColor="black" shadowOffset="-2,-2" />
 		<widget source="global.CurrentTime" render="Label" position="740,14" size="70,24" font="Regular;22" halign="right">

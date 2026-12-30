@@ -1,7 +1,10 @@
-# Enhanced Movie Center Mod for Enigma2
+# EMC Mod Standalone for Enigma2
 
 A modified version of the [Enhanced Movie Center](https://github.com/oe-mirrors/EnhancedMovieCenter)
 (EMC), the movie list and player for Enigma2 receivers. Mod by shark79.
+
+It is a plugin of its own: it does not replace the original EMC, both can be installed at the same
+time.
 
 This is not the original EMC. Please report problems with this version here and not to the
 original authors.
@@ -49,10 +52,29 @@ The full list is in [CHANGELOG.md](CHANGELOG.md). Based on EMC commit
 Download the .ipk from [Releases](https://github.com/shark79-sys/EnhancedMovieCenterMod/releases), copy it to `/tmp` on the receiver and run
 
 ```
-opkg install /tmp/enigma2-plugin-extensions-enhancedmoviecenter_<version>_all.ipk
+opkg install /tmp/enigma2-plugin-extensions-emcmod_<version>_all.ipk
 ```
 
-Then restart the GUI. It replaces an installed EMC and keeps its settings.
+Then restart the GUI and open *EMC Mod Standalone* from the plugin menu. The settings of an installed
+EMC are copied at the first start, after that both have their own.
+
+The video button: if the original EMC is installed, it keeps the button. To use it for the mod, choose
+*Start EMC with: Video-button* in the setup of the mod.
+
+### Update from version 4.x
+
+Versions 4.x replaced the original EMC. Install 5.0.0, and then either remove the old version
+
+```
+opkg remove enigma2-plugin-extensions-enhancedmoviecenter
+```
+
+or install the original again from the feed of your image
+
+```
+opkg update
+opkg install --force-reinstall --force-downgrade enigma2-plugin-extensions-enhancedmoviecenter
+```
 
 ## Languages
 

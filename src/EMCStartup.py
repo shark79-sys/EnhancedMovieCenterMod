@@ -29,15 +29,15 @@ import NavigationInstance
 from .DelayedFunction import DelayedFunction
 from .EMCTasker import emcDebugOut, emcTasker
 
-EMCVersion = "4.2.3"
+EMCVersion = "5.0.0"
 
 
 def setupKeyResponseValues(dummyself=None, dummy=None):
 	# currently not working on DM500/DM600, wrong input dev files?
 	e1 = os.open("/dev/input/event0", os.O_RDWR)
 	e2 = os.open("/dev/input/event0", os.O_RDWR)
-	s1 = struct.pack("LLHHi", 0, 0, 0x14, 0x00, int(config.EMC.key_repeat.value))
-	s2 = struct.pack("LLHHi", 0, 0, 0x14, 0x01, int(config.EMC.key_period.value))
+	s1 = struct.pack("LLHHi", 0, 0, 0x14, 0x00, int(config.EMCMod.key_repeat.value))
+	s2 = struct.pack("LLHHi", 0, 0, 0x14, 0x01, int(config.EMCMod.key_period.value))
 	os.write(e1, s1)
 	os.write(e2, s1)
 	os.write(e1, s2)
@@ -56,11 +56,11 @@ def cleanupSetup(dummy=None):
 		if trashCleanCall is not None:
 			if trashCleanCall.exists():
 				trashCleanCall.cancel()
-		if config.EMC.movie_trashcan_enable.value and config.EMC.movie_trashcan_clean.value or config.EMC.movie_finished_clean.value:
+		if config.EMCMod.movie_trashcan_enable.value and config.EMCMod.movie_trashcan_clean.value or config.EMCMod.movie_finished_clean.value:
 			from time import time
 			recordings = NavigationInstance.instance.getRecordings()
 			rec_time = NavigationInstance.instance.RecordTimer.getNextRecordingTime()
-			cltime = config.EMC.movie_trashcan_ctime.value
+			cltime = config.EMCMod.movie_trashcan_ctime.value
 			lotime = localtime()
 			ltime = lotime[3] * 60 + lotime[4]
 			ctime = cltime[0] * 60 + cltime[1]
@@ -88,10 +88,10 @@ def EMCStartup(session):
 	DelayedFunction(5000, cleanupSetup)
 
 	# Go into standby if the reason for restart was EMC auto-restart
-	if config.EMC.restart.value != "":
-		if not os.path.exists(config.EMC.folder.value):
-			emcTasker.shellExecute("mkdir " + config.EMC.folder.value)
-		flag = os.path.join(config.EMC.folder.value, "EMC_standby_flag.tmp")
+	if config.EMCMod.restart.value != "":
+		if not os.path.exists(config.EMCMod.folder.value):
+			emcTasker.shellExecute("mkdir " + config.EMCMod.folder.value)
+		flag = os.path.join(config.EMCMod.folder.value, "EMC_standby_flag.tmp")
 		if os.path.exists(flag):
 			emcDebugOut("+++ Going into Standby mode after auto-restart")
 			from Screens.Standby import Standby

@@ -535,7 +535,7 @@ msgstr ""
 msgid "Does not contain any scripts."
 msgstr ""
 
-msgid "Don't auto scan size of dirs from emc-noscan.cfg"
+msgid "Don't auto scan size of dirs from emcmod-noscan.cfg"
 msgstr ""
 
 msgid "Download Movie Info"
@@ -763,7 +763,7 @@ msgstr ""
 msgid "HELP_Check for dead links"
 msgstr ""
 
-msgid "HELP_Configure in etc/enigma2/emc-topdir.cfg"
+msgid "HELP_Configure in etc/enigma2/emcmod-topdir.cfg"
 msgstr ""
 
 msgid "HELP_Cover background"
@@ -814,7 +814,7 @@ msgstr ""
 msgid "HELP_Display directory reading text"
 msgstr ""
 
-msgid "HELP_Don't auto scan size of dirs from emc-noscan.cfg"
+msgid "HELP_Don't auto scan size of dirs from emcmod-noscan.cfg"
 msgstr ""
 
 msgid "HELP_Download cutlist from Cutlist.at"
@@ -895,13 +895,13 @@ msgstr ""
 msgid "HELP_Latest Recordings directory limit"
 msgstr ""
 
-msgid "HELP_Latest Recordings directory use emc-noscan.cfg"
+msgid "HELP_Latest Recordings directory use emcmod-noscan.cfg"
 msgstr ""
 
 msgid "HELP_Leave Movie with Exit"
 msgstr ""
 
-msgid "HELP_Limit file operations in dirs from emc-noscan.cfg"
+msgid "HELP_Limit file operations in dirs from emcmod-noscan.cfg"
 msgstr ""
 
 msgid "HELP_List entries to skip"
@@ -1117,7 +1117,7 @@ msgstr ""
 msgid "HELP_Use original EMC-skin (needs reopen)"
 msgstr ""
 
-msgid "HELP_Wake device when entering dir from emc-noscan.cfg"
+msgid "HELP_Wake device when entering dir from emcmod-noscan.cfg"
 msgstr ""
 
 msgid "HELP_Yellow button function"
@@ -1238,7 +1238,7 @@ msgstr ""
 msgid "Latest Recordings directory limit"
 msgstr ""
 
-msgid "Latest Recordings directory use emc-noscan.cfg"
+msgid "Latest Recordings directory use emcmod-noscan.cfg"
 msgstr ""
 
 msgid "Leave Movie with Exit"
@@ -1256,7 +1256,7 @@ msgstr ""
 msgid "Light red"
 msgstr ""
 
-msgid "Limit file operations in dirs from emc-noscan.cfg"
+msgid "Limit file operations in dirs from emcmod-noscan.cfg"
 msgstr ""
 
 msgid "Link"
@@ -2057,7 +2057,7 @@ msgstr ""
 msgid "WD YYYY/MM/DD HH:MM"
 msgstr ""
 
-msgid "Wake device when entering dir from emc-noscan.cfg"
+msgid "Wake device when entering dir from emcmod-noscan.cfg"
 msgstr ""
 
 msgid "Week"

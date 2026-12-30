@@ -1,4 +1,4 @@
-﻿# EMCServicePosition
+﻿# EMCModServicePosition
 # Copyright (C) 2011 betonme
 #
 # In case of reuse of this source code please do not remove this copyright.
@@ -21,7 +21,7 @@ from Components.Converter.ServicePosition import ServicePosition
 from Components.Element import cached
 
 
-class EMCRecordPosition(ServicePosition):
+class EMCModRecordPosition(ServicePosition):
 	def __init__(self, type):
 		ServicePosition.__init__(self, type)
 

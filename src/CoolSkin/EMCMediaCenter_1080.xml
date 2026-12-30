@@ -6,54 +6,54 @@
             <convert type="ServiceName">Name</convert>
         </widget>
         <widget font="Regular;34" halign="right" position="1680,68" render="Label" size="200,40" source="global.CurrentTime">
-            <convert type="EMCClockToText">Format:%H:%M:%S</convert>
+            <convert type="EMCModClockToText">Format:%H:%M:%S</convert>
         </widget>
-        <widget pixmap="/usr/lib/enigma2/python/Plugins/Extensions/EnhancedMovieCenter/img_fhd/rec.png" position="101,156" render="Pixmap" size="25,25" source="session.RecordState" zPosition="1" alphatest="blend">
+        <widget pixmap="/usr/lib/enigma2/python/Plugins/Extensions/EMCMod/img_fhd/rec.png" position="101,156" render="Pixmap" size="25,25" source="session.RecordState" zPosition="1" alphatest="blend">
             <convert type="ConditionalShowHide">Blink</convert>
         </widget>
-        <ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/EnhancedMovieCenter/img_fhd/emc.png" position="25,80" size="175,175" alphatest="blend"/>
+        <ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/EMCMod/img_fhd/emc.png" position="25,80" size="175,175" alphatest="blend"/>
         <widget font="Regular;34" halign="right" position="200,150" render="Label" size="140,40" source="session.CurrentService">
-            <convert type="EMCServicePosition">Position,ShowHours</convert>
+            <convert type="EMCModServicePosition">Position,ShowHours</convert>
         </widget>
         <widget font="Regular;30" foregroundColor="#818181" name="chapterLabel" halign="center" position="500,125" size="1100,35" />
         <eLabel backgroundColor="#818181" position="370,168" size="1330,2" />
-        <widget pointer="/usr/lib/enigma2/python/Plugins/Extensions/EnhancedMovieCenter/img_fhd/progress_rec.png:1330,0" position="370,163" render="PositionGauge" size="1330,10" source="Service" transparent="1" zPosition="1">
-            <convert type="EMCRecordPosition">Gauge</convert>
+        <widget pointer="/usr/lib/enigma2/python/Plugins/Extensions/EMCMod/img_fhd/progress_rec.png:1330,0" position="370,163" render="PositionGauge" size="1330,10" source="Service" transparent="1" zPosition="1">
+            <convert type="EMCModRecordPosition">Gauge</convert>
         </widget>
-        <widget pointer="/usr/lib/enigma2/python/Plugins/Extensions/EnhancedMovieCenter/img_fhd/progress.png:1330,0" position="370,163" render="PositionGauge" size="1330,10" source="Service" transparent="1" zPosition="2">
-            <convert type="EMCServicePosition">Gauge</convert>
+        <widget pointer="/usr/lib/enigma2/python/Plugins/Extensions/EMCMod/img_fhd/progress.png:1330,0" position="370,163" render="PositionGauge" size="1330,10" source="Service" transparent="1" zPosition="2">
+            <convert type="EMCModServicePosition">Gauge</convert>
         </widget>
         <widget position="370,159" render="PositionGauge" size="1330,20" source="Service" transparent="1" zPosition="3">
-            <convert type="EMCServicePosition">Gauge</convert>
+            <convert type="EMCModServicePosition">Gauge</convert>
         </widget>
         <widget font="Regular;34" halign="left" position="1760,150" render="Label" size="140,40" source="Service">
-            <convert type="EMCServicePosition">Remaining,Negate,ShowHours</convert>
+            <convert type="EMCModServicePosition">Remaining,Negate,ShowHours</convert>
         </widget>
         <widget font="Regular;34" foregroundColor="yellow" halign="center" position="900,185" render="Label" size="300,40" source="Service">
-            <convert type="EMCServicePosition">Length,ShowHours</convert>
+            <convert type="EMCModServicePosition">Length,ShowHours</convert>
         </widget>
         <eLabel backgroundColor="foreground" position="210,230" size="1690,2" />
-        <widget pixmap="/usr/lib/enigma2/python/Plugins/Extensions/EnhancedMovieCenter/img_fhd/dolby.png" position="220,240" render="Pixmap" size="80,35" source="session.CurrentService" alphatest="blend">
+        <widget pixmap="/usr/lib/enigma2/python/Plugins/Extensions/EMCMod/img_fhd/dolby.png" position="220,240" render="Pixmap" size="80,35" source="session.CurrentService" alphatest="blend">
             <convert type="ServiceInfo">IsMultichannel</convert>
             <convert type="ConditionalShowHide" />
         </widget>
-        <widget pixmap="/usr/lib/enigma2/python/Plugins/Extensions/EnhancedMovieCenter/img_fhd/format.png" position="310,240" render="Pixmap" size="80,35" source="session.CurrentService" alphatest="blend">
+        <widget pixmap="/usr/lib/enigma2/python/Plugins/Extensions/EMCMod/img_fhd/format.png" position="310,240" render="Pixmap" size="80,35" source="session.CurrentService" alphatest="blend">
             <convert type="ServiceInfo">IsWidescreen</convert>
             <convert type="ConditionalShowHide" />
         </widget>
-        <widget pixmap="/usr/lib/enigma2/python/Plugins/Extensions/EnhancedMovieCenter/img_fhd/hd.png" position="400,240" render="Pixmap" size="80,35" source="session.CurrentService" alphatest="blend">
+        <widget pixmap="/usr/lib/enigma2/python/Plugins/Extensions/EMCMod/img_fhd/hd.png" position="400,240" render="Pixmap" size="80,35" source="session.CurrentService" alphatest="blend">
             <convert type="ServiceInfo">VideoWidth</convert>
             <convert type="ValueRange">720,1980</convert>
             <convert type="ConditionalShowHide" />
         </widget>
-        <widget pixmap="/usr/lib/enigma2/python/Plugins/Extensions/EnhancedMovieCenter/img_fhd/uhd.png" position="400,240" render="Pixmap" size="80,35" source="session.CurrentService" alphatest="blend">
+        <widget pixmap="/usr/lib/enigma2/python/Plugins/Extensions/EMCMod/img_fhd/uhd.png" position="400,240" render="Pixmap" size="80,35" source="session.CurrentService" alphatest="blend">
             <convert type="ServiceInfo">VideoWidth</convert>
             <convert type="ValueRange">2160,3840</convert>
             <convert type="ConditionalShowHide" />
         </widget>
         <widget font="Regular;30" name="audioLabel" position="500,240" size="230,35" />
         <widget font="Regular;30" name="subtitleLabel" position="750,240" size="230,35" />
-        <widget name="anglePix" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/EnhancedMovieCenter/img_fhd/view.png" position="1000,240" size="35,35" alphatest="blend"/>
+        <widget name="anglePix" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/EMCMod/img_fhd/view.png" position="1000,240" size="35,35" alphatest="blend"/>
         <widget font="Regular;30" name="angleLabel" position="1050,240" size="230,35"/>
         <widget font="Regular;32" halign="right" position="1680,238" render="Label" size="90,35" source="session.CurrentService">
             <convert type="ServiceInfo">VideoWidth</convert>

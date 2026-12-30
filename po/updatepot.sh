@@ -14,7 +14,7 @@
 #
 localgsed="sed"
 findoptions=""
-Plugin=EnhancedMovieCenter
+Plugin=EMCMod
 
 #
 # Script only run with sed but on some distro normal sed is already sed so checking it.
@@ -53,19 +53,19 @@ languages=($(ls *.po | tr "\n" " " | $localgsed 's/.po//g'))
 # So if parameters are changed in Makefile please report the same changes in this script.
 #
 printf "Creating temporary file enigma2-py.pot\n"
-find $findoptions .. -name "*.py" -exec xgettext --no-wrap -L Python --from-code=UTF-8 -kpgettext:1c,2 --add-comments="TRANSLATORS:" -d EnhancedMovieCenter -s -o EnhancedMovieCenter-py.pot {} \+
-$localgsed --in-place EnhancedMovieCenter-py.pot --expression=s/CHARSET/UTF-8/
-printf "Creating temporary file EnhancedMovieCenter-xml.pot\n"
+find $findoptions .. -name "*.py" -exec xgettext --no-wrap -L Python --from-code=UTF-8 -kpgettext:1c,2 --add-comments="TRANSLATORS:" -d EMCMod -s -o EMCMod-py.pot {} \+
+$localgsed --in-place EMCMod-py.pot --expression=s/CHARSET/UTF-8/
+printf "Creating temporary file EMCMod-xml.pot\n"
 which python
 if [ $? -eq 0 ]; then
-	find $findoptions .. -name "*.xml" -exec python ./../xml2po.py {} \+ > EnhancedMovieCenter-xml.pot
+	find $findoptions .. -name "*.xml" -exec python ./../xml2po.py {} \+ > EMCMod-xml.pot
 else
-	find $findoptions .. -name "*.xml" -exec python3 ./../xml2po.py {} \+ > EnhancedMovieCenter-xml.pot
+	find $findoptions .. -name "*.xml" -exec python3 ./../xml2po.py {} \+ > EMCMod-xml.pot
 fi
-printf "Merging pot files to create: EnhancedMovieCenter.pot\n"
-cat EnhancedMovieCenter-py.pot EnhancedMovieCenter-xml.pot | msguniq -s --no-wrap --no-location -o EnhancedMovieCenter.pot -
+printf "Merging pot files to create: EMCMod.pot\n"
+cat EMCMod-py.pot EMCMod-xml.pot | msguniq -s --no-wrap --no-location -o EMCMod.pot -
 #printf "remove pot Creation date\n"
-#$localgsed -i -e'/POT-Creation/d' EnhancedMovieCenter.pot
+#$localgsed -i -e'/POT-Creation/d' EMCMod.pot
 for lang in "${languages[@]}" ; do
 	if [ -f $lang.po ]; then 
 		printf "Updating existing translation file %s.po\n" $lang
@@ -79,5 +79,5 @@ for lang in "${languages[@]}" ; do
 	fi
 done
 printf "remove temp pot files\n"
-rm EnhancedMovieCenter-py.pot EnhancedMovieCenter-xml.pot
+rm EMCMod-py.pot EMCMod-xml.pot
 printf "pot update from script finished!\n"

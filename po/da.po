@@ -566,7 +566,7 @@ msgstr "Vil du genoptage denne afspilning?"
 msgid "Does not contain any scripts."
 msgstr "Indeholder ikke noget skript."
 
-msgid "Don't auto scan size of dirs from emc-noscan.cfg"
+msgid "Don't auto scan size of dirs from emcmod-noscan.cfg"
 msgstr "Autosøg ikke størrelse på mapper fra emx-noscan.cfg"
 
 msgid "Download Movie Info"
@@ -811,8 +811,8 @@ msgstr "Buket knapopførsel"
 msgid "HELP_Check for dead links"
 msgstr "Se efter døde lænker"
 
-msgid "HELP_Configure in etc/enigma2/emc-topdir.cfg"
-msgstr "Konfigurer i etc/enigma2/emc-topdir.cfg"
+msgid "HELP_Configure in etc/enigma2/emcmod-topdir.cfg"
+msgstr "Konfigurer i etc/enigma2/emcmod-topdir.cfg"
 
 msgid "HELP_Cover background"
 msgstr "Omslagsbaggrund"
@@ -863,7 +863,7 @@ msgstr "Deaktiver EMC"
 msgid "HELP_Display directory reading text"
 msgstr "Presenter mappe visningstekst"
 
-msgid "HELP_Don't auto scan size of dirs from emc-noscan.cfg"
+msgid "HELP_Don't auto scan size of dirs from emcmod-noscan.cfg"
 msgstr "Autosøg ikke størrelse på mapper fra emx-noscan.cfg"
 
 msgid "HELP_Download cutlist from Cutlist.at"
@@ -944,13 +944,13 @@ msgstr "Nøglegentagelse værdi (250-900)"
 msgid "HELP_Latest Recordings directory limit"
 msgstr "Seneste optagelser mappegrænse"
 
-msgid "HELP_Latest Recordings directory use emc-noscan.cfg"
-msgstr "Brug emc-noscan.cfg som mappe for seneste optagelser"
+msgid "HELP_Latest Recordings directory use emcmod-noscan.cfg"
+msgstr "Brug emcmod-noscan.cfg som mappe for seneste optagelser"
 
 msgid "HELP_Leave Movie with Exit"
 msgstr "Forlad film med EXIT"
 
-msgid "HELP_Limit file operations in dirs from emc-noscan.cfg"
+msgid "HELP_Limit file operations in dirs from emcmod-noscan.cfg"
 msgstr "Begræns filhandlinger i mapper fra emx-noscan.cfg"
 
 msgid "HELP_List entries to skip"
@@ -1167,8 +1167,8 @@ msgstr "Brug mellemlager til filer og mapper"
 msgid "HELP_Use original EMC-skin (needs reopen)"
 msgstr "Brug original EMC-Tema (kræver genåbning)"
 
-msgid "HELP_Wake device when entering dir from emc-noscan.cfg"
-msgstr "Væk enhed når mappe tilgås fra emc-noscan.cfg"
+msgid "HELP_Wake device when entering dir from emcmod-noscan.cfg"
+msgstr "Væk enhed når mappe tilgås fra emcmod-noscan.cfg"
 
 msgid "HELP_Yellow button function"
 msgstr "Lang Gul knapfunktion"
@@ -1293,8 +1293,8 @@ msgstr "Seneste optagelser"
 msgid "Latest Recordings directory limit"
 msgstr "Seneste optagelser mappegrænse"
 
-msgid "Latest Recordings directory use emc-noscan.cfg"
-msgstr "Brug emc-noscan.cfg som mappe for seneste optagelser"
+msgid "Latest Recordings directory use emcmod-noscan.cfg"
+msgstr "Brug emcmod-noscan.cfg som mappe for seneste optagelser"
 
 msgid "Leave Movie with Exit"
 msgstr "Forlad film med EXIT"
@@ -1311,7 +1311,7 @@ msgstr "Lys orange"
 msgid "Light red"
 msgstr "Lyserød"
 
-msgid "Limit file operations in dirs from emc-noscan.cfg"
+msgid "Limit file operations in dirs from emcmod-noscan.cfg"
 msgstr "Begræns filhandlinger i mapper fra emx-noscan.cfg"
 
 msgid "Link"
@@ -2132,8 +2132,8 @@ msgstr "UD ÅÅÅÅ/MM/DD"
 msgid "WD YYYY/MM/DD HH:MM"
 msgstr "UD ÅÅÅÅ/MM/DD TT:MM"
 
-msgid "Wake device when entering dir from emc-noscan.cfg"
-msgstr "Væk enhed når mappe tilgås fra emc-noscan.cfg"
+msgid "Wake device when entering dir from emcmod-noscan.cfg"
+msgstr "Væk enhed når mappe tilgås fra emcmod-noscan.cfg"
 
 msgid "Week"
 msgstr "Uge"

@@ -1,2 +1,2 @@
-installdir = $(libdir)/enigma2/python/Plugins/Extensions/EnhancedMovieCenter/img_lines_fhd
+installdir = $(libdir)/enigma2/python/Plugins/Extensions/EMCMod/img_lines_fhd
 install_DATA = *.png

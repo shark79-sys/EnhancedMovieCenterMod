@@ -38,7 +38,7 @@ from enigma import getDesktop
 from .EMCFileCache import movieFileCache
 from .EMCTasker import emcTasker, emcDebugOut
 from . import _
-from Plugins.Extensions.EnhancedMovieCenter.plugin import pluginOpen as emcsetup
+from Plugins.Extensions.EMCMod.plugin import pluginOpen as emcsetup
 from .E2Bookmarks import E2Bookmarks
 from .EMCBookmarks import EMCBookmarks
 from .RogueFileCheck import RogueFileCheck
@@ -87,10 +87,10 @@ class MovieMenu(Screen, E2Bookmarks, EMCBookmarks):
 		if menumode == "normal":
 			self["title"] = StaticText(_("Choose operation"))
 
-			if os.path.realpath(self.currentPath) != os.path.realpath(config.EMC.movie_homepath.value):
+			if os.path.realpath(self.currentPath) != os.path.realpath(config.EMCMod.movie_homepath.value):
 				self.menu.append((_("Movie home"), boundFunction(self.close, "Movie home")))
 
-			if currentPath == config.EMC.movie_pathlimit.value:
+			if currentPath == config.EMCMod.movie_pathlimit.value:
 				self.menu.append((_("Directory up"), boundFunction(self.close, "dirup")))
 
 			self.menu.append((_("Reload current directory"), boundFunction(self.close, "reloadwithoutcache")))
@@ -109,14 +109,14 @@ class MovieMenu(Screen, E2Bookmarks, EMCBookmarks):
 			self.menu.append((_("Cover search"), boundFunction(self.close, "imdb")))
 			if service is not None:
 				path = service.getPath()
-				if os.path.isdir(path) and not path == config.EMC.movie_trashcan_path.value and not path.endswith(os.sep + '..'):
+				if os.path.isdir(path) and not path == config.EMCMod.movie_trashcan_path.value and not path.endswith(os.sep + '..'):
 					self.menu.append((_("Directory-Cover search"), boundFunction(self.close, "imdbdirectory")))
 			if self.selections:
 				self.menu.append((_("Delete"), boundFunction(self.close, "del", self.selections)))
 			else:
 				self.menu.append((_("Delete"), boundFunction(self.close, "del")))
 
-			if config.EMC.movie_trashcan_enable.value and os.path.exists(config.EMC.movie_trashcan_path.value):
+			if config.EMCMod.movie_trashcan_enable.value and os.path.exists(config.EMCMod.movie_trashcan_path.value):
 				if service is not None:
 					if self.selections:
 						self.menu.append((_("Delete permanently"), boundFunction(self.close, "delete", self.selections)))
@@ -146,7 +146,7 @@ class MovieMenu(Screen, E2Bookmarks, EMCBookmarks):
 						self.menu.append((_("Copy File"), boundFunction(self.close, "Copy Movie")))
 						self.menu.append((_("Move File"), boundFunction(self.close, "Move Movie")))
 					#self.menu.append((_("Download Movie Information"), boundFunction(self.close, "Movie Information")))
-				if service.getPath() != config.EMC.movie_trashcan_path.value:
+				if service.getPath() != config.EMCMod.movie_trashcan_path.value:
 					if not service.getPath().endswith("/..") and not service.getPath().endswith("/Latest Recordings"):
 						self.menu.append((_("Download Movie Information"), boundFunction(self.close, "Movie Information")))
 						#self.menu.append((_("Download Movie Cover"), boundFunction(self.close, "dlcover")))
@@ -249,8 +249,8 @@ class MovieMenu(Screen, E2Bookmarks, EMCBookmarks):
 		if path and self.removeEMCBookmark(path):
 			self.menu.remove(current)
 			self["menu"].setList(self.menu)
-			if (config.EMC.bookmarks.value == "Both" or config.EMC.bookmarks.value == "EMC") \
-				and path == config.EMC.movie_homepath.value:
+			if (config.EMCMod.bookmarks.value == "Both" or config.EMCMod.bookmarks.value == "EMC") \
+				and path == config.EMCMod.movie_homepath.value:
 				#TODO Avoid reload
 				# Just a remove service will do the job
 				self.reloadafterclose = True
@@ -343,7 +343,7 @@ class MovieMenu(Screen, E2Bookmarks, EMCBookmarks):
 	def emptyTrashCB(self, confirmed):
 		if confirmed:
 			# TODO append callback refreshlist
-			#emcTasker.shellExecute("rm -f %s/*"%config.EMC.movie_trashcan_path.value)
+			#emcTasker.shellExecute("rm -f %s/*"%config.EMCMod.movie_trashcan_path.value)
 			self.close("emptytrash")
 		else:
 			self.close(None)
@@ -374,7 +374,7 @@ class MovieMenu(Screen, E2Bookmarks, EMCBookmarks):
 		if confirmed:
 			movieFileCache.delPathFromCache(self.currentPath)
 			check = RogueFileCheck(self.currentPath)
-			path = config.EMC.movie_trashcan_enable.value and config.EMC.movie_trashcan_path.value
+			path = config.EMCMod.movie_trashcan_enable.value and config.EMCMod.movie_trashcan_path.value
 			emcTasker.shellExecute(check.getScript(path))
 			self.session.open(MessageBox, check.getStatistics(), MessageBox.TYPE_INFO)
 		self.close(None)
@@ -452,8 +452,8 @@ class MovieMenu(Screen, E2Bookmarks, EMCBookmarks):
 
 	def addDirToE2Bookmarks(self, path):
 		if path and self.addE2Bookmark(path) \
-			and (config.EMC.bookmarks.value == "Both" or config.EMC.bookmarks.value == "E2") \
-			and path == config.EMC.movie_homepath.value:
+			and (config.EMCMod.bookmarks.value == "Both" or config.EMCMod.bookmarks.value == "E2") \
+			and path == config.EMCMod.movie_homepath.value:
 			#TODO Avoid reload
 			# If the custom entry has sortingkeys, maybe an addService will do it
 			self.close("reload")
@@ -461,7 +461,7 @@ class MovieMenu(Screen, E2Bookmarks, EMCBookmarks):
 			self.close(None)
 
 	def removeDirFromE2Bookmarks(self, path):
-		if config.EMC.movie_delete_validation.value:
+		if config.EMCMod.movie_delete_validation.value:
 			self.session.openWithCallback(
 					boundFunction(self.removeDirFromE2BookmarksConfirmed, path),
 					MessageBox,
@@ -472,8 +472,8 @@ class MovieMenu(Screen, E2Bookmarks, EMCBookmarks):
 	def removeDirFromE2BookmarksConfirmed(self, path, confirm):
 		if confirm \
 			and path and self.removeE2Bookmark(path) \
-			and (config.EMC.bookmarks.value == "Both" or config.EMC.bookmarks.value == "E2") \
-			and path == config.EMC.movie_homepath.value:
+			and (config.EMCMod.bookmarks.value == "Both" or config.EMCMod.bookmarks.value == "E2") \
+			and path == config.EMCMod.movie_homepath.value:
 			#TODO Avoid reload
 			# Just a remove service will do the job
 			movieFileCache.delPathFromCache(path)
@@ -483,8 +483,8 @@ class MovieMenu(Screen, E2Bookmarks, EMCBookmarks):
 
 	def addDirToEMCBookmarks(self, path):
 		if path and self.addEMCBookmark(path) \
-			and (config.EMC.bookmarks.value == "Both" or config.EMC.bookmarks.value == "EMC") \
-			and path == config.EMC.movie_homepath.value:
+			and (config.EMCMod.bookmarks.value == "Both" or config.EMCMod.bookmarks.value == "EMC") \
+			and path == config.EMCMod.movie_homepath.value:
 			#TODO Avoid reload
 			# If the custom entry has sortingkeys, maybe an addService will do it
 			movieFileCache.delPathFromCache(path)
@@ -493,7 +493,7 @@ class MovieMenu(Screen, E2Bookmarks, EMCBookmarks):
 			self.close(None)
 
 	def removeDirFromEMCBookmarks(self, path):
-		if config.EMC.movie_delete_validation.value:
+		if config.EMCMod.movie_delete_validation.value:
 			self.session.openWithCallback(
 					boundFunction(self.removeDirFromEMCBookmarksConfirmed, path),
 					MessageBox,
@@ -504,8 +504,8 @@ class MovieMenu(Screen, E2Bookmarks, EMCBookmarks):
 	def removeDirFromEMCBookmarksConfirmed(self, path, confirm):
 		if confirm \
 			and path and self.removeEMCBookmark(path) \
-			and (config.EMC.bookmarks.value == "Both" or config.EMC.bookmarks.value == "EMC") \
-			and path == config.EMC.movie_homepath.value:
+			and (config.EMCMod.bookmarks.value == "Both" or config.EMCMod.bookmarks.value == "EMC") \
+			and path == config.EMCMod.movie_homepath.value:
 			#TODO Avoid reload
 			# Just a remove service will do the job
 			movieFileCache.delPathFromCache(path)

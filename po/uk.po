@@ -566,8 +566,8 @@ msgstr "Ви хочете відновити це відтворення?"
 msgid "Does not contain any scripts."
 msgstr "Не містить скриптів."
 
-msgid "Don't auto scan size of dirs from emc-noscan.cfg"
-msgstr "Не сканувати автоматично розмір диска з emc-noscan.cfg"
+msgid "Don't auto scan size of dirs from emcmod-noscan.cfg"
+msgstr "Не сканувати автоматично розмір диска з emcmod-noscan.cfg"
 
 msgid "Download Movie Info"
 msgstr "Завантажити інформацію про фільм"
@@ -809,8 +809,8 @@ msgstr "Поведінка кнопки Фаворити"
 msgid "HELP_Check for dead links"
 msgstr "Перевірка відсутніх посилань"
 
-msgid "HELP_Configure in etc/enigma2/emc-topdir.cfg"
-msgstr "Збереження конфігурації в etc/enigma2/emc-topdir.cfg"
+msgid "HELP_Configure in etc/enigma2/emcmod-topdir.cfg"
+msgstr "Збереження конфігурації в etc/enigma2/emcmod-topdir.cfg"
 
 msgid "HELP_Cover background"
 msgstr "Фон обкладинки"
@@ -860,8 +860,8 @@ msgstr "Вимкнути EMC"
 msgid "HELP_Display directory reading text"
 msgstr "Відображати текст читання каталогу"
 
-msgid "HELP_Don't auto scan size of dirs from emc-noscan.cfg"
-msgstr "Не сканувати автоматично розмір диску з emc-noscan.cfg"
+msgid "HELP_Don't auto scan size of dirs from emcmod-noscan.cfg"
+msgstr "Не сканувати автоматично розмір диску з emcmod-noscan.cfg"
 
 msgid "HELP_Download cutlist from Cutlist.at"
 msgstr "Завантажте список з Cutlist.at"
@@ -942,14 +942,14 @@ msgstr "Час повтору кнопки (250-900)"
 msgid "HELP_Latest Recordings directory limit"
 msgstr "Ліміт розміру каталогу для останніх записів"
 
-msgid "HELP_Latest Recordings directory use emc-noscan.cfg"
-msgstr "Використовувати emc-noscan.cfg для каталогу останніх записів"
+msgid "HELP_Latest Recordings directory use emcmod-noscan.cfg"
+msgstr "Використовувати emcmod-noscan.cfg для каталогу останніх записів"
 
 msgid "HELP_Leave Movie with Exit"
 msgstr "Зупинка відтворення по кнопці Exit"
 
-msgid "HELP_Limit file operations in dirs from emc-noscan.cfg"
-msgstr "Обмежити операції з файлами в каталогах emc-noscan.cfg"
+msgid "HELP_Limit file operations in dirs from emcmod-noscan.cfg"
+msgstr "Обмежити операції з файлами в каталогах emcmod-noscan.cfg"
 
 msgid "HELP_List entries to skip"
 msgstr "Список записів для пропуску"
@@ -1164,8 +1164,8 @@ msgstr "Використовуйте кеш для файлів і катало�
 msgid "HELP_Use original EMC-skin (needs reopen)"
 msgstr "Використовуйте оригінальний EMC-скін (потрібне перезавантаження)"
 
-msgid "HELP_Wake device when entering dir from emc-noscan.cfg"
-msgstr "Активуйте при включенні dir з emc-noscan.cfg"
+msgid "HELP_Wake device when entering dir from emcmod-noscan.cfg"
+msgstr "Активуйте при включенні dir з emcmod-noscan.cfg"
 
 msgid "HELP_Yellow button function"
 msgstr "Функція жовтої кнопки"
@@ -1293,8 +1293,8 @@ msgstr "Останні записи"
 msgid "Latest Recordings directory limit"
 msgstr "Ліміт каталогу останніх записів"
 
-msgid "Latest Recordings directory use emc-noscan.cfg"
-msgstr "Каталог останніх записів використовує emc-noscan.cfg"
+msgid "Latest Recordings directory use emcmod-noscan.cfg"
+msgstr "Каталог останніх записів використовує emcmod-noscan.cfg"
 
 msgid "Leave Movie with Exit"
 msgstr "Залишити Фільм при виході"
@@ -1311,8 +1311,8 @@ msgstr "Світло-оранжевий"
 msgid "Light red"
 msgstr "Світло-червоний"
 
-msgid "Limit file operations in dirs from emc-noscan.cfg"
-msgstr "Обмежити файлові операції в директорії з emc-noscan.cfg"
+msgid "Limit file operations in dirs from emcmod-noscan.cfg"
+msgstr "Обмежити файлові операції в директорії з emcmod-noscan.cfg"
 
 msgid "Link"
 msgstr "Посилання"
@@ -2140,8 +2140,8 @@ msgstr "РРРР/ММ/ДД"
 msgid "WD YYYY/MM/DD HH:MM"
 msgstr "РРРР/ММ/ДД ГГ:ХХ"
 
-msgid "Wake device when entering dir from emc-noscan.cfg"
-msgstr "Активувати при включенні директорії з emc-noscan.cfg"
+msgid "Wake device when entering dir from emcmod-noscan.cfg"
+msgstr "Активувати при включенні директорії з emcmod-noscan.cfg"
 
 msgid "Week"
 msgstr "Тиждень"

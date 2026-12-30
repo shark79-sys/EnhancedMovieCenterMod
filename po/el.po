@@ -569,8 +569,8 @@ msgstr "Θέλετε να επανασυνεχίσετε την αναπαραγ
 msgid "Does not contain any scripts."
 msgstr "Δεν περιέχονται scripts."
 
-msgid "Don't auto scan size of dirs from emc-noscan.cfg"
-msgstr "Να μη γίνεται αυτόματη ανίχνευση του μεγέθους των φακέλων από το emc-noscan.cfg"
+msgid "Don't auto scan size of dirs from emcmod-noscan.cfg"
+msgstr "Να μη γίνεται αυτόματη ανίχνευση του μεγέθους των φακέλων από το emcmod-noscan.cfg"
 
 msgid "Download Movie Info"
 msgstr "Λήψη Πληροφοριών Ταινίας"
@@ -812,8 +812,8 @@ msgstr "ΒΟΗΘΕΙΑ_Συμπεριφορά πλήκτρου Μπουκέτω�
 msgid "HELP_Check for dead links"
 msgstr "ΒΟΗΘΕΙΑ_Έλεγχος για ανενεργούς συνδέσμους"
 
-msgid "HELP_Configure in etc/enigma2/emc-topdir.cfg"
-msgstr "ΒΟΗΘΕΙΑ_Ρυθμίσεις στο etc/enigma2/emc-topdir.cfg"
+msgid "HELP_Configure in etc/enigma2/emcmod-topdir.cfg"
+msgstr "ΒΟΗΘΕΙΑ_Ρυθμίσεις στο etc/enigma2/emcmod-topdir.cfg"
 
 msgid "HELP_Cover background"
 msgstr "ΒΟΗΘΕΙΑ_Φόντο εξωφύλλου"
@@ -865,8 +865,8 @@ msgstr "ΒΟΗΘΕΙΑ_Απενεργοποίηση του EMC"
 msgid "HELP_Display directory reading text"
 msgstr "ΒΟΗΘΕΙΑ_Εμφάνιση κειμένου ανάγνωσης φακέλου"
 
-msgid "HELP_Don't auto scan size of dirs from emc-noscan.cfg"
-msgstr "ΒΟΗΘΕΙΑ_Να μη γίνεται αυτόματη ανίχνευση του μεγέθους των φακέλων από το emc-noscan.cfg"
+msgid "HELP_Don't auto scan size of dirs from emcmod-noscan.cfg"
+msgstr "ΒΟΗΘΕΙΑ_Να μη γίνεται αυτόματη ανίχνευση του μεγέθους των φακέλων από το emcmod-noscan.cfg"
 
 msgid "HELP_Download cutlist from Cutlist.at"
 msgstr "ΒΟΗΘΕΙΑ_Λήψη λίστας αποκοπών από το Cutlist.at"
@@ -946,14 +946,14 @@ msgstr "ΒΟΗΘΕΙΑ_Τιμή επανάληψης πλήκτρου (250-900)"
 msgid "HELP_Latest Recordings directory limit"
 msgstr "ΒΟΗΘΕΙΑ_Όριο φακέλου Τελευταίων Εγγραφών"
 
-msgid "HELP_Latest Recordings directory use emc-noscan.cfg"
-msgstr "ΒΟΗΘΕΙΑ_Χρήση του emc-noscan.cfg για το φάκελο Τελευταίων Εγγραφών"
+msgid "HELP_Latest Recordings directory use emcmod-noscan.cfg"
+msgstr "ΒΟΗΘΕΙΑ_Χρήση του emcmod-noscan.cfg για το φάκελο Τελευταίων Εγγραφών"
 
 msgid "HELP_Leave Movie with Exit"
 msgstr "ΒΟΗΘΕΙΑ_Έξοδος από την Ταινία με το Exit"
 
-msgid "HELP_Limit file operations in dirs from emc-noscan.cfg"
-msgstr "ΒΟΗΘΕΙΑ_Περιορισμός ενεργειών αρχείου σε φακέλους του emc-noscan.cfg"
+msgid "HELP_Limit file operations in dirs from emcmod-noscan.cfg"
+msgstr "ΒΟΗΘΕΙΑ_Περιορισμός ενεργειών αρχείου σε φακέλους του emcmod-noscan.cfg"
 
 msgid "HELP_List entries to skip"
 msgstr "ΒΟΗΘΕΙΑ_Λίστα στοιχείων προς παράκαμψη"
@@ -1172,8 +1172,8 @@ msgstr "ΒΟΗΘΕΙΑ_Χρήση προσωρινής μνήμης για αρ�
 msgid "HELP_Use original EMC-skin (needs reopen)"
 msgstr "ΒΟΗΘΕΙΑ_Χρήση του αρχικού θέματος EMC (απαιτείται επανεκκίνηση)"
 
-msgid "HELP_Wake device when entering dir from emc-noscan.cfg"
-msgstr "ΒΟΗΘΕΙΑ_Αφύπνιση συσκευής κατά την εισαγωγή φακέλου από το emc-noscan.cfg"
+msgid "HELP_Wake device when entering dir from emcmod-noscan.cfg"
+msgstr "ΒΟΗΘΕΙΑ_Αφύπνιση συσκευής κατά την εισαγωγή φακέλου από το emcmod-noscan.cfg"
 
 msgid "HELP_Yellow button function"
 msgstr "ΒΟΗΘΕΙΑ_Λειτουργία κίτρινου πλήκτρου"
@@ -1298,8 +1298,8 @@ msgstr "Τελευταίες Εγγραφές"
 msgid "Latest Recordings directory limit"
 msgstr "Όριο φακέλου Τελευταίων Εγγραφών"
 
-msgid "Latest Recordings directory use emc-noscan.cfg"
-msgstr "Χρήση του emc-noscan.cfg για το φάκελο Τελευταίων Εγγραφών"
+msgid "Latest Recordings directory use emcmod-noscan.cfg"
+msgstr "Χρήση του emcmod-noscan.cfg για το φάκελο Τελευταίων Εγγραφών"
 
 msgid "Leave Movie with Exit"
 msgstr "Έξοδος από την Ταινία με το Exit"
@@ -1316,8 +1316,8 @@ msgstr ""
 msgid "Light red"
 msgstr ""
 
-msgid "Limit file operations in dirs from emc-noscan.cfg"
-msgstr "Περιορισμός ενεργειών αρχείου σε φακέλους του emc-noscan.cfg"
+msgid "Limit file operations in dirs from emcmod-noscan.cfg"
+msgstr "Περιορισμός ενεργειών αρχείου σε φακέλους του emcmod-noscan.cfg"
 
 msgid "Link"
 msgstr "Σύνδεση"
@@ -2149,8 +2149,8 @@ msgstr "ΕΕΕΕ/ΜΜ/ΗΗ"
 msgid "WD YYYY/MM/DD HH:MM"
 msgstr "ΕΕΕΕ/ΜΜ/ΗΗ ΩΩ:ΛΛ"
 
-msgid "Wake device when entering dir from emc-noscan.cfg"
-msgstr "Αφύπνιση συσκευής κατά την εισαγωγή φακέλου από το emc-noscan.cfg"
+msgid "Wake device when entering dir from emcmod-noscan.cfg"
+msgstr "Αφύπνιση συσκευής κατά την εισαγωγή φακέλου από το emcmod-noscan.cfg"
 
 msgid "Week"
 msgstr "Εβδομάδα"

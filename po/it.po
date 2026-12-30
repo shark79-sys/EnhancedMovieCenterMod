@@ -562,8 +562,8 @@ msgstr "Vuoi riprendere questa riproduzione?"
 msgid "Does not contain any scripts."
 msgstr "Non contiene alcuno script."
 
-msgid "Don't auto scan size of dirs from emc-noscan.cfg"
-msgstr "Non scansionare automaticamente le dimensioni delle directory da emc-noscan.cfg"
+msgid "Don't auto scan size of dirs from emcmod-noscan.cfg"
+msgstr "Non scansionare automaticamente le dimensioni delle directory da emcmod-noscan.cfg"
 
 msgid "Download Movie Info"
 msgstr "Scarica informazioni sul film"
@@ -807,8 +807,8 @@ msgstr "Selezionare il comportamento del tasto Bouquet"
 msgid "HELP_Check for dead links"
 msgstr "Verificare i collegamenti inesistenti"
 
-msgid "HELP_Configure in etc/enigma2/emc-topdir.cfg"
-msgstr "Visualizzare in cima all'elenco film le directory elencate in /etc/enigma2/emc-topdir.cfg"
+msgid "HELP_Configure in etc/enigma2/emcmod-topdir.cfg"
+msgstr "Visualizzare in cima all'elenco film le directory elencate in /etc/enigma2/emcmod-topdir.cfg"
 
 msgid "HELP_Cover background"
 msgstr "Impostare uno sfondo per le cover"
@@ -866,8 +866,8 @@ msgstr ""
 msgid "HELP_Display directory reading text"
 msgstr "Impostare la visualizzazione del messaggio \"Lettura directory in corso...\" durante il caricamento della directory"
 
-msgid "HELP_Don't auto scan size of dirs from emc-noscan.cfg"
-msgstr "Determinare se escludere dalla scansione automatica delle dimensioni le directory indicate nel file emc-noscan.cfg"
+msgid "HELP_Don't auto scan size of dirs from emcmod-noscan.cfg"
+msgstr "Determinare se escludere dalla scansione automatica delle dimensioni le directory indicate nel file emcmod-noscan.cfg"
 
 msgid "HELP_Download cutlist from Cutlist.at"
 msgstr "Determinare se scaricare l'elenco tagli da Cutlist.at"
@@ -979,14 +979,14 @@ msgstr ""
 "Determinare un limite di tempo per le registrazioni tale da\n"
 "visualizzarle nella directory come 'Registrazioni recenti'"
 
-msgid "HELP_Latest Recordings directory use emc-noscan.cfg"
-msgstr "Determinare se utilizzare le impostazioni contenute in “emc-noscan.cfg” per la cartella “Registrazioni recenti”"
+msgid "HELP_Latest Recordings directory use emcmod-noscan.cfg"
+msgstr "Determinare se utilizzare le impostazioni contenute in “emcmod-noscan.cfg” per la cartella “Registrazioni recenti”"
 
 msgid "HELP_Leave Movie with Exit"
 msgstr "Determinare se una riproduzione può essere interrotta sia con il tasto [STOP] che con il tasto [EXIT]"
 
-msgid "HELP_Limit file operations in dirs from emc-noscan.cfg"
-msgstr "Determinare se limitare le operazioni su file contenuti nelle cartelle specificate in emc-noscan.cfg"
+msgid "HELP_Limit file operations in dirs from emcmod-noscan.cfg"
+msgstr "Determinare se limitare le operazioni su file contenuti nelle cartelle specificate in emcmod-noscan.cfg"
 
 msgid "HELP_List entries to skip"
 msgstr "Impostare il passo di avanzamento previsto per il l'utilizzo dei tasti [BOUQUET] (numero di voci saltate)"
@@ -1229,8 +1229,8 @@ msgstr ""
 "Determinare se utilizzare la skin integrata di EMC e non quella dell'immagine corrente.\n"
 "(Sarà necessario il riavvio di EMC)"
 
-msgid "HELP_Wake device when entering dir from emc-noscan.cfg"
-msgstr "Determinare se riattivare un dispositivo navigando in una directory inserita nel file emc-noscan.cfg"
+msgid "HELP_Wake device when entering dir from emcmod-noscan.cfg"
+msgstr "Determinare se riattivare un dispositivo navigando in una directory inserita nel file emcmod-noscan.cfg"
 
 msgid "HELP_Yellow button function"
 msgstr "Selezionare una funzione da assegnare al tasto [GIALLO]"
@@ -1246,12 +1246,12 @@ msgstr "Determinare la fine della finestra temporale per il riavvio automatico d
 
 msgid "HELP_cfghide_enable"
 msgstr ""
-"Determinare se nascondere i file e le directory indicate in '/etc/enigma2/emc-hide.cfg'.\n"
+"Determinare se nascondere i file e le directory indicate in '/etc/enigma2/emcmod-hide.cfg'.\n"
 "La modifica di questa impostazione richiede il riavvio di Enigma2"
 
 msgid "HELP_cfgscan_suppress"
 msgstr ""
-"Determinare se disabilitare il controllo delle strutture multimediali (come i DVD) per le directory elencate in '/etc/enigma2/emc-noscan.cfg',\n"
+"Determinare se disabilitare il controllo delle strutture multimediali (come i DVD) per le directory elencate in '/etc/enigma2/emcmod-noscan.cfg',\n"
 "per impedire il riattivazione involontaria di dischi rigidi o unità di rete. La modifica di questa impostazione richiede il riavvio Enigma2"
 
 msgid "HELP_hide_MiniTV"
@@ -1360,8 +1360,8 @@ msgstr "Registrazioni recenti"
 msgid "Latest Recordings directory limit"
 msgstr "Limite directory Registrazioni recenti"
 
-msgid "Latest Recordings directory use emc-noscan.cfg"
-msgstr "La directory Registrazioni recenti utilizza emc-noscan.cfg"
+msgid "Latest Recordings directory use emcmod-noscan.cfg"
+msgstr "La directory Registrazioni recenti utilizza emcmod-noscan.cfg"
 
 msgid "Leave Movie with Exit"
 msgstr "Abbandona riproduzione con [EXIT]"
@@ -1378,8 +1378,8 @@ msgstr "Arancione chiaro"
 msgid "Light red"
 msgstr "Rosa"
 
-msgid "Limit file operations in dirs from emc-noscan.cfg"
-msgstr "Limita operazioni sui file nelle directory indicate in emc-noscan.cfg"
+msgid "Limit file operations in dirs from emcmod-noscan.cfg"
+msgstr "Limita operazioni sui file nelle directory indicate in emcmod-noscan.cfg"
 
 msgid "Link"
 msgstr "Link"
@@ -2200,8 +2200,8 @@ msgstr "Giorno AAAA/MM/GG"
 msgid "WD YYYY/MM/DD HH:MM"
 msgstr "Giorno AAAA/MM/GG HH:MM"
 
-msgid "Wake device when entering dir from emc-noscan.cfg"
-msgstr "Riattiva il dispositivo quando si accede alla directory inserita nel file emc-noscan.cfg"
+msgid "Wake device when entering dir from emcmod-noscan.cfg"
+msgstr "Riattiva il dispositivo quando si accede alla directory inserita nel file emcmod-noscan.cfg"
 
 msgid "Week"
 msgstr "Settimana"

@@ -24,7 +24,7 @@
 # directory that was read before costs no file access per recording at all, and a
 # changed .meta file is noticed the next time the directory is read.
 #
-# The cache always lives in memory. If config.EMC.meta_cache is set it is also
+# The cache always lives in memory. If config.EMCMod.meta_cache is set it is also
 # kept in a file, so the first visit of a directory after a restart is fast too.
 
 import json
@@ -35,7 +35,7 @@ from Components.config import config
 
 from .EMCTasker import emcDebugOut
 
-CACHE_FILE = "/etc/enigma2/emc-metacache.json"
+CACHE_FILE = "/etc/enigma2/emcmod-metacache.json"
 CACHE_VERSION = 2
 MIN_AGE = 120  # seconds, a younger .meta file may still be written to
 META_MAX = 16384  # bytes, the lines the list needs are the first ones
@@ -113,7 +113,7 @@ class EMCMetaCache:
 
 	def __load(self):
 		self.entries = {}
-		if not config.EMC.meta_cache.value:
+		if not config.EMCMod.meta_cache.value:
 			return
 		try:
 			with open(CACHE_FILE, encoding="utf-8") as fd:
@@ -210,7 +210,7 @@ class EMCMetaCache:
 			for path in [p for p in self.entries if p.startswith(prefix) and p.find("/", start) == -1 and p not in present]:
 				del self.entries[path]
 				self.dirty = True
-		if not self.dirty or not config.EMC.meta_cache.value:
+		if not self.dirty or not config.EMCMod.meta_cache.value:
 			return
 		tmp = CACHE_FILE + ".tmp"
 		try:

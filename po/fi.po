@@ -559,7 +559,7 @@ msgstr ""
 msgid "Does not contain any scripts."
 msgstr ""
 
-msgid "Don't auto scan size of dirs from emc-noscan.cfg"
+msgid "Don't auto scan size of dirs from emcmod-noscan.cfg"
 msgstr ""
 
 msgid "Download Movie Info"
@@ -797,7 +797,7 @@ msgstr "Määrittää, mitä kanavanäppäimien (+/-) painallus tekee."
 msgid "HELP_Check for dead links"
 msgstr "Näytä symlinkit"
 
-msgid "HELP_Configure in etc/enigma2/emc-topdir.cfg"
+msgid "HELP_Configure in etc/enigma2/emcmod-topdir.cfg"
 msgstr ""
 
 msgid "HELP_Cover background"
@@ -855,8 +855,8 @@ msgid "HELP_Display directory reading text"
 msgstr "Piilottaa tekstin \" Lue hakemisto lukiessasi hakemistoa."
 
 #, fuzzy
-msgid "HELP_Don't auto scan size of dirs from emc-noscan.cfg"
-msgstr "Viimeisimpien tallenteiden hakemistossa emc-noscan.cfg"
+msgid "HELP_Don't auto scan size of dirs from emcmod-noscan.cfg"
+msgstr "Viimeisimpien tallenteiden hakemistossa emcmod-noscan.cfg"
 
 #, fuzzy
 msgid "HELP_Download cutlist from Cutlist.at"
@@ -958,15 +958,15 @@ msgstr "Aika, kunnes näppäin lähetetään toistuvasti, jos sitä pidetään p
 msgid "HELP_Latest Recordings directory limit"
 msgstr "Määrittää, kuinka kauan uusia tallenteita säilytetään hakemistossa 'Viimeisimmät tallennukset'."
 
-msgid "HELP_Latest Recordings directory use emc-noscan.cfg"
-msgstr "Viimeisimpien tallenteiden hakemistossa emc-noscan.cfg"
+msgid "HELP_Latest Recordings directory use emcmod-noscan.cfg"
+msgstr "Viimeisimpien tallenteiden hakemistossa emcmod-noscan.cfg"
 
 msgid "HELP_Leave Movie with Exit"
 msgstr "Poistuu Exit näppäimellä elokuvasta/nauhoituksen katselusta"
 
 #, fuzzy
-msgid "HELP_Limit file operations in dirs from emc-noscan.cfg"
-msgstr "Viimeisimpien tallenteiden hakemistossa emc-noscan.cfg"
+msgid "HELP_Limit file operations in dirs from emcmod-noscan.cfg"
+msgstr "Viimeisimpien tallenteiden hakemistossa emcmod-noscan.cfg"
 
 msgid "HELP_List entries to skip"
 msgstr "Määrittää, kuinka monta tallennetta hypätään yhdellä kertaa, kun painetaan kanavanäppäimiä (+/-)."
@@ -1225,8 +1225,8 @@ msgid "HELP_Use original EMC-skin (needs reopen)"
 msgstr "Käytä oletus teemaa (uudelleen käynnistys tarvittaan valinnan jälkeen"
 
 #, fuzzy
-msgid "HELP_Wake device when entering dir from emc-noscan.cfg"
-msgstr "Viimeisimpien tallenteiden hakemistossa emc-noscan.cfg"
+msgid "HELP_Wake device when entering dir from emcmod-noscan.cfg"
+msgstr "Viimeisimpien tallenteiden hakemistossa emcmod-noscan.cfg"
 
 msgid "HELP_Yellow button function"
 msgstr "Määrittää, mitä keltaisen näppäimen lyhyt painallus tekee."
@@ -1242,12 +1242,12 @@ msgstr "Automaattisen uudelleenkäynnistyksen aikaikkunan loppu."
 
 msgid "HELP_cfghide_enable"
 msgstr ""
-"Jos se on aktivoitu, käytetään tiedostossa '/etc/enigma2/emc-hide.cfg'Tiedostoja ja hakemistoja ei näytetä.\n"
+"Jos se on aktivoitu, käytetään tiedostossa '/etc/enigma2/emcmod-hide.cfg'Tiedostoja ja hakemistoja ei näytetä.\n"
 "Tämän asetuksen muuttaminen vaatii järjestelmän:n uudelleenkäynnistyksen!"
 
 msgid "HELP_cfgscan_suppress"
 msgstr ""
-"Jos ne on aktivoitu, ne luetellaan hakemistossa /etc/enigma2/emc-noscan.cfg\n"
+"Jos ne on aktivoitu, ne luetellaan hakemistossa /etc/enigma2/emcmod-noscan.cfg\n"
 "Hakemistoista ei ole tarkistettu mediarakenteita (esim. DVD). \n"
 "Tämä voi Estä tahattomien kiintolevyjen tai verkkoasemien herääminen."
 
@@ -1355,8 +1355,8 @@ msgstr "Viimeisimmät tallennukset"
 msgid "Latest Recordings directory limit"
 msgstr "Hakemiston 'Viimeisimmät tallennukset' aikaraja"
 
-msgid "Latest Recordings directory use emc-noscan.cfg"
-msgstr "Hakemistossa Viimeisimmät tallenteet jotka käyttävät emc-noscan.cfg"
+msgid "Latest Recordings directory use emcmod-noscan.cfg"
+msgstr "Hakemistossa Viimeisimmät tallenteet jotka käyttävät emcmod-noscan.cfg"
 
 msgid "Leave Movie with Exit"
 msgstr "Poistu toistosta Exit näppäimellä"
@@ -1374,8 +1374,8 @@ msgid "Light red"
 msgstr "Vaalean punainen"
 
 #, fuzzy
-msgid "Limit file operations in dirs from emc-noscan.cfg"
-msgstr "Hakemistossa Viimeisimmät tallenteet jotka käyttävät emc-noscan.cfg"
+msgid "Limit file operations in dirs from emcmod-noscan.cfg"
+msgstr "Hakemistossa Viimeisimmät tallenteet jotka käyttävät emcmod-noscan.cfg"
 
 msgid "Link"
 msgstr "Linkki"
@@ -2224,8 +2224,8 @@ msgid "WD YYYY/MM/DD HH:MM"
 msgstr "vvvv/kk/pp"
 
 #, fuzzy
-msgid "Wake device when entering dir from emc-noscan.cfg"
-msgstr "Hakemistossa Viimeisimmät tallenteet jotka käyttävät emc-noscan.cfg"
+msgid "Wake device when entering dir from emcmod-noscan.cfg"
+msgstr "Hakemistossa Viimeisimmät tallenteet jotka käyttävät emcmod-noscan.cfg"
 
 msgid "Week"
 msgstr "viikko"

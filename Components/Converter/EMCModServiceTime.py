@@ -1,4 +1,4 @@
-﻿# EMCServiceTime
+﻿# EMCModServiceTime
 # Copyright (C) 2011 betonme
 #
 # In case of reuse of this source code please do not remove this copyright.
@@ -21,6 +21,6 @@ from Components.Converter.ServiceTime import ServiceTime
 
 
 # DEPRECATED use core ServiceTime
-class EMCServiceTime(ServiceTime):
+class EMCModServiceTime(ServiceTime):
 	def __init__(self, type):
 		ServiceTime.__init__(self, type)

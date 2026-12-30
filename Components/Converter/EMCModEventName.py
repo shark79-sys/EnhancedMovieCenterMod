@@ -1,4 +1,5 @@
-﻿# Copyright (C) 2011 betonme
+﻿# EMCModEventName
+# Copyright (C) 2011 betonme
 #
 # In case of reuse of this source code please do not remove this copyright.
 #
@@ -16,17 +17,11 @@
 #	<http://www.gnu.org/licenses/>.
 #
 
-from Components.Element import cached
-from Components.Sources.ServiceEvent import ServiceEvent
+
+from Components.Converter.EventName import EventName
 
 
-class EMCServiceEvent(ServiceEvent):
-	def __init__(self, servicecenter):
-		ServiceEvent.__init__(self)
-		self.servicecenter = servicecenter
-
-	@cached
-	def getInfo(self):
-		return self.service and self.servicecenter and self.servicecenter.info(self.service)
-
-	info = property(getInfo)
+# DEPRECATED use core EventName
+class EMCModEventName(EventName):
+	def __init__(self, type):
+		EventName.__init__(self, type)

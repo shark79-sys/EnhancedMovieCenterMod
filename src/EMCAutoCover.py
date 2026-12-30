@@ -32,7 +32,7 @@ from twisted.internet.threads import deferToThread
 from Components.config import config
 from Components.Language import language
 
-STATE_FILE = "/etc/enigma2/emc-autocover.json"
+STATE_FILE = "/etc/enigma2/emcmod-autocover.json"
 RETRY_DAYS = 14		# before a movie without a result is searched again
 PAUSE = 1		# seconds between two movies
 ERROR_PAUSE = 600		# seconds to wait when the server cannot be reached
@@ -208,10 +208,10 @@ class AutoCover:
 			title, path = self.queue.popleft()
 			if self.isWanted(path, self.hasCover):
 				self.busy = path
-				own = config.EMC.imdb.language.value
+				own = config.EMCMod.imdb.language.value
 				box = language.getLanguage()[:2]
 				languages = list(dict.fromkeys((box, own, "en")))
-				job = deferToThread(fetchCover, title, path, languages, config.EMC.imdb.preferred_coversize.value)
+				job = deferToThread(fetchCover, title, path, languages, config.EMCMod.imdb.preferred_coversize.value)
 				job.addCallbacks(self.done, self.failed)
 				return
 		if self.queue:

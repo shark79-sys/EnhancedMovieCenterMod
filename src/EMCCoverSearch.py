@@ -59,20 +59,20 @@ from . import _
 
 sz_w = getDesktop(0).size().width()
 
-config.EMC.imdb = ConfigSubsection()
+config.EMCMod.imdb = ConfigSubsection()
 #search/automatic
-config.EMC.imdb.language = ConfigSelection(default='en', choices=[('en', _('English')), ('de', _('German')), ('it', _('Italian')), ('es', _('Spanish')), ('fr', _('French')), ('pt', _('Portuguese')), ('cs', _('Czech'))])
-config.EMC.imdb.search_filter = ConfigSelection(default='3', choices=[('0', _('overall')), ('2', _('two contiguous')), ('3', _('three contiguous'))])
-config.EMC.imdb.savetotxtfile = ConfigYesNo(default=False)
+config.EMCMod.imdb.language = ConfigSelection(default='en', choices=[('en', _('English')), ('de', _('German')), ('it', _('Italian')), ('es', _('Spanish')), ('fr', _('French')), ('pt', _('Portuguese')), ('cs', _('Czech'))])
+config.EMCMod.imdb.search_filter = ConfigSelection(default='3', choices=[('0', _('overall')), ('2', _('two contiguous')), ('3', _('three contiguous'))])
+config.EMCMod.imdb.savetotxtfile = ConfigYesNo(default=False)
 #single/manually
-config.EMC.imdb.singlesearch = ConfigSelection(default='3', choices=[('0', _('imdb.com')), ('1', _('thetvdb.com')), ('3', _('all')), ('4', _('themoviedb.org')), ('5', _('themoviedb.org + thetvdb.com'))])
-config.EMC.imdb.singlesearch_filter = ConfigSelection(default='2', choices=[('0', _('overall')), ('1', _('every single one')), ('2', _('two contiguous')), ('3', _('three contiguous'))])
-config.EMC.imdb.singlesearch_siteresults = ConfigSelection(default='3', choices=[('0', _('no limit')), '3', '5', '10', '25', '50', '100'])
-config.EMC.imdb.singlesearch_tvdbcoverrange = ConfigSelection(default='1', choices=[('0', _('no limit')), ('1', _('standard cover')), '3', '5', '10', '25'])
-config.EMC.imdb.singlesearch_foldercoverpath = ConfigSelection(default='0', choices=[('0', _('.../foldername/foldername.jpg')), ('1', _('.../foldername.jpg')), ('2', _('.../foldername/folder.jpg'))])
+config.EMCMod.imdb.singlesearch = ConfigSelection(default='3', choices=[('0', _('imdb.com')), ('1', _('thetvdb.com')), ('3', _('all')), ('4', _('themoviedb.org')), ('5', _('themoviedb.org + thetvdb.com'))])
+config.EMCMod.imdb.singlesearch_filter = ConfigSelection(default='2', choices=[('0', _('overall')), ('1', _('every single one')), ('2', _('two contiguous')), ('3', _('three contiguous'))])
+config.EMCMod.imdb.singlesearch_siteresults = ConfigSelection(default='3', choices=[('0', _('no limit')), '3', '5', '10', '25', '50', '100'])
+config.EMCMod.imdb.singlesearch_tvdbcoverrange = ConfigSelection(default='1', choices=[('0', _('no limit')), ('1', _('standard cover')), '3', '5', '10', '25'])
+config.EMCMod.imdb.singlesearch_foldercoverpath = ConfigSelection(default='0', choices=[('0', _('.../foldername/foldername.jpg')), ('1', _('.../foldername.jpg')), ('2', _('.../foldername/folder.jpg'))])
 #common
-config.EMC.imdb.preferred_coversize = ConfigSelection(default="w185", choices=["w92", "w154", "w185", "w300", "w320", "w342", "w500", "w780", "original"])
-config.EMC.imdb.thetvdb_standardcover = ConfigSelectionNumber(default=1, stepwidth=1, min=1, max=30, wraparound=True)
+config.EMCMod.imdb.preferred_coversize = ConfigSelection(default="w185", choices=["w92", "w154", "w185", "w300", "w320", "w342", "w500", "w780", "original"])
+config.EMCMod.imdb.thetvdb_standardcover = ConfigSelectionNumber(default=1, stepwidth=1, min=1, max=30, wraparound=True)
 
 agents = [
 	'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/110.0.0.0 Safari/537.36 Edg/110.0.1587.50'
@@ -144,9 +144,9 @@ class EMCImdbScan(Screen):
 	if sz_w == 1920:
 		skin = """
 			<screen position="center,110" size="1800,930" title="EMC Cover search">
-				<ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/EnhancedMovieCenter/img_fhd/red.png" position="10,5" size="300,70" alphatest="blend"/>
-				<ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/EnhancedMovieCenter/img_fhd/green.png" position="310,5" size="300,70" alphatest="blend"/>
-				<ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/EnhancedMovieCenter/img_fhd/yellow.png" position="610,5" size="300,70" alphatest="blend"/>
+				<ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/EMCMod/img_fhd/red.png" position="10,5" size="300,70" alphatest="blend"/>
+				<ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/EMCMod/img_fhd/green.png" position="310,5" size="300,70" alphatest="blend"/>
+				<ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/EMCMod/img_fhd/yellow.png" position="610,5" size="300,70" alphatest="blend"/>
 				<widget backgroundColor="#9f1313" font="Regular;30" halign="center" name="ButtonRedText" position="10,5" foregroundColor="white" shadowColor="black" shadowOffset="-2,-2" size="300,70" transparent="1" valign="center" zPosition="1" />
 				<widget backgroundColor="#1f771f" font="Regular;30" halign="center" name="ButtonGreenText" position="310,5" foregroundColor="white" shadowColor="black" shadowOffset="-2,-2" size="300,70" transparent="1" valign="center" zPosition="1" />
 				<widget backgroundColor="#a08500" font="Regular;30" halign="center" name="Manage Cover" position="610,5" foregroundColor="white" shadowColor="black" shadowOffset="-2,-2" size="300,70" transparent="1" valign="center" zPosition="1" />
@@ -161,9 +161,9 @@ class EMCImdbScan(Screen):
 				<widget name="poster" position="10,130" size="400,600" alphatest="blend"/>
 				<widget name="m_info" position="440,90" size="1350,40" font="Regular;34" halign="center" valign="center" foregroundColor="yellow"/>
 				<widget name="menulist" position="440,140" size="1350,675" itemHeight="45" scrollbarMode="showOnDemand" enableWrapAround="1"/>
-				<ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/EnhancedMovieCenter/img_fhd/menu.png" position="10,880" size="80,40" alphatest="blend"/>
+				<ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/EMCMod/img_fhd/menu.png" position="10,880" size="80,40" alphatest="blend"/>
 				<widget name="Setup" position="110,882" size="380,40" font="Regular;30" valign="center" />
-				<ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/EnhancedMovieCenter/img_fhd/ok.png" position="510,880" size="80,40" alphatest="blend"/>
+				<ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/EMCMod/img_fhd/ok.png" position="510,880" size="80,40" alphatest="blend"/>
 				<widget name="Single search" position="610,882" size="280,40" font="Regular;30" valign="center" />
 				<widget name="exist" position="10,740" size="400,35" font="Regular;30"/>
 				<widget name="no_poster" position="10,780" size="400,35" font="Regular;30"/>
@@ -173,9 +173,9 @@ class EMCImdbScan(Screen):
 	else:
 		skin = """
 	    		<screen position="center,80" size="1200,610" title="EMC Cover search">
-				<ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/EnhancedMovieCenter/img/red.png" position="10,5" size="200,40" alphatest="blend"/>
-				<ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/EnhancedMovieCenter/img/green.png" position="210,5" size="200,40" alphatest="blend"/>
-				<ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/EnhancedMovieCenter/img/yellow.png" position="410,5" size="200,40" alphatest="blend"/>
+				<ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/EMCMod/img/red.png" position="10,5" size="200,40" alphatest="blend"/>
+				<ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/EMCMod/img/green.png" position="210,5" size="200,40" alphatest="blend"/>
+				<ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/EMCMod/img/yellow.png" position="410,5" size="200,40" alphatest="blend"/>
 				<widget name="ButtonRedText" position="10,5" size="200,40" zPosition="1" font="Regular;20" halign="center" valign="center" backgroundColor="#9f1313" transparent="1" foregroundColor="white" shadowColor="black" shadowOffset="-2,-2" />
 				<widget name="ButtonGreenText" position="210,5" size="200,40" zPosition="1" font="Regular;20" halign="center" valign="center" backgroundColor="#1f771f" transparent="1" foregroundColor="white" shadowColor="black" shadowOffset="-2,-2" />
 				<widget name="Manage Cover" position="410,5" size="200,40" zPosition="1" font="Regular;20" halign="center" valign="center" backgroundColor="#a08500" transparent="1" foregroundColor="white" shadowColor="black" shadowOffset="-2,-2" />
@@ -193,9 +193,9 @@ class EMCImdbScan(Screen):
 				<widget name="exist" position="10,470" size="220,25" font="Regular;20"/>
 				<widget name="no_poster" position="10,500" size="220,25" font="Regular;20"/>
 				<widget name="download" position="10,530" size="220,25" font="Regular;20"/>
-				<ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/EnhancedMovieCenter/img/menu.png" position="20,570" size="60,30" alphatest="blend"/>
+				<ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/EMCMod/img/menu.png" position="20,570" size="60,30" alphatest="blend"/>
 				<widget name="Setup" position="100,571" size="200,30" font="Regular;22" valign="center" />
-				<ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/EnhancedMovieCenter/img/ok.png" position="320,570" size="60,30" alphatest="blend"/>
+				<ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/EMCMod/img/ok.png" position="320,570" size="60,30" alphatest="blend"/>
 				<widget name="Single search" position="400,571" size="190,30" font="Regular;22" valign="center" />
 				<widget name="done_msg" position="590,548" size="600,50" font="Regular;20" halign="right" foregroundColor="yellow" valign="bottom"/>
 			</screen>"""
@@ -206,7 +206,7 @@ class EMCImdbScan(Screen):
 		LineSkin.applyTo(self, LineSkin.coverSearchSkin)
 		self.m_list = data
 		self.isFolder = folder
-		self["actions"] = HelpableActionMap(self, "EMCimdb",
+		self["actions"] = HelpableActionMap(self, "EMCModimdb",
 		{
 			"EMCEXIT": self.exit,
 			"EMCOK": self.ok,
@@ -249,7 +249,7 @@ class EMCImdbScan(Screen):
 
 	def layoutFinished(self):
 		self.framebufferscale = AVSwitch().getFramebufferScale()
-		self.lang = config.EMC.imdb.language.value
+		self.lang = config.EMCMod.imdb.language.value
 		self.listWidth = self["menulist"].instance.size().width()
 		self.listHeight = self["menulist"].instance.size().height()
 		self.itemHeight = self["menulist"].l.getItemSize().height()
@@ -273,9 +273,9 @@ class EMCImdbScan(Screen):
 		for each in self.vm_list:
 			(title, path) = each
 			if self.isFolder:
-				if config.EMC.imdb.singlesearch_foldercoverpath.value == '1':
+				if config.EMCMod.imdb.singlesearch_foldercoverpath.value == '1':
 					path = path + '.jpg'
-				elif config.EMC.imdb.singlesearch_foldercoverpath.value == '2':
+				elif config.EMCMod.imdb.singlesearch_foldercoverpath.value == '2':
 					path = f"{path}{sep}folder.jpg"
 				else:
 					path = f"{path}{sep}{title}.jpg"
@@ -360,7 +360,7 @@ class EMCImdbScan(Screen):
 					print(f"EMC iMDB: Cover vorhanden - {title}")
 				else:
 					s_title = getSearchList(title, None)[0]
-					m_title = getSearchList(title, config.EMC.imdb.search_filter.value)[0]
+					m_title = getSearchList(title, config.EMCMod.imdb.search_filter.value)[0]
 					if search(r'[Ss][0-9]+[Ee][0-9]+', s_title) is not None:
 						season = None
 						episode = None
@@ -415,7 +415,7 @@ class EMCImdbScan(Screen):
 				if isinstance(data, list):
 					data = data[0]
 				poster_path = data["poster_path"].strip('/')
-				purl = f"https://image.tmdb.org/t/p/{config.EMC.imdb.preferred_coversize.value}/{poster_path}"
+				purl = f"https://image.tmdb.org/t/p/{config.EMCMod.imdb.preferred_coversize.value}/{poster_path}"
 				self.counter_download += 1
 				self.end_time = process_time()
 				elapsed = (self.end_time - self.start_time) * 1000
@@ -423,7 +423,7 @@ class EMCImdbScan(Screen):
 				if not fileExists(cover_path):
 					callInThread(self.DownloadPage, purl, cover_path, success=None, fail=self.dataError)
 				# get description
-				if config.EMC.imdb.savetotxtfile.value:
+				if config.EMCMod.imdb.savetotxtfile.value:
 					movieID = data["id"]
 					if movieID:
 						callInThread(self.tmdbSaveInfo, movieID, cover_path)
@@ -435,7 +435,7 @@ class EMCImdbScan(Screen):
 			data = ensure_str(data) if data else ""
 			items = findall(r'<seriesid>(.*?)</seriesid>', data, S)
 			if items:
-				x = config.EMC.imdb.thetvdb_standardcover.value
+				x = config.EMCMod.imdb.thetvdb_standardcover.value
 				purl = f"https://artworks.thetvdb.com/banners/posters/{str(items[0])}-{x}.jpg"
 				if x > 1 and not urlExist(purl):
 					x = 1
@@ -451,7 +451,7 @@ class EMCImdbScan(Screen):
 					if not fileExists(cover_path):
 						callInThread(self.DownloadPage, purl, cover_path, success=None, fail=self.dataError)
 					# get description
-					if config.EMC.imdb.savetotxtfile.value and season and episode:
+					if config.EMCMod.imdb.savetotxtfile.value and season and episode:
 						iurl = f"https://www.thetvdb.com/api/2AAF0562E31BCEEC/series/{str(items[0])}/default/{str(int(season))}/{str(int(episode))}/{self.lang}.xml"
 						callInThread(GetPage, iurl, boundFunction(self.getInfos, id, type, cover_path), self.dataError)
 			else:
@@ -619,7 +619,7 @@ class EMCImdbScan(Screen):
 
 class CoverSearchSetup(Setup):
 	def __init__(self, session):
-		Setup.__init__(self, session, "CoverSearchSetup", plugin="Extensions/EnhancedMovieCenter", PluginLanguageDomain="EnhancedMovieCenter")
+		Setup.__init__(self, session, "CoverSearchSetup", plugin="Extensions/EMCMod", PluginLanguageDomain="EMCMod")
 		LineSkin.applyTo(self, LineSkin.pluginSetupSkin)
 
 	def keySave(self):
@@ -654,7 +654,7 @@ class getCover(Screen):
 		Screen.__init__(self, session, data)
 		LineSkin.applyTo(self, LineSkin.coverSelectSkin)
 
-		self["actions"] = HelpableActionMap(self, "EMCimdb",
+		self["actions"] = HelpableActionMap(self, "EMCModimdb",
 		{
 			"EMCEXIT": self.exit,
 			"EMCOK": self.ok,
@@ -678,23 +678,23 @@ class getCover(Screen):
 
 	def layoutFinished(self):
 		self.framebufferscale = AVSwitch().getFramebufferScale()
-		self.lang = config.EMC.imdb.language.value
+		self.lang = config.EMCMod.imdb.language.value
 		self.listWidth = self["menulist"].instance.size().width()
 		self.listHeight = self["menulist"].instance.size().height()
 		self.itemHeight = self["menulist"].l.getItemSize().height()
 		self.setTitle(_("EMC Cover Selecter"))
 
-		if config.EMC.imdb.singlesearch.value == "0":
+		if config.EMCMod.imdb.singlesearch.value == "0":
 			self.searchimdb(self.m_title)
-		elif config.EMC.imdb.singlesearch.value == "1":
+		elif config.EMCMod.imdb.singlesearch.value == "1":
 			self.searchtvdb(self.m_title)
-		elif config.EMC.imdb.singlesearch.value == "3":
+		elif config.EMCMod.imdb.singlesearch.value == "3":
 			self.searchimdb(self.m_title)
 			self.searchtmdb(self.m_title)
 			self.searchtvdb(self.m_title)
-		elif config.EMC.imdb.singlesearch.value == "4":
+		elif config.EMCMod.imdb.singlesearch.value == "4":
 			self.searchtmdb(self.m_title)
-		elif config.EMC.imdb.singlesearch.value == "5":
+		elif config.EMCMod.imdb.singlesearch.value == "5":
 			self.searchtmdb(self.m_title)
 			self.searchtvdb(self.m_title)
 
@@ -703,10 +703,10 @@ class getCover(Screen):
 		print(f"EMC TMDB: Cover Select - {title}")
 		templist = []
 		coverlist = []
-		coversize = config.EMC.imdb.preferred_coversize.value
+		coversize = config.EMCMod.imdb.preferred_coversize.value
 		finish = False
-		siteresults = int(config.EMC.imdb.singlesearch_siteresults.value)
-		part = getSearchList(title, config.EMC.imdb.singlesearch_filter.value)
+		siteresults = int(config.EMCMod.imdb.singlesearch_siteresults.value)
+		part = getSearchList(title, config.EMCMod.imdb.singlesearch_filter.value)
 		for item in part:
 			if finish:
 				break
@@ -742,11 +742,11 @@ class getCover(Screen):
 		print(f"EMC TVDB: Cover Select - {title}")
 		templist = []
 		coverlist = []
-		standardcover = config.EMC.imdb.thetvdb_standardcover.value
+		standardcover = config.EMCMod.imdb.thetvdb_standardcover.value
 		finish = False
-		coverrange = int(config.EMC.imdb.singlesearch_tvdbcoverrange.value)
-		siteresults = int(config.EMC.imdb.singlesearch_siteresults.value)
-		part = getSearchList(title, config.EMC.imdb.singlesearch_filter.value)
+		coverrange = int(config.EMCMod.imdb.singlesearch_tvdbcoverrange.value)
+		siteresults = int(config.EMCMod.imdb.singlesearch_siteresults.value)
+		part = getSearchList(title, config.EMCMod.imdb.singlesearch_filter.value)
 		for item in part:
 			if finish:
 				break
@@ -798,10 +798,10 @@ class getCover(Screen):
 		print(f"EMC IMDB: Cover Select - {title}")
 		templist = []
 		coverlist = []
-		coversize = config.EMC.imdb.preferred_coversize.value.replace('w', 'SX')
+		coversize = config.EMCMod.imdb.preferred_coversize.value.replace('w', 'SX')
 		finish = False
-		siteresults = int(config.EMC.imdb.singlesearch_siteresults.value)
-		part = getSearchList(title, config.EMC.imdb.singlesearch_filter.value)
+		siteresults = int(config.EMCMod.imdb.singlesearch_siteresults.value)
+		part = getSearchList(title, config.EMCMod.imdb.singlesearch_filter.value)
 		for item in part:
 			if finish:
 				break
@@ -895,7 +895,7 @@ class getCover(Screen):
 		self.close(False)
 
 	def ok(self, choose=False):
-		movie_homepath = realpath(config.EMC.movie_homepath.value)
+		movie_homepath = realpath(config.EMCMod.movie_homepath.value)
 		if choose:
 			self.chooseDirectory(movie_homepath)
 		if self.check and self.menulist:
@@ -913,7 +913,7 @@ class getCover(Screen):
 
 	def saveCoverHomepath(self, result):
 		if result:
-			movie_homepath = realpath(config.EMC.movie_homepath.value)
+			movie_homepath = realpath(config.EMCMod.movie_homepath.value)
 			try:
 				move(self.path, movie_homepath + "/" + self.o_path.replace(self.o_path[:-len(self.o_path) + self.o_path.rfind('/') + 1], ''))
 				self.check = False

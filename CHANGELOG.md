@@ -3,6 +3,16 @@
 Changes compared to the original
 [Enhanced Movie Center](https://github.com/oe-mirrors/EnhancedMovieCenter). Mod by shark79.
 
+## 5.0.0, EMC Mod Standalone
+
+* **Own plugin:** the mod is installed in its own folder `EMCMod` and no longer replaces the
+  original EMC or the version of the image. Both can be installed at the same time.
+* It has its own settings, key maps, translations, helper files and lists. At the first start the
+  settings and lists of an installed EMC are copied once.
+* If the original EMC is installed, it keeps the video button. The mod is started from the plugin
+  menu, or with a button that can be chosen in its setup.
+* New package name `enigma2-plugin-extensions-emcmod`, new name and icon in the plugin menu.
+
 ## 4.2.3 (2026-12-30)
 
 * The new texts are translated into all 21 languages of EMC.

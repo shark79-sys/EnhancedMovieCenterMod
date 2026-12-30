@@ -566,7 +566,7 @@ msgstr "هل تريد إستئناف هذا العرض؟"
 msgid "Does not contain any scripts."
 msgstr "لا يحتوي علي إيه برامج نصيه."
 
-msgid "Don't auto scan size of dirs from emc-noscan.cfg"
+msgid "Don't auto scan size of dirs from emcmod-noscan.cfg"
 msgstr "لا للبحث التلقائي عن حجم المسارات من مركز تشغيل الأفلام - noscan.cfg"
 
 msgid "Download Movie Info"
@@ -809,8 +809,8 @@ msgstr "المساعدة _ وظائف سلوك الباقات"
 msgid "HELP_Check for dead links"
 msgstr "المساعدة _ في التحقق من الروابط المعطوبة"
 
-msgid "HELP_Configure in etc/enigma2/emc-topdir.cfg"
-msgstr "المساعدة _ تهئية مسار etc/enigma2/emc-topdir.cfg"
+msgid "HELP_Configure in etc/enigma2/emcmod-topdir.cfg"
+msgstr "المساعدة _ تهئية مسار etc/enigma2/emcmod-topdir.cfg"
 
 msgid "HELP_Cover background"
 msgstr "المساعدة _ خلفية الغلاف"
@@ -860,7 +860,7 @@ msgstr "المساعدة _ تعطيل مركز تشغيل الأفلام"
 msgid "HELP_Display directory reading text"
 msgstr "المساعدة _ عرض مسار النصوص المقروءه"
 
-msgid "HELP_Don't auto scan size of dirs from emc-noscan.cfg"
+msgid "HELP_Don't auto scan size of dirs from emcmod-noscan.cfg"
 msgstr "المساعدة _ لا للبحث التلقائي عن حجم المسارات من مركز تشغيل الأفلام - noscan.cfg"
 
 msgid "HELP_Download cutlist from Cutlist.at"
@@ -941,13 +941,13 @@ msgstr "المساعدة_ قيمة المفتاح الرئيسي (250-900)"
 msgid "HELP_Latest Recordings directory limit"
 msgstr "المساعدة_حدد مسار التسجيلات الاخيرة"
 
-msgid "HELP_Latest Recordings directory use emc-noscan.cfg"
+msgid "HELP_Latest Recordings directory use emcmod-noscan.cfg"
 msgstr "المساعدة_ مسار التسجيلات الأخيرة المستخدمة في مركز مشغل الافلام-noscan.cfg"
 
 msgid "HELP_Leave Movie with Exit"
 msgstr "المساعدة_غادر الفلم مع الخروج"
 
-msgid "HELP_Limit file operations in dirs from emc-noscan.cfg"
+msgid "HELP_Limit file operations in dirs from emcmod-noscan.cfg"
 msgstr "المساعدة_الحد من عمليات الملف في المسارات من مركز مشغل الافلام-noscan.cfg"
 
 msgid "HELP_List entries to skip"
@@ -1164,7 +1164,7 @@ msgstr "المساعدة_أستخدم الذاكرة المؤقتة للملفا
 msgid "HELP_Use original EMC-skin (needs reopen)"
 msgstr "المساعدة_الأصلي لمركز مشغل الأفلام - السكن (تحتاج إعادة فتحه)"
 
-msgid "HELP_Wake device when entering dir from emc-noscan.cfg"
+msgid "HELP_Wake device when entering dir from emcmod-noscan.cfg"
 msgstr "المساعدة_جهاز تنبيه عند دخول المسار من مركز مشغل الافلام"
 
 msgid "HELP_Yellow button function"
@@ -1289,7 +1289,7 @@ msgstr "أحدث التسجيلات"
 msgid "Latest Recordings directory limit"
 msgstr "مسار أخر التسجيلات"
 
-msgid "Latest Recordings directory use emc-noscan.cfg"
+msgid "Latest Recordings directory use emcmod-noscan.cfg"
 msgstr "مسار التسجيلات الأخيرة المستخدمة في مركز مشغل الافلام-noscan.cfg"
 
 msgid "Leave Movie with Exit"
@@ -1307,7 +1307,7 @@ msgstr "برتقالي فاتح"
 msgid "Light red"
 msgstr "احمر فاتح"
 
-msgid "Limit file operations in dirs from emc-noscan.cfg"
+msgid "Limit file operations in dirs from emcmod-noscan.cfg"
 msgstr "الحد من عمليات الملف في المسارات من مركز مشغل الافلام-noscan.cfg"
 
 msgid "Link"
@@ -2129,7 +2129,7 @@ msgstr "WD YYYY/MM/DD"
 msgid "WD YYYY/MM/DD HH:MM"
 msgstr "WD YYYY/MM/DD HH:MM"
 
-msgid "Wake device when entering dir from emc-noscan.cfg"
+msgid "Wake device when entering dir from emcmod-noscan.cfg"
 msgstr "جهاز تنبيه عند دخول المسار من مركز مشغل الافلام"
 
 msgid "Week"

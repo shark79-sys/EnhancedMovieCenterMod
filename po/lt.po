@@ -567,8 +567,8 @@ msgstr "Ar norite pratęsti šį atkūrimą?"
 msgid "Does not contain any scripts."
 msgstr "Čia nėra jokių scenarijų."
 
-msgid "Don't auto scan size of dirs from emc-noscan.cfg"
-msgstr "Nenuskaityti automatiškai emc-noscan.cfg katalogų dydžio"
+msgid "Don't auto scan size of dirs from emcmod-noscan.cfg"
+msgstr "Nenuskaityti automatiškai emcmod-noscan.cfg katalogų dydžio"
 
 msgid "Download Movie Info"
 msgstr "Parsisiųsti informaciją apie filmą"
@@ -812,8 +812,8 @@ msgstr ""
 "Kadangi daugelis nuorodų būna į nešiojamas/atjungiamas/tinklines laikmenas, kurios bet kada gali būti atjungtos, tokios nuorodos dažnai keičiasi.\n"
 "Ši funkcija ir skirta patikrinti, ar jos dar galioja."
 
-msgid "HELP_Configure in etc/enigma2/emc-topdir.cfg"
-msgstr "Kelias į /etc/enigma2/emc-topdir.cfg konfigūravimo failą."
+msgid "HELP_Configure in etc/enigma2/emcmod-topdir.cfg"
+msgstr "Kelias į /etc/enigma2/emcmod-topdir.cfg konfigūravimo failą."
 
 msgid "HELP_Cover background"
 msgstr "Čia galite pasirinkti viršelio fono spalvą."
@@ -867,8 +867,8 @@ msgstr "Visiškai išjungs EMC, išskyrus kelias specialias funkcijas, kaip laik
 msgid "HELP_Display directory reading text"
 msgstr "Bus rodomas \"Katalogas skaitomas...\" pranešimas, kol skaitomas to katalogo turinys."
 
-msgid "HELP_Don't auto scan size of dirs from emc-noscan.cfg"
-msgstr "Nenuskaityti automatiškai dydžio katalogų, įtrauktų į emc-noscan.cfg."
+msgid "HELP_Don't auto scan size of dirs from emcmod-noscan.cfg"
+msgstr "Nenuskaityti automatiškai dydžio katalogų, įtrauktų į emcmod-noscan.cfg."
 
 msgid "HELP_Download cutlist from Cutlist.at"
 msgstr "Parsisiųsti iškarpų sąrašą iš Cutlist.at, jei toks ten yra."
@@ -972,14 +972,14 @@ msgstr ""
 "Nustatykite virtualaus \"Naujausių įrašų\" katalogo apribojimus.\n"
 "VTI galimi apribojimai dienomis."
 
-msgid "HELP_Latest Recordings directory use emc-noscan.cfg"
-msgstr "\"Naujausių įrašų\" katalogo nustatymams naudoti emc-noscan.cfg."
+msgid "HELP_Latest Recordings directory use emcmod-noscan.cfg"
+msgstr "\"Naujausių įrašų\" katalogo nustatymams naudoti emcmod-noscan.cfg."
 
 msgid "HELP_Leave Movie with Exit"
 msgstr "Atkūrimas gali būti sustabdytas ne tik 'STOP', bet ir 'EXIT' mygtuku."
 
-msgid "HELP_Limit file operations in dirs from emc-noscan.cfg"
-msgstr "Įjungus čia, atvertas EMC vengs operacijų su failais kataloguose, esančiuose /etc/enigma2/emc-noscan.cfg."
+msgid "HELP_Limit file operations in dirs from emcmod-noscan.cfg"
+msgstr "Įjungus čia, atvertas EMC vengs operacijų su failais kataloguose, esančiuose /etc/enigma2/emcmod-noscan.cfg."
 
 msgid "HELP_List entries to skip"
 msgstr "Praleidžiamų , ignoruojamų sąrašas."
@@ -1226,8 +1226,8 @@ msgstr "Failams ir katalogams naudoti atminties podėlį."
 msgid "HELP_Use original EMC-skin (needs reopen)"
 msgstr "Įjungti originalią EMC vartotojo aplinkos temą (reikės EMC paleisti iš naujo)."
 
-msgid "HELP_Wake device when entering dir from emc-noscan.cfg"
-msgstr "Prižadinti prietaisą, kai atveriamas katalogas, esantis /etc/enigma2/emc-noscan.cfg."
+msgid "HELP_Wake device when entering dir from emcmod-noscan.cfg"
+msgstr "Prižadinti prietaisą, kai atveriamas katalogas, esantis /etc/enigma2/emcmod-noscan.cfg."
 
 msgid "HELP_Yellow button function"
 msgstr "Nustatykite, kas vyks, paspaudus 'GELTONĄ' mygtuką."
@@ -1243,12 +1243,12 @@ msgstr "Langų autopaleidimo pabaigos laikas."
 
 msgid "HELP_cfghide_enable"
 msgstr ""
-"Slėpti failus ir katalogus, įtrauktus į /etc/enigma2/emc-hide.cfg.\n"
+"Slėpti failus ir katalogus, įtrauktus į /etc/enigma2/emcmod-hide.cfg.\n"
 "Pakeitus šį nustatymą, būtina grafinę aplinką paleisti iš naujo!"
 
 msgid "HELP_cfgscan_suppress"
 msgstr ""
-"Kataloguose, išvardintuose /etc/enigma2/emc-noscan.cfg, stabdyti DVD struktūros nuskaitymą. Taip išvengiama nepageidaujamų (tinklo) diskų pabudimų.\n"
+"Kataloguose, išvardintuose /etc/enigma2/emcmod-noscan.cfg, stabdyti DVD struktūros nuskaitymą. Taip išvengiama nepageidaujamų (tinklo) diskų pabudimų.\n"
 "Pakeitus šį nustatymą, būtina grafinę aplinką paleisti iš naujo!"
 
 msgid "HELP_hide_MiniTV"
@@ -1357,8 +1357,8 @@ msgstr "Naujausi įrašai"
 msgid "Latest Recordings directory limit"
 msgstr "Naujausių įrašų katalogo apribojimas"
 
-msgid "Latest Recordings directory use emc-noscan.cfg"
-msgstr "Naujausių įrašų katalogui naudoti emc-noscan.cfg"
+msgid "Latest Recordings directory use emcmod-noscan.cfg"
+msgstr "Naujausių įrašų katalogui naudoti emcmod-noscan.cfg"
 
 msgid "Leave Movie with Exit"
 msgstr "Užverti filmą 'EXIT' mygtuku"
@@ -1375,8 +1375,8 @@ msgstr "šviesiai oranžinė"
 msgid "Light red"
 msgstr "šviesiai raudona"
 
-msgid "Limit file operations in dirs from emc-noscan.cfg"
-msgstr "Apriboti operacijas su failais emc-noscan.cfg kataloguose"
+msgid "Limit file operations in dirs from emcmod-noscan.cfg"
+msgstr "Apriboti operacijas su failais emcmod-noscan.cfg kataloguose"
 
 msgid "Link"
 msgstr "Nuoroda"
@@ -2055,7 +2055,7 @@ msgid "Style for original EMC-skin (needs reopen)"
 msgstr "Naudoti originalią EMC aplinkos temą (reikės paleisti iš naujo)"
 
 msgid "Suppress scan in selected folders"
-msgstr "Kataloguose iš emc-noscan.cfg išjungti paiešką"
+msgstr "Kataloguose iš emcmod-noscan.cfg išjungti paiešką"
 
 msgid "TMBD Info"
 msgstr "TMBD informacija"
@@ -2198,8 +2198,8 @@ msgstr "YYYY/MM/DD WD"
 msgid "WD YYYY/MM/DD HH:MM"
 msgstr "YYYY/MM/DD HH:MM WD "
 
-msgid "Wake device when entering dir from emc-noscan.cfg"
-msgstr "Prižadinti, atveriant katalogą iš emc-noscan.cfg"
+msgid "Wake device when entering dir from emcmod-noscan.cfg"
+msgstr "Prižadinti, atveriant katalogą iš emcmod-noscan.cfg"
 
 msgid "Week"
 msgstr "savaitė"

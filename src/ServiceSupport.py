@@ -105,7 +105,7 @@ class ServiceInfo:
 						size = 0
 					if size:
 						return size
-				return self.isdir and (config.EMC.directories_info.value or config.EMC.directories_size_skin.value) and self.__getFolderSize(self.path) or None
+				return self.isdir and (config.EMCMod.directories_info.value or config.EMCMod.directories_size_skin.value) and self.__getFolderSize(self.path) or None
 			else:
 				return self.info and self.info.getInfoObject(param1, param2) or None
 		else:
@@ -119,7 +119,7 @@ class ServiceInfo:
 
 	def __getFolderSize(self, path):
 		folder_size = 0
-		if config.EMC.directories_size_skin.value:
+		if config.EMCMod.directories_size_skin.value:
 			getValues = movieFileCache.getCountSizeFromCache(path)
 			if getValues is not None:
 				count, size = getValues
@@ -140,7 +140,7 @@ class ServiceEvent:
 
 	def getBeginTime(self):
 		beginTime = None
-		if not config.EMC.record_show_real_length.value:
+		if not config.EMCMod.record_show_real_length.value:
 			beginTime = self.event and self.event.getBeginTime()
 		if not beginTime and self.isfile and self.serviceInfo.info:
 			# The filename can still contain the planned start of a late recording.
@@ -154,7 +154,7 @@ class ServiceEvent:
 		return beginTime
 
 	def getDuration(self):
-		if config.EMC.record_show_real_length.value:
+		if config.EMCMod.record_show_real_length.value:
 			record = getRecording(self.path)
 			beginTime = self.getBeginTime()
 			if record and beginTime:
@@ -194,8 +194,8 @@ class ServiceEvent:
 		beginTime = self.getBeginTime()
 		dt = beginTime and datetime.fromtimestamp(beginTime)
 		if dt:
-			if config.EMC.movie_date_format.value:
-				return dt.strftime(config.EMC.movie_date_format.value)
+			if config.EMCMod.movie_date_format.value:
+				return dt.strftime(config.EMCMod.movie_date_format.value)
 			else:
 				return dt.strftime("%d.%m.%Y %H:%M")
 		else:
@@ -215,7 +215,7 @@ class ServiceEvent:
 
 		# Keep EPG duration optional, but never use the planned timer duration
 		# as the real length of a recording that may have started late.
-		if not config.EMC.record_show_real_length.value:
+		if not config.EMCMod.record_show_real_length.value:
 			duration = self.event and self.event.getDuration() or 0
 
 		if not duration:
@@ -271,8 +271,8 @@ class ServiceEvent:
 						for line in txtdescarr:
 							txtdesc += line
 						extendedDescription = txtdesc
-					elif config.EMC.show_path_extdescr.value:
-						if config.EMC.movie_real_path.value:
+					elif config.EMCMod.show_path_extdescr.value:
+						if config.EMCMod.movie_real_path.value:
 							extendedDescription = movieFileCache.realPath(self.path)
 						else:
 							extendedDescription = self.path

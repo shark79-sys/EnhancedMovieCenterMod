@@ -1,5 +1,5 @@
 <keymap>
-	<map context="EMCConfigActions">
+	<map context="EMCModConfigActions">
 		<key id="KEY_RED" mapto="red" flags="m" />
 		<key id="KEY_GREEN" mapto="green" flags="m" />
 		<key id="KEY_YELLOW" mapto="yellow" flags="m" />
@@ -10,31 +10,31 @@
 		<key id="KEY_CHANNELUP" mapto="nextBouquet" flags="mr" />
 		<key id="KEY_CHANNELDOWN" mapto="prevBouquet" flags="mr" />
 	</map>
-	<map context="CoolPlayerActions">
+	<map context="EMCModCoolPlayerActions">
 		<key id="KEY_TV" mapto="leavePlayer" flags="m" />
 		<key id="KEY_STOP" mapto="leavePlayer" flags="m" />
 		<key id="KEY_EXIT" mapto="leavePlayer" flags="m" />
 		<key id="KEY_HOME" mapto="leavePlayer" flags="m" />
 		<key id="KEY_ESC" mapto="leavePlayer" flags="m" />
 	</map>
-	<map context="CoolPlayerActions2">
+	<map context="EMCModCoolPlayerActions2">
 		<key id="KEY_TV" mapto="leavePlayer" flags="m" />
 		<key id="KEY_STOP" mapto="leavePlayer" flags="m" />
 		<key id="KEY_HOME" mapto="leavePlayer" flags="m" />
 	</map>
-	<map context="EMCGeneralPlayerActions">
+	<map context="EMCModGeneralPlayerActions">
 		<key id="KEY_RADIO" mapto="showExtensions" flags="b" />
 		<key id="KEY_GREEN" mapto="EMCGreen" flags="m" />
 		<key id="KEY_INFO" mapto="movieInfo" flags="b" />
 		<key id="KEY_EPG" mapto="movieInfo" flags="b" />
 		<key id="KEY_CHANNELUP" mapto="nextTitle" flags="l" />
 		<key id="KEY_CHANNELDOWN" mapto="prevTitle" flags="l" />
-<!--  With "KEY_LEFT" & "KEY_RIGHT" at map "EMCDVDPlayerActions" works also in the regular player.
+<!--  With "KEY_LEFT" & "KEY_RIGHT" at map "EMCModDVDPlayerActions" works also in the regular player.
 		<key id="KEY_LEFT" mapto="seekBack" flags="b" />
 		<key id="KEY_RIGHT" mapto="seekFwd" flags="b" />
 -->
 	</map>
-	<map context="EMCDVDPlayerActions">
+	<map context="EMCModDVDPlayerActions">
 		<key id="KEY_MENU" mapto="dvdMenu" flags="mr" />
 		<key id="KEY_CHANNELUP" mapto="nextChapter" flags="b" />
 		<key id="KEY_CHANNELDOWN" mapto="prevChapter" flags="b" />
@@ -48,7 +48,7 @@
 		<key id="KEY_LEFT" mapto="left" flags="m" />
 		<key id="KEY_RIGHT" mapto="right" flags="m" />
 	</map>
-	<map context="PluginMovieSelectionActions">
+	<map context="EMCModPluginMovieSelectionActions">
 		<key id="KEY_OK" mapto="EMCOK" flags="m" />
 		<key id="KEY_PLAY" mapto="EMCPLAY" flags="b" />
 		<key id="KEY_PLAY" mapto="EMCSHUFFLE" flags="l" />
@@ -102,7 +102,7 @@
 		<key id="KEY_8" mapto="8" flags="m" />
 		<key id="KEY_9" mapto="9" flags="m" />
 	</map>
-	<map context="EMCimdb">
+	<map context="EMCModimdb">
 		<key id="KEY_OK" mapto="EMCOK" flags="m" />
 		<key id="KEY_MENU" mapto="EMCMenu" flags="m" />
 		<key id="KEY_EXIT" mapto="EMCEXIT" flags="m" />
@@ -112,7 +112,7 @@
 		<key id="KEY_GREEN" mapto="EMCGreen" flags="m" />
 		<key id="KEY_YELLOW" mapto="EMCYellow" flags="m" />
 	</map>
-	<map context="EMCMovieInfo">
+	<map context="EMCModMovieInfo">
 		<key id="KEY_EXIT" mapto="EMCEXIT" flags="m" />
 		<key id="KEY_OK" mapto="EMCOK" flags="m" />
 		<key id="KEY_INFO" mapto="EMCINFO" flags="b" />

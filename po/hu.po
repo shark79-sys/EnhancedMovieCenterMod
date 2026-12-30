@@ -561,8 +561,8 @@ msgstr "Szeretné folytatni ezt a lejátszást ahonnan abbahagyta?"
 msgid "Does not contain any scripts."
 msgstr "Nem tartalmaz szkripteket."
 
-msgid "Don't auto scan size of dirs from emc-noscan.cfg"
-msgstr "Ne vegye figyelembe a könyvtárak méretét az emc-noscan.cfg fájlból"
+msgid "Don't auto scan size of dirs from emcmod-noscan.cfg"
+msgstr "Ne vegye figyelembe a könyvtárak méretét az emcmod-noscan.cfg fájlból"
 
 msgid "Download Movie Info"
 msgstr "Felvételi információk letöltése"
@@ -806,7 +806,7 @@ msgstr "A csatornacsomag gombok viselkedésének beállítása"
 msgid "HELP_Check for dead links"
 msgstr "Halott linkek ellenőrzése"
 
-msgid "HELP_Configure in etc/enigma2/emc-topdir.cfg"
+msgid "HELP_Configure in etc/enigma2/emcmod-topdir.cfg"
 msgstr "Konfigurált könyvtárak a felvételi lista tetején"
 
 msgid "HELP_Cover background"
@@ -865,8 +865,8 @@ msgstr "Az EMC (felvétel lista) letiltását lehet beállítani. Néhány speci
 msgid "HELP_Display directory reading text"
 msgstr "A \"Könyvtár olvasása...\" üzenet megjelenítése a felvételi lista olvasása közben"
 
-msgid "HELP_Don't auto scan size of dirs from emc-noscan.cfg"
-msgstr "Ne vegye figyelembe a könyvtárak méretét az emc-noscan.cfg fájlból"
+msgid "HELP_Don't auto scan size of dirs from emcmod-noscan.cfg"
+msgstr "Ne vegye figyelembe a könyvtárak méretét az emcmod-noscan.cfg fájlból"
 
 msgid "HELP_Download cutlist from Cutlist.at"
 msgstr "Cutlist letöltése a cutlist.at weboldalról"
@@ -966,14 +966,14 @@ msgstr "A gomb újra lenyomási sebessége a gomb megnyomásakor."
 msgid "HELP_Latest Recordings directory limit"
 msgstr "Legfrissebb felvételek könyvtárjának korlátja"
 
-msgid "HELP_Latest Recordings directory use emc-noscan.cfg"
-msgstr "A legfrissebb felvételek mappában használja az emc-noscan.cfg fájlt"
+msgid "HELP_Latest Recordings directory use emcmod-noscan.cfg"
+msgstr "A legfrissebb felvételek mappában használja az emcmod-noscan.cfg fájlt"
 
 msgid "HELP_Leave Movie with Exit"
 msgstr "A felvétel lejátszása az EXIT gombbal leállítható, a STOP gomb mellett"
 
-msgid "HELP_Limit file operations in dirs from emc-noscan.cfg"
-msgstr "Határozza meg a fájlok műveleteit a könyvtárakban az emc-noscan.cfg fájlból"
+msgid "HELP_Limit file operations in dirs from emcmod-noscan.cfg"
+msgstr "Határozza meg a fájlok műveleteit a könyvtárakban az emcmod-noscan.cfg fájlból"
 
 msgid "HELP_List entries to skip"
 msgstr "Mennyi listaelemet ugorjon át"
@@ -1227,8 +1227,8 @@ msgstr "Gyorsítótár (cache) fájlok és könyvtárak használata"
 msgid "HELP_Use original EMC-skin (needs reopen)"
 msgstr "Az eredeti EMC kinézet van használva (újraindítás szükséges)"
 
-msgid "HELP_Wake device when entering dir from emc-noscan.cfg"
-msgstr "A készülék felébresztése az emc-noscan.cfg fájl olvasásakor"
+msgid "HELP_Wake device when entering dir from emcmod-noscan.cfg"
+msgstr "A készülék felébresztése az emcmod-noscan.cfg fájl olvasásakor"
 
 msgid "HELP_Yellow button function"
 msgstr "A Sárga gomb funkcióját lehet beállítani"
@@ -1244,23 +1244,23 @@ msgstr "Mikor fejeződjön be az automatikus indítási ablak"
 
 msgid "HELP_cfghide_enable"
 msgstr ""
-"Az '/etc/enigma2/emc-hide.cfg' listájában szereplő fájlok és könyvtárak elrejtése.\n"
+"Az '/etc/enigma2/emcmod-hide.cfg' listájában szereplő fájlok és könyvtárak elrejtése.\n"
 "E beállítás megváltoztatásához az Enigma2 újra indítása szükséges"
 
 msgid "HELP_cfgscan_suppress"
 msgstr ""
-"Ha 'igen', akkor az '/etc/enigma2/emc-noscan.cfg' listában felsorolt ​​elérési utakból a DVD-struktúrákat nem ellenőrzi. Ezzel elkerülhető a (hálózati) diszkek nemkívánatos ébresztése.\n"
+"Ha 'igen', akkor az '/etc/enigma2/emcmod-noscan.cfg' listában felsorolt ​​elérési utakból a DVD-struktúrákat nem ellenőrzi. Ezzel elkerülhető a (hálózati) diszkek nemkívánatos ébresztése.\n"
 "E beállítás megváltoztatásához az Enigma2 újraindítása szükséges"
 
 msgid "HELP_hide_MiniTV"
 msgstr ""
-"A /etc/enigma2/emc-hide.cfg \"listában szereplő fájlok és könyvtárak elrejtése.\n"
+"A /etc/enigma2/emcmod-hide.cfg \"listában szereplő fájlok és könyvtárak elrejtése.\n"
 "E beállítás megváltoztatásához az Enigma2 újraindítása szükséges"
 
 #, fuzzy
 msgid "HELP_hide_MiniTV cover"
 msgstr ""
-"A /etc/enigma2/emc-hide.cfg \"listában szereplő fájlok és könyvtárak elrejtése.\n"
+"A /etc/enigma2/emcmod-hide.cfg \"listában szereplő fájlok és könyvtárak elrejtése.\n"
 "E beállítás megváltoztatásához az Enigma2 újraindítása szükséges"
 
 msgid "HELP_hide_MiniTV_method"
@@ -1363,8 +1363,8 @@ msgstr "Legújabb felvételek"
 msgid "Latest Recordings directory limit"
 msgstr "Legfrissebb felvételek könyvtárjának korlátja"
 
-msgid "Latest Recordings directory use emc-noscan.cfg"
-msgstr "A legfrissebb felvételek mappában használja az emc-noscan.cfg fájlt"
+msgid "Latest Recordings directory use emcmod-noscan.cfg"
+msgstr "A legfrissebb felvételek mappában használja az emcmod-noscan.cfg fájlt"
 
 msgid "Leave Movie with Exit"
 msgstr "A felvétel nézése leállítható az EXIT gombbal"
@@ -1381,8 +1381,8 @@ msgstr ""
 msgid "Light red"
 msgstr ""
 
-msgid "Limit file operations in dirs from emc-noscan.cfg"
-msgstr "Határozza meg a fájlok műveleteit a könyvtárakban az emc-noscan.cfg fájlból"
+msgid "Limit file operations in dirs from emcmod-noscan.cfg"
+msgstr "Határozza meg a fájlok műveleteit a könyvtárakban az emcmod-noscan.cfg fájlból"
 
 msgid "Link"
 msgstr "Hivatkozás"
@@ -2214,8 +2214,8 @@ msgstr "YYYY/MM/DD"
 msgid "WD YYYY/MM/DD HH:MM"
 msgstr "YYYY/MM/DD HH:MM"
 
-msgid "Wake device when entering dir from emc-noscan.cfg"
-msgstr "A készülék felébresztése az emc-noscan.cfg fájl olvasásakor"
+msgid "Wake device when entering dir from emcmod-noscan.cfg"
+msgstr "A készülék felébresztése az emcmod-noscan.cfg fájl olvasásakor"
 
 msgid "Week"
 msgstr "Hét"

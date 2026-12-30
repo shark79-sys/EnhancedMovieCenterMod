@@ -17,7 +17,8 @@
 #	For more information on the GNU General Public License see:
 #	<http://www.gnu.org/licenses/>.
 #
-from copy import copy
+from copy import copy, deepcopy
+from os.path import abspath, dirname, exists, join
 
 from Components.ActionMap import ActionMap
 from Components.config import ConfigClock, ConfigInteger, ConfigNothing, ConfigSelection, ConfigSelectionNumber, ConfigSubsection, ConfigText, ConfigYesNo, KEY_END, KEY_HOME, KEY_LEFT, KEY_RIGHT, NoSave, config
@@ -278,12 +279,41 @@ sort_modes = {("D-"): (_("Date sort descending (D-)"), ("D", False), _("Date sor
 
 sort_choices = [(k, v[0]) for k, v in sort_modes.items()]
 
-config.EMC = ConfigSubsection()
-config.EMC.fake_entry = NoSave(ConfigNothing())
-config.EMC.needsreload = ConfigYesNo(default=False)
-config.EMC.extmenu_plugin = ConfigYesNo(default=False)
-config.EMC.mainmenu_list = ConfigYesNo(default=False)
-config.EMC.extmenu_list = ConfigYesNo(default=False)
+
+
+def copyOriginalSettings():
+	"""The first start: take over the settings of the original EMC. From then on both have their own."""
+	try:
+		stored = config.content.stored_values
+		if "EMC" in stored and "EMCMod" not in stored:
+			settings = deepcopy(dict(stored["EMC"]))
+			# Not twice: the button that opens the list, and the daily restart. And start with the new look.
+			for name in ("movie_launch", "restart", "use_orig_skin"):
+				settings.pop(name, None)
+			if settings.get("skinstyle") not in ("twolines", "oneline"):
+				settings.pop("skinstyle", None)
+			stored["EMCMod"] = settings
+			print("[EMCMod] Settings of the original EMC copied.")
+	except Exception as err:
+		print(f"[EMCMod] Settings of the original EMC not copied: {err}")
+
+
+def hasOriginal():
+	folder = join(dirname(dirname(abspath(__file__))), "EnhancedMovieCenter")
+	return exists(join(folder, "plugin.py")) or exists(join(folder, "plugin.pyc"))
+
+
+copyOriginalSettings()
+config.EMCMod = ConfigSubsection()
+# Saved, so that the settings are not copied again
+config.EMCMod.standalone = ConfigYesNo(default=False)
+config.EMCMod.standalone.value = True
+config.EMCMod.standalone.save()
+config.EMCMod.fake_entry = NoSave(ConfigNothing())
+config.EMCMod.needsreload = ConfigYesNo(default=False)
+config.EMCMod.extmenu_plugin = ConfigYesNo(default=False)
+config.EMCMod.mainmenu_list = ConfigYesNo(default=False)
+config.EMCMod.extmenu_list = ConfigYesNo(default=False)
 
 active_lang = language.getActiveLanguage()
 default_lang = language.lang.get(active_lang)
@@ -298,116 +328,116 @@ if default_lang not in [x[0] for x in languageChoices]:
 
 print(f"[EMC] Default language for audio and subtitles is set to '{default_lang}' active locale is '{active_lang}'.")
 
-config.EMC.sublang1 = ConfigSelection(default=default_lang, choices=languageChoices[:])
-config.EMC.sublang2 = ConfigSelection(default=default_lang, choices=languageChoices[:])
-config.EMC.sublang3 = ConfigSelection(default=default_lang, choices=languageChoices[:])
-config.EMC.audlang1 = ConfigSelection(default=default_lang, choices=languageChoices[:])
-config.EMC.audlang2 = ConfigSelection(default=default_lang, choices=languageChoices[:])
-config.EMC.audlang3 = ConfigSelection(default=default_lang, choices=languageChoices[:])
+config.EMCMod.sublang1 = ConfigSelection(default=default_lang, choices=languageChoices[:])
+config.EMCMod.sublang2 = ConfigSelection(default=default_lang, choices=languageChoices[:])
+config.EMCMod.sublang3 = ConfigSelection(default=default_lang, choices=languageChoices[:])
+config.EMCMod.audlang1 = ConfigSelection(default=default_lang, choices=languageChoices[:])
+config.EMCMod.audlang2 = ConfigSelection(default=default_lang, choices=languageChoices[:])
+config.EMCMod.audlang3 = ConfigSelection(default=default_lang, choices=languageChoices[:])
 del languageChoices
-config.EMC.autosubs = ConfigYesNo(default=False)
-config.EMC.autoaudio = ConfigYesNo(default=False)
-config.EMC.autoaudio_ac3 = ConfigYesNo(default=False)
-config.EMC.key_period = ConfigSelectionNumber(50, 900, 50, default=100)
-config.EMC.key_repeat = ConfigSelectionNumber(250, 900, 50, default=500)
-config.EMC.restart = ConfigSelection(choices=restart_choices, default="")
-config.EMC.restart_begin = ConfigClock(default=60 * 60 * 2)
-config.EMC.restart_end = ConfigClock(default=60 * 60 * 5)
-config.EMC.restart_stby = ConfigYesNo(default=False)
-config.EMC.debug = ConfigYesNo(default=False)
-config.EMC.folder = ConfigTextWOHelp(default="/media/hdd/EMC", fixed_size=False, visible_width=22)
-config.EMC.debugfile = ConfigTextWOHelp(default="output.txt", fixed_size=False, visible_width=22)
-config.EMC.ml_disable = ConfigYesNo(default=False)
-config.EMC.files_cache = ConfigYesNo(default=False)
-config.EMC.meta_cache = ConfigYesNo(default=False)
+config.EMCMod.autosubs = ConfigYesNo(default=False)
+config.EMCMod.autoaudio = ConfigYesNo(default=False)
+config.EMCMod.autoaudio_ac3 = ConfigYesNo(default=False)
+config.EMCMod.key_period = ConfigSelectionNumber(50, 900, 50, default=100)
+config.EMCMod.key_repeat = ConfigSelectionNumber(250, 900, 50, default=500)
+config.EMCMod.restart = ConfigSelection(choices=restart_choices, default="")
+config.EMCMod.restart_begin = ConfigClock(default=60 * 60 * 2)
+config.EMCMod.restart_end = ConfigClock(default=60 * 60 * 5)
+config.EMCMod.restart_stby = ConfigYesNo(default=False)
+config.EMCMod.debug = ConfigYesNo(default=False)
+config.EMCMod.folder = ConfigTextWOHelp(default="/media/hdd/EMC", fixed_size=False, visible_width=22)
+config.EMCMod.debugfile = ConfigTextWOHelp(default="output.txt", fixed_size=False, visible_width=22)
+config.EMCMod.ml_disable = ConfigYesNo(default=False)
+config.EMCMod.files_cache = ConfigYesNo(default=False)
+config.EMCMod.meta_cache = ConfigYesNo(default=False)
 # Color keys selection list array dict: longdescription, shortdescription, functionpointer
-config.EMC.movie_redfunc = ConfigSelection(default="DL", choices=red_choices)
-config.EMC.movie_greenfunc = ConfigSelection(default="ST", choices=green_choices)
-config.EMC.movie_yellowfunc = ConfigSelection(default="MV", choices=yellow_choices)
-config.EMC.movie_bluefunc = ConfigSelection(default="MH", choices=blue_choices)
-config.EMC.movie_longredfunc = ConfigSelection(default="DL", choices=longred_choices)
-config.EMC.movie_longyellowfunc = ConfigSelection(default="MV", choices=longyellow_choices)
-config.EMC.movie_longbluefunc = ConfigSelection(default="MH", choices=longblue_choices)
-config.EMC.CoolStartHome = ConfigSelection(default="false", choices=[("true", _("Yes")), ("false", _("No")), ("after_standby", _("after standby"))])
-config.EMC.movie_descdelay = ConfigSelectionNumber(50, 60000, 50, default=200)
-config.EMC.movie_cover = ConfigYesNo(default=False)
-config.EMC.movie_cover_delay = ConfigSelectionNumber(50, 60000, 50, default=500)
-config.EMC.movie_cover_background = ConfigSelection(default="#00000000", choices=cover_background_choices)
-config.EMC.movie_cover_fallback = ConfigYesNo(default=False)
-config.EMC.cover_download = ConfigSelection(default="manual", choices=[("manual", _("manually")), ("selected", _("automatically for the selected movie")), ("folder", _("automatically for all movies in the folder"))])
-config.EMC.movie_preview = ConfigYesNo(default=False)
-config.EMC.movie_preview_delay = ConfigSelectionNumber(50, 60000, 50, default=2000)
-config.EMC.movie_preview_offset = ConfigInteger(default=5, limits=(0, 60000))  # A selection would need a list of 60001 choices that is built and searched on every start.
-config.EMC.hide_miniTV = ConfigSelection(default='never', choices=[('never', _("never hide")), ('liveTV', _("hide live TV")), ('liveTVorTS', _("hide live TV and timeshift")), ('playback', _("hide playback")), ('all', _("always hide"))])
-config.EMC.hide_miniTV_cover = ConfigYesNo(default=False)
-config.EMC.hide_miniTV_method = ConfigSelection(default='stopService', choices=[('stopService', _("stop service")), ('singlePixelMuted', _("single pixel TV, muted"))])
-config.EMC.skin_able = ConfigYesNo(default=True)
-config.EMC.skinstyle = ConfigSelection(default='twolines', choices=[('twolines', _("Two lines per movie")), ('oneline', _("One line per movie")), ('left', _("Show info on the left")), ('leftpig', _("Show info on the left (with MiniTV)")), ('bottom', _("Show info at the bottom")), ('bottompig', _("Show info at the bottom (with MiniTV)"))])
-config.EMC.movie_icons = ConfigYesNo(default=True)
-config.EMC.link_icons = ConfigYesNo(default=True)
-config.EMC.movie_picons = ConfigYesNo(default=False)
-config.EMC.movie_picons_pos = ConfigSelection(default='nl', choices=[('nl', _("left from Name")), ('nr', _("right from Name"))])
-config.EMC.movie_picons_path_own = ConfigYesNo(default=False)
-config.EMC.movie_picons_path = ConfigTextWOHelp(default="/usr/share/enigma2/picon", fixed_size=False, visible_width=35)
-config.EMC.movie_progress = ConfigSelection(default="PB", choices=progress_choices)
-config.EMC.movie_watching_percent = ConfigSelectionNumber(0, 30, 1, default=5)
-config.EMC.movie_finished_percent = ConfigSelectionNumber(50, 100, 1, default=80)
-config.EMC.movie_date_format = ConfigSelection(default="%d.%m.%Y %H:%M", choices=date_choices)
-config.EMC.movie_date_position = ConfigSelection(default='0', choices=[('0', _("center")), ('1', _("right")), ('2', _("left"))])
-config.EMC.movie_ignore_firstcuts = ConfigYesNo(default=True)
-config.EMC.movie_jump_first_mark = ConfigYesNo(default=True)
-config.EMC.movie_rewind_finished = ConfigYesNo(default=True)
-config.EMC.movie_save_lastplayed = ConfigYesNo(default=False)
-config.EMC.record_eof_zap = ConfigSelection(default='0', choices=[('0', _("Yes, without Message")), ('1', _("Yes, with Message")), ('2', _("No"))])
-config.EMC.record_show_real_length = ConfigYesNo(default=True)
-config.EMC.cutlist_at_download = ConfigYesNo(default=False)
-config.EMC.movie_metaload = ConfigYesNo(default=True)
-config.EMC.movie_metaload_all = ConfigSelection(default='title', choices=[('no', _("No")), ('title', _("Yes, only extra title")), ('everything', _("Yes, everything"))])
-config.EMC.movie_eitload = ConfigYesNo(default=False)
-config.EMC.movie_exit = ConfigYesNo(default=False)
-config.EMC.movie_reopen = ConfigYesNo(default=True)
-config.EMC.movie_reopenEOF = ConfigYesNo(default=True)
-config.EMC.movie_reload = ConfigYesNo(default=False)
-config.EMC.movie_show_cutnr = ConfigYesNo(default=False)
-config.EMC.movie_show_format = ConfigYesNo(default=False)
-config.EMC.movie_real_path = ConfigYesNo(default=True)
-config.EMC.show_path_extdescr = ConfigYesNo(default=True)
-config.EMC.movie_homepath = ConfigTextWOHelp(default="/media/hdd/movie", fixed_size=False, visible_width=22)
-config.EMC.movie_pathlimit = ConfigTextWOHelp(default="/media/hdd/movie", fixed_size=False, visible_width=22)
-config.EMC.movie_trashcan_enable = ConfigYesNo(default=True)
-config.EMC.movie_trashcan_path = ConfigTextWOHelp(default="/media/hdd/movie/trashcan", fixed_size=False, visible_width=22)
-config.EMC.movie_trashcan_show = ConfigYesNo(default=True)
-config.EMC.movie_trashcan_info = ConfigSelection(default="C", choices=dirinfo_choices)
-config.EMC.movie_trashcan_clean = ConfigYesNo(default=True)
-config.EMC.movie_trashcan_limit = ConfigSelectionNumber(1, 99, 1, default=3)
-config.EMC.movie_finished_clean = ConfigYesNoConfirm(default=False, text=_("ATTENTION\n\nThis option will move all finished movies in Movie Home automatically to Your trashcan at the given time.\nAt next trashcan cleanup all movies will be deleted.\n\nConfirm this with the blue key followed by the green key."), key1="blue", key2="green")
-config.EMC.movie_finished_limit = ConfigSelectionNumber(1, 99, 1, default=10)
-config.EMC.movie_trashcan_ctime = ConfigClock(default=0)
-config.EMC.movie_delete_validation = ConfigYesNo(default=True)
-config.EMC.directories_show = ConfigYesNo(default=True)
-config.EMC.symlinks_show = ConfigYesNo(default=True)
-config.EMC.directories_ontop = ConfigYesNo(default=False)
-config.EMC.cfgtopdir_enable = ConfigYesNo(default=False)
-config.EMC.directories_info = ConfigSelection(default="", choices=dirinfo_choices)
-config.EMC.directories_size_skin = ConfigYesNo(default=False)
-config.EMC.show_experimental_options = ConfigYesNo(default=False)
-config.EMC.dir_info_usenoscan = ConfigYesNo(default=False)
-config.EMC.limit_fileops_noscan = ConfigYesNo(default=False)
-config.EMC.rescan_only_affected_dirs = ConfigYesNo(default=False)
-config.EMC.noscan_wake_on_entry = ConfigYesNo(default=False)
-config.EMC.check_dead_links = ConfigSelection(default='always', choices=[('always', _("always")), ('after_reload', _("after reload list")), ('only_initially', _("only initially"))])
-config.EMC.min_file_cache_limit = ConfigSelectionNumber(0, 20, 1, default=10)
-config.EMC.count_default_text = ConfigTextWOHelp(default="( 0 )", fixed_size=False, visible_width=22)
-config.EMC.count_size_default_text = ConfigTextWOHelp(default="( 0 / 0 GB )", fixed_size=False, visible_width=22)
-config.EMC.size_default_text = ConfigTextWOHelp(default="( 0 GB )", fixed_size=False, visible_width=22)
-config.EMC.count_size_default_icon = ConfigYesNo(default=False)
-config.EMC.count_size_position = ConfigSelection(default='1', choices=[('0', _("center")), ('1', _("right")), ('2', _("left"))])
-config.EMC.latest_recordings = ConfigYesNo(default=True)
-config.EMC.color_unwatched = ConfigSelection(default="#ffffff", choices=[("#ffffff", _("White")), ("#cccccc", _("Light grey")), ("#bababa", _("Grey")), ("#666666", _("Dark grey")), ("#000000", _("Black"))])
-config.EMC.color_watching = ConfigSelection(default="#ffad33", choices=[("#ffad33", _("Orange")), ("#ffd699", _("Light orange")), ("#cc7a00", _("Dark orange"))])
-config.EMC.color_finished = ConfigSelection(default="#38ff48", choices=[("#38ff48", _("Green")), ("#b3ffb9", _("Light green")), ("#00990d", _("Dark green"))])
-config.EMC.color_recording = ConfigSelection(default="#ff0000", choices=[("#ff0000", _("Red")), ("#ff9999", _("Light red")), ("#990000", _("Dark red"))])
-config.EMC.color_highlight = ConfigSelection(default="#bababa", choices=[("#ffffff", _("White")), ("#cccccc", _("Light grey")), ("#bababa", _("Grey")), ("#666666", _("Dark grey")), ("#000000", _("Black"))])
+config.EMCMod.movie_redfunc = ConfigSelection(default="DL", choices=red_choices)
+config.EMCMod.movie_greenfunc = ConfigSelection(default="ST", choices=green_choices)
+config.EMCMod.movie_yellowfunc = ConfigSelection(default="MV", choices=yellow_choices)
+config.EMCMod.movie_bluefunc = ConfigSelection(default="MH", choices=blue_choices)
+config.EMCMod.movie_longredfunc = ConfigSelection(default="DL", choices=longred_choices)
+config.EMCMod.movie_longyellowfunc = ConfigSelection(default="MV", choices=longyellow_choices)
+config.EMCMod.movie_longbluefunc = ConfigSelection(default="MH", choices=longblue_choices)
+config.EMCMod.CoolStartHome = ConfigSelection(default="false", choices=[("true", _("Yes")), ("false", _("No")), ("after_standby", _("after standby"))])
+config.EMCMod.movie_descdelay = ConfigSelectionNumber(50, 60000, 50, default=200)
+config.EMCMod.movie_cover = ConfigYesNo(default=False)
+config.EMCMod.movie_cover_delay = ConfigSelectionNumber(50, 60000, 50, default=500)
+config.EMCMod.movie_cover_background = ConfigSelection(default="#00000000", choices=cover_background_choices)
+config.EMCMod.movie_cover_fallback = ConfigYesNo(default=False)
+config.EMCMod.cover_download = ConfigSelection(default="manual", choices=[("manual", _("manually")), ("selected", _("automatically for the selected movie")), ("folder", _("automatically for all movies in the folder"))])
+config.EMCMod.movie_preview = ConfigYesNo(default=False)
+config.EMCMod.movie_preview_delay = ConfigSelectionNumber(50, 60000, 50, default=2000)
+config.EMCMod.movie_preview_offset = ConfigInteger(default=5, limits=(0, 60000))  # A selection would need a list of 60001 choices that is built and searched on every start.
+config.EMCMod.hide_miniTV = ConfigSelection(default='never', choices=[('never', _("never hide")), ('liveTV', _("hide live TV")), ('liveTVorTS', _("hide live TV and timeshift")), ('playback', _("hide playback")), ('all', _("always hide"))])
+config.EMCMod.hide_miniTV_cover = ConfigYesNo(default=False)
+config.EMCMod.hide_miniTV_method = ConfigSelection(default='stopService', choices=[('stopService', _("stop service")), ('singlePixelMuted', _("single pixel TV, muted"))])
+config.EMCMod.skin_able = ConfigYesNo(default=True)
+config.EMCMod.skinstyle = ConfigSelection(default='twolines', choices=[('twolines', _("Two lines per movie")), ('oneline', _("One line per movie")), ('left', _("Show info on the left")), ('leftpig', _("Show info on the left (with MiniTV)")), ('bottom', _("Show info at the bottom")), ('bottompig', _("Show info at the bottom (with MiniTV)"))])
+config.EMCMod.movie_icons = ConfigYesNo(default=True)
+config.EMCMod.link_icons = ConfigYesNo(default=True)
+config.EMCMod.movie_picons = ConfigYesNo(default=False)
+config.EMCMod.movie_picons_pos = ConfigSelection(default='nl', choices=[('nl', _("left from Name")), ('nr', _("right from Name"))])
+config.EMCMod.movie_picons_path_own = ConfigYesNo(default=False)
+config.EMCMod.movie_picons_path = ConfigTextWOHelp(default="/usr/share/enigma2/picon", fixed_size=False, visible_width=35)
+config.EMCMod.movie_progress = ConfigSelection(default="PB", choices=progress_choices)
+config.EMCMod.movie_watching_percent = ConfigSelectionNumber(0, 30, 1, default=5)
+config.EMCMod.movie_finished_percent = ConfigSelectionNumber(50, 100, 1, default=80)
+config.EMCMod.movie_date_format = ConfigSelection(default="%d.%m.%Y %H:%M", choices=date_choices)
+config.EMCMod.movie_date_position = ConfigSelection(default='0', choices=[('0', _("center")), ('1', _("right")), ('2', _("left"))])
+config.EMCMod.movie_ignore_firstcuts = ConfigYesNo(default=True)
+config.EMCMod.movie_jump_first_mark = ConfigYesNo(default=True)
+config.EMCMod.movie_rewind_finished = ConfigYesNo(default=True)
+config.EMCMod.movie_save_lastplayed = ConfigYesNo(default=False)
+config.EMCMod.record_eof_zap = ConfigSelection(default='0', choices=[('0', _("Yes, without Message")), ('1', _("Yes, with Message")), ('2', _("No"))])
+config.EMCMod.record_show_real_length = ConfigYesNo(default=True)
+config.EMCMod.cutlist_at_download = ConfigYesNo(default=False)
+config.EMCMod.movie_metaload = ConfigYesNo(default=True)
+config.EMCMod.movie_metaload_all = ConfigSelection(default='title', choices=[('no', _("No")), ('title', _("Yes, only extra title")), ('everything', _("Yes, everything"))])
+config.EMCMod.movie_eitload = ConfigYesNo(default=False)
+config.EMCMod.movie_exit = ConfigYesNo(default=False)
+config.EMCMod.movie_reopen = ConfigYesNo(default=True)
+config.EMCMod.movie_reopenEOF = ConfigYesNo(default=True)
+config.EMCMod.movie_reload = ConfigYesNo(default=False)
+config.EMCMod.movie_show_cutnr = ConfigYesNo(default=False)
+config.EMCMod.movie_show_format = ConfigYesNo(default=False)
+config.EMCMod.movie_real_path = ConfigYesNo(default=True)
+config.EMCMod.show_path_extdescr = ConfigYesNo(default=True)
+config.EMCMod.movie_homepath = ConfigTextWOHelp(default="/media/hdd/movie", fixed_size=False, visible_width=22)
+config.EMCMod.movie_pathlimit = ConfigTextWOHelp(default="/media/hdd/movie", fixed_size=False, visible_width=22)
+config.EMCMod.movie_trashcan_enable = ConfigYesNo(default=True)
+config.EMCMod.movie_trashcan_path = ConfigTextWOHelp(default="/media/hdd/movie/trashcan", fixed_size=False, visible_width=22)
+config.EMCMod.movie_trashcan_show = ConfigYesNo(default=True)
+config.EMCMod.movie_trashcan_info = ConfigSelection(default="C", choices=dirinfo_choices)
+config.EMCMod.movie_trashcan_clean = ConfigYesNo(default=True)
+config.EMCMod.movie_trashcan_limit = ConfigSelectionNumber(1, 99, 1, default=3)
+config.EMCMod.movie_finished_clean = ConfigYesNoConfirm(default=False, text=_("ATTENTION\n\nThis option will move all finished movies in Movie Home automatically to Your trashcan at the given time.\nAt next trashcan cleanup all movies will be deleted.\n\nConfirm this with the blue key followed by the green key."), key1="blue", key2="green")
+config.EMCMod.movie_finished_limit = ConfigSelectionNumber(1, 99, 1, default=10)
+config.EMCMod.movie_trashcan_ctime = ConfigClock(default=0)
+config.EMCMod.movie_delete_validation = ConfigYesNo(default=True)
+config.EMCMod.directories_show = ConfigYesNo(default=True)
+config.EMCMod.symlinks_show = ConfigYesNo(default=True)
+config.EMCMod.directories_ontop = ConfigYesNo(default=False)
+config.EMCMod.cfgtopdir_enable = ConfigYesNo(default=False)
+config.EMCMod.directories_info = ConfigSelection(default="", choices=dirinfo_choices)
+config.EMCMod.directories_size_skin = ConfigYesNo(default=False)
+config.EMCMod.show_experimental_options = ConfigYesNo(default=False)
+config.EMCMod.dir_info_usenoscan = ConfigYesNo(default=False)
+config.EMCMod.limit_fileops_noscan = ConfigYesNo(default=False)
+config.EMCMod.rescan_only_affected_dirs = ConfigYesNo(default=False)
+config.EMCMod.noscan_wake_on_entry = ConfigYesNo(default=False)
+config.EMCMod.check_dead_links = ConfigSelection(default='always', choices=[('always', _("always")), ('after_reload', _("after reload list")), ('only_initially', _("only initially"))])
+config.EMCMod.min_file_cache_limit = ConfigSelectionNumber(0, 20, 1, default=10)
+config.EMCMod.count_default_text = ConfigTextWOHelp(default="( 0 )", fixed_size=False, visible_width=22)
+config.EMCMod.count_size_default_text = ConfigTextWOHelp(default="( 0 / 0 GB )", fixed_size=False, visible_width=22)
+config.EMCMod.size_default_text = ConfigTextWOHelp(default="( 0 GB )", fixed_size=False, visible_width=22)
+config.EMCMod.count_size_default_icon = ConfigYesNo(default=False)
+config.EMCMod.count_size_position = ConfigSelection(default='1', choices=[('0', _("center")), ('1', _("right")), ('2', _("left"))])
+config.EMCMod.latest_recordings = ConfigYesNo(default=True)
+config.EMCMod.color_unwatched = ConfigSelection(default="#ffffff", choices=[("#ffffff", _("White")), ("#cccccc", _("Light grey")), ("#bababa", _("Grey")), ("#666666", _("Dark grey")), ("#000000", _("Black"))])
+config.EMCMod.color_watching = ConfigSelection(default="#ffad33", choices=[("#ffad33", _("Orange")), ("#ffd699", _("Light orange")), ("#cc7a00", _("Dark orange"))])
+config.EMCMod.color_finished = ConfigSelection(default="#38ff48", choices=[("#38ff48", _("Green")), ("#b3ffb9", _("Light green")), ("#00990d", _("Dark green"))])
+config.EMCMod.color_recording = ConfigSelection(default="#ff0000", choices=[("#ff0000", _("Red")), ("#ff9999", _("Light red")), ("#990000", _("Dark red"))])
+config.EMCMod.color_highlight = ConfigSelection(default="#bababa", choices=[("#ffffff", _("White")), ("#cccccc", _("Light grey")), ("#bababa", _("Grey")), ("#666666", _("Dark grey")), ("#000000", _("Black"))])
 
 nget = False  # this is needed for vti-image at the moment
 try:
@@ -445,36 +475,37 @@ else:
 	for i in range(1, 365):
 		limitreclist.append(("%d" % i))
 
-config.EMC.latest_recordings_limit = ConfigSelection(default="-1", choices=[("-1", _("No limit"))] + limitreclist)
-config.EMC.latest_recordings_noscan = ConfigYesNo(default=False)
-config.EMC.mark_latest_files = ConfigYesNo(default=True)
-config.EMC.vlc = ConfigYesNo(default=False)
-config.EMC.bookmarks = ConfigSelection(default="No", choices=bookmark_choices)
-config.EMC.check_dvdstruct = ConfigYesNo(default=True)
-config.EMC.check_moviestruct = ConfigYesNo(default=False)
-config.EMC.check_blustruct = ConfigYesNo(default=True)
-config.EMC.check_blustruct_iso = ConfigYesNo(default=True)
-#config.EMC.check_movie_cutting      = ConfigYesNo(default = True)
-config.EMC.movie_hide_mov = ConfigYesNo(default=False)
-config.EMC.movie_hide_del = ConfigYesNo(default=False)
-config.EMC.moviecenter_sort = ConfigSelection(default=("D-"), choices=sort_choices)
-config.EMC.moviecenter_selmove = ConfigSelection(default="d", choices=move_choices)
-config.EMC.moviecenter_loadtext = ConfigYesNo(default=True)
-config.EMC.replace_specialchars = ConfigYesNo(default=False)
-config.EMC.timer_autocln = ConfigYesNo(default=False)
-config.EMC.movie_launch = ConfigSelection(default="showMovies", choices=launch_choices)
-config.EMC.scan_linked = ConfigYesNo(default=False)
-config.EMC.cfghide_enable = ConfigYesNo(default=False)
-config.EMC.cfgscan_suppress = ConfigYesNo(default=False)
-config.EMC.remote_recordings = ConfigYesNo(default=False)
-config.EMC.bqt_keys = ConfigSelection(default="", choices=bqt_choices)
-config.EMC.list_skip_size = ConfigSelectionNumber(3, 10, 1, default=5)
-config.EMC.playlist_message = ConfigYesNo(default=True)
-config.EMC.mutagen_show = ConfigYesNo(default=False)
+config.EMCMod.latest_recordings_limit = ConfigSelection(default="-1", choices=[("-1", _("No limit"))] + limitreclist)
+config.EMCMod.latest_recordings_noscan = ConfigYesNo(default=False)
+config.EMCMod.mark_latest_files = ConfigYesNo(default=True)
+config.EMCMod.vlc = ConfigYesNo(default=False)
+config.EMCMod.bookmarks = ConfigSelection(default="No", choices=bookmark_choices)
+config.EMCMod.check_dvdstruct = ConfigYesNo(default=True)
+config.EMCMod.check_moviestruct = ConfigYesNo(default=False)
+config.EMCMod.check_blustruct = ConfigYesNo(default=True)
+config.EMCMod.check_blustruct_iso = ConfigYesNo(default=True)
+#config.EMCMod.check_movie_cutting      = ConfigYesNo(default = True)
+config.EMCMod.movie_hide_mov = ConfigYesNo(default=False)
+config.EMCMod.movie_hide_del = ConfigYesNo(default=False)
+config.EMCMod.moviecenter_sort = ConfigSelection(default=("D-"), choices=sort_choices)
+config.EMCMod.moviecenter_selmove = ConfigSelection(default="d", choices=move_choices)
+config.EMCMod.moviecenter_loadtext = ConfigYesNo(default=True)
+config.EMCMod.replace_specialchars = ConfigYesNo(default=False)
+config.EMCMod.timer_autocln = ConfigYesNo(default=False)
+# The original EMC keeps the video button if it is installed
+config.EMCMod.movie_launch = ConfigSelection(default="None" if hasOriginal() else "showMovies", choices=launch_choices)
+config.EMCMod.scan_linked = ConfigYesNo(default=False)
+config.EMCMod.cfghide_enable = ConfigYesNo(default=False)
+config.EMCMod.cfgscan_suppress = ConfigYesNo(default=False)
+config.EMCMod.remote_recordings = ConfigYesNo(default=False)
+config.EMCMod.bqt_keys = ConfigSelection(default="", choices=bqt_choices)
+config.EMCMod.list_skip_size = ConfigSelectionNumber(3, 10, 1, default=5)
+config.EMCMod.playlist_message = ConfigYesNo(default=True)
+config.EMCMod.mutagen_show = ConfigYesNo(default=False)
 
-config.EMC.use_orig_skin = ConfigYesNo(default=True)
+config.EMCMod.use_orig_skin = ConfigYesNo(default=True)
 
-config.EMC.InfoLong = ConfigSelection(choices=[("IMDbSearch", _("IMDb Search")), ("EMC-TMDBInfo", _("EMC-TMDB Info")), ("TMDBInfo", _("TMDB Info")), ("TMBDInfo", _("TMBD Info")), ('CSFDInfo', _('CSFD Info'))], default="IMDbSearch")
+config.EMCMod.InfoLong = ConfigSelection(choices=[("IMDbSearch", _("IMDb Search")), ("EMC-TMDBInfo", _("EMC-TMDB Info")), ("TMDBInfo", _("TMDB Info")), ("TMBDInfo", _("TMBD Info")), ('CSFDInfo', _('CSFD Info'))], default="IMDbSearch")
 
 
 def checkList(cfg):
@@ -488,13 +519,14 @@ def checkList(cfg):
 	cfg.value = cfg.choices.choices[0][0]
 
 
-checkList(config.EMC.sublang1)
-checkList(config.EMC.sublang2)
-checkList(config.EMC.sublang3)
-checkList(config.EMC.audlang1)
-checkList(config.EMC.audlang2)
-checkList(config.EMC.audlang3)
+checkList(config.EMCMod.sublang1)
+checkList(config.EMCMod.sublang2)
+checkList(config.EMCMod.sublang3)
+checkList(config.EMCMod.audlang1)
+checkList(config.EMCMod.audlang2)
+checkList(config.EMCMod.audlang3)
 
+PLUGIN_NAME = "EMC Mod Standalone"
 gSession = None
 
 
@@ -531,29 +563,35 @@ def autostart(reason, **kwargs):
 			EMCStartup(gSession)
 			emcTasker.Initialize(gSession)
 
-			if not config.EMC.ml_disable.value:
-				try:
-					from Screens.InfoBar import InfoBar
-					value = config.EMC.movie_launch.value
-					if value == "showMovies":
-						InfoBar.showMovies = showMoviesNew
-					elif value == "showTv":
-						InfoBar.showTv = showMoviesNew
-					elif value == "showRadio":
-						InfoBar.showRadio = showMoviesNew
-					elif value == "showWWW":
-						InfoBar.showPORTAL = showMoviesNew
-					# not working on ATV
-					#elif value == "openQuickbutton":	InfoBar.openQuickbutton = showMoviesNew
-					#elif value == "timeshiftStart":		InfoBar.startTimeshift = showMoviesNew
-				except Exception as e:
-					emcDebugOut("[spStartup] MovieCenter launch override exception:\n" + str(e))
+			if not config.EMCMod.ml_disable.value:
+				# After the original EMC, so that the choice in the setup of this plugin counts
+				from .DelayedFunction import DelayedFunction
+				DelayedFunction(3000, takeButton) if hasOriginal() else takeButton()
 
-				#try:
-				#	from MovieSelection import EMCSelection
-				#	gSession.openWithCallback(showMoviesCallback, EMCSelection)
-				#except Exception as e:
-				#	emcDebugOut("[spStartup] instantiateDialog exception:\n" + str(e))
+
+def takeButton():
+	try:
+		from Screens.InfoBar import InfoBar
+		value = config.EMCMod.movie_launch.value
+		if value == "showMovies":
+			InfoBar.showMovies = showMoviesNew
+		elif value == "showTv":
+			InfoBar.showTv = showMoviesNew
+		elif value == "showRadio":
+			InfoBar.showRadio = showMoviesNew
+		elif value == "showWWW":
+			InfoBar.showPORTAL = showMoviesNew
+		# not working on ATV
+		#elif value == "openQuickbutton":	InfoBar.openQuickbutton = showMoviesNew
+		#elif value == "timeshiftStart":		InfoBar.startTimeshift = showMoviesNew
+	except Exception as e:
+		emcDebugOut("[spStartup] MovieCenter launch override exception:\n" + str(e))
+
+	#try:
+	#	from MovieSelection import EMCSelection
+	#	gSession.openWithCallback(showMoviesCallback, EMCSelection)
+	#except Exception as e:
+	#	emcDebugOut("[spStartup] instantiateDialog exception:\n" + str(e))
 
 
 def pluginOpen(session, *args, **kwargs):
@@ -571,23 +609,25 @@ def recordingsOpen(session, *args, **kwargs):
 
 def menu_recordingsOpen(menuid, **kwargs):
 	if menuid == "mainmenu":
-		return [("Enhanced Movie Center", recordingsOpen, "emc", 20)]
+		return [(PLUGIN_NAME, recordingsOpen, "emcmod", 21)]
 	return []
 
 
 def Plugins(**kwargs):
 	descriptors = []
+	if not config.EMCMod.ml_disable.value:
+		descriptors.append(PluginDescriptor(name=PLUGIN_NAME, description="Enhanced Movie Center Mod " + _("movie manipulation list"), icon="EMCMod.png", where=PluginDescriptor.WHERE_PLUGINMENU, fnc=recordingsOpen))
 	descriptors.append(PluginDescriptor(where=PluginDescriptor.WHERE_SESSIONSTART, fnc=autostart))
 	show_p = [PluginDescriptor.WHERE_PLUGINMENU]
-	if config.EMC.extmenu_plugin.value:
+	if config.EMCMod.extmenu_plugin.value:
 		show_p.append(PluginDescriptor.WHERE_EXTENSIONSMENU)
-	descriptors.append(PluginDescriptor(name="Enhanced Movie Center (" + _("Setup") + ")", description="Enhanced Movie Center " + _("configuration"), icon="EnhancedMovieCenter.png", where=show_p, fnc=pluginOpen))
+	descriptors.append(PluginDescriptor(name=PLUGIN_NAME + " (" + _("Setup") + ")", description="Enhanced Movie Center Mod " + _("configuration"), icon="EMCMod.png", where=show_p, fnc=pluginOpen))
 
-	if config.EMC.extmenu_list.value and not config.EMC.ml_disable.value:
-		descriptors.append(PluginDescriptor(name="Enhanced Movie Center", description="Enhanced Movie Center " + _("movie manipulation list"), where=PluginDescriptor.WHERE_EXTENSIONSMENU, fnc=recordingsOpen))
+	if config.EMCMod.extmenu_list.value and not config.EMCMod.ml_disable.value:
+		descriptors.append(PluginDescriptor(name=PLUGIN_NAME, description="Enhanced Movie Center Mod " + _("movie manipulation list"), where=PluginDescriptor.WHERE_EXTENSIONSMENU, fnc=recordingsOpen))
 
-	if config.EMC.mainmenu_list.value and not config.EMC.ml_disable.value:
-		descriptors.append(PluginDescriptor(name="Enhanced Movie Center", description="Enhanced Movie Center " + _("movie manipulation list"), where=[PluginDescriptor.WHERE_MENU], fnc=menu_recordingsOpen))
+	if config.EMCMod.mainmenu_list.value and not config.EMCMod.ml_disable.value:
+		descriptors.append(PluginDescriptor(name=PLUGIN_NAME, description="Enhanced Movie Center Mod " + _("movie manipulation list"), where=[PluginDescriptor.WHERE_MENU], fnc=menu_recordingsOpen))
 
 	return descriptors
 
