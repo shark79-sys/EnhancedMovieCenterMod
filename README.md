@@ -1,6 +1,59 @@
-EnhancedMovieCenter
-===================
+# Enhanced Movie Center Mod for Enigma2
 
-EMC is an enhanced movielist replacement for Linux based receivers.
+A modified version of the [Enhanced Movie Center](https://github.com/oe-mirrors/EnhancedMovieCenter)
+(EMC), the movie list and player for Enigma2 receivers. Mod by shark79.
 
-This is a fork of https://github.com/betonme/e2openplugin-EnhancedMovieCenter.
+This is not the original EMC. Please report problems with this version here and not to the
+original authors.
+
+## What is different
+
+* New look for all EMC screens, with own icons: movie list with **two lines** per movie (default)
+  or **one line** per movie. The original EMC styles can still be selected.
+* **Automatic cover download** (off by default): for the selected movie or for all movies in the
+  folder. Only covers with a fitting title are taken, existing covers are never overwritten.
+* **Front display** screens for 800x480, 480x320, 400x240, 220x176, 132x64 and 96x64, chosen by
+  the size of the display.
+* Times and bars in the player and on the front display are refreshed every second.
+
+The full list is in [CHANGELOG.md](CHANGELOG.md). Based on EMC commit
+[df74a39](https://github.com/oe-mirrors/EnhancedMovieCenter/commit/df74a396277a9b60d01dcce4dc3cb0b0828f713d).
+
+## Install
+
+Download the .ipk from [Releases](https://github.com/shark79-sys/EnhancedMovieCenterMod/releases), copy it to `/tmp` on the receiver and run
+
+```
+opkg install /tmp/enigma2-plugin-extensions-enhancedmoviecenter_<version>_all.ipk
+```
+
+Then restart the GUI. It replaces an installed EMC and keeps its settings.
+
+## Settings
+
+In the EMC setup:
+
+* *Style for original EMC-skin*: two lines, one line or one of the original styles. "Use original
+  EMC-skin" must be on.
+* *Show Cover* and *Download covers*: manually or automatically.
+
+## Build the .ipk
+
+```
+pip install polib
+./build-ipk.sh
+```
+
+The result is in `dist/`. The package has the architecture `all`, it is pure Python.
+
+## Status
+
+Tested on a receiver with Full HD skin and a 480x320 front display. The other resolutions and
+display sizes were only checked in a simulation, reports are welcome.
+
+## Licence
+
+GNU GPL v3 or later, without any warranty, see [LICENSE](LICENSE). The copyrights and the list of
+changes are in [NOTICE](NOTICE).
+
+This product uses the TMDB API but is not endorsed or certified by TMDB.

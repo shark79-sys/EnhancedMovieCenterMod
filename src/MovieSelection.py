@@ -1,3 +1,4 @@
+# Modified by shark79, 2026-12-30. See NOTICE for the changes.
 #
 # Copyright (C) 2011 by Coolman & Swiss-MAD
 #
@@ -75,6 +76,8 @@ global extList, extVideo, extDir, plyAll, plyDVD, plyVideo, cmtBME2, cmtBMEMC, c
 
 from .CommonSupport import getInfoFile, extList, extVideo, extDir, extPlaylist, extAudio, plyAll, plyDVD, plyVideo, plyDVB
 from .MovieCenter import cmtBME2, cmtBMEMC, cmtDir
+from . import LineSkin
+from .EMCAutoCover import autoCover
 
 
 class SelectionEventInfo:
@@ -407,7 +410,7 @@ class SelectionEventInfo:
 class EMCSelectionSummary(Screen):
 	def __init__(self, session, parent):
 		Screen.__init__(self, session, parent)
-		self.skinName = ["EMCSelectionSummary"]
+		LineSkin.applyToDisplay(self, "EMCSelectionSummary")
 
 
 def getSkin():
@@ -416,7 +419,7 @@ def getSkin():
 	if CoolWide == 1280:
 		if config.EMC.skinstyle.value == "left":
 			skin = "/usr/lib/enigma2/python/Plugins/Extensions/EnhancedMovieCenter/CoolSkin/EMCSelection_left.xml"
-		elif config.EMC.skinstyle.value == "leftpig":
+		elif config.EMC.skinstyle.value in ("leftpig",) + LineSkin.STYLES:
 			skin = "/usr/lib/enigma2/python/Plugins/Extensions/EnhancedMovieCenter/CoolSkin/EMCSelection_left_pig.xml"
 		elif config.EMC.skinstyle.value == "bottom":
 			skin = "/usr/lib/enigma2/python/Plugins/Extensions/EnhancedMovieCenter/CoolSkin/EMCSelection_bottom.xml"
@@ -425,7 +428,7 @@ def getSkin():
 	elif CoolWide == 1920:
 		if config.EMC.skinstyle.value == "left":
 			skin = "/usr/lib/enigma2/python/Plugins/Extensions/EnhancedMovieCenter/CoolSkin/EMCSelection_left_1080.xml"
-		elif config.EMC.skinstyle.value == "leftpig":
+		elif config.EMC.skinstyle.value in ("leftpig",) + LineSkin.STYLES:
 			skin = "/usr/lib/enigma2/python/Plugins/Extensions/EnhancedMovieCenter/CoolSkin/EMCSelection_left_pig_1080.xml"
 		elif config.EMC.skinstyle.value == "bottom":
 			skin = "/usr/lib/enigma2/python/Plugins/Extensions/EnhancedMovieCenter/CoolSkin/EMCSelection_bottom_1080.xml"
@@ -474,6 +477,7 @@ class EMCSelection(Screen, HelpableScreen, SelectionEventInfo, VlcPluginInterfac
 			Cool = open(skin)
 			self.skin = Cool.read()
 			Cool.close()
+		LineSkin.applyTo(self, LineSkin.selectionSkin)
 
 		self.playerInstance = playerInstance
 		self.multiSelectIdx = None
@@ -602,6 +606,8 @@ class EMCSelection(Screen, HelpableScreen, SelectionEventInfo, VlcPluginInterfac
 		countsizeworker.MessagePump.recv_msg.get().append(self.gotThreadMsg)
 
 		self.onClose.append(self.cancelThreadMsg)
+		self.coverFolder = None
+		self.onClose.append(autoCover.stop)
 
 		try:
 			config.misc.standbyCounter.addNotifier(self._onStandby, initial_call=False)
@@ -1339,7 +1345,36 @@ class EMCSelection(Screen, HelpableScreen, SelectionEventInfo, VlcPluginInterfac
 
 	def showCoverDelayed(self):
 		#print "EMC showCoverDelayed"
-		self.showCover(self.getCurrent())
+		current = self.getCurrent()
+		self.showCover(current)
+		self.downloadCovers(current)
+
+	def downloadCovers(self, current):
+		mode = config.EMC.cover_download.value
+		if mode == "manual" or not current or not config.EMC.movie_cover.value or self.browsingVLC():
+			return
+		movies = self["list"]
+		folder = self.currentPath
+		trashcan = config.EMC.movie_trashcan_path.value
+		if not folder or (trashcan and folder.startswith(trashcan)) or movies.checkNoScanPath(folder):
+			return
+		if config.EMC.limit_fileops_noscan.value and mountPoints.isExtHDDSleeping(folder, movies):
+			return
+		# service, sorttitle, date, title, path, selnum, length, ext, ...
+		wanted = [(getMovieNameWithoutExt(entry[3]), entry[4]) for entry in movies.getList() if entry[7] in extVideo]
+		selected = [movie for movie in wanted if movie[1] == current.getPath()]
+		autoCover.listener = self.coverDownloaded
+		if mode == "folder" and self.coverFolder != folder:
+			self.coverFolder = folder
+			autoCover.request(wanted, getPosterPath)
+		autoCover.request(selected, getPosterPath, first=True)
+
+	def coverDownloaded(self, path):
+		cover = os.path.splitext(path)[0] + ".jpg"
+		movieFileCache.noteFile(cover)
+		current = self.getCurrent()
+		if current and current.getPath() == path and self.shown and not self.coverTimer.isActive():
+			self.showCover(current)
 
 	def showPreviewDelayed(self):
 		# Avoid movie preview if player is running
@@ -1411,7 +1446,8 @@ class EMCSelection(Screen, HelpableScreen, SelectionEventInfo, VlcPluginInterfac
 		if perm is True:
 			title += " <P>"
 
-		title = "EMC " + EMCVersion + " - " + title
+		if not LineSkin.isActive():
+			title = "EMC " + EMCVersion + " - " + title
 		self.setTitle(title)
 
 	def toggleCover(self):

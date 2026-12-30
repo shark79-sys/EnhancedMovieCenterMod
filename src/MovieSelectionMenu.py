@@ -1,4 +1,5 @@
-﻿#
+﻿# Modified by shark79, 2026-12-30. See NOTICE for the changes.
+#
 # Copyright (C) 2011 by Coolman & Swiss-MAD
 #
 # In case of reuse of this source code please do not remove this copyright.
@@ -44,6 +45,7 @@ from .RogueFileCheck import RogueFileCheck
 
 global extTS, extMedia
 from .CommonSupport import extTS, extMedia
+from . import LineSkin
 
 cutsParser = struct.Struct('>QI')  # big-endian, 64-bit PTS and 32-bit type
 
@@ -70,6 +72,7 @@ class MovieMenu(Screen, E2Bookmarks, EMCBookmarks):
 
 	def __init__(self, session, menumode, mselection, mlist, service, selections, currentPath, playlist=False, _helplist=None):
 		Screen.__init__(self, session)
+		LineSkin.applyTo(self, LineSkin.menuSkin)
 		self.mode = menumode
 		self.mselection = mselection
 		self.mlist = mlist

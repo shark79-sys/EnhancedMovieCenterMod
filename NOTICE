@@ -1,0 +1,41 @@
+Enhanced Movie Center (EMC), modified version
+=============================================
+
+Copyright (C) 2011-2021 Coolman, betonme, Swiss-MAD and the many other volunteers
+Modifications Copyright (C) 2026 shark79
+
+This is a modified version. It is not the original Enhanced Movie Center, and the original
+authors are not responsible for it. Original project:
+https://github.com/oe-mirrors/EnhancedMovieCenter
+
+Licence
+-------
+This program is free software: you can redistribute it and/or modify it under the terms of the
+GNU General Public License as published by the Free Software Foundation, either version 3 of
+the License, or (at your option) any later version.
+
+This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY;
+without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See
+the GNU General Public License for more details. The text is in the file LICENSE, and at
+https://www.gnu.org/licenses/
+
+The Python files in the package are the source code.
+
+Changes by shark79, December 2026
+---------------------------------
+* New skins with two lines or one line per movie for all EMC screens, with own icons (LineSkin.py).
+  Design and parts of the skin builder come from the plugin CronTimer by shark79.
+* Front display screens for 800x480, 480x320, 400x240, 220x176, 132x64 and 96x64, chosen by the
+  size of the display.
+* Times and bars in the player and on the front display are refreshed every second.
+* Automatic cover download (EMCAutoCover.py), can be switched on in the setup.
+Code written with Claude.
+
+Covers and movie data
+---------------------
+This product uses the TMDB API but is not endorsed or certified by TMDB.
+Covers and descriptions are loaded from themoviedb.org and thetvdb.com when the user starts the
+search or switches on the automatic download. They belong to their owners, are not part of this
+package and are meant for private use on the receiver.
+
+All product names and logos belong to their owners.

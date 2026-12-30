@@ -1,4 +1,5 @@
-﻿from os.path import splitext
+﻿# Modified by shark79, 2026-12-30. See NOTICE for the changes.
+from os.path import splitext
 
 from enigma import eListboxPythonMultiContent, RT_VALIGN_CENTER, RT_HALIGN_RIGHT, eListbox, getDesktop, eServiceCenter, iServiceInformation
 
@@ -19,6 +20,7 @@ from skin import parseColor, parseFont
 from .CommonSupport import getMetaTitleFromDescription, plyDVB
 from . import _
 from .EMCTasker import emcDebugOut
+from . import LineSkin
 
 
 sz_w = getDesktop(0).size().width()
@@ -101,6 +103,7 @@ class EMCPlaylistScreen(Screen):
 	def __init__(self, session):
 		Screen.__init__(self, session)
 		self.skinName = "EMCPlaylist"
+		LineSkin.applyTo(self, LineSkin.playlistSkin)
 		self.spath = None
 		self["playlist"] = PlayList()
 		self["save"] = Button(_("Save"))
@@ -443,6 +446,7 @@ class EMCFileBrowser(Screen, HelpableScreen):
 	def __init__(self, session, currDir):
 		Screen.__init__(self, session)
 		self.skinName = ["EMCFileBrowser"]
+		LineSkin.applyTo(self, LineSkin.fileBrowserSkin)
 		HelpableScreen.__init__(self)
 		self["cancel"] = Button(_("Cancel"))
 		self["open"] = Button(_("Open"))

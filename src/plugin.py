@@ -1,3 +1,4 @@
+# Modified by shark79, 2026-12-30. See NOTICE for the changes.
 #
 # Copyright (C) 2011 by Coolman & Swiss-MAD
 #
@@ -333,6 +334,7 @@ config.EMC.movie_cover = ConfigYesNo(default=False)
 config.EMC.movie_cover_delay = ConfigSelectionNumber(50, 60000, 50, default=500)
 config.EMC.movie_cover_background = ConfigSelection(default="#00000000", choices=cover_background_choices)
 config.EMC.movie_cover_fallback = ConfigYesNo(default=False)
+config.EMC.cover_download = ConfigSelection(default="manual", choices=[("manual", _("manually")), ("selected", _("automatically for the selected movie")), ("folder", _("automatically for all movies in the folder"))])
 config.EMC.movie_preview = ConfigYesNo(default=False)
 config.EMC.movie_preview_delay = ConfigSelectionNumber(50, 60000, 50, default=2000)
 config.EMC.movie_preview_offset = ConfigInteger(default=5, limits=(0, 60000))  # A selection would need a list of 60001 choices that is built and searched on every start.
@@ -340,7 +342,7 @@ config.EMC.hide_miniTV = ConfigSelection(default='never', choices=[('never', _("
 config.EMC.hide_miniTV_cover = ConfigYesNo(default=False)
 config.EMC.hide_miniTV_method = ConfigSelection(default='stopService', choices=[('stopService', _("stop service")), ('singlePixelMuted', _("single pixel TV, muted"))])
 config.EMC.skin_able = ConfigYesNo(default=True)
-config.EMC.skinstyle = ConfigSelection(default='leftpig', choices=[('left', _("Show info on the left")), ('leftpig', _("Show info on the left (with MiniTV)")), ('bottom', _("Show info at the bottom")), ('bottompig', _("Show info at the bottom (with MiniTV)"))])
+config.EMC.skinstyle = ConfigSelection(default='twolines', choices=[('twolines', _("Two lines per movie")), ('oneline', _("One line per movie")), ('left', _("Show info on the left")), ('leftpig', _("Show info on the left (with MiniTV)")), ('bottom', _("Show info at the bottom")), ('bottompig', _("Show info at the bottom (with MiniTV)"))])
 config.EMC.movie_icons = ConfigYesNo(default=True)
 config.EMC.link_icons = ConfigYesNo(default=True)
 config.EMC.movie_picons = ConfigYesNo(default=False)

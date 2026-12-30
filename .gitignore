@@ -21,3 +21,6 @@ Desktop.ini
 # For lunatic users of multiple revision control systems
 .svn
 .svnignore
+build/
+dist/
+__pycache__/

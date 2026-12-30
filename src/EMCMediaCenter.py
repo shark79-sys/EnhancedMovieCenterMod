@@ -1,4 +1,5 @@
-﻿# Copyright (C) 2011 by Coolman & Swiss-MAD
+﻿# Modified by shark79, 2026-12-30. See NOTICE for the changes.
+# Copyright (C) 2011 by Coolman & Swiss-MAD
 #
 # In case of reuse of this source code please do not remove this copyright.
 #
@@ -24,7 +25,7 @@ from Components.ActionMap import ActionMap, HelpableActionMap
 from Components.Label import Label
 from Components.Pixmap import Pixmap
 from Components.ServiceEventTracker import ServiceEventTracker
-from enigma import iPlayableService, iServiceInformation, iServiceKeys, getDesktop, eServiceReference
+from enigma import iPlayableService, iServiceInformation, iServiceKeys, getDesktop, eServiceReference, eTimer
 from Screens.Screen import Screen
 from Screens.InfoBarGenerics import InfoBarShowHide
 from Screens.InfoBar import InfoBar
@@ -55,14 +56,44 @@ from enigma import ePicLoad
 from .MovieCenter import toggleProgressService, getPosterPath
 
 from .RecordingsControl import getRecording
+from . import LineSkin
 import NavigationInstance
 
 
-class EMCMoviePlayerSummary(Screen):
+class PositionRefresh:
+	"""Keeps the times and bars of a screen in step with the player while it is visible.
+
+	The converters poll on their own, but not on every image: the times stood still after resuming or jumping."""
+
+	def __init__(self):
+		self.positionTimer = eTimer()
+		self.positionTimer.callback.append(self.refreshPosition)
+		self.onShow.append(self.startPositionRefresh)
+		self.onHide.append(self.pausePositionRefresh)
+		self.onClose.append(self.endPositionRefresh)
+
+	def startPositionRefresh(self):
+		self.refreshPosition()
+		self.positionTimer.start(1000)
+
+	def pausePositionRefresh(self):
+		self.positionTimer.stop()
+
+	def endPositionRefresh(self):
+		self.positionTimer.stop()
+		self.positionTimer.callback.remove(self.refreshPosition)
+
+	def refreshPosition(self):
+		source = self["Service"]
+		source.changed((source.CHANGED_POLL,))
+
+
+class EMCMoviePlayerSummary(Screen, PositionRefresh):
 	def __init__(self, session, parent):
 		Screen.__init__(self, session, parent)
-		self.skinName = "EMCMoviePlayerSummary"
+		LineSkin.applyToDisplay(self, "EMCMoviePlayerSummary")
 		self["Service"] = EMCCurrentService(session.nav, parent)
+		PositionRefresh.__init__(self)
 
 
 def getSkin():
@@ -85,7 +116,7 @@ class InfoBarTimeshift:
 		pass
 
 
-class EMCMediaCenter(CutList, Screen, HelpableScreen, InfoBarTimeshift, InfoBarSupport):
+class EMCMediaCenter(CutList, Screen, HelpableScreen, InfoBarTimeshift, InfoBarSupport, PositionRefresh):
 
 	ENABLE_RESUME_SUPPORT = True
 	ALLOW_SUSPEND = True
@@ -109,11 +140,13 @@ class EMCMediaCenter(CutList, Screen, HelpableScreen, InfoBarTimeshift, InfoBarS
 			Cool = open(skin)
 			self.skin = Cool.read()
 			Cool.close()
+		LineSkin.applyTo(self, LineSkin.playerSkin)
 
 		self.serviceHandler = ServiceCenter.getInstance()
 
 		# EMC Source
 		self["Service"] = EMCCurrentService(session.nav, self)
+		PositionRefresh.__init__(self)
 
 		# Events
 		self.__event_tracker = ServiceEventTracker(screen=self, eventmap={

@@ -1,4 +1,5 @@
-﻿# Copyright (C) 2011 by Coolman & Swiss-MAD
+﻿# Modified by shark79, 2026-12-30. See NOTICE for the changes.
+# Copyright (C) 2011 by Coolman & Swiss-MAD
 # Copyright (C) 2014 by einfall
 # Copyright (C) 2023 by jbleyel & Mr.Servo
 #
@@ -52,6 +53,8 @@ from Tools.Directories import fileExists
 from .CommonSupport import extVideoPattern
 from .DelayedFunction import DelayedFunction
 from .MovieCenter import getMovieNameWithoutExt, getMovieNameWithoutPhrases, getNoPosterPath
+from . import LineSkin
+from .EMCAutoCover import autoCover
 from . import _
 
 sz_w = getDesktop(0).size().width()
@@ -200,6 +203,7 @@ class EMCImdbScan(Screen):
 	def __init__(self, session, data, folder=False):
 		import tmdbsimple as tmdb  # Imported here, see the note at the imports.
 		Screen.__init__(self, session, data)
+		LineSkin.applyTo(self, LineSkin.coverSearchSkin)
 		self.m_list = data
 		self.isFolder = folder
 		self["actions"] = HelpableActionMap(self, "EMCimdb",
@@ -532,6 +536,7 @@ class EMCImdbScan(Screen):
 				else:
 					try:
 						remove(m_poster_path)
+						autoCover.block(m_poster_path)
 						self.verwaltung()
 						self.no_cover()
 						self["done_msg"].setText(_("%s removed.") % m_poster_path)
@@ -642,6 +647,7 @@ class getCover(Screen):
 
 	def __init__(self, session, data):
 		Screen.__init__(self, session, data)
+		LineSkin.applyTo(self, LineSkin.coverSelectSkin)
 
 		self["actions"] = HelpableActionMap(self, "EMCimdb",
 		{

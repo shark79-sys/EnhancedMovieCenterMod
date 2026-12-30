@@ -1,3 +1,4 @@
+# Modified by shark79, 2026-12-30. See NOTICE for the changes.
 # Copyright (C) 2011 by Coolman & Swiss-MAD
 #
 # In case of reuse of this source code please do not remove this copyright.
@@ -28,7 +29,7 @@ import NavigationInstance
 from .DelayedFunction import DelayedFunction
 from .EMCTasker import emcDebugOut, emcTasker
 
-EMCVersion = "git20210126"
+EMCVersion = "4.1.3"
 
 
 def setupKeyResponseValues(dummyself=None, dummy=None):

@@ -1,3 +1,4 @@
+# Modified by shark79, 2026-12-30. See NOTICE for the changes.
 from os import remove
 from re import IGNORECASE, match, sub
 from shutil import copy2
@@ -25,6 +26,7 @@ from Tools.Directories import fileExists
 from . import _, defaultlang
 from .CommonSupport import extVideoPattern
 from .MovieCenter import getMovieNameWithoutExt, getMovieNameWithoutPhrases, getNoPosterPath
+from . import LineSkin
 
 # Keep the tmdb module reference: its shared API_KEY is set when the screen opens.
 
@@ -267,6 +269,7 @@ class MovieInfoTMDb(Screen):
 	def __init__(self, session, moviename, spath=None):
 		import tmdbsimple as tmdb  # Imported here, see the note at the imports.
 		Screen.__init__(self, session)
+		LineSkin.applyTo(self, LineSkin.movieInfoSkin)
 		#self.session = session
 		self.moviename = getMovieNameWithoutExt(moviename)
 		moviename = getMovieNameWithoutPhrases(self.moviename)

@@ -1,4 +1,5 @@
-﻿# Copyright (C) 2011 by Coolman & Swiss-MAD
+﻿# Modified by shark79, 2026-12-30. See NOTICE for the changes.
+# Copyright (C) 2011 by Coolman & Swiss-MAD
 #
 # In case of reuse of this source code please do not remove this copyright.
 #
@@ -40,10 +41,17 @@ else:
 
 from .EMCStartup import EMCVersion, cleanupSetup, setupKeyResponseValues
 from .EMCTasker import emcTasker, emcDebugOut
+from . import LineSkin
 
 sz_w = getDesktop(0).size().width()
 
 EMCAbout = "Enhanced Movie Center " + EMCVersion + "\n\n(c) 2012-2021 by\nCoolman, betonme, Swiss-MAD & the many other volunteers."
+EMCLegal = "\n\n" + LineSkin.MOD + """, (c) 2026
+
+Free software under the GNU GPL v3 or later, without any warranty. The licence is in the files LICENSE and NOTICE of the plugin.
+Original: github.com/oe-mirrors/EnhancedMovieCenter
+
+This product uses the TMDB API but is not endorsed or certified by TMDB."""
 
 
 # Predefined settings:
@@ -139,6 +147,7 @@ class EnhancedMovieCenterMenu(ConfigListScreenExt, Screen):
 		Screen.__init__(self, session)
 		self.skinName = "EnhancedMovieCenterMenu"
 		self.skin = EnhancedMovieCenterMenu.skin
+		LineSkin.applyTo(self, LineSkin.setupSkin)
 		self.screenTitle = _("Setup")
 
 		self["actions"] = ActionMap(["SetupActions", "OkCancelActions", "EMCConfigActions"],
@@ -393,12 +402,13 @@ class EnhancedMovieCenterMenu(ConfigListScreenExt, Screen):
 			(_("Cover delay in ms"), config.EMC.movie_cover_delay, None, None, 0, [-1], _("HELP_Cover delay in ms"), 1000, None),
 
 			(_("Show fallback cover"), config.EMC.movie_cover_fallback, None, None, 0, [-2], _("HELP_Fallback Cover"), None, None),
+			(_("Download covers"), config.EMC.cover_download, None, None, 0, [-3], _("HELP_Download covers"), None, None),
 		]
 		)
 
 		self.EMCConfig.extend(
 		[
-			(_("Cover background"), config.EMC.movie_cover_background, None, None, 0, [-3], _("HELP_Cover background"), None, None),
+			(_("Cover background"), config.EMC.movie_cover_background, None, None, 0, [-4], _("HELP_Cover background"), None, None),
 		]
 		)
 
@@ -630,7 +640,7 @@ class EnhancedMovieCenterMenu(ConfigListScreenExt, Screen):
 		emcTasker.ShowAutoRestartInfo()
 
 	def showInfo(self, dummy=None):
-		self.session.open(MessageBox, EMCAbout, MessageBox.TYPE_INFO)
+		self.session.open(MessageBox, EMCAbout + EMCLegal, MessageBox.TYPE_INFO)
 
 	def validatePath(self, element):
 		element.value = os.path.normpath(element.value)

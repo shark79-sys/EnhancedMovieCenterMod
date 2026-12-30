@@ -2307,3 +2307,24 @@ msgstr ""
 
 msgid "x"
 msgstr ""
+
+msgid "Two lines per movie"
+msgstr ""
+
+msgid "One line per movie"
+msgstr ""
+
+msgid "Download covers"
+msgstr ""
+
+msgid "manually"
+msgstr ""
+
+msgid "automatically for the selected movie"
+msgstr ""
+
+msgid "automatically for all movies in the folder"
+msgstr ""
+
+msgid "HELP_Download covers"
+msgstr ""

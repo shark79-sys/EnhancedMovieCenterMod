@@ -1,3 +1,4 @@
+# Modified by shark79, 2026-12-30. See NOTICE for the changes.
 #
 # Copyright (C) 2011 by Coolman & Swiss-MAD
 #
@@ -60,6 +61,7 @@ global plyDVB, plyM2TS, plyDVD, plyMP3, plyVLC, plyAll
 
 from .CommonSupport import *
 from .VlcPluginInterface import vlcSrv, vlcDir, vlcFil
+from . import LineSkin
 
 # Custom types: Used by EMC internally for sorting and type identification
 
@@ -1794,6 +1796,9 @@ class MovieCenterData(VlcPluginInterfaceList, PermanentSort, E2Bookmarks, EMCBoo
 
 
 def loadPix(name):
+	image = LineSkin.findImage(name)
+	if image:
+		return LoadPixmap(cached=True, path=image)
 	if sz_w == 1920:
 		plugindir = '/usr/lib/enigma2/python/Plugins/Extensions/EnhancedMovieCenter/img_fhd/'
 		if config.EMC.use_orig_skin.value:
@@ -1895,6 +1900,12 @@ class MovieCenter(GUIComponent):
 		self.CoolCSWidth = 110
 		self.CoolCSPos = -1
 		self.CoolDirInfoWidth = -1
+		# Optional: own heights for folders and a date below the title, for rows with two lines
+		self.CoolFolderHPos = None
+		self.CoolDirInfoHPos = None
+		self.CoolProgressWidth = None
+		self.CoolDateBelowTitle = 0
+		self.CoolDateAlign = None
 
 		self.DefaultColor = 0xFFFFFF
 		self.TitleColor = 0xFFFFFF
@@ -2007,6 +2018,16 @@ class MovieCenter(GUIComponent):
 					self.CoolCSPos = int(value)
 				elif attrib == "CoolDirInfoWidth":
 					self.CoolDirInfoWidth = int(value)
+				elif attrib == "CoolFolderHPos":
+					self.CoolFolderHPos = int(value)
+				elif attrib == "CoolDirInfoHPos":
+					self.CoolDirInfoHPos = int(value)
+				elif attrib == "CoolProgressWidth":
+					self.CoolProgressWidth = int(value)
+				elif attrib == "CoolDateBelowTitle":
+					self.CoolDateBelowTitle = int(value)
+				elif attrib == "CoolDateAlign":
+					self.CoolDateAlign = value
 				elif attrib == "CoolSelNumTxtWidth":
 					self.CoolSelNumTxtWidth = int(value)
 				elif attrib == "CoolProgressPos":
@@ -2065,7 +2086,7 @@ class MovieCenter(GUIComponent):
 		#TODO remove before release
 		try:
 			offset = 0
-			progressWidth = 65
+			progressWidth = self.CoolProgressWidth or 65
 			globalHeight = 80
 			progress = 0
 			isRecording = False
@@ -2382,12 +2403,18 @@ class MovieCenter(GUIComponent):
 								iconsub = 0
 							append(MultiContentEntryText(pos=(CoolProgressPos - iconsub, self.CoolMovieHPos), size=(progressWidth, globalHeight), font=usedFont, flags=RT_HALIGN_LEFT, text=progressText, color=colortitle, color_sel=colorhighlight))
 					if CoolDatePos != -1:
-						if config.EMC.movie_date_position.value == '1':
+						if self.CoolDateAlign:
+							halign = {"left": RT_HALIGN_LEFT, "right": RT_HALIGN_RIGHT}.get(self.CoolDateAlign, RT_HALIGN_CENTER)
+						elif config.EMC.movie_date_position.value == '1':
 							halign = RT_HALIGN_RIGHT
 						elif config.EMC.movie_date_position.value == '2':
 							halign = RT_HALIGN_LEFT
 						else:
 							halign = RT_HALIGN_CENTER
+						if self.CoolDateBelowTitle and selnumtxt is None and not config.EMC.movie_icons.value:
+							CoolDatePos -= self.CoolIconSize.width()		# the title moves to the left as well
+						if self.CoolDateBelowTitle and piconpath and config.EMC.movie_picons.value and ext in extTS and self.CoolPiconPos != -1 and self.CoolMoviePiconPos != -1:
+							CoolDatePos += self.CoolMoviePiconPos - self.CoolMoviePos		# next to the picon, like the title
 						append(MultiContentEntryText(pos=(CoolDatePos, self.CoolDateHPos), size=(self.CoolDateWidth, globalHeight), font=usedDateFont, text=datetext, color=colordate, color_sel=colorhighlight, flags=halign))
 
 					# Media files left side
@@ -2580,6 +2607,8 @@ class MovieCenter(GUIComponent):
 					else:
 						append(MultiContentEntryPixmapAlphaBlend(pos=(self.CoolIconPos, self.CoolIconHPos), size=(self.CoolIconSize.width(), self.CoolIconSize.height()), png=dirPic, flags=BT_SCALE | BT_KEEP_ASPECT_RATIO, **{}))
 
+				folderHPos = self.CoolMovieHPos if self.CoolFolderHPos is None else self.CoolFolderHPos
+				infoHPos = self.CoolDateHPos if self.CoolDirInfoHPos is None or not config.EMC.skin_able.value else self.CoolDirInfoHPos
 				# Directory left side
 				if not config.EMC.skin_able.value:
 					dirTitleSize = (self.CoolFolderSize, globalHeight)   # this is not realy mutable ?!
@@ -2589,10 +2618,10 @@ class MovieCenter(GUIComponent):
 						dirTitlePos = (5, 2)
 				else:
 					if config.EMC.movie_icons.value:
-						dirTitlePos = (self.CoolIconPos + self.CoolIconSize.width() + 5, self.CoolMovieHPos)
+						dirTitlePos = (self.CoolIconPos + self.CoolIconSize.width() + 5, folderHPos)
 						dirTitleSize = (self.CoolFolderSize, globalHeight)
 					else:
-						dirTitlePos = (5, self.CoolMovieHPos)
+						dirTitlePos = (5, folderHPos)
 						dirTitleSize = (self.CoolFolderSize + self.CoolIconSize.width(), globalHeight)
 				append(MultiContentEntryText(pos=dirTitlePos, size=dirTitleSize, font=usedFont, flags=RT_HALIGN_LEFT, text=title))
 
@@ -2630,7 +2659,7 @@ class MovieCenter(GUIComponent):
 				val = config.EMC.directories_info.value
 				if val == "C" or val == "CS" or val == "S":
 					if datetext != "":
-						append(MultiContentEntryText(pos=(posH, self.CoolDateHPos), size=(CoolCSWidth, globalHeight), font=usedDateFont, flags=halign, text=datetext))
+						append(MultiContentEntryText(pos=(posH, infoHPos), size=(CoolCSWidth, globalHeight), font=usedDateFont, flags=halign, text=datetext))
 					else:
 						useIcon = config.EMC.count_size_default_icon.value
 						if useIcon:
@@ -2650,9 +2679,9 @@ class MovieCenter(GUIComponent):
 									datetext = countsize
 								elif val == "S":
 									datetext = size
-							append(MultiContentEntryText(pos=(posH, self.CoolDateHPos), size=(CoolCSWidth, globalHeight), font=usedDateFont, flags=halign, text=datetext))
+							append(MultiContentEntryText(pos=(posH, infoHPos), size=(CoolCSWidth, globalHeight), font=usedDateFont, flags=halign, text=datetext))
 				else:
-					append(MultiContentEntryText(pos=(posH, self.CoolDateHPos), size=(CoolCSWidth, globalHeight), font=usedDateFont, flags=halign, text=datetext))
+					append(MultiContentEntryText(pos=(posH, infoHPos), size=(CoolCSWidth, globalHeight), font=usedDateFont, flags=halign, text=datetext))
 			del append
 			return res
 		except Exception as e:

@@ -1,10 +1,8 @@
+# Modified by shark79, 2026-12-30. See NOTICE for the changes.
 from gettext import GNUTranslations, NullTranslations, bindtextdomain, dgettext, find
 
-from skin import loadSkin
 from Components.Language import language
 from Tools.Directories import SCOPE_PLUGINS, resolveFilename
-
-loadSkin("/usr/lib/enigma2/python/Plugins/Extensions/EnhancedMovieCenter/CoolSkin/EMCMediaCenter_LCD.xml")
 
 defaultlang = "en"
 

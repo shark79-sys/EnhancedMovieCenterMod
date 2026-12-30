@@ -2499,3 +2499,24 @@ msgstr "Erweiterungsmenü öffnen"
 
 msgid "x"
 msgstr ""
+
+msgid "Two lines per movie"
+msgstr "Zwei Zeilen pro Film"
+
+msgid "One line per movie"
+msgstr "Eine Zeile pro Film"
+
+msgid "Download covers"
+msgstr "Cover herunterladen"
+
+msgid "manually"
+msgstr "manuell"
+
+msgid "automatically for the selected movie"
+msgstr "automatisch für den gewählten Film"
+
+msgid "automatically for all movies in the folder"
+msgstr "automatisch für alle Filme im Ordner"
+
+msgid "HELP_Download covers"
+msgstr "Manuell: Cover nur über die Cover-Suche im Menü. Automatisch: Fehlende Cover werden bei themoviedb.org gesucht und als .jpg neben dem Film gespeichert. Vorhandene Cover werden nie überschrieben. Wird ein falsches Cover in der Cover-Suche gelöscht, wird es nicht wieder geladen."
