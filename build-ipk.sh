@@ -3,7 +3,7 @@
 # Needs: ar, tar, python3 with polib (pip install polib)
 set -e
 cd "$(dirname "$0")"
-VERSION=${1:-4.1.3}
+VERSION=${1:-4.2.2}
 PKG=enigma2-plugin-extensions-enhancedmoviecenter
 PY=build/data/usr/lib/enigma2/python
 DEST=$PY/Plugins/Extensions/EnhancedMovieCenter

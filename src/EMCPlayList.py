@@ -360,6 +360,10 @@ class PlayList(GUIComponent):
 		if self.screenwidth and self.screenwidth == 1920:
 			entrys.append((eListboxPythonMultiContent.TYPE_TEXT, 5, 1, self.posWidth, 34, 0, RT_VALIGN_CENTER | RT_HALIGN_RIGHT, pos, self.posColor, self.posColorSel))
 			entrys.append((eListboxPythonMultiContent.TYPE_TEXT, 5 + self.posWidth + 30, 1, self.nameWidth, 34, 1, RT_VALIGN_CENTER, name, self.nameColor, self.nameColorSel))
+		elif self.screenwidth and self.screenwidth > 1920:
+			height = self.itemHeight - 2
+			entrys.append((eListboxPythonMultiContent.TYPE_TEXT, 5, 1, self.posWidth, height, 0, RT_VALIGN_CENTER | RT_HALIGN_RIGHT, pos, self.posColor, self.posColorSel))
+			entrys.append((eListboxPythonMultiContent.TYPE_TEXT, 5 + self.posWidth + 50, 1, self.nameWidth, height, 1, RT_VALIGN_CENTER, name, self.nameColor, self.nameColorSel))
 		else:
 			entrys.append((eListboxPythonMultiContent.TYPE_TEXT, 5, 2, self.posWidth, 26, 0, RT_VALIGN_CENTER | RT_HALIGN_RIGHT, pos, self.posColor, self.posColorSel))
 			entrys.append((eListboxPythonMultiContent.TYPE_TEXT, 5 + self.posWidth + 20, 2, self.nameWidth, 26, 1, RT_VALIGN_CENTER, name, self.nameColor, self.nameColorSel))
@@ -384,6 +388,7 @@ class PlayList(GUIComponent):
 class EMCPlaylistSetup(Setup):
 	def __init__(self, session):
 		Setup.__init__(self, session, "EMCPlaylistSetup", plugin="Extensions/EnhancedMovieCenter", PluginLanguageDomain="EnhancedMovieCenter")
+		LineSkin.applyTo(self, LineSkin.pluginSetupSkin)
 
 	def keySelect(self):
 		item = self.getCurrentItem()

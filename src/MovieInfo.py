@@ -557,3 +557,4 @@ class MovieInfoTMDb(Screen):
 class MovieInfoSetup(Setup):
 	def __init__(self, session):
 		Setup.__init__(self, session, "MovieInfoSetup", plugin="Extensions/EnhancedMovieCenter", PluginLanguageDomain="EnhancedMovieCenter")
+		LineSkin.applyTo(self, LineSkin.pluginSetupSkin)

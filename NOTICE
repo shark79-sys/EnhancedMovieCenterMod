@@ -23,11 +23,12 @@ The Python files in the package are the source code.
 
 Changes by shark79, December 2026
 ---------------------------------
-* New skins with two lines or one line per movie for all EMC screens, with own icons (LineSkin.py).
+* New skins with two lines or one line per movie for all EMC screens, with own icons, from HD to 4K (LineSkin.py).
   Design and parts of the skin builder come from the plugin CronTimer by shark79.
 * Front display screens for 800x480, 480x320, 400x240, 220x176, 132x64 and 96x64, chosen by the
   size of the display.
 * Times and bars in the player and on the front display are refreshed every second.
+* Setup pages and the rename window have the same look. Renaming with the on-screen keyboard.
 * Automatic cover download (EMCAutoCover.py), can be switched on in the setup.
 Code written with Claude.
 

@@ -137,7 +137,7 @@ class imdblist(MenuList):
 		self.l.setFont(5, gFont("Regular", 24))
 		self.l.setFont(6, gFont("Regular", 28))
 		self.l.setFont(7, gFont("Regular", 54))
-		self.l.setFont(8, gFont("Regular", 40))
+		self.l.setFont(8, gFont("Regular", 60 if sz_w >= 3840 else 40))
 
 
 class EMCImdbScan(Screen):
@@ -600,7 +600,9 @@ class EMCImdbScan(Screen):
 		if not match(r'.*?(' + s1 + ')', elapsed):
 			elapsed = f"{elapsed} ms"
 		screenWidth = getDesktop(0).size().width()
-		if screenWidth >= 2560:
+		if screenWidth >= 3840:
+			f, gF = (3, 8)
+		elif screenWidth >= 2560:
 			f, gF = (2, 8)
 		elif screenWidth >= 1920:
 			f, gF = (1.5, 6)
@@ -608,14 +610,17 @@ class EMCImdbScan(Screen):
 			f, gF = (1, 4)
 		h = self.itemHeight
 		w = self.listWidth - 15 if self.count_movies * h > self.listHeight else self.listWidth  # place for scrollbar
-		res.append(MultiContentEntryText(pos=(5, 0), size=(w, h), font=gF, text=search_title, flags=RT_HALIGN_LEFT | RT_VALIGN_CENTER))
-		res.append(MultiContentEntryText(pos=(w - 150 * f, 0), size=(140 * f, h), font=gF, text=elapsed, flags=RT_HALIGN_RIGHT | RT_VALIGN_CENTER))
+		# Centered text is placed by the height of its letters, so title and result would not be on one line
+		y = max(0, (h - {4: 30, 6: 38, 8: 82 if screenWidth >= 3840 else 55}[gF]) // 2)
+		res.append(MultiContentEntryText(pos=(5, y), size=(int(w - 165 * f), h - y), font=gF, text=search_title, flags=RT_HALIGN_LEFT))
+		res.append(MultiContentEntryText(pos=(int(w - 150 * f), y), size=(int(140 * f), h - y), font=gF, text=elapsed, flags=RT_HALIGN_RIGHT))
 		return res
 
 
 class CoverSearchSetup(Setup):
 	def __init__(self, session):
 		Setup.__init__(self, session, "CoverSearchSetup", plugin="Extensions/EnhancedMovieCenter", PluginLanguageDomain="EnhancedMovieCenter")
+		LineSkin.applyTo(self, LineSkin.pluginSetupSkin)
 
 	def keySave(self):
 		self.saveAll()
@@ -961,7 +966,7 @@ class getCover(Screen):
 	def showCoverlist(self, title, url, path, art):
 		res = [(title, url, path)]
 		title = art + title
-		gF = 6 if getDesktop(0).size().width() == 1920 else 4
+		gF = 8 if sz_w >= 2560 else 6 if sz_w == 1920 else 4
 		h = self.itemHeight
 		w = self.listWidth - 15 if self.cover_count * h > self.listHeight else self.listWidth  # place for scrollbar
 		res.append(MultiContentEntryText(pos=(0, 0), size=(w, h), font=gF, text=title, flags=RT_HALIGN_LEFT | RT_VALIGN_CENTER))

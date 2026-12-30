@@ -12,6 +12,8 @@ src/img/Makefile
 src/img_fhd/Makefile
 src/img_lines/Makefile
 src/img_lines_fhd/Makefile
+src/img_lines_wqhd/Makefile
+src/img_lines_uhd/Makefile
 src/CoolSkin/Makefile
 Components/Makefile
 Components/Converter/Makefile

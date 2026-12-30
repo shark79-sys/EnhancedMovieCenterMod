@@ -56,7 +56,8 @@ BOTTOM = H - 58
 
 def isActive():
 	"""The style belongs to the EMC skins, so it is off when the skin of the image is used."""
-	return config.EMC.use_orig_skin.value and config.EMC.skinstyle.value in STYLES
+	# The original styles exist for HD and Full HD only.
+	return config.EMC.use_orig_skin.value and (config.EMC.skinstyle.value in STYLES or getDesktop(0).size().width() > 1920)
 
 
 def scale():
@@ -69,7 +70,8 @@ def S(value):
 
 
 def imagePath(name):
-	folder = "img_lines_fhd/" if getDesktop(0).size().width() > 1280 else "img_lines/"
+	width = getDesktop(0).size().width()
+	folder = "img_lines/" if width <= 1280 else "img_lines_fhd/" if width <= 1920 else "img_lines_wqhd/" if width <= 2560 else "img_lines_uhd/"
 	return PLUGIN_DIR + folder + name
 
 
@@ -160,7 +162,10 @@ class SkinBuilder:
 		for index, key in enumerate(keys):
 			x = M + index * slot
 			if len(key) == 2:
-				self.bar(x + 6, y + 18, 14, 14, key[1])
+				if key[1]:
+					self.bar(x + 6, y + 18, 14, 14, key[1])
+				if key[0] is None:
+					continue
 				indent = 30
 			else:
 				self.image(key[1], x + 4, y + 13, key[2], 24)
@@ -169,6 +174,8 @@ class SkinBuilder:
 			self.text(key[0], x + indent, y + 6, room, 38, 20, KEYTXT, 'valign="center" wrap="ellipsis"')
 
 	def xml(self, name, position="center,center", background=BG):
+		# Some images set a picture of their own for a screen, and crash if the skin has no place for it
+		self.add('<widget name="Image" position="0,0" size="0,0" alphatest="blend" conditional="Image" transparent="1" />')
 		return (f'<screen name="{name}" position="{position}" size="{S(self.width)},{S(self.height)}" backgroundColor="{background}" '
 			f'flags="wfNoBorder" title=" ">{"".join(self.parts)}</screen>')
 
@@ -364,7 +371,8 @@ def playerSkin():
 	return sb.xml("EMCMediaCenterLines", f"0,{S(720 - height)}", "#ffffffff")
 
 
-def setupSkin():
+def configFrame():
+	"""A list of settings, and a box for the help text below it. Returns the builder and the box."""
 	sb = SkinBuilder()
 	sb.frame()
 	helpHeight = 112
@@ -373,9 +381,42 @@ def setupSkin():
 	sb.rows(M + 6, TOP + 6, W - 2 * M - 12, listHeight - 12, S(36), 'name="config"', f'font="Regular;{S(20)}"')
 	y = BOTTOM - helpHeight
 	sb.card(M, y, W - 2 * M, helpHeight)
-	sb.label("help", [], M + 18, y + 8, W - 2 * M - 36, helpHeight - 16, 19, DATE, 'valign="center"')
+	return sb, (M + 18, y + 8, W - 2 * M - 36, helpHeight - 16)
+
+
+def setupSkin():
+	sb, box = configFrame()
+	sb.label("help", [], *box, 19, DATE, 'valign="center"')
 	sb.footer([("key_red", RED), ("key_green", GREEN), ("key_blue", BLUE)])
 	return sb.xml("EnhancedMovieCenterMenuLines")
+
+
+def saveAndCancel(sb, keyboard=False):
+	# These screens belong to the image, their keys are sources and not widgets
+	sb.footer([(None, RED), (None, GREEN), (None, None), (None, BLUE if keyboard else None)])
+	slot = (W - 2 * M) // 4
+	for index, name in ((0, "key_red"), (1, "key_green")) + (((3, "key_blue"),) if keyboard else ()):
+		sb.label(name, [], M + index * slot + 30, H - 44, slot - 36, 38, 20, KEYTXT, 'valign="center" wrap="ellipsis"')
+	# The place for the window with the letters of the number keys
+	sb.add(f'<widget name="HelpWindow" position="{S(W - 420)},{S(BOTTOM - 260)}" size="1,1" conditional="HelpWindow" transparent="1" zPosition="1" />')
+
+
+def pluginSetupSkin():
+	"""For the setup pages that EMC opens with the Setup screen of the image."""
+	sb, (x, y, w, h) = configFrame()
+	sb.text("description", x, y, w, h - 28, 19, DATE, 'valign="center"')
+	sb.text("footnote", x, y + h - 26, w, 26, 17, YELLOW)
+	saveAndCancel(sb)
+	sb.add(f'<widget source="VKeyIcon" render="Pixmap" pixmap="{imagePath("text.png")}" position="{S(W - M - 60)},{S(H - 37)}" size="{S(54)},{S(24)}" alphatest="blend" conditional="VKeyIcon" zPosition="1">'
+		'<convert type="ConditionalShowHide" /></widget>')
+	return sb.xml("EMCPluginSetupLines")
+
+
+def renameSkin():
+	sb, box = configFrame()
+	sb.text("Path", *box, 19, DATE, 'valign="center"')
+	saveAndCancel(sb, True)
+	return sb.xml("MovieRetitleLines")
 
 
 def menuSkin():
@@ -397,9 +438,9 @@ def playlistSkin():
 	sb.frame()
 	sb.card(M, TOP, width - 2 * M, height - 58 - TOP)
 	# The rows of this list have a fixed height in EMC, only the colours and widths come from the skin
-	rowHeight = 36 if getDesktop(0).size().width() == 1920 else 30
+	rowHeight = max(30, S(24))
 	sb.rows(M + 6, TOP + 6, width - 2 * M - 12, height - 58 - TOP - 12, rowHeight, 'name="playlist"',
-		f'posWidth="{S(44)}" nameWidth="{S(750)}" posColor="{SUB}" posColorSel="#ffffff" nameColor="{TXT}" nameColorSel="#ffffff"')
+		f'posFont="Regular;{S(20)}" nameFont="Regular;{S(20)}" posWidth="{S(44)}" nameWidth="{S(750)}" posColor="{SUB}" posColorSel="#ffffff" nameColor="{TXT}" nameColorSel="#ffffff"')
 	sb.footer([("cancel", RED), ("save", GREEN), ("delete", YELLOW), ("deleteall", BLUE)])
 	return sb.xml("EMCPlaylistLines")
 
@@ -497,7 +538,7 @@ def applyTo(screen, build):
 	if isActive():
 		screen.skin = build()
 		# A name of its own, or the skin of the image would replace it
-		screen.skinName = fromstring(screen.skin).attrib["name"]
+		screen.skinName = [fromstring(screen.skin).attrib["name"]]
 
 
 def displaySkin(name):

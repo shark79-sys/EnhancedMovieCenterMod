@@ -2087,7 +2087,7 @@ class MovieCenter(GUIComponent):
 		try:
 			offset = 0
 			progressWidth = self.CoolProgressWidth or 65
-			globalHeight = 80
+			globalHeight = max(80, self.l.getItemSize().height())
 			progress = 0
 			isRecording = False
 			pixmap = None

@@ -1,3 +1,4 @@
+# Modified by shark79, 2026-12-30. See NOTICE for the changes.
 from os import listdir, rename
 from os.path import basename, dirname, exists, isdir, isfile, join, splitext
 
@@ -12,12 +13,14 @@ from Components.Sources.StaticText import StaticText
 from Components.Label import Label
 from Components.Pixmap import Pixmap
 from Screens.MessageBox import MessageBox
+from Screens.VirtualKeyBoard import VirtualKeyBoard
 
 from enigma import iServiceInformation, ePoint
 
 # Plugin internal
 from .CommonSupport import extMedia, getInfoFile
 from .ServiceSupport import ServiceCenter
+from . import LineSkin
 
 
 def movie_files(names, stem):
@@ -41,6 +44,7 @@ class MovieRetitle(Screen, ConfigListScreenExt):
 		Screen.__init__(self, session)
 
 		self.skinName = ["MovieRetitle", "Setup"]
+		LineSkin.applyTo(self, LineSkin.renameSkin)
 		self.list = []
 		ConfigListScreenExt.__init__(self, self.list, session)
 
@@ -50,6 +54,8 @@ class MovieRetitle(Screen, ConfigListScreenExt):
 
 		self["key_green"] = StaticText(_("Save"))
 		self["key_red"] = StaticText(_("Cancel"))
+		self["key_blue"] = StaticText(_("Keyboard"))
+		self["keyboardActions"] = ActionMap(["ColorActions"], {"blue": self.openKeyboard}, -3)
 		self["actions"] = ActionMap(["SetupActions"],
 		{
 			"ok": self.keyGo,
@@ -83,7 +89,7 @@ class MovieRetitle(Screen, ConfigListScreenExt):
 		if self.is_dir:
 			# For a DVD or bluray this is the directory of the movie, not its VIDEO_TS or BDMV
 			path = self.directory = dirname(getInfoFile(path.rstrip("/"))[0])
-		self["Path"] = Label(_("Location:") + ' ' + dirname(path))
+		self["Path"].setText(_("Location:") + ' ' + dirname(path))
 		if self.is_dir:
 			self.original_file = basename(path)
 		else:
@@ -124,6 +130,29 @@ class MovieRetitle(Screen, ConfigListScreenExt):
 				self["VirtualKB"].setEnabled(False)
 		else:
 			self["VirtualKB"].setEnabled(False)
+
+	def openKeyboard(self):
+		current = self["config"].getCurrent()
+		if current and isinstance(current[1], ConfigText):
+			self.showLetters(current[1], False)
+			self.session.openWithCallback(self.keyboardClosed, VirtualKeyBoard, title=current[0], text=current[1].getValue())
+
+	def keyboardClosed(self, text=None):
+		current = self["config"].getCurrent()
+		# The description may be empty, but a file or a movie needs a name
+		if text is not None and (text.strip() or current[1] is self.input_descr):
+			current[1].setValue(text)
+			self["config"].invalidateCurrent()
+		self.showLetters(current[1], True)
+
+	def showLetters(self, element, show):
+		"""The small window with the letters of the number keys would cover the keyboard."""
+		window = getattr(element, "help_window", None)
+		if window:
+			if show:
+				window.show()
+			else:
+				window.hide()
 
 	def setCustomTitle(self):
 		if self.is_dir:

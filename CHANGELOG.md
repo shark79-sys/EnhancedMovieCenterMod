@@ -3,6 +3,23 @@
 Changes compared to the original
 [Enhanced Movie Center](https://github.com/oe-mirrors/EnhancedMovieCenter). Mod by shark79.
 
+## 4.2.2 (2026-12-30)
+
+* Rename: the blue key opens the on-screen keyboard. The number keys still work.
+
+## 4.2.1 (2026-12-30)
+
+* The setup pages of cover search, playlist and movie information, and the rename window have the
+  look of EMC as well. Long lines have more room there.
+* Cover search: title and result are on one line.
+
+## 4.2.0 (2026-12-30)
+
+* The new skins also work with menus in **4K (3840x2160)** and WQHD (2560x1440), with sharp icons
+  for these sizes. Cover search and playlist use bigger text there.
+* The original EMC styles exist for HD and Full HD only. With a higher resolution the new look is
+  always used.
+
 ## 4.1.3 (2026-12-30), first public release
 
 ### New look
@@ -49,8 +66,7 @@ Changes compared to the original
 
 ### Known limits
 
-* Renaming, the small setup pages of cover search and playlist, and question dialogs use the skin
-  of the image.
+* Question dialogs and messages use the skin of the image.
 * Shows and news often have no cover on themoviedb.org. Movies with the same title can be mixed up.
 * Tested on one receiver with a Full HD skin and a 480x320 display. Other sizes were only checked
   in a simulation.

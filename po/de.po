@@ -191,7 +191,7 @@ msgid "Button disabled"
 msgstr "Taste deaktiviert"
 
 msgid "COVER-SEARCH"
-msgstr ""
+msgstr "COVER-SUCHE"
 
 msgid "CSFD"
 msgstr "CSFD"
@@ -1855,7 +1855,7 @@ msgid "Runtime:"
 msgstr "Laufzeit:"
 
 msgid "SINGLE COVER-SEARCH"
-msgstr ""
+msgstr "EINZELNE COVER-SUCHE"
 
 msgid "SKIN-SETTINGS"
 msgstr "SKIN-EINSTELLUNGEN"
@@ -2520,3 +2520,6 @@ msgstr "automatisch für alle Filme im Ordner"
 
 msgid "HELP_Download covers"
 msgstr "Manuell: Cover nur über die Cover-Suche im Menü. Automatisch: Fehlende Cover werden bei themoviedb.org gesucht und als .jpg neben dem Film gespeichert. Vorhandene Cover werden nie überschrieben. Wird ein falsches Cover in der Cover-Suche gelöscht, wird es nicht wieder geladen."
+
+msgid "Keyboard"
+msgstr "Tastatur"

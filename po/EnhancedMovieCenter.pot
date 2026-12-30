@@ -2328,3 +2328,6 @@ msgstr ""
 
 msgid "HELP_Download covers"
 msgstr ""
+
+msgid "Keyboard"
+msgstr ""
