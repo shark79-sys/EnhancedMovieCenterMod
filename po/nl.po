@@ -2452,8 +2452,28 @@ msgstr "Open extensie menu..."
 msgid "x"
 msgstr "x"
 
-msgid "HELP_Download covers"
-msgstr "Manually: covers only with the cover search in the menu. Automatically: missing covers are searched on themoviedb.org and saved as .jpg next to the movie. Existing covers are never overwritten. A wrong cover that is deleted in the cover search is not downloaded again."
+
+
+msgid "Two lines per movie"
+msgstr "Twee regels per film"
+
+msgid "One line per movie"
+msgstr "Eén regel per film"
+
+msgid "Download covers"
+msgstr "Covers downloaden"
+
+msgid "manually"
+msgstr "handmatig"
+
+msgid "automatically for the selected movie"
+msgstr "automatisch voor de geselecteerde film"
+
+msgid "automatically for all movies in the folder"
+msgstr "automatisch voor alle films in de map"
 
 msgid "Keyboard"
-msgstr ""
+msgstr "Toetsenbord"
+
+msgid "HELP_Download covers"
+msgstr "Handmatig: covers alleen met de cover-zoekfunctie in het menu. Automatisch: ontbrekende covers worden op themoviedb.org gezocht en als .jpg naast de film opgeslagen. Bestaande covers worden nooit overschreven. Een verkeerde cover die in de cover-zoekfunctie wordt verwijderd, wordt niet opnieuw gedownload."

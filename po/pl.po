@@ -2393,8 +2393,28 @@ msgstr "zobacz rozszerzenia..."
 msgid "x"
 msgstr ""
 
-msgid "HELP_Download covers"
-msgstr "Manually: covers only with the cover search in the menu. Automatically: missing covers are searched on themoviedb.org and saved as .jpg next to the movie. Existing covers are never overwritten. A wrong cover that is deleted in the cover search is not downloaded again."
+
+
+msgid "Two lines per movie"
+msgstr "Dwie linie na film"
+
+msgid "One line per movie"
+msgstr "Jedna linia na film"
+
+msgid "Download covers"
+msgstr "Pobieranie okładek"
+
+msgid "manually"
+msgstr "ręcznie"
+
+msgid "automatically for the selected movie"
+msgstr "automatycznie dla wybranego filmu"
+
+msgid "automatically for all movies in the folder"
+msgstr "automatycznie dla wszystkich filmów w folderze"
 
 msgid "Keyboard"
-msgstr ""
+msgstr "Klawiatura"
+
+msgid "HELP_Download covers"
+msgstr "Ręcznie: okładki tylko przez wyszukiwanie okładek w menu. Automatycznie: brakujące okładki są wyszukiwane na themoviedb.org i zapisywane jako .jpg obok filmu. Istniejące okładki nigdy nie są nadpisywane. Błędna okładka usunięta w wyszukiwaniu okładek nie jest pobierana ponownie."

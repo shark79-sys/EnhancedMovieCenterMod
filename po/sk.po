@@ -2642,8 +2642,28 @@ msgstr "zobraziť rozšírenia..."
 msgid "x"
 msgstr "x"
 
-msgid "HELP_Download covers"
-msgstr "Manually: covers only with the cover search in the menu. Automatically: missing covers are searched on themoviedb.org and saved as .jpg next to the movie. Existing covers are never overwritten. A wrong cover that is deleted in the cover search is not downloaded again."
+
+
+msgid "Two lines per movie"
+msgstr "Dva riadky na film"
+
+msgid "One line per movie"
+msgstr "Jeden riadok na film"
+
+msgid "Download covers"
+msgstr "Sťahovať obaly"
+
+msgid "manually"
+msgstr "ručne"
+
+msgid "automatically for the selected movie"
+msgstr "automaticky pre vybraný film"
+
+msgid "automatically for all movies in the folder"
+msgstr "automaticky pre všetky filmy v priečinku"
 
 msgid "Keyboard"
-msgstr ""
+msgstr "Klávesnica"
+
+msgid "HELP_Download covers"
+msgstr "Ručne: obaly iba cez vyhľadávanie obalov v menu. Automaticky: chýbajúce obaly sa hľadajú na themoviedb.org a ukladajú ako .jpg vedľa filmu. Existujúce obaly sa nikdy neprepíšu. Nesprávny obal vymazaný vo vyhľadávaní obalov sa znova nestiahne."

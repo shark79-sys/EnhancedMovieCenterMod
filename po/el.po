@@ -2408,8 +2408,28 @@ msgstr "εμφάνιση επεκτάσεων..."
 msgid "x"
 msgstr ""
 
-msgid "HELP_Download covers"
-msgstr "Manually: covers only with the cover search in the menu. Automatically: missing covers are searched on themoviedb.org and saved as .jpg next to the movie. Existing covers are never overwritten. A wrong cover that is deleted in the cover search is not downloaded again."
+
+
+msgid "Two lines per movie"
+msgstr "Δύο γραμμές ανά ταινία"
+
+msgid "One line per movie"
+msgstr "Μία γραμμή ανά ταινία"
+
+msgid "Download covers"
+msgstr "Λήψη εξωφύλλων"
+
+msgid "manually"
+msgstr "χειροκίνητα"
+
+msgid "automatically for the selected movie"
+msgstr "αυτόματα για την επιλεγμένη ταινία"
+
+msgid "automatically for all movies in the folder"
+msgstr "αυτόματα για όλες τις ταινίες του φακέλου"
 
 msgid "Keyboard"
-msgstr ""
+msgstr "Πληκτρολόγιο"
+
+msgid "HELP_Download covers"
+msgstr "Χειροκίνητα: εξώφυλλα μόνο με την αναζήτηση εξωφύλλων στο μενού. Αυτόματα: τα εξώφυλλα που λείπουν αναζητούνται στο themoviedb.org και αποθηκεύονται ως .jpg δίπλα στην ταινία. Τα υπάρχοντα εξώφυλλα δεν αντικαθίστανται ποτέ. Ένα λάθος εξώφυλλο που διαγράφεται στην αναζήτηση εξωφύλλων δεν κατεβαίνει ξανά."

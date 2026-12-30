@@ -2417,8 +2417,28 @@ msgstr "ver extensões ..."
 msgid "x"
 msgstr ""
 
-msgid "HELP_Download covers"
-msgstr "Manually: covers only with the cover search in the menu. Automatically: missing covers are searched on themoviedb.org and saved as .jpg next to the movie. Existing covers are never overwritten. A wrong cover that is deleted in the cover search is not downloaded again."
+
+
+msgid "Two lines per movie"
+msgstr "Duas linhas por filme"
+
+msgid "One line per movie"
+msgstr "Uma linha por filme"
+
+msgid "Download covers"
+msgstr "Transferir capas"
+
+msgid "manually"
+msgstr "manualmente"
+
+msgid "automatically for the selected movie"
+msgstr "automaticamente para o filme selecionado"
+
+msgid "automatically for all movies in the folder"
+msgstr "automaticamente para todos os filmes da pasta"
 
 msgid "Keyboard"
-msgstr ""
+msgstr "Teclado"
+
+msgid "HELP_Download covers"
+msgstr "Manualmente: capas apenas com a pesquisa de capas no menu. Automaticamente: as capas em falta são procuradas em themoviedb.org e guardadas como .jpg junto ao filme. As capas existentes nunca são substituídas. Uma capa errada apagada na pesquisa de capas não é transferida novamente."

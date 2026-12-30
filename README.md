@@ -54,6 +54,11 @@ opkg install /tmp/enigma2-plugin-extensions-enhancedmoviecenter_<version>_all.ip
 
 Then restart the GUI. It replaces an installed EMC and keeps its settings.
 
+## Languages
+
+EMC uses the language of the receiver. 21 languages are included. The texts that are new in this
+mod were translated with Claude, corrections from native speakers are welcome.
+
 ## Settings
 
 In the EMC setup:

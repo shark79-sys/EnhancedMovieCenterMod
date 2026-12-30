@@ -3,6 +3,10 @@
 Changes compared to the original
 [Enhanced Movie Center](https://github.com/oe-mirrors/EnhancedMovieCenter). Mod by shark79.
 
+## 4.2.3 (2026-12-30)
+
+* The new texts are translated into all 21 languages of EMC.
+
 ## 4.2.2 (2026-12-30)
 
 * Rename: the blue key opens the on-screen keyboard. The number keys still work.

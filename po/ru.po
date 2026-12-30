@@ -2423,8 +2423,28 @@ msgstr "Открыть меню дополнений"
 msgid "x"
 msgstr ""
 
-msgid "HELP_Download covers"
-msgstr "Manually: covers only with the cover search in the menu. Automatically: missing covers are searched on themoviedb.org and saved as .jpg next to the movie. Existing covers are never overwritten. A wrong cover that is deleted in the cover search is not downloaded again."
+
+
+msgid "Two lines per movie"
+msgstr "Две строки на фильм"
+
+msgid "One line per movie"
+msgstr "Одна строка на фильм"
+
+msgid "Download covers"
+msgstr "Загрузка обложек"
+
+msgid "manually"
+msgstr "вручную"
+
+msgid "automatically for the selected movie"
+msgstr "автоматически для выбранного фильма"
+
+msgid "automatically for all movies in the folder"
+msgstr "автоматически для всех фильмов в папке"
 
 msgid "Keyboard"
-msgstr ""
+msgstr "Клавиатура"
+
+msgid "HELP_Download covers"
+msgstr "Вручную: обложки только через поиск обложек в меню. Автоматически: недостающие обложки ищутся на themoviedb.org и сохраняются как .jpg рядом с фильмом. Существующие обложки никогда не перезаписываются. Неверная обложка, удалённая в поиске обложек, повторно не загружается."

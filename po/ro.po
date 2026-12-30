@@ -2349,8 +2349,28 @@ msgstr "Vezi extensiile..."
 msgid "x"
 msgstr ""
 
-msgid "HELP_Download covers"
-msgstr "Manually: covers only with the cover search in the menu. Automatically: missing covers are searched on themoviedb.org and saved as .jpg next to the movie. Existing covers are never overwritten. A wrong cover that is deleted in the cover search is not downloaded again."
+
+
+msgid "Two lines per movie"
+msgstr "Două rânduri per film"
+
+msgid "One line per movie"
+msgstr "Un rând per film"
+
+msgid "Download covers"
+msgstr "Descarcă coperți"
+
+msgid "manually"
+msgstr "manual"
+
+msgid "automatically for the selected movie"
+msgstr "automat pentru filmul selectat"
+
+msgid "automatically for all movies in the folder"
+msgstr "automat pentru toate filmele din dosar"
 
 msgid "Keyboard"
-msgstr ""
+msgstr "Tastatură"
+
+msgid "HELP_Download covers"
+msgstr "Manual: coperți doar prin căutarea de coperți din meniu. Automat: coperțile lipsă sunt căutate pe themoviedb.org și salvate ca .jpg lângă film. Coperțile existente nu sunt suprascrise niciodată. O copertă greșită ștearsă în căutarea de coperți nu este descărcată din nou."

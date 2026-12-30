@@ -2457,8 +2457,28 @@ msgstr "rodyti plėtinius..."
 msgid "x"
 msgstr ""
 
-msgid "HELP_Download covers"
-msgstr "Manually: covers only with the cover search in the menu. Automatically: missing covers are searched on themoviedb.org and saved as .jpg next to the movie. Existing covers are never overwritten. A wrong cover that is deleted in the cover search is not downloaded again."
+
+
+msgid "Two lines per movie"
+msgstr "Dvi eilutės filmui"
+
+msgid "One line per movie"
+msgstr "Viena eilutė filmui"
+
+msgid "Download covers"
+msgstr "Atsisiųsti viršelius"
+
+msgid "manually"
+msgstr "rankiniu būdu"
+
+msgid "automatically for the selected movie"
+msgstr "automatiškai pasirinktam filmui"
+
+msgid "automatically for all movies in the folder"
+msgstr "automatiškai visiems aplanko filmams"
 
 msgid "Keyboard"
-msgstr ""
+msgstr "Klaviatūra"
+
+msgid "HELP_Download covers"
+msgstr "Rankiniu būdu: viršeliai tik per viršelių paiešką meniu. Automatiškai: trūkstamų viršelių ieškoma themoviedb.org ir jie išsaugomi kaip .jpg šalia filmo. Esami viršeliai niekada neperrašomi. Netinkamas viršelis, ištrintas viršelių paieškoje, daugiau neatsiunčiamas."
