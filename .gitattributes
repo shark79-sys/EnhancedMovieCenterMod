@@ -6,3 +6,4 @@
 
 # Set encoding
 *.py encoding=UTF-8
+*.ttf binary
