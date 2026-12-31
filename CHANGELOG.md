@@ -3,6 +3,14 @@
 Changes compared to the original
 [Enhanced Movie Center](https://github.com/oe-mirrors/EnhancedMovieCenter). Mod by shark79.
 
+## 5.0.2 (2026-12-31)
+
+* **Front displays:** new layout for all six sizes. The title is bold, on the left, and has room
+  above and below it. Clock and remaining time are bold and white. A title that is too long ends with "...", it is no longer cut off.
+* The channel logo of the recording is shown next to the title, or the icon of the movie, folder or
+  recording from the list (not on 132x64 and 96x64).
+* The progress bar is twice as high, and the background has the colour of the movie list.
+
 ## 5.0.0, EMC Mod Standalone
 
 * **Own plugin:** the mod is installed in its own folder `EMCMod` and no longer replaces the

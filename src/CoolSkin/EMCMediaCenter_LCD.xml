@@ -1,131 +1,137 @@
 <skin>
-	<!-- Modified by shark79, 2026-12-30. See NOTICE for the changes. -->
+	<!-- Modified by shark79, 2026-12-31. See NOTICE for the changes. -->
 	<!-- Front displays. EMC takes the screens that have the size of the display. -->
 	<!-- 480x320 -->
-	<screen id="1" name="EMCSelectionSummary" position="0,0" size="480,320" backgroundColor="#0b1430">
+	<screen id="1" name="EMCSelectionSummary" position="0,0" size="480,320" backgroundColor="#101c40">
 		<eLabel position="0,0" size="480,4" backgroundColor="#3d63d8" zPosition="-1" />
-		<widget source="parent.Service" render="Label" position="14,11" size="452,165" font="Regular;50" foregroundColor="#e9eefc" transparent="1" zPosition="1" halign="center" valign="center"><convert type="ServiceName">Name</convert></widget>
-		<widget source="parent.name_disp" render="Label" position="14,11" size="452,165" font="Regular;50" foregroundColor="#e9eefc" transparent="1" zPosition="1" halign="center" valign="center"></widget>
-		<eLabel position="14,183" size="452,2" backgroundColor="#1f2f5e" zPosition="-1" />
-		<widget source="parent.spacefree" render="Label" position="14,190" size="452,47" font="Regular;38" foregroundColor="#9aa7e8" transparent="1" zPosition="1" halign="center" valign="center"></widget>
-		<eLabel position="14,244" size="452,2" backgroundColor="#1f2f5e" zPosition="-1" />
-		<widget source="parent.Service" render="Label" position="14,251" size="226,62" font="Regular;50" foregroundColor="#8fb2ff" transparent="1" zPosition="1" valign="center"><convert type="MovieInfo">FileSize</convert></widget>
-		<widget source="parent.size_disp" render="Label" position="14,251" size="226,62" font="Regular;50" foregroundColor="#8fb2ff" transparent="1" zPosition="1" valign="center"></widget>
-		<widget source="parent.Service" render="Label" position="240,251" size="226,62" font="Regular;50" foregroundColor="#e2b93b" transparent="1" zPosition="1" halign="right" valign="center"><convert type="ServiceTime">Duration</convert><convert type="EMCModClockToText">InMinutes</convert></widget>
-		<widget source="parent.runtime_disp" render="Label" position="240,251" size="226,62" font="Regular;50" foregroundColor="#e2b93b" transparent="1" zPosition="1" halign="right" valign="center"></widget>
+		<widget source="parent.Service" render="Label" position="16,20" size="307,179" font="EMCModBold;36" foregroundColor="#e9eefc" transparent="1" zPosition="1" halign="left" valign="center"><convert type="ServiceName">Name</convert><convert type="EMCModTitle">852,3</convert></widget>
+		<widget source="parent.name_disp" render="Label" position="16,20" size="307,179" font="EMCModBold;36" foregroundColor="#e9eefc" transparent="1" zPosition="1" halign="left" valign="center"><convert type="EMCModTitle">852,3</convert></widget>
+		<widget name="icon" position="339,72" size="125,75" alphatest="blend" zPosition="1" />
+		<eLabel position="16,203" size="448,3" backgroundColor="#6f93ff" zPosition="-1" />
+		<widget source="parent.spacefree" render="Label" position="16,207" size="448,38" font="Regular;28" foregroundColor="#9aa7e8" transparent="1" zPosition="1" halign="center" valign="center"></widget>
+		<eLabel position="16,255" size="448,3" backgroundColor="#6f93ff" zPosition="-1" />
+		<widget source="parent.Service" render="Label" position="16,259" size="224,51" font="Regular;38" foregroundColor="#8fb2ff" transparent="1" zPosition="1" valign="center"><convert type="MovieInfo">FileSize</convert></widget>
+		<widget source="parent.size_disp" render="Label" position="16,259" size="224,51" font="Regular;38" foregroundColor="#8fb2ff" transparent="1" zPosition="1" valign="center"></widget>
+		<widget source="parent.Service" render="Label" position="240,259" size="224,51" font="Regular;38" foregroundColor="#e2b93b" transparent="1" zPosition="1" halign="right" valign="center"><convert type="ServiceTime">Duration</convert><convert type="EMCModClockToText">InMinutes</convert></widget>
+		<widget source="parent.runtime_disp" render="Label" position="240,259" size="224,51" font="Regular;38" foregroundColor="#e2b93b" transparent="1" zPosition="1" halign="right" valign="center"></widget>
 	</screen>
-	<screen id="1" name="EMCMoviePlayerSummary" position="0,0" size="480,320" backgroundColor="#0b1430">
+	<screen id="1" name="EMCMoviePlayerSummary" position="0,0" size="480,320" backgroundColor="#101c40">
 		<eLabel position="0,0" size="480,4" backgroundColor="#3d63d8" zPosition="-1" />
-		<widget source="session.CurrentService" render="Label" position="14,11" size="452,206" font="Regular;56" foregroundColor="#e9eefc" transparent="1" zPosition="1" halign="center" valign="center"><convert type="ServiceName">Name</convert></widget>
-		<eLabel position="14,224" size="452,13" backgroundColor="#1f2f5e" zPosition="-1" />
-		<widget source="Service" render="Progress" position="14,224" size="452,13" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/EMCMod/img_lines_fhd/progress_rec.png" transparent="1" zPosition="1"><convert type="EMCModRecordPosition">Position</convert></widget>
-		<widget source="Service" render="Progress" position="14,224" size="452,13" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/EMCMod/img_lines_fhd/progress.png" transparent="1" zPosition="2"><convert type="EMCModServicePosition">Position</convert></widget>
-		<widget source="global.CurrentTime" render="Label" position="14,251" size="162,62" font="Regular;50" foregroundColor="#9aa7e8" transparent="1" zPosition="1" valign="center"><convert type="ClockToText">Default</convert></widget>
-		<widget source="Service" render="Label" position="268,251" size="198,62" font="Regular;50" foregroundColor="#e9eefc" transparent="1" zPosition="1" halign="right" valign="center"><convert type="EMCModServicePosition">Remaining,Negate,ShowHours</convert></widget>
-		<widget source="session.RecordState" render="FixedLabel" text="REC" position="14,251" size="162,62" font="Regular;50" foregroundColor="#e0534e" backgroundColor="#0b1430" halign="left" zPosition="3"><convert type="ConfigEntryTest">config.usage.blinking_display_clock_during_recording,True,CheckSourceBoolean</convert><convert type="ConditionalShowHide">Blink</convert></widget>
+		<widget source="session.CurrentService" render="Label" position="16,20" size="307,200" font="EMCModBold;36" foregroundColor="#e9eefc" transparent="1" zPosition="1" halign="left" valign="center"><convert type="ServiceName">Name</convert><convert type="EMCModTitle">852,3</convert></widget>
+		<widget name="icon" position="339,82" size="125,75" alphatest="blend" zPosition="1" />
+		<eLabel position="16,228" size="448,26" backgroundColor="#2b3f7d" zPosition="-1" />
+		<widget source="Service" render="Progress" position="16,228" size="448,26" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/EMCMod/img_lines_fhd/progress_rec.png" transparent="1" zPosition="1"><convert type="EMCModRecordPosition">Position</convert></widget>
+		<widget source="Service" render="Progress" position="16,228" size="448,26" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/EMCMod/img_lines_fhd/progress.png" transparent="1" zPosition="2"><convert type="EMCModServicePosition">Position</convert></widget>
+		<widget source="global.CurrentTime" render="Label" position="16,259" size="179,51" font="EMCModBold;38" foregroundColor="#ffffff" transparent="1" zPosition="1" valign="center"><convert type="ClockToText">Default</convert></widget>
+		<widget source="Service" render="Label" position="205,259" size="259,51" font="EMCModBold;38" foregroundColor="#ffffff" transparent="1" zPosition="1" halign="right" valign="center"><convert type="EMCModServicePosition">Remaining,Negate,ShowHours</convert></widget>
+		<widget source="session.RecordState" render="FixedLabel" text="REC" position="16,259" size="179,51" font="EMCModBold;38" foregroundColor="#e0534e" backgroundColor="#101c40" halign="left" zPosition="3"><convert type="ConfigEntryTest">config.usage.blinking_display_clock_during_recording,True,CheckSourceBoolean</convert><convert type="ConditionalShowHide">Blink</convert></widget>
 	</screen>
 	<!-- 800x480 -->
-	<screen id="4" name="EMCSelectionSummary" position="0,0" size="800,480" backgroundColor="#0b1430">
+	<screen id="4" name="EMCSelectionSummary" position="0,0" size="800,480" backgroundColor="#101c40">
 		<eLabel position="0,0" size="800,6" backgroundColor="#3d63d8" zPosition="-1" />
-		<widget source="parent.Service" render="Label" position="22,17" size="756,243" font="Regular;78" foregroundColor="#e9eefc" transparent="1" zPosition="1" halign="center" valign="center"><convert type="ServiceName">Name</convert></widget>
-		<widget source="parent.name_disp" render="Label" position="22,17" size="756,243" font="Regular;78" foregroundColor="#e9eefc" transparent="1" zPosition="1" halign="center" valign="center"></widget>
-		<eLabel position="22,271" size="756,3" backgroundColor="#1f2f5e" zPosition="-1" />
-		<widget source="parent.spacefree" render="Label" position="22,282" size="756,70" font="Regular;56" foregroundColor="#9aa7e8" transparent="1" zPosition="1" halign="center" valign="center"></widget>
-		<eLabel position="22,363" size="756,3" backgroundColor="#1f2f5e" zPosition="-1" />
-		<widget source="parent.Service" render="Label" position="22,374" size="378,95" font="Regular;76" foregroundColor="#8fb2ff" transparent="1" zPosition="1" valign="center"><convert type="MovieInfo">FileSize</convert></widget>
-		<widget source="parent.size_disp" render="Label" position="22,374" size="378,95" font="Regular;76" foregroundColor="#8fb2ff" transparent="1" zPosition="1" valign="center"></widget>
-		<widget source="parent.Service" render="Label" position="400,374" size="378,95" font="Regular;76" foregroundColor="#e2b93b" transparent="1" zPosition="1" halign="right" valign="center"><convert type="ServiceTime">Duration</convert><convert type="EMCModClockToText">InMinutes</convert></widget>
-		<widget source="parent.runtime_disp" render="Label" position="400,374" size="378,95" font="Regular;76" foregroundColor="#e2b93b" transparent="1" zPosition="1" halign="right" valign="center"></widget>
+		<widget source="parent.Service" render="Label" position="28,34" size="506,256" font="EMCModBold;56" foregroundColor="#e9eefc" transparent="1" zPosition="1" halign="left" valign="center"><convert type="ServiceName">Name</convert><convert type="EMCModTitle">903,3</convert></widget>
+		<widget source="parent.name_disp" render="Label" position="28,34" size="506,256" font="EMCModBold;56" foregroundColor="#e9eefc" transparent="1" zPosition="1" halign="left" valign="center"><convert type="EMCModTitle">903,3</convert></widget>
+		<widget name="icon" position="562,99" size="210,126" alphatest="blend" zPosition="1" />
+		<eLabel position="28,297" size="744,4" backgroundColor="#6f93ff" zPosition="-1" />
+		<widget source="parent.spacefree" render="Label" position="28,304" size="744,57" font="Regular;42" foregroundColor="#9aa7e8" transparent="1" zPosition="1" halign="center" valign="center"></widget>
+		<eLabel position="28,376" size="744,4" backgroundColor="#6f93ff" zPosition="-1" />
+		<widget source="parent.Service" render="Label" position="28,383" size="372,78" font="Regular;58" foregroundColor="#8fb2ff" transparent="1" zPosition="1" valign="center"><convert type="MovieInfo">FileSize</convert></widget>
+		<widget source="parent.size_disp" render="Label" position="28,383" size="372,78" font="Regular;58" foregroundColor="#8fb2ff" transparent="1" zPosition="1" valign="center"></widget>
+		<widget source="parent.Service" render="Label" position="400,383" size="372,78" font="Regular;58" foregroundColor="#e2b93b" transparent="1" zPosition="1" halign="right" valign="center"><convert type="ServiceTime">Duration</convert><convert type="EMCModClockToText">InMinutes</convert></widget>
+		<widget source="parent.runtime_disp" render="Label" position="400,383" size="372,78" font="Regular;58" foregroundColor="#e2b93b" transparent="1" zPosition="1" halign="right" valign="center"></widget>
 	</screen>
-	<screen id="4" name="EMCMoviePlayerSummary" position="0,0" size="800,480" backgroundColor="#0b1430">
+	<screen id="4" name="EMCMoviePlayerSummary" position="0,0" size="800,480" backgroundColor="#101c40">
 		<eLabel position="0,0" size="800,6" backgroundColor="#3d63d8" zPosition="-1" />
-		<widget source="session.CurrentService" render="Label" position="22,17" size="756,304" font="Regular;87" foregroundColor="#e9eefc" transparent="1" zPosition="1" halign="center" valign="center"><convert type="ServiceName">Name</convert></widget>
-		<eLabel position="22,332" size="756,20" backgroundColor="#1f2f5e" zPosition="-1" />
-		<widget source="Service" render="Progress" position="22,332" size="756,20" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/EMCMod/img_lines_fhd/progress_rec.png" transparent="1" zPosition="1"><convert type="EMCModRecordPosition">Position</convert></widget>
-		<widget source="Service" render="Progress" position="22,332" size="756,20" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/EMCMod/img_lines_fhd/progress.png" transparent="1" zPosition="2"><convert type="EMCModServicePosition">Position</convert></widget>
-		<widget source="global.CurrentTime" render="Label" position="22,374" size="272,95" font="Regular;76" foregroundColor="#9aa7e8" transparent="1" zPosition="1" valign="center"><convert type="ClockToText">Default</convert></widget>
-		<widget source="Service" render="Label" position="446,374" size="332,95" font="Regular;76" foregroundColor="#e9eefc" transparent="1" zPosition="1" halign="right" valign="center"><convert type="EMCModServicePosition">Remaining,Negate,ShowHours</convert></widget>
-		<widget source="session.RecordState" render="FixedLabel" text="REC" position="22,374" size="272,95" font="Regular;76" foregroundColor="#e0534e" backgroundColor="#0b1430" halign="left" zPosition="3"><convert type="ConfigEntryTest">config.usage.blinking_display_clock_during_recording,True,CheckSourceBoolean</convert><convert type="ConditionalShowHide">Blink</convert></widget>
+		<widget source="session.CurrentService" render="Label" position="28,34" size="506,286" font="EMCModBold;56" foregroundColor="#e9eefc" transparent="1" zPosition="1" halign="left" valign="center"><convert type="ServiceName">Name</convert><convert type="EMCModTitle">903,3</convert></widget>
+		<widget name="icon" position="562,114" size="210,126" alphatest="blend" zPosition="1" />
+		<eLabel position="28,334" size="744,40" backgroundColor="#2b3f7d" zPosition="-1" />
+		<widget source="Service" render="Progress" position="28,334" size="744,40" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/EMCMod/img_lines_fhd/progress_rec.png" transparent="1" zPosition="1"><convert type="EMCModRecordPosition">Position</convert></widget>
+		<widget source="Service" render="Progress" position="28,334" size="744,40" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/EMCMod/img_lines_fhd/progress.png" transparent="1" zPosition="2"><convert type="EMCModServicePosition">Position</convert></widget>
+		<widget source="global.CurrentTime" render="Label" position="28,383" size="297,78" font="EMCModBold;58" foregroundColor="#ffffff" transparent="1" zPosition="1" valign="center"><convert type="ClockToText">Default</convert></widget>
+		<widget source="Service" render="Label" position="341,383" size="431,78" font="EMCModBold;58" foregroundColor="#ffffff" transparent="1" zPosition="1" halign="right" valign="center"><convert type="EMCModServicePosition">Remaining,Negate,ShowHours</convert></widget>
+		<widget source="session.RecordState" render="FixedLabel" text="REC" position="28,383" size="297,78" font="EMCModBold;58" foregroundColor="#e0534e" backgroundColor="#101c40" halign="left" zPosition="3"><convert type="ConfigEntryTest">config.usage.blinking_display_clock_during_recording,True,CheckSourceBoolean</convert><convert type="ConditionalShowHide">Blink</convert></widget>
 	</screen>
 	<!-- 400x240 -->
-	<screen id="3" name="EMCSelectionSummary" position="0,0" size="400,240" backgroundColor="#0b1430">
+	<screen id="3" name="EMCSelectionSummary" position="0,0" size="400,240" backgroundColor="#101c40">
 		<eLabel position="0,0" size="400,3" backgroundColor="#3d63d8" zPosition="-1" />
-		<widget source="parent.Service" render="Label" position="12,9" size="376,115" font="Regular;40" foregroundColor="#e9eefc" transparent="1" zPosition="1" halign="center" valign="center"><convert type="ServiceName">Name</convert></widget>
-		<widget source="parent.name_disp" render="Label" position="12,9" size="376,115" font="Regular;40" foregroundColor="#e9eefc" transparent="1" zPosition="1" halign="center" valign="center"></widget>
-		<eLabel position="12,130" size="376,1" backgroundColor="#1f2f5e" zPosition="-1" />
-		<widget source="parent.spacefree" render="Label" position="12,136" size="376,36" font="Regular;29" foregroundColor="#9aa7e8" transparent="1" zPosition="1" halign="center" valign="center"></widget>
-		<eLabel position="12,178" size="376,1" backgroundColor="#1f2f5e" zPosition="-1" />
-		<widget source="parent.Service" render="Label" position="12,184" size="188,50" font="Regular;40" foregroundColor="#8fb2ff" transparent="1" zPosition="1" valign="center"><convert type="MovieInfo">FileSize</convert></widget>
-		<widget source="parent.size_disp" render="Label" position="12,184" size="188,50" font="Regular;40" foregroundColor="#8fb2ff" transparent="1" zPosition="1" valign="center"></widget>
-		<widget source="parent.Service" render="Label" position="200,184" size="188,50" font="Regular;40" foregroundColor="#e2b93b" transparent="1" zPosition="1" halign="right" valign="center"><convert type="ServiceTime">Duration</convert><convert type="EMCModClockToText">InMinutes</convert></widget>
-		<widget source="parent.runtime_disp" render="Label" position="200,184" size="188,50" font="Regular;40" foregroundColor="#e2b93b" transparent="1" zPosition="1" halign="right" valign="center"></widget>
+		<widget source="parent.Service" render="Label" position="13,16" size="261,132" font="EMCModBold;27" foregroundColor="#e9eefc" transparent="1" zPosition="1" halign="left" valign="center"><convert type="ServiceName">Name</convert><convert type="EMCModTitle">966,3</convert></widget>
+		<widget source="parent.name_disp" render="Label" position="13,16" size="261,132" font="EMCModBold;27" foregroundColor="#e9eefc" transparent="1" zPosition="1" halign="left" valign="center"><convert type="EMCModTitle">966,3</convert></widget>
+		<widget name="icon" position="287,52" size="100,60" alphatest="blend" zPosition="1" />
+		<eLabel position="13,151" size="374,2" backgroundColor="#6f93ff" zPosition="-1" />
+		<widget source="parent.spacefree" render="Label" position="13,154" size="374,28" font="Regular;21" foregroundColor="#9aa7e8" transparent="1" zPosition="1" halign="center" valign="center"></widget>
+		<eLabel position="13,189" size="374,2" backgroundColor="#6f93ff" zPosition="-1" />
+		<widget source="parent.Service" render="Label" position="13,192" size="187,39" font="Regular;29" foregroundColor="#8fb2ff" transparent="1" zPosition="1" valign="center"><convert type="MovieInfo">FileSize</convert></widget>
+		<widget source="parent.size_disp" render="Label" position="13,192" size="187,39" font="Regular;29" foregroundColor="#8fb2ff" transparent="1" zPosition="1" valign="center"></widget>
+		<widget source="parent.Service" render="Label" position="200,192" size="187,39" font="Regular;29" foregroundColor="#e2b93b" transparent="1" zPosition="1" halign="right" valign="center"><convert type="ServiceTime">Duration</convert><convert type="EMCModClockToText">InMinutes</convert></widget>
+		<widget source="parent.runtime_disp" render="Label" position="200,192" size="187,39" font="Regular;29" foregroundColor="#e2b93b" transparent="1" zPosition="1" halign="right" valign="center"></widget>
 	</screen>
-	<screen id="3" name="EMCMoviePlayerSummary" position="0,0" size="400,240" backgroundColor="#0b1430">
+	<screen id="3" name="EMCMoviePlayerSummary" position="0,0" size="400,240" backgroundColor="#101c40">
 		<eLabel position="0,0" size="400,3" backgroundColor="#3d63d8" zPosition="-1" />
-		<widget source="session.CurrentService" render="Label" position="12,9" size="376,147" font="Regular;45" foregroundColor="#e9eefc" transparent="1" zPosition="1" halign="center" valign="center"><convert type="ServiceName">Name</convert></widget>
-		<eLabel position="12,162" size="376,10" backgroundColor="#1f2f5e" zPosition="-1" />
-		<widget source="Service" render="Progress" position="12,162" size="376,10" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/EMCMod/img_lines_fhd/progress_rec.png" transparent="1" zPosition="1"><convert type="EMCModRecordPosition">Position</convert></widget>
-		<widget source="Service" render="Progress" position="12,162" size="376,10" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/EMCMod/img_lines_fhd/progress.png" transparent="1" zPosition="2"><convert type="EMCModServicePosition">Position</convert></widget>
-		<widget source="global.CurrentTime" render="Label" position="12,184" size="135,50" font="Regular;40" foregroundColor="#9aa7e8" transparent="1" zPosition="1" valign="center"><convert type="ClockToText">Default</convert></widget>
-		<widget source="Service" render="Label" position="223,184" size="165,50" font="Regular;40" foregroundColor="#e9eefc" transparent="1" zPosition="1" halign="right" valign="center"><convert type="EMCModServicePosition">Remaining,Negate,ShowHours</convert></widget>
-		<widget source="session.RecordState" render="FixedLabel" text="REC" position="12,184" size="135,50" font="Regular;40" foregroundColor="#e0534e" backgroundColor="#0b1430" halign="left" zPosition="3"><convert type="ConfigEntryTest">config.usage.blinking_display_clock_during_recording,True,CheckSourceBoolean</convert><convert type="ConditionalShowHide">Blink</convert></widget>
+		<widget source="session.CurrentService" render="Label" position="13,16" size="261,146" font="EMCModBold;27" foregroundColor="#e9eefc" transparent="1" zPosition="1" halign="left" valign="center"><convert type="ServiceName">Name</convert><convert type="EMCModTitle">966,3</convert></widget>
+		<widget name="icon" position="287,59" size="100,60" alphatest="blend" zPosition="1" />
+		<eLabel position="13,168" size="374,20" backgroundColor="#2b3f7d" zPosition="-1" />
+		<widget source="Service" render="Progress" position="13,168" size="374,20" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/EMCMod/img_lines_fhd/progress_rec.png" transparent="1" zPosition="1"><convert type="EMCModRecordPosition">Position</convert></widget>
+		<widget source="Service" render="Progress" position="13,168" size="374,20" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/EMCMod/img_lines_fhd/progress.png" transparent="1" zPosition="2"><convert type="EMCModServicePosition">Position</convert></widget>
+		<widget source="global.CurrentTime" render="Label" position="13,192" size="149,39" font="EMCModBold;29" foregroundColor="#ffffff" transparent="1" zPosition="1" valign="center"><convert type="ClockToText">Default</convert></widget>
+		<widget source="Service" render="Label" position="171,192" size="216,39" font="EMCModBold;29" foregroundColor="#ffffff" transparent="1" zPosition="1" halign="right" valign="center"><convert type="EMCModServicePosition">Remaining,Negate,ShowHours</convert></widget>
+		<widget source="session.RecordState" render="FixedLabel" text="REC" position="13,192" size="149,39" font="EMCModBold;29" foregroundColor="#e0534e" backgroundColor="#101c40" halign="left" zPosition="3"><convert type="ConfigEntryTest">config.usage.blinking_display_clock_during_recording,True,CheckSourceBoolean</convert><convert type="ConditionalShowHide">Blink</convert></widget>
 	</screen>
 	<!-- 220x176 -->
-	<screen id="5" name="EMCSelectionSummary" position="0,0" size="220,176" backgroundColor="#0b1430">
-		<eLabel position="0,0" size="220,2" backgroundColor="#3d63d8" zPosition="-1" />
-		<widget source="parent.Service" render="Label" position="8,6" size="204,94" font="Regular;27" foregroundColor="#e9eefc" transparent="1" zPosition="1" halign="center" valign="center"><convert type="ServiceName">Name</convert></widget>
-		<widget source="parent.name_disp" render="Label" position="8,6" size="204,94" font="Regular;27" foregroundColor="#e9eefc" transparent="1" zPosition="1" halign="center" valign="center"></widget>
-		<eLabel position="8,104" size="204,1" backgroundColor="#1f2f5e" zPosition="-1" />
-		<widget source="parent.spacefree" render="Label" position="8,108" size="204,25" font="Regular;20" foregroundColor="#9aa7e8" transparent="1" zPosition="1" halign="center" valign="center"></widget>
-		<eLabel position="8,137" size="204,1" backgroundColor="#1f2f5e" zPosition="-1" />
-		<widget source="parent.Service" render="Label" position="8,141" size="102,31" font="Regular;25" foregroundColor="#8fb2ff" transparent="1" zPosition="1" valign="center"><convert type="MovieInfo">FileSize</convert></widget>
-		<widget source="parent.size_disp" render="Label" position="8,141" size="102,31" font="Regular;25" foregroundColor="#8fb2ff" transparent="1" zPosition="1" valign="center"></widget>
-		<widget source="parent.Service" render="Label" position="110,141" size="102,31" font="Regular;25" foregroundColor="#e2b93b" transparent="1" zPosition="1" halign="right" valign="center"><convert type="ServiceTime">Duration</convert><convert type="EMCModClockToText">InMinutes</convert></widget>
-		<widget source="parent.runtime_disp" render="Label" position="110,141" size="102,31" font="Regular;25" foregroundColor="#e2b93b" transparent="1" zPosition="1" halign="right" valign="center"></widget>
+	<screen id="5" name="EMCSelectionSummary" position="0,0" size="220,176" backgroundColor="#101c40">
+		<eLabel position="0,0" size="220,3" backgroundColor="#3d63d8" zPosition="-1" />
+		<widget source="parent.Service" render="Label" position="9,12" size="133,101" font="EMCModBold;18" foregroundColor="#e9eefc" transparent="1" zPosition="1" halign="left" valign="center"><convert type="ServiceName">Name</convert><convert type="EMCModTitle">738,3</convert></widget>
+		<widget source="parent.name_disp" render="Label" position="9,12" size="133,101" font="EMCModBold;18" foregroundColor="#e9eefc" transparent="1" zPosition="1" halign="left" valign="center"><convert type="EMCModTitle">738,3</convert></widget>
+		<widget name="icon" position="151,44" size="60,36" alphatest="blend" zPosition="1" />
+		<eLabel position="9,115" size="202,2" backgroundColor="#6f93ff" zPosition="-1" />
+		<widget source="parent.spacefree" render="Label" position="9,117" size="202,20" font="Regular;15" foregroundColor="#9aa7e8" transparent="1" zPosition="1" halign="center" valign="center"></widget>
+		<eLabel position="9,143" size="202,2" backgroundColor="#6f93ff" zPosition="-1" />
+		<widget source="parent.Service" render="Label" position="9,145" size="101,25" font="Regular;19" foregroundColor="#8fb2ff" transparent="1" zPosition="1" valign="center"><convert type="MovieInfo">FileSize</convert></widget>
+		<widget source="parent.size_disp" render="Label" position="9,145" size="101,25" font="Regular;19" foregroundColor="#8fb2ff" transparent="1" zPosition="1" valign="center"></widget>
+		<widget source="parent.Service" render="Label" position="110,145" size="101,25" font="Regular;19" foregroundColor="#e2b93b" transparent="1" zPosition="1" halign="right" valign="center"><convert type="ServiceTime">Duration</convert><convert type="EMCModClockToText">InMinutes</convert></widget>
+		<widget source="parent.runtime_disp" render="Label" position="110,145" size="101,25" font="Regular;19" foregroundColor="#e2b93b" transparent="1" zPosition="1" halign="right" valign="center"></widget>
 	</screen>
-	<screen id="5" name="EMCMoviePlayerSummary" position="0,0" size="220,176" backgroundColor="#0b1430">
-		<eLabel position="0,0" size="220,2" backgroundColor="#3d63d8" zPosition="-1" />
-		<widget source="session.CurrentService" render="Label" position="8,6" size="204,116" font="Regular;30" foregroundColor="#e9eefc" transparent="1" zPosition="1" halign="center" valign="center"><convert type="ServiceName">Name</convert></widget>
-		<eLabel position="8,126" size="204,7" backgroundColor="#1f2f5e" zPosition="-1" />
-		<widget source="Service" render="Progress" position="8,126" size="204,7" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/EMCMod/img_lines_fhd/progress_rec.png" transparent="1" zPosition="1"><convert type="EMCModRecordPosition">Position</convert></widget>
-		<widget source="Service" render="Progress" position="8,126" size="204,7" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/EMCMod/img_lines_fhd/progress.png" transparent="1" zPosition="2"><convert type="EMCModServicePosition">Position</convert></widget>
-		<widget source="global.CurrentTime" render="Label" position="8,141" size="73,31" font="Regular;25" foregroundColor="#9aa7e8" transparent="1" zPosition="1" valign="center"><convert type="ClockToText">Default</convert></widget>
-		<widget source="Service" render="Label" position="123,141" size="89,31" font="Regular;25" foregroundColor="#e9eefc" transparent="1" zPosition="1" halign="right" valign="center"><convert type="EMCModServicePosition">Remaining,Negate,ShowHours</convert></widget>
-		<widget source="session.RecordState" render="FixedLabel" text="REC" position="8,141" size="73,31" font="Regular;25" foregroundColor="#e0534e" backgroundColor="#0b1430" halign="left" zPosition="3"><convert type="ConfigEntryTest">config.usage.blinking_display_clock_during_recording,True,CheckSourceBoolean</convert><convert type="ConditionalShowHide">Blink</convert></widget>
+	<screen id="5" name="EMCMoviePlayerSummary" position="0,0" size="220,176" backgroundColor="#101c40">
+		<eLabel position="0,0" size="220,3" backgroundColor="#3d63d8" zPosition="-1" />
+		<widget source="session.CurrentService" render="Label" position="9,12" size="133,112" font="EMCModBold;18" foregroundColor="#e9eefc" transparent="1" zPosition="1" halign="left" valign="center"><convert type="ServiceName">Name</convert><convert type="EMCModTitle">738,3</convert></widget>
+		<widget name="icon" position="151,50" size="60,36" alphatest="blend" zPosition="1" />
+		<eLabel position="9,128" size="202,14" backgroundColor="#2b3f7d" zPosition="-1" />
+		<widget source="Service" render="Progress" position="9,128" size="202,14" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/EMCMod/img_lines_fhd/progress_rec.png" transparent="1" zPosition="1"><convert type="EMCModRecordPosition">Position</convert></widget>
+		<widget source="Service" render="Progress" position="9,128" size="202,14" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/EMCMod/img_lines_fhd/progress.png" transparent="1" zPosition="2"><convert type="EMCModServicePosition">Position</convert></widget>
+		<widget source="global.CurrentTime" render="Label" position="9,145" size="80,25" font="EMCModBold;19" foregroundColor="#ffffff" transparent="1" zPosition="1" valign="center"><convert type="ClockToText">Default</convert></widget>
+		<widget source="Service" render="Label" position="94,145" size="117,25" font="EMCModBold;19" foregroundColor="#ffffff" transparent="1" zPosition="1" halign="right" valign="center"><convert type="EMCModServicePosition">Remaining,Negate,ShowHours</convert></widget>
+		<widget source="session.RecordState" render="FixedLabel" text="REC" position="9,145" size="80,25" font="EMCModBold;19" foregroundColor="#e0534e" backgroundColor="#101c40" halign="left" zPosition="3"><convert type="ConfigEntryTest">config.usage.blinking_display_clock_during_recording,True,CheckSourceBoolean</convert><convert type="ConditionalShowHide">Blink</convert></widget>
 	</screen>
 	<!-- 132x64 -->
 	<screen id="6" name="EMCSelectionSummary" position="0,0" size="132,64" backgroundColor="#000000">
-		<widget source="parent.Service" render="Label" position="1,0" size="130,33" font="Regular;15" foregroundColor="#ffffff" transparent="1" zPosition="1" halign="center" valign="center"><convert type="ServiceName">Name</convert></widget>
-		<widget source="parent.name_disp" render="Label" position="1,0" size="130,33" font="Regular;15" foregroundColor="#ffffff" transparent="1" zPosition="1" halign="center" valign="center"></widget>
-		<eLabel position="0,34" size="132,1" backgroundColor="#ffffff" zPosition="-1" />
-		<widget source="parent.spacefree" render="Label" position="1,35" size="130,14" font="Regular;13" foregroundColor="#ffffff" transparent="1" zPosition="1" halign="center" valign="center"></widget>
-		<eLabel position="0,48" size="132,1" backgroundColor="#ffffff" zPosition="-1" />
-		<widget source="parent.Service" render="Label" position="1,49" size="65,15" font="Regular;14" foregroundColor="#ffffff" transparent="1" zPosition="1" ><convert type="MovieInfo">FileSize</convert></widget>
-		<widget source="parent.size_disp" render="Label" position="1,49" size="65,15" font="Regular;14" foregroundColor="#ffffff" transparent="1" zPosition="1"></widget>
-		<widget source="parent.Service" render="Label" position="66,49" size="65,15" font="Regular;14" foregroundColor="#ffffff" transparent="1" zPosition="1" halign="right"><convert type="ServiceTime">Duration</convert><convert type="EMCModClockToText">InMinutes</convert></widget>
-		<widget source="parent.runtime_disp" render="Label" position="66,49" size="65,15" font="Regular;14" foregroundColor="#ffffff" transparent="1" zPosition="1" halign="right"></widget>
+		<widget source="parent.Service" render="Label" position="2,1" size="128,35" font="EMCModBold;13" foregroundColor="#ffffff" transparent="1" zPosition="1" halign="left" valign="center"><convert type="ServiceName">Name</convert><convert type="EMCModTitle">984,2</convert></widget>
+		<widget source="parent.name_disp" render="Label" position="2,1" size="128,35" font="EMCModBold;13" foregroundColor="#ffffff" transparent="1" zPosition="1" halign="left" valign="center"><convert type="EMCModTitle">984,2</convert></widget>
+		<eLabel position="2,37" size="128,1" backgroundColor="#ffffff" zPosition="-1" />
+		<widget source="parent.Service" render="Label" position="2,41" size="64,19" font="Regular;14" foregroundColor="#ffffff" transparent="1" zPosition="1" valign="center"><convert type="MovieInfo">FileSize</convert></widget>
+		<widget source="parent.size_disp" render="Label" position="2,41" size="64,19" font="Regular;14" foregroundColor="#ffffff" transparent="1" zPosition="1" valign="center"></widget>
+		<widget source="parent.Service" render="Label" position="66,41" size="64,19" font="Regular;14" foregroundColor="#ffffff" transparent="1" zPosition="1" halign="right" valign="center"><convert type="ServiceTime">Duration</convert><convert type="EMCModClockToText">InMinutes</convert></widget>
+		<widget source="parent.runtime_disp" render="Label" position="66,41" size="64,19" font="Regular;14" foregroundColor="#ffffff" transparent="1" zPosition="1" halign="right" valign="center"></widget>
 	</screen>
 	<screen id="6" name="EMCMoviePlayerSummary" position="0,0" size="132,64" backgroundColor="#000000">
-		<widget source="session.CurrentService" render="Label" position="1,0" size="130,37" font="Regular;16" foregroundColor="#ffffff" transparent="1" zPosition="1" halign="center" valign="center"><convert type="ServiceName">Name</convert></widget>
-		<widget source="Service" render="Progress" position="2,40" size="128,5" borderWidth="1"><convert type="EMCModServicePosition">Position</convert></widget>
-		<widget source="global.CurrentTime" render="Label" position="1,47" size="48,17" font="Regular;15" foregroundColor="#ffffff" transparent="1" zPosition="1" ><convert type="ClockToText">Default</convert></widget>
-		<widget source="Service" render="Label" position="50,47" size="81,17" font="Regular;15" foregroundColor="#ffffff" transparent="1" zPosition="1" halign="right"><convert type="EMCModServicePosition">Remaining,Negate,ShowHours</convert></widget>
-		<widget source="session.RecordState" render="FixedLabel" text="REC" position="1,47" size="48,17" font="Regular;15" foregroundColor="#ffffff" backgroundColor="#000000" halign="left" zPosition="3"><convert type="ConfigEntryTest">config.usage.blinking_display_clock_during_recording,True,CheckSourceBoolean</convert><convert type="ConditionalShowHide">Blink</convert></widget>
+		<widget source="session.CurrentService" render="Label" position="2,1" size="128,35" font="EMCModBold;13" foregroundColor="#ffffff" transparent="1" zPosition="1" halign="left" valign="center"><convert type="ServiceName">Name</convert><convert type="EMCModTitle">984,2</convert></widget>
+		<widget source="Service" render="Progress" position="2,36" size="128,9" borderWidth="1"><convert type="EMCModServicePosition">Position</convert></widget>
+		<widget source="global.CurrentTime" render="Label" position="2,45" size="48,19" font="EMCModBold;13" foregroundColor="#ffffff" transparent="1" zPosition="1" valign="center"><convert type="ClockToText">Default</convert></widget>
+		<widget source="Service" render="Label" position="50,45" size="80,19" font="EMCModBold;13" foregroundColor="#ffffff" transparent="1" zPosition="1" halign="right" valign="center"><convert type="EMCModServicePosition">Remaining,Negate,ShowHours</convert></widget>
+		<widget source="session.RecordState" render="FixedLabel" text="REC" position="2,45" size="48,19" font="EMCModBold;13" foregroundColor="#ffffff" backgroundColor="#000000" halign="left" zPosition="3"><convert type="ConfigEntryTest">config.usage.blinking_display_clock_during_recording,True,CheckSourceBoolean</convert><convert type="ConditionalShowHide">Blink</convert></widget>
 	</screen>
 	<!-- 96x64 -->
-	<screen id="2" name="EMCSelectionSummary" position="0,0" size="96,64" backgroundColor="#0b1430">
-		<widget source="parent.Service" render="Label" position="1,0" size="94,33" font="Regular;14" foregroundColor="#e9eefc" transparent="1" zPosition="1" halign="center" valign="center"><convert type="ServiceName">Name</convert></widget>
-		<widget source="parent.name_disp" render="Label" position="1,0" size="94,33" font="Regular;14" foregroundColor="#e9eefc" transparent="1" zPosition="1" halign="center" valign="center"></widget>
-		<eLabel position="0,34" size="96,1" backgroundColor="#3d63d8" zPosition="-1" />
-		<widget source="parent.spacefree" render="Label" position="1,35" size="94,28" font="Regular;13" foregroundColor="#9aa7e8" transparent="1" zPosition="1" halign="center" valign="center"></widget>
+	<screen id="2" name="EMCSelectionSummary" position="0,0" size="96,64" backgroundColor="#101c40">
+		<widget source="parent.Service" render="Label" position="2,1" size="92,35" font="EMCModBold;13" foregroundColor="#e9eefc" transparent="1" zPosition="1" halign="left" valign="center"><convert type="ServiceName">Name</convert><convert type="EMCModTitle">707,2</convert></widget>
+		<widget source="parent.name_disp" render="Label" position="2,1" size="92,35" font="EMCModBold;13" foregroundColor="#e9eefc" transparent="1" zPosition="1" halign="left" valign="center"><convert type="EMCModTitle">707,2</convert></widget>
+		<eLabel position="2,37" size="92,1" backgroundColor="#3d63d8" zPosition="-1" />
+		<widget source="parent.spacefree" render="Label" position="2,40" size="92,21" font="Regular;13" foregroundColor="#9aa7e8" transparent="1" zPosition="1" halign="center" valign="center"></widget>
 	</screen>
-	<screen id="2" name="EMCMoviePlayerSummary" position="0,0" size="96,64" backgroundColor="#0b1430">
-		<widget source="session.CurrentService" render="Label" position="1,0" size="94,37" font="Regular;15" foregroundColor="#e9eefc" transparent="1" zPosition="1" halign="center" valign="center"><convert type="ServiceName">Name</convert></widget>
-		<eLabel position="2,40" size="92,5" backgroundColor="#1f2f5e" zPosition="-1" />
-		<widget source="Service" render="Progress" position="2,40" size="92,5" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/EMCMod/img_lines_fhd/progress_rec.png" transparent="1" zPosition="1"><convert type="EMCModRecordPosition">Position</convert></widget>
-		<widget source="Service" render="Progress" position="2,40" size="92,5" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/EMCMod/img_lines_fhd/progress.png" transparent="1" zPosition="2"><convert type="EMCModServicePosition">Position</convert></widget>
-		<widget source="global.CurrentTime" render="Label" position="1,47" size="46,17" font="Regular;15" foregroundColor="#9aa7e8" transparent="1" zPosition="1" ><convert type="ClockToText">Default</convert></widget>
-		<widget source="Service" render="Label" position="48,47" size="47,17" font="Regular;15" foregroundColor="#e9eefc" transparent="1" zPosition="1" halign="right"><convert type="EMCModServicePosition">Remaining,Negate,ShowHours,ShowNoSeconds</convert></widget>
-		<widget source="session.RecordState" render="FixedLabel" text="REC" position="1,47" size="46,17" font="Regular;15" foregroundColor="#e0534e" backgroundColor="#0b1430" halign="left" zPosition="3"><convert type="ConfigEntryTest">config.usage.blinking_display_clock_during_recording,True,CheckSourceBoolean</convert><convert type="ConditionalShowHide">Blink</convert></widget>
+	<screen id="2" name="EMCMoviePlayerSummary" position="0,0" size="96,64" backgroundColor="#101c40">
+		<widget source="session.CurrentService" render="Label" position="2,1" size="92,35" font="EMCModBold;13" foregroundColor="#e9eefc" transparent="1" zPosition="1" halign="left" valign="center"><convert type="ServiceName">Name</convert><convert type="EMCModTitle">707,2</convert></widget>
+		<eLabel position="2,36" size="92,8" backgroundColor="#2b3f7d" zPosition="-1" />
+		<widget source="Service" render="Progress" position="2,36" size="92,8" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/EMCMod/img_lines_fhd/progress_rec.png" transparent="1" zPosition="1"><convert type="EMCModRecordPosition">Position</convert></widget>
+		<widget source="Service" render="Progress" position="2,36" size="92,8" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/EMCMod/img_lines_fhd/progress.png" transparent="1" zPosition="2"><convert type="EMCModServicePosition">Position</convert></widget>
+		<widget source="global.CurrentTime" render="Label" position="2,45" size="44,19" font="EMCModBold;13" foregroundColor="#ffffff" transparent="1" zPosition="1" valign="center"><convert type="ClockToText">Default</convert></widget>
+		<widget source="Service" render="Label" position="46,45" size="48,19" font="EMCModBold;13" foregroundColor="#ffffff" transparent="1" zPosition="1" halign="right" valign="center"><convert type="EMCModServicePosition">Remaining,Negate,ShowHours,ShowNoSeconds</convert></widget>
+		<widget source="session.RecordState" render="FixedLabel" text="REC" position="2,45" size="44,19" font="EMCModBold;13" foregroundColor="#e0534e" backgroundColor="#101c40" halign="left" zPosition="3"><convert type="ConfigEntryTest">config.usage.blinking_display_clock_during_recording,True,CheckSourceBoolean</convert><convert type="ConditionalShowHide">Blink</convert></widget>
 	</screen>
 </skin>

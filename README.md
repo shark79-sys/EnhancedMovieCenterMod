@@ -41,7 +41,7 @@ receiver.
 * **Automatic cover download** (off by default): for the selected movie or for all movies in the
   folder. Only covers with a fitting title are taken, existing covers are never overwritten.
 * **Front display** screens for 800x480, 480x320, 400x240, 220x176, 132x64 and 96x64, chosen by
-  the size of the display.
+  the size of the display, with the channel logo or the icon of the list next to the title.
 * Times and bars in the player and on the front display are refreshed every second.
 
 The full list is in [CHANGELOG.md](CHANGELOG.md). Based on EMC commit
@@ -63,7 +63,7 @@ The video button: if the original EMC is installed, it keeps the button. To use 
 
 ### Update from version 4.x
 
-Versions 4.x replaced the original EMC. Install 5.0.0, and then either remove the old version
+Versions 4.x replaced the original EMC. Install the current version, and then either remove the old version
 
 ```
 opkg remove enigma2-plugin-extensions-enhancedmoviecenter
@@ -100,7 +100,7 @@ The result is in `dist/`. The package has the architecture `all`, it is pure Pyt
 
 ## Status
 
-Tested on a receiver with Full HD skin and a 480x320 front display. The other resolutions,
+Tested on a receiver with Full HD skin and with 480x320 and 400x240 front displays. The other resolutions,
 including the 4K and WQHD skins, and the other display sizes were only checked in a simulation.
 Reports from receivers with 4K menus are welcome.
 

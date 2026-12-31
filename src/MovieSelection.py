@@ -77,6 +77,7 @@ global extList, extVideo, extDir, plyAll, plyDVD, plyVideo, cmtBME2, cmtBMEMC, c
 from .CommonSupport import getInfoFile, extList, extVideo, extDir, extPlaylist, extAudio, plyAll, plyDVD, plyVideo, plyDVB
 from .MovieCenter import cmtBME2, cmtBMEMC, cmtDir
 from . import LineSkin
+from .DisplayIcon import SelectionIcon
 from .EMCAutoCover import autoCover
 
 
@@ -407,9 +408,10 @@ class SelectionEventInfo:
 			infobar.unPauseService()
 
 
-class EMCSelectionSummary(Screen):
+class EMCSelectionSummary(Screen, SelectionIcon):
 	def __init__(self, session, parent):
 		Screen.__init__(self, session, parent)
+		SelectionIcon.__init__(self, parent["list"])
 		LineSkin.applyToDisplay(self, "EMCSelectionSummary")
 
 

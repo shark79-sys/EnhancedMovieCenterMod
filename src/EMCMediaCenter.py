@@ -57,6 +57,7 @@ from .MovieCenter import toggleProgressService, getPosterPath
 
 from .RecordingsControl import getRecording
 from . import LineSkin
+from .DisplayIcon import DisplayIcon, playerIcon
 import NavigationInstance
 
 
@@ -88,12 +89,22 @@ class PositionRefresh:
 		source.changed((source.CHANGED_POLL,))
 
 
-class EMCMoviePlayerSummary(Screen, PositionRefresh):
+class EMCMoviePlayerSummary(Screen, PositionRefresh, DisplayIcon):
 	def __init__(self, session, parent):
 		Screen.__init__(self, session, parent)
 		LineSkin.applyToDisplay(self, "EMCMoviePlayerSummary")
 		self["Service"] = EMCModCurrentService(session.nav, parent)
+		self.player = parent
+		self.iconService = None
+		DisplayIcon.__init__(self)
 		PositionRefresh.__init__(self)
+
+	def refreshPosition(self):
+		PositionRefresh.refreshPosition(self)
+		service = self.player.service
+		if service and service is not self.iconService and self["icon"].instance:
+			self.iconService = service
+			self.showIcon(playerIcon(service))
 
 
 def getSkin():

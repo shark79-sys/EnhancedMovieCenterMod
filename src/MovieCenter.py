@@ -280,6 +280,19 @@ def getMovieNameWithoutPhrases(moviename=""):
 	return moviename
 
 
+def findPicon(metaref):
+	"""The file with the logo of this channel, or None."""
+	if config.EMCMod.movie_picons_path_own.value:
+		pos = metaref.rfind(':')
+		if pos != -1:
+			metaref = metaref[:pos].rstrip(':').replace(':', '_')
+		picon = config.EMCMod.movie_picons_path.value + "/" + metaref + '.png'
+	else:
+		picon = getPiconName(metaref)
+	# now we need to check if picon-file exists
+	return picon if picon and fileExists(picon) else None
+
+
 def getProgress(service, length=0, last=0, forceRecalc=False, cuts=None, isFile=False):
 	# All calculations are done in seconds
 	# The progress of a recording isn't correct, because we only get the actual length not the final
@@ -1261,7 +1274,6 @@ class MovieCenterData(VlcPluginInterfaceList, PermanentSort, E2Bookmarks, EMCBoo
 			movie_eitload = config.EMCMod.movie_eitload.value
 			movie_metaload_all = config.EMCMod.movie_metaload_all.value
 			movie_picons = config.EMCMod.movie_picons.value
-			movie_picons_path_own = config.EMCMod.movie_picons_path_own.value
 			files_cache = config.EMCMod.files_cache.value
 			# The state of the disk does not change while the list is built
 			isExtHDDSleeping = config.EMCMod.limit_fileops_noscan.value and mountPoints.isExtHDDSleeping(str(currentPath), self)
@@ -1436,17 +1448,7 @@ class MovieCenterData(VlcPluginInterfaceList, PermanentSort, E2Bookmarks, EMCBoo
 						# Same notation as Enigma2 returns it
 						metaref = eServiceReference(metaref).toString()
 					if metaref or serviceInfo:
-						if movie_picons_path_own:
-							pos = metaref.rfind(':')
-							if pos != -1:
-								metaref = metaref[:pos].rstrip(':').replace(':', '_')
-						# now we need to check if picon-file exists
-						if movie_picons_path_own:
-							picon = config.EMCMod.movie_picons_path.value + "/" + metaref + '.png'
-						else:
-							picon = getPiconName(metaref)
-						if fileExists(picon):
-							piconpath = picon
+						piconpath = findPicon(metaref) or piconpath
 
 				# Priority and fallback handling
 

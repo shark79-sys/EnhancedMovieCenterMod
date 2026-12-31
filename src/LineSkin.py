@@ -19,7 +19,7 @@
 from os.path import exists
 from xml.etree.ElementTree import fromstring, parse, tostring
 
-from enigma import getDesktop
+from enigma import addFont, getDesktop
 from Components.config import config
 
 from . import _
@@ -46,6 +46,8 @@ GREEN, RED, YELLOW, BLUE = "#34c98c", "#e0534e", "#e2b93b", "#4a78f0"
 # The width of progress.png and progress_rec.png. Their right end marks the position in the
 # gauge, so this has to be the exact width, and at least the width of the gauge.
 POINTER_WIDTH = 2600
+
+boldName = None
 
 ONE_LINE = 'wrap="ellipsis"'
 
@@ -541,6 +543,21 @@ def applyTo(screen, build):
 		screen.skinName = [fromstring(screen.skin).attrib["name"]]
 
 
+def boldFont():
+	"""The bold font of the display screens. Not every image has one, so it comes with EMC."""
+	global boldName
+	if boldName is None:
+		boldName = "Regular"
+		try:
+			filename = PLUGIN_DIR + "fonts/OpenSans-Bold.ttf"
+			if exists(filename):
+				addFont(filename, "EMCModBold", 100, 0, 0)
+				boldName = "EMCModBold"
+		except Exception as err:
+			print(f"[EMC] No bold font: {err}")
+	return boldName
+
+
 def displaySkin(name):
 	"""The front display screen with this name that has the size of the display, or None.
 
@@ -552,7 +569,7 @@ def displaySkin(name):
 			if screen.attrib.get("name") == name and screen.attrib.get("size", "").replace(" ", "") == wanted:
 				screen.attrib.pop("id", None)
 				screen.attrib["name"] = name + "Lines"
-				return tostring(screen, encoding="unicode")
+				return tostring(screen, encoding="unicode").replace("EMCModBold;", boldFont() + ";")
 	except Exception as err:
 		print(f"[EMC] No front display skin: {err}")
 	return None

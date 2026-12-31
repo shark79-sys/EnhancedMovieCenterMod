@@ -1,4 +1,4 @@
-AC_INIT([EMCMod],[5.0.0],[https://github.com/shark79-sys/EnhancedMovieCenterMod/issues])
+AC_INIT([EMCMod],[5.0.2],[https://github.com/shark79-sys/EnhancedMovieCenterMod/issues])
 AM_INIT_AUTOMAKE([foreign])
 
 AC_PATH_PROG(MSGFMT, msgfmt, AC_MSG_ERROR(Could not find msgfmt))
@@ -10,8 +10,10 @@ src/Makefile
 src/script/Makefile
 src/img/Makefile
 src/img_fhd/Makefile
+src/fonts/Makefile
 src/img_lines/Makefile
 src/img_lines_fhd/Makefile
+src/img_lines_lcd/Makefile
 src/img_lines_wqhd/Makefile
 src/img_lines_uhd/Makefile
 src/CoolSkin/Makefile
