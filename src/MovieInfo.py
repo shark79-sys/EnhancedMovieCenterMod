@@ -27,6 +27,8 @@ from . import _, defaultlang
 from .CommonSupport import extVideoPattern
 from .MovieCenter import getMovieNameWithoutExt, getMovieNameWithoutPhrases, getNoPosterPath
 from . import LineSkin
+from .configlistext import withMargin
+from .EMCAutoCover import apiKey
 
 # Keep the tmdb module reference: its shared API_KEY is set when the screen opens.
 
@@ -307,7 +309,7 @@ class MovieInfoTMDb(Screen):
 		self["save"] = Label(_("Save"))
 		self["key_green"] = Pixmap()
 		self.ratingstars = -1
-		tmdb.API_KEY = bytes.fromhex("38373839636664336662616237646363663132363963336437643836376166666"[:-1]).decode('utf-8')
+		tmdb.API_KEY = apiKey()
 		self.movielist = getMovieList(moviename)
 		if self.movielist is not None and self.movielist[1]:
 			self["previewlist"] = MenuList(self.movielist[0])
@@ -558,3 +560,5 @@ class MovieInfoSetup(Setup):
 	def __init__(self, session):
 		Setup.__init__(self, session, "MovieInfoSetup", plugin="Extensions/EMCMod", PluginLanguageDomain="EMCMod")
 		LineSkin.applyTo(self, LineSkin.pluginSetupSkin)
+		withMargin(self["config"].l)
+		self["config"].list = self["config"].list

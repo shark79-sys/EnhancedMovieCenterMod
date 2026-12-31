@@ -1,3 +1,4 @@
+#
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
@@ -11,8 +12,8 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Poedit-Basepath: ..\n"
 "X-Generator: Poedit 2.1\n"
+"X-Poedit-Basepath: ..\n"
 "X-Poedit-SearchPath-0: src\n"
 
 msgid " Deleting remotely recorded and it will display an rec-error dialog on the other DB."
@@ -608,10 +609,6 @@ msgstr "EMC覆盖搜索设置"
 
 msgid "EMC Filebrowser"
 msgstr "EMC文件"
-
-#, fuzzy
-msgid "EMC Help"
-msgstr "EMC设置"
 
 msgid "EMC Playlist - current playlist"
 msgstr "EMC播放列表-当前播放列表"
@@ -1624,9 +1621,6 @@ msgstr "EPG语言优先"
 msgid "Preferred cover resolution (if possible):"
 msgstr "电影封面分辨率:"
 
-msgid "Press green button to start search"
-msgstr "按绿色按钮开始搜索"
-
 msgid "Primary playback audio language"
 msgstr "原发性播放音频语言"
 
@@ -1931,9 +1925,6 @@ msgstr "把所有"
 
 msgid "Shuffle All starting"
 msgstr "将所有启动"
-
-msgid "Single Search:"
-msgstr "单个搜索:"
 
 msgid "Single search"
 msgstr "单个搜索"
@@ -2353,13 +2344,6 @@ msgstr "themoviedb.org"
 msgid "themoviedb.org + thetvdb.com"
 msgstr "themoviedb.org"
 
-msgid "thetvdb cover number (standard cover):"
-msgstr ""
-
-#, fuzzy
-msgid "thetvdb cover range per title:"
-msgstr "电影封面分辨率:"
-
 msgid "thetvdb.com"
 msgstr "thetvdb.com"
 
@@ -2399,8 +2383,6 @@ msgstr "查看扩展..."
 msgid "x"
 msgstr ""
 
-
-
 msgid "Two lines per movie"
 msgstr "每部影片两行"
 
@@ -2424,3 +2406,243 @@ msgstr "键盘"
 
 msgid "HELP_Download covers"
 msgstr "手动：仅通过菜单中的封面搜索获取封面。自动：在 themoviedb.org 上搜索缺少的封面，并以 .jpg 格式保存在影片旁边。绝不覆盖已有的封面。在封面搜索中删除的错误封面不会再次下载。"
+
+msgid "themoviedb.org cannot be reached. Please check the internet connection."
+msgstr "无法连接 themoviedb.org。请检查网络连接。"
+
+msgid "themoviedb.org does not accept the key. Please check your own TMDB key in the cover search setup."
+msgstr "themoviedb.org 不接受该密钥。请在封面搜索设置中检查您自己的 TMDB 密钥。"
+
+msgid "Choose cover"
+msgstr "选择封面"
+
+msgid "Change search text"
+msgstr "更改搜索文字"
+
+msgid "new"
+msgstr "新"
+
+msgid "Nothing found. Press green to change the search text."
+msgstr "未找到任何内容。按绿色键更改搜索文字。"
+
+msgid "Covers found: %s"
+msgstr "找到的封面：%s"
+
+msgid "Series"
+msgstr "剧集"
+
+msgid "Finished. New covers: %s"
+msgstr "完成。新封面：%s"
+
+msgid "Mark several movies with the VIDEO key. Copy, move, delete and cover search then work for all of them."
+msgstr "用 VIDEO 键标记多部影片。复制、移动、删除和封面搜索将对全部影片生效。"
+
+msgid "A folder for a series: mark the episodes, then choose \"Create directory\" in the menu. EMC offers to move the marked movies into it."
+msgstr "剧集文件夹：标记各集，然后在菜单中选择“创建目录”。EMC 会询问是否将标记的影片移入其中。"
+
+msgid "Wrong or no cover: choose \"Cover search\" in the menu. With the green key you can change the search text."
+msgstr "封面错误或缺失：在菜单中选择“封面搜索”。用绿色键可以更改搜索文字。"
+
+msgid "The functions you use most can be placed at the top of the menu: select the function in its group and press the blue key."
+msgstr "常用功能可以放在菜单顶部：在其分组中选择该功能并按蓝色键。"
+
+msgid "The keys 1 to 9 open an entry of the menu directly."
+msgstr "数字键 1 到 9 可直接打开菜单项。"
+
+msgid "An error? Create an error report in the menu and attach the file to your post in the forum."
+msgstr "出现错误？在菜单中创建错误报告，并将文件附在论坛帖子中。"
+
+msgid "%s long"
+msgstr "长按 %s"
+
+msgid "Keys and functions"
+msgstr "按键和功能"
+
+msgid "The update is being downloaded and installed. Please wait..."
+msgstr "正在下载并安装更新。请稍候..."
+
+msgid "Installed version: %s"
+msgstr "已安装版本：%s"
+
+msgid "The GUI must be restarted."
+msgstr "必须重新启动 GUI。"
+
+msgid "New version available: %s"
+msgstr "有新版本：%s"
+
+msgid "The update could not be installed. Nothing was changed."
+msgstr "无法安装更新。未作任何更改。"
+
+msgid "Install now"
+msgstr "立即安装"
+
+msgid "Later"
+msgstr "稍后"
+
+msgid "Version %s is installed."
+msgstr "版本 %s 已安装。"
+
+msgid "Restart now"
+msgstr "立即重启"
+
+msgid "LIST AND COVERS"
+msgstr "列表和封面"
+
+msgid "Cover search for the whole folder"
+msgstr "搜索整个文件夹的封面"
+
+msgid "Help"
+msgstr "帮助"
+
+msgid "Asking GitHub..."
+msgstr "正在查询 GitHub..."
+
+msgid "Error report"
+msgstr "错误报告"
+
+msgid "Movie"
+msgstr "影片"
+
+msgid "Playback"
+msgstr "播放"
+
+msgid "Folder"
+msgstr "文件夹"
+
+msgid "Bookmarks"
+msgstr "书签"
+
+msgid "Menu"
+msgstr "菜单"
+
+msgid "Functions"
+msgstr "功能"
+
+msgid "Design"
+msgstr "设计"
+
+msgid "Settings"
+msgstr "设置"
+
+msgid "Blue: favourite on / off"
+msgstr "蓝色：收藏 开 / 关"
+
+msgid "EMC Mod is up to date."
+msgstr "EMC Mod 已是最新版本。"
+
+msgid "Names of movies, addresses and keys are left out. Please read it before you publish it."
+msgstr "影片名称、地址和密钥不包含在内。发布前请先阅读。"
+
+msgid "There is no report yet."
+msgstr "还没有报告。"
+
+msgid "Check now"
+msgstr "立即检查"
+
+msgid "Check when EMC is opened"
+msgstr "打开 EMC 时检查"
+
+msgid "Tips"
+msgstr "提示"
+
+msgid "What's new"
+msgstr "新内容"
+
+msgid "The report could not be saved."
+msgstr "无法保存报告。"
+
+msgid "The directory could not be created."
+msgstr "无法创建目录。"
+
+msgid "Move the marked movies (%s) into the new directory?"
+msgstr "将标记的影片（%s）移动到新目录？"
+
+msgid "Updates"
+msgstr "更新"
+
+msgid "Favourite"
+msgstr "收藏"
+
+msgid "Create report"
+msgstr "创建报告"
+
+msgid "Show last report"
+msgstr "显示上次报告"
+
+msgid "Debug output"
+msgstr "调试输出"
+
+msgid "All settings on one page"
+msgstr "所有设置在一页"
+
+msgid "The report was saved:"
+msgstr "报告已保存："
+
+msgid "%s available"
+msgstr "%s 可用"
+
+msgid "Number of covers to choose from:"
+msgstr "可选封面数量："
+
+msgid "Own TMDB key:"
+msgstr "自己的 TMDB 密钥："
+
+msgid "HELP_Own TMDB key"
+msgstr "通常为空。仅当内置密钥无法再用于封面搜索时，才输入您自己的 themoviedb.org 密钥。"
+
+msgid "Movie list"
+msgstr "影片列表"
+
+msgid "Look"
+msgstr "外观"
+
+msgid "GitHub cannot be reached. Please check the internet connection."
+msgstr "无法连接 GitHub。请检查网络连接。"
+
+msgid "HELP_Cache recording information"
+msgstr "Keeps the names, dates and channels of the recordings, so that the list opens faster. Useful for network shares."
+
+msgid "Cache recording information (useful for network shares)"
+msgstr "Cache recording information (useful for network shares)"
+
+msgid "Set all settings of this page to their defaults?"
+msgstr "将此页的所有设置恢复为默认值？"
+
+msgid "Dark blue"
+msgstr "深蓝"
+
+msgid "Normal"
+msgstr "普通"
+
+msgid "Small"
+msgstr "小"
+
+msgid "Large"
+msgstr "大"
+
+msgid "Colour"
+msgstr "颜色"
+
+msgid "Windows"
+msgstr "窗口"
+
+msgid "Transparency"
+msgstr "透明度"
+
+msgid "Text size of the movie list"
+msgstr "影片列表文字大小"
+
+msgid "HELP_Colour"
+msgstr "影片列表、菜单、播放器和前面板显示屏的颜色。关闭并重新打开 EMC 后可见。"
+
+msgid "HELP_Windows"
+msgstr "普通：单色窗口。玻璃：圆角和浅色边缘，后面是电视画面。此时没有小电视窗口。关闭并重新打开 EMC 后可见。"
+
+msgid "HELP_Transparency"
+msgstr "电视画面透过窗口显示。此时没有小电视窗口。关闭并重新打开 EMC 后可见。"
+
+msgid "HELP_Text size of the movie list"
+msgstr "大字从远处更易阅读，小字可显示更多影片。关闭并重新打开 EMC 后可见。"
+
+msgid "Glass"
+msgstr "玻璃"

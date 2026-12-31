@@ -19,9 +19,20 @@ One line per movie:
 
 ![Movie list with one line per movie](docs/movie-list-one-line.png)
 
+Glass style, with the TV picture behind the list:
+
+![Movie list in the glass style](docs/movie-list-glass.png)
+
 Player:
 
 ![Info bar of the player](docs/player.png)
+
+<details>
+<summary>Colours</summary>
+
+![Movie list in four other colours](docs/colours.png)
+
+</details>
 
 <details>
 <summary>Front displays</summary>
@@ -40,6 +51,13 @@ receiver.
 * Skins for HD, Full HD, WQHD and 4K menus.
 * **Automatic cover download** (off by default): for the selected movie or for all movies in the
   folder. Only covers with a fitting title are taken, existing covers are never overwritten.
+* **Five colours**, a **glass style**, transparency and three text sizes.
+* **Menu** with groups, favourites and number keys. The settings are split into pages.
+* **Cover search** on themoviedb.org for movies and series, opens directly with the covers.
+* **Movie list** that is always up to date, new recordings appear by themselves.
+* **Updates** from GitHub: a message tells when there is a new version, and installs it if you want.
+  Once a day EMC asks api.github.com for it, this can be switched off.
+* **Help** page with all keys, and an **error report** without personal data for the forum.
 * **Front display** screens for 800x480, 480x320, 400x240, 220x176, 132x64 and 96x64, chosen by
   the size of the display, with the channel logo or the icon of the list next to the title.
 * Times and bars in the player and on the front display are refreshed every second.
@@ -54,6 +72,8 @@ Download the .ipk from [Releases](https://github.com/shark79-sys/EnhancedMovieCe
 ```
 opkg install /tmp/enigma2-plugin-extensions-emcmod_<version>_all.ipk
 ```
+
+From version 5.2.0 on, updates can be installed from the menu of the plugin.
 
 Then restart the GUI and open *EMC Mod Standalone* from the plugin menu. The settings of an installed
 EMC are copied at the first start, after that both have their own.
@@ -87,6 +107,8 @@ In the EMC setup:
 
 * *Style for original EMC-skin*: two lines, one line or one of the original styles. "Use original
   EMC-skin" must be on.
+* *Colour*, *Windows*, *Transparency* and *Text size of the movie list*: on the page Design. Close EMC and
+  open it again to see them in the list.
 * *Show Cover* and *Download covers*: manually or automatically.
 
 ## Build the .ipk

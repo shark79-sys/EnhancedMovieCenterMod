@@ -12,22 +12,12 @@
 	</setup>
 
 	<setup key="CoverSearchSetup" title="EMC Cover search setup">
-		<item level="0" text="COVER-SEARCH"/>
 		<item level="0" text="Language:" description="Language:">config.EMCMod.imdb.language</item>
-		<item level="0" text="Search filter for matching existing terms in the title:" description="Search filter for matching existing terms in the title:">config.EMCMod.imdb.search_filter</item>
-		<item level="0" text="thetvdb cover number (standard cover):" description="thetvdb cover number (standard cover):">config.EMCMod.imdb.thetvdb_standardcover</item>
+		<item level="0" text="Number of covers to choose from:" description="Number of covers to choose from:">config.EMCMod.imdb.results</item>
 		<item level="0" text="Preferred cover resolution (if possible):" description="Preferred cover resolution (if possible):">config.EMCMod.imdb.preferred_coversize</item>
 		<item level="0" text="Save description to movie.txt file:" description="Save description to movie.txt file:">config.EMCMod.imdb.savetotxtfile</item>
-		<item level="0" text="SINGLE COVER-SEARCH"/>
-		<item level="0" text="Single Search:" description="Single Search:">config.EMCMod.imdb.singlesearch</item>
-		<item level="0" text="Search filter for matching existing terms in the title:" description="Language:">config.EMCMod.imdb.singlesearch_filter</item>
-		<if conditional="config.EMCMod.imdb.singlesearch.value not in ('0', '4')">
-			<item level="0" text="thetvdb cover range per title:" description="thetvdb cover range per title:">config.EMCMod.imdb.singlesearch_tvdbcoverrange</item>
-			<item level="0" text="Search Results per Search Site (without counting cover range):" description="Search Results per Search Site (without counting cover range):">config.EMCMod.imdb.singlesearch_siteresults</item>
-		<else />
-			<item level="0" text="Search Results per Search Site:" description="Search Results per Search Site:">config.EMCMod.imdb.singlesearch_siteresults</item>
-		</if>
 		<item level="0" text="Set path to save the folder Cover:" description="Set path to save the folder Cover:">config.EMCMod.imdb.singlesearch_foldercoverpath</item>
+		<item level="0" text="Own TMDB key:" description="HELP_Own TMDB key">config.EMCMod.imdb.tmdb_key</item>
 	</setup>
 
 	<setup key="EMCPlaylistSetup" title="EMC Playlist Setup">

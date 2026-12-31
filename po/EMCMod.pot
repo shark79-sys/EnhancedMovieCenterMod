@@ -2331,3 +2331,237 @@ msgstr ""
 
 msgid "Keyboard"
 msgstr ""
+
+msgid "themoviedb.org cannot be reached. Please check the internet connection."
+msgstr ""
+
+msgid "themoviedb.org does not accept the key. Please check your own TMDB key in the cover search setup."
+msgstr ""
+
+msgid "Choose cover"
+msgstr ""
+
+msgid "Change search text"
+msgstr ""
+
+msgid "new"
+msgstr ""
+
+msgid "Nothing found. Press green to change the search text."
+msgstr ""
+
+msgid "Covers found: %s"
+msgstr ""
+
+msgid "Series"
+msgstr ""
+
+msgid "Finished. New covers: %s"
+msgstr ""
+
+msgid "Mark several movies with the VIDEO key. Copy, move, delete and cover search then work for all of them."
+msgstr ""
+
+msgid "A folder for a series: mark the episodes, then choose \"Create directory\" in the menu. EMC offers to move the marked movies into it."
+msgstr ""
+
+msgid "Wrong or no cover: choose \"Cover search\" in the menu. With the green key you can change the search text."
+msgstr ""
+
+msgid "The functions you use most can be placed at the top of the menu: select the function in its group and press the blue key."
+msgstr ""
+
+msgid "The keys 1 to 9 open an entry of the menu directly."
+msgstr ""
+
+msgid "An error? Create an error report in the menu and attach the file to your post in the forum."
+msgstr ""
+
+msgid "%s long"
+msgstr ""
+
+msgid "Keys and functions"
+msgstr ""
+
+msgid "The update is being downloaded and installed. Please wait..."
+msgstr ""
+
+msgid "Installed version: %s"
+msgstr ""
+
+msgid "The GUI must be restarted."
+msgstr ""
+
+msgid "New version available: %s"
+msgstr ""
+
+msgid "The update could not be installed. Nothing was changed."
+msgstr ""
+
+msgid "Install now"
+msgstr ""
+
+msgid "Later"
+msgstr ""
+
+msgid "Version %s is installed."
+msgstr ""
+
+msgid "Restart now"
+msgstr ""
+
+msgid "LIST AND COVERS"
+msgstr ""
+
+msgid "Cover search for the whole folder"
+msgstr ""
+
+msgid "Help"
+msgstr ""
+
+msgid "Asking GitHub..."
+msgstr ""
+
+msgid "Error report"
+msgstr ""
+
+msgid "Movie"
+msgstr ""
+
+msgid "Playback"
+msgstr ""
+
+msgid "Folder"
+msgstr ""
+
+msgid "Bookmarks"
+msgstr ""
+
+msgid "Menu"
+msgstr ""
+
+msgid "Functions"
+msgstr ""
+
+msgid "Design"
+msgstr ""
+
+msgid "Settings"
+msgstr ""
+
+msgid "Blue: favourite on / off"
+msgstr ""
+
+msgid "EMC Mod is up to date."
+msgstr ""
+
+msgid "Names of movies, addresses and keys are left out. Please read it before you publish it."
+msgstr ""
+
+msgid "There is no report yet."
+msgstr ""
+
+msgid "Check now"
+msgstr ""
+
+msgid "Check when EMC is opened"
+msgstr ""
+
+msgid "Tips"
+msgstr ""
+
+msgid "What's new"
+msgstr ""
+
+msgid "The report could not be saved."
+msgstr ""
+
+msgid "The directory could not be created."
+msgstr ""
+
+msgid "Move the marked movies (%s) into the new directory?"
+msgstr ""
+
+msgid "Updates"
+msgstr ""
+
+msgid "Favourite"
+msgstr ""
+
+msgid "Create report"
+msgstr ""
+
+msgid "Show last report"
+msgstr ""
+
+msgid "Debug output"
+msgstr ""
+
+msgid "All settings on one page"
+msgstr ""
+
+msgid "The report was saved:"
+msgstr ""
+
+msgid "%s available"
+msgstr ""
+
+msgid "Number of covers to choose from:"
+msgstr ""
+
+msgid "Own TMDB key:"
+msgstr ""
+
+msgid "HELP_Own TMDB key"
+msgstr ""
+
+msgid "Movie list"
+msgstr ""
+
+msgid "Look"
+msgstr ""
+
+msgid "GitHub cannot be reached. Please check the internet connection."
+msgstr ""
+
+msgid "Set all settings of this page to their defaults?"
+msgstr ""
+
+msgid "Dark blue"
+msgstr ""
+
+msgid "Normal"
+msgstr ""
+
+msgid "Small"
+msgstr ""
+
+msgid "Large"
+msgstr ""
+
+msgid "Colour"
+msgstr ""
+
+msgid "Windows"
+msgstr ""
+
+msgid "Transparency"
+msgstr ""
+
+msgid "Text size of the movie list"
+msgstr ""
+
+msgid "HELP_Colour"
+msgstr ""
+
+msgid "HELP_Windows"
+msgstr ""
+
+msgid "HELP_Transparency"
+msgstr ""
+
+msgid "HELP_Text size of the movie list"
+msgstr ""
+
+msgid "Glass"
+msgstr ""

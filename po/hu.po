@@ -11,8 +11,8 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Poedit 2.0.7\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Generator: Poedit 2.0.7\n"
 
 msgid " Deleting remotely recorded and it will display an rec-error dialog on the other DB."
 msgstr " Távoli rögzítés törlése és egy másik hibaüzenet jelenik meg a másik DB-ben."
@@ -170,7 +170,7 @@ msgid "Available plugins menu"
 msgstr "Rendelkezésre álló bővítmények menü"
 
 msgid "Black"
-msgstr ""
+msgstr "Fekete"
 
 msgid "Blue button function"
 msgstr "Kék gomb funkciója"
@@ -382,7 +382,7 @@ msgid "Daily cleanup time"
 msgstr "Napi takarítási idő"
 
 msgid "Dark green"
-msgstr ""
+msgstr "Sötétzöld"
 
 msgid "Dark grey"
 msgstr ""
@@ -391,7 +391,7 @@ msgid "Dark orange"
 msgstr ""
 
 msgid "Dark red"
-msgstr ""
+msgstr "Sötétvörös"
 
 msgid "Date format"
 msgstr "A dátum formátuma"
@@ -608,10 +608,6 @@ msgstr "EMC borító keresés beállítás"
 msgid "EMC Filebrowser"
 msgstr "EMC Filebrowser"
 
-#, fuzzy
-msgid "EMC Help"
-msgstr "EMC beállítása"
-
 msgid "EMC Playlist - current playlist"
 msgstr "EMC műsorlista - aktuális lejátszási lista"
 
@@ -778,7 +774,7 @@ msgid "Green"
 msgstr ""
 
 msgid "Grey"
-msgstr ""
+msgstr "Szürke"
 
 msgid "HELP_About"
 msgstr "Megnyitja a Névjegy párbeszédpanelt"
@@ -1702,9 +1698,6 @@ msgstr "Az EPG műsorújság preferált nyelve"
 msgid "Preferred cover resolution (if possible):"
 msgstr "Preferált borító felbontás (ha lehetséges):"
 
-msgid "Press green button to start search"
-msgstr "A keresés elindításához nyomja meg a zöld gombot"
-
 msgid "Primary playback audio language"
 msgstr "Elsődleges audió lejátszási nyelv"
 
@@ -2009,9 +2002,6 @@ msgstr "Összes keverése"
 
 msgid "Shuffle All starting"
 msgstr "Véletlenszerű lejátszás kezdődik"
-
-msgid "Single Search:"
-msgstr "Egyetlen keresés:"
 
 msgid "Single search"
 msgstr "Egyetlen keresés"
@@ -2428,12 +2418,6 @@ msgstr "themoviedb.org"
 msgid "themoviedb.org + thetvdb.com"
 msgstr "themoviedb.org + thetvdb.com"
 
-msgid "thetvdb cover number (standard cover):"
-msgstr "thetvdb borító száma (szabványos borító):"
-
-msgid "thetvdb cover range per title:"
-msgstr "thetvdb borítótartomány címenként:"
-
 msgid "thetvdb.com"
 msgstr "thetvdb.com"
 
@@ -2473,8 +2457,6 @@ msgstr "bővítmények megtekintése..."
 msgid "x"
 msgstr ""
 
-
-
 msgid "Two lines per movie"
 msgstr "Két sor filmenként"
 
@@ -2498,3 +2480,243 @@ msgstr "Billentyűzet"
 
 msgid "HELP_Download covers"
 msgstr "Kézzel: borítók csak a menü borítókeresésével. Automatikusan: a hiányzó borítókat a themoviedb.org oldalon keresi, és .jpg fájlként menti a film mellé. A meglévő borítókat soha nem írja felül. A borítókeresésben törölt hibás borítót nem tölti le újra."
+
+msgid "themoviedb.org cannot be reached. Please check the internet connection."
+msgstr "A themoviedb.org nem érhető el. Ellenőrizze az internetkapcsolatot."
+
+msgid "themoviedb.org does not accept the key. Please check your own TMDB key in the cover search setup."
+msgstr "A themoviedb.org nem fogadja el a kulcsot. Ellenőrizze a saját TMDB-kulcsot a borítókeresés beállításaiban."
+
+msgid "Choose cover"
+msgstr "Borító kiválasztása"
+
+msgid "Change search text"
+msgstr "Keresett szöveg módosítása"
+
+msgid "new"
+msgstr "új"
+
+msgid "Nothing found. Press green to change the search text."
+msgstr "Nincs találat. A zöld gombbal módosítható a keresett szöveg."
+
+msgid "Covers found: %s"
+msgstr "Talált borítók: %s"
+
+msgid "Series"
+msgstr "Sorozat"
+
+msgid "Finished. New covers: %s"
+msgstr "Kész. Új borítók: %s"
+
+msgid "Mark several movies with the VIDEO key. Copy, move, delete and cover search then work for all of them."
+msgstr "Jelöljön ki több filmet a VIDEO gombbal. A másolás, áthelyezés, törlés és borítókeresés ekkor mindre vonatkozik."
+
+msgid "A folder for a series: mark the episodes, then choose \"Create directory\" in the menu. EMC offers to move the marked movies into it."
+msgstr "Mappa egy sorozathoz: jelölje ki az epizódokat, majd válassza a menüben: \"Mappa létrehozása\". Az EMC felajánlja a kijelölt filmek áthelyezését."
+
+msgid "Wrong or no cover: choose \"Cover search\" in the menu. With the green key you can change the search text."
+msgstr "Hibás vagy hiányzó borító: válassza a menüben: \"Borító keresés\". A zöld gombbal módosítható a keresett szöveg."
+
+msgid "The functions you use most can be placed at the top of the menu: select the function in its group and press the blue key."
+msgstr "A leggyakrabban használt funkciók a menü tetejére kerülhetnek: válassza ki a funkciót a csoportjában, és nyomja meg a kék gombot."
+
+msgid "The keys 1 to 9 open an entry of the menu directly."
+msgstr "Az 1–9 gombok közvetlenül megnyitják a menüpontokat."
+
+msgid "An error? Create an error report in the menu and attach the file to your post in the forum."
+msgstr "Hiba? Készítsen hibajelentést a menüben, és csatolja a fájlt a fórumbejegyzéshez."
+
+msgid "%s long"
+msgstr "%s hosszan"
+
+msgid "Keys and functions"
+msgstr "Gombok és funkciók"
+
+msgid "The update is being downloaded and installed. Please wait..."
+msgstr "A frissítés letöltése és telepítése folyamatban. Kérem, várjon..."
+
+msgid "Installed version: %s"
+msgstr "Telepített verzió: %s"
+
+msgid "The GUI must be restarted."
+msgstr "A GUI-t újra kell indítani."
+
+msgid "New version available: %s"
+msgstr "Új verzió érhető el: %s"
+
+msgid "The update could not be installed. Nothing was changed."
+msgstr "A frissítést nem sikerült telepíteni. Semmi sem változott."
+
+msgid "Install now"
+msgstr "Telepítés most"
+
+msgid "Later"
+msgstr "Később"
+
+msgid "Version %s is installed."
+msgstr "A(z) %s verzió telepítve."
+
+msgid "Restart now"
+msgstr "Újraindítás most"
+
+msgid "LIST AND COVERS"
+msgstr "LISTA ÉS BORÍTÓK"
+
+msgid "Cover search for the whole folder"
+msgstr "Borítókeresés a teljes mappához"
+
+msgid "Help"
+msgstr "Súgó"
+
+msgid "Asking GitHub..."
+msgstr "GitHub lekérdezése..."
+
+msgid "Error report"
+msgstr "Hibajelentés"
+
+msgid "Movie"
+msgstr "Film"
+
+msgid "Playback"
+msgstr "Lejátszás"
+
+msgid "Folder"
+msgstr "Mappa"
+
+msgid "Bookmarks"
+msgstr "Könyvjelzők"
+
+msgid "Menu"
+msgstr "Menü"
+
+msgid "Functions"
+msgstr "Funkciók"
+
+msgid "Design"
+msgstr "Dizájn"
+
+msgid "Settings"
+msgstr "Beállítások"
+
+msgid "Blue: favourite on / off"
+msgstr "Kék: kedvenc be / ki"
+
+msgid "EMC Mod is up to date."
+msgstr "Az EMC Mod naprakész."
+
+msgid "Names of movies, addresses and keys are left out. Please read it before you publish it."
+msgstr "A filmcímek, címek és kulcsok kimaradnak. Olvassa át, mielőtt közzéteszi."
+
+msgid "There is no report yet."
+msgstr "Még nincs jelentés."
+
+msgid "Check now"
+msgstr "Ellenőrzés most"
+
+msgid "Check when EMC is opened"
+msgstr "Ellenőrzés az EMC megnyitásakor"
+
+msgid "Tips"
+msgstr "Tippek"
+
+msgid "What's new"
+msgstr "Újdonságok"
+
+msgid "The report could not be saved."
+msgstr "A jelentést nem sikerült menteni."
+
+msgid "The directory could not be created."
+msgstr "A könyvtárat nem sikerült létrehozni."
+
+msgid "Move the marked movies (%s) into the new directory?"
+msgstr "Áthelyezi a kijelölt filmeket (%s) az új könyvtárba?"
+
+msgid "Updates"
+msgstr "Frissítések"
+
+msgid "Favourite"
+msgstr "Kedvenc"
+
+msgid "Create report"
+msgstr "Jelentés készítése"
+
+msgid "Show last report"
+msgstr "Utolsó jelentés megtekintése"
+
+msgid "Debug output"
+msgstr "Hibakeresési kimenet"
+
+msgid "All settings on one page"
+msgstr "Minden beállítás egy oldalon"
+
+msgid "The report was saved:"
+msgstr "A jelentés mentve:"
+
+msgid "%s available"
+msgstr "%s elérhető"
+
+msgid "Number of covers to choose from:"
+msgstr "Választható borítók száma:"
+
+msgid "Own TMDB key:"
+msgstr "Saját TMDB-kulcs:"
+
+msgid "HELP_Own TMDB key"
+msgstr "Általában üres. Csak akkor adjon meg saját themoviedb.org kulcsot, ha a borítókeresés a beépítettel már nem működik."
+
+msgid "Movie list"
+msgstr "Filmlista"
+
+msgid "Look"
+msgstr "Megjelenés"
+
+msgid "GitHub cannot be reached. Please check the internet connection."
+msgstr "A GitHub nem érhető el. Ellenőrizze az internetkapcsolatot."
+
+msgid "HELP_Cache recording information"
+msgstr "Keeps the names, dates and channels of the recordings, so that the list opens faster. Useful for network shares."
+
+msgid "Cache recording information (useful for network shares)"
+msgstr "Cache recording information (useful for network shares)"
+
+msgid "Set all settings of this page to their defaults?"
+msgstr "Visszaállítja az oldal összes beállítását az alapértékekre?"
+
+msgid "Dark blue"
+msgstr "Sötétkék"
+
+msgid "Normal"
+msgstr "Normál"
+
+msgid "Small"
+msgstr "Kicsi"
+
+msgid "Large"
+msgstr "Nagy"
+
+msgid "Colour"
+msgstr "Szín"
+
+msgid "Windows"
+msgstr "Ablakok"
+
+msgid "Transparency"
+msgstr "Átlátszóság"
+
+msgid "Text size of the movie list"
+msgstr "A filmlista betűmérete"
+
+msgid "HELP_Colour"
+msgstr "A filmlista, a menük, a lejátszó és az előlapi kijelző színe. Az EMC bezárása és újranyitása után látható."
+
+msgid "HELP_Windows"
+msgstr "Normál: egyszínű ablakok. Üveg: lekerekített sarkok és világos szélek, mögötte a TV-kép. Ekkor nincs kis TV-ablak. Az EMC bezárása és újranyitása után látható."
+
+msgid "HELP_Transparency"
+msgstr "A TV-kép áttűnik az ablakokon. Ekkor nincs kis TV-ablak. Az EMC bezárása és újranyitása után látható."
+
+msgid "HELP_Text size of the movie list"
+msgstr "A nagy távolról jobban olvasható, a kicsi több filmet mutat. Az EMC bezárása és újranyitása után látható."
+
+msgid "Glass"
+msgstr "Üveg"

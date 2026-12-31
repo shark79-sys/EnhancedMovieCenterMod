@@ -57,7 +57,7 @@ from .DelayedFunction import DelayedFunction
 from . import _
 from .EMCTasker import emcTasker, emcDebugOut
 from .EMCTrashcan import purgeExpired
-from .MovieCenter import MovieCenter, getPlayerService, detectBLUStructure, detectBLUISO
+from .MovieCenter import MovieCenter, folderChanged, getPlayerService, detectBLUStructure, detectBLUISO
 from .MovieSelectionMenu import MovieMenu
 from .VlcPluginInterface import VlcPluginInterfaceSel
 from .CutListSupport import CutList
@@ -65,7 +65,7 @@ from .DirectoryStack import DirectoryStack
 from .E2Bookmarks import E2Bookmarks
 from .EMCBookmarks import EMCBookmarks
 from .ServiceSupport import ServiceCenter
-from .EMCCoverSearch import EMCImdbScan
+from .EMCCoverSearch import EMCImdbScan, coverPath, getCover
 from .MovieRetitle import MovieRetitle
 from Components.Sources.EMCModServiceEvent import EMCModServiceEvent
 from .MovieInfo import MovieInfoTMDb
@@ -78,6 +78,8 @@ from .CommonSupport import getInfoFile, extList, extVideo, extDir, extPlaylist, 
 from .MovieCenter import cmtBME2, cmtBMEMC, cmtDir
 from . import LineSkin
 from .DisplayIcon import SelectionIcon
+from .EMCHelp import EMCHelp
+from .EMCUpdate import emcUpdate
 from .EMCAutoCover import autoCover
 
 
@@ -696,9 +698,10 @@ class EMCSelection(Screen, HelpableScreen, SelectionEventInfo, VlcPluginInterfac
 		else:
 			self.IMDbSearch()
 
-	def callHelpAction(self, *args):
-		Screen.callHelpAction(self, *args)
+	def showHelp(self):
+		"""The HELP key shows our own page."""
 		self.checkHideMiniTV_beforeFullscreen()
+		self.session.open(EMCHelp, self.helpList)
 
 	def abortAndPowerDown(self):
 		self.abort()
@@ -1141,6 +1144,13 @@ class EMCSelection(Screen, HelpableScreen, SelectionEventInfo, VlcPluginInterfac
 				self.updateTitle()
 			elif parameter == "imdb":
 				self.imdb()
+			elif parameter == "coverfolder":
+				self.imdb(True)
+			elif parameter == "movetofolder":
+				path, services = selection
+				self["list"].resetSelection()
+				self.initList()
+				self.execFileOp(path, self.getCurrent(), services)
 			elif parameter == "imdbdirectory":
 				self.imdbDirectory()
 			elif parameter == "rename":
@@ -1212,12 +1222,32 @@ class EMCSelection(Screen, HelpableScreen, SelectionEventInfo, VlcPluginInterfac
 		except Exception as e:
 			emcDebugOut("[EMCMS] openScriptMenu exception:\n" + str(e))
 
-	def imdb(self):
+	def chooseCover(self, title, path, isFolder=False):
+		self.checkHideMiniTV_beforeFullscreen()
+		cover = coverPath(title, path, isFolder)
+		self.session.openWithCallback(boundFunction(self.coverChosen, cover), getCover, [(title, cover)])
+
+	def coverChosen(self, cover, saved=False):
+		if saved:
+			movieFileCache.noteFile(cover)
+			self.updateInfo()
+
+	def imdb(self, folder=False):
 		filelist = []
 
 		# Get only the selections without a fallback to current
 		selectedlist = self["list"].makeSelectionList(False)
-		if selectedlist:
+		if len(selectedlist) < 2 and not folder:
+			# One movie: directly to the covers
+			service = selectedlist[0] if selectedlist else self.getCurrent()
+			path = service and service.getPath() or ""
+			if os.path.splitext(path)[1].lower() in extVideo:
+				self.chooseCover(self["list"].getNameOfService(service) or service.getName(), path)
+			elif self["list"].currentSelIsDirectory():
+				self.chooseCover(self["list"].getCurrentSelName(), path, True)
+			else:
+				self.imdb(True)
+		elif selectedlist and not folder:
 			# The selectedList only contains the services
 			filelist = [(service.getName(), service.getPath()) for service in selectedlist]
 			# Collect imdb data
@@ -1247,17 +1277,9 @@ class EMCSelection(Screen, HelpableScreen, SelectionEventInfo, VlcPluginInterfac
 		self.moveToIndex(0)
 
 	def imdbDirectory(self):
-		filelist = []
 		self.moveToIndex(self.savedIndex)  # workaround for wrong index when play a movie (index is from the movie, not from the folder)
 		if self["list"].currentSelIsDirectory():
-			current = self.getCurrent()
-			filelist = [(self["list"].getCurrentSelName(), current.getPath())]
-
-		# Collect imdb data
-		self.checkHideMiniTV_beforeFullscreen()
-		self.session.open(EMCImdbScan, filelist, True)
-		self.reloadList(self.currentPath)
-		self.moveToIndex(0)
+			self.chooseCover(self["list"].getCurrentSelName(), self.getCurrent().getPath(), True)
 
 	def markAll(self):
 		for i in range(len(self["list"])):
@@ -1599,9 +1621,18 @@ class EMCSelection(Screen, HelpableScreen, SelectionEventInfo, VlcPluginInterfac
 	def rename(self):
 		self.checkHideMiniTV_beforeFullscreen()
 		self.session.openWithCallback(
-							self.reloadListWithoutCache,
+							self.renamed,
 							MovieRetitle,
 							self["list"].makeSelectionList() or self.getCurrent())
+
+	def renamed(self, path=None):
+		self.returnService = self.getCurrent()
+		self.reloadListWithoutCache()
+		# Stay on the movie, also when its file has a new name
+		for index, entry in enumerate(self["list"].getList()):
+			if path and entry[4] == path:
+				self.moveToIndex(index)
+				break
 
 	def showEventInformation(self):
 		from ServiceReference import ServiceReference
@@ -1733,6 +1764,12 @@ class EMCSelection(Screen, HelpableScreen, SelectionEventInfo, VlcPluginInterfac
 			or len(self["list"]) == 0:
 			self.initList()
 
+		elif not isReload and self.folderHasChanged():
+			# A new recording, or files that were copied, removed or renamed by something else
+			self.returnService = self.returnService or self.getCurrent()
+			movieFileCache.delPathFromCache(self.currentPath)
+			self.initList()
+
 		#elif config.EMCMod.CoolStartHome.value == "true":
 		#	# Reload only if path is not movie home
 		#	if self.currentPath != config.EMCMod.movie_homepath.value:
@@ -1755,6 +1792,15 @@ class EMCSelection(Screen, HelpableScreen, SelectionEventInfo, VlcPluginInterfac
 				else:
 					self.initCursor(False)   # we need it only if "config.EMCMod.needsreload.value" is False ! But False from begin !
 					self.updateInfo()
+
+		emcUpdate.listOpened(self)
+
+	def folderHasChanged(self):
+		if self.multiSelectIdx or self["list"].makeSelectionList(False) or self.browsingVLC():
+			return False
+		if self["list"].checkNoScanPath(self.currentPath) and mountPoints.isExtHDDSleeping(self.currentPath, self["list"]):
+			return False
+		return folderChanged(self.currentPath)
 
 	def onDialogHide(self):
 		if self.playerInstance is not None:

@@ -1,3 +1,4 @@
+#
 msgid ""
 msgstr ""
 "Project-Id-Version: EMC\n"
@@ -11,11 +12,11 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Poedit-SourceCharset: UTF-8\n"
 "X-Generator: Poedit 2.0.6\n"
-"X-Poedit-KeywordsList: -;gettext;gettext_noop;_\n"
 "X-Poedit-Basepath: ../src\n"
+"X-Poedit-KeywordsList: -;gettext;gettext_noop;_\n"
 "X-Poedit-SearchPath-0: .\n"
+"X-Poedit-SourceCharset: UTF-8\n"
 
 msgid " Deleting remotely recorded and it will display an rec-error dialog on the other DB."
 msgstr " Sletning af perifer optagelse vil presenter et optagelses-fejlvindue på den anden Dreambox."
@@ -612,10 +613,6 @@ msgstr "EMC Oplagssøgning opsætning"
 
 msgid "EMC Filebrowser"
 msgstr "EMC Filbrowser"
-
-#, fuzzy
-msgid "EMC Help"
-msgstr "EMC Opsætning"
 
 msgid "EMC Playlist - current playlist"
 msgstr "EMC Afspilningsliste - aktuel afspinlingsliste"
@@ -1630,9 +1627,6 @@ msgstr "Foretrukket EPG sprog"
 msgid "Preferred cover resolution (if possible):"
 msgstr "Foretrukket omslagsopløsning (hvis mulig):"
 
-msgid "Press green button to start search"
-msgstr "Tryk grøn knap for at starte søgning"
-
 msgid "Primary playback audio language"
 msgstr "Primær lydsprog for afspilning"
 
@@ -1935,9 +1929,6 @@ msgstr "Bland alt"
 
 msgid "Shuffle All starting"
 msgstr "Bland alt starter"
-
-msgid "Single Search:"
-msgstr "Enkel søgning:"
 
 msgid "Single search"
 msgstr "Enkel søgning"
@@ -2346,12 +2337,6 @@ msgstr "themoviedb.org"
 msgid "themoviedb.org + thetvdb.com"
 msgstr "themoviedb.org + thetvdb.com"
 
-msgid "thetvdb cover number (standard cover):"
-msgstr "thetvdb omslagsnummer (standard omslag):"
-
-msgid "thetvdb cover range per title:"
-msgstr "thetvdb omslagsområde per titel:"
-
 msgid "thetvdb.com"
 msgstr "thetvdb.com"
 
@@ -2391,8 +2376,6 @@ msgstr "Se udvidelser..."
 msgid "x"
 msgstr ""
 
-
-
 msgid "Two lines per movie"
 msgstr "To linjer pr. film"
 
@@ -2416,3 +2399,243 @@ msgstr "Tastatur"
 
 msgid "HELP_Download covers"
 msgstr "Manuelt: covers kun via cover-søgningen i menuen. Automatisk: manglende covers søges på themoviedb.org og gemmes som .jpg ved siden af filmen. Eksisterende covers overskrives aldrig. Et forkert cover, der slettes i cover-søgningen, hentes ikke igen."
+
+msgid "themoviedb.org cannot be reached. Please check the internet connection."
+msgstr "themoviedb.org kan ikke nås. Kontroller internetforbindelsen."
+
+msgid "themoviedb.org does not accept the key. Please check your own TMDB key in the cover search setup."
+msgstr "themoviedb.org accepterer ikke nøglen. Kontroller din egen TMDB-nøgle i indstillingerne for cover-søgning."
+
+msgid "Choose cover"
+msgstr "Vælg cover"
+
+msgid "Change search text"
+msgstr "Skift søgetekst"
+
+msgid "new"
+msgstr "ny"
+
+msgid "Nothing found. Press green to change the search text."
+msgstr "Intet fundet. Tryk på grøn for at ændre søgeteksten."
+
+msgid "Covers found: %s"
+msgstr "Covers fundet: %s"
+
+msgid "Series"
+msgstr "Serie"
+
+msgid "Finished. New covers: %s"
+msgstr "Færdig. Nye covers: %s"
+
+msgid "Mark several movies with the VIDEO key. Copy, move, delete and cover search then work for all of them."
+msgstr "Marker flere film med VIDEO-knappen. Kopiering, flytning, sletning og cover-søgning gælder så for dem alle."
+
+msgid "A folder for a series: mark the episodes, then choose \"Create directory\" in the menu. EMC offers to move the marked movies into it."
+msgstr "En mappe til en serie: marker afsnittene, og vælg \"Opret mappe\" i menuen. EMC tilbyder at flytte de markerede film derind."
+
+msgid "Wrong or no cover: choose \"Cover search\" in the menu. With the green key you can change the search text."
+msgstr "Forkert eller intet cover: vælg \"Omslagssøgning\" i menuen. Med den grønne knap kan du ændre søgeteksten."
+
+msgid "The functions you use most can be placed at the top of the menu: select the function in its group and press the blue key."
+msgstr "De mest brugte funktioner kan stå øverst i menuen: vælg funktionen i dens gruppe, og tryk på den blå knap."
+
+msgid "The keys 1 to 9 open an entry of the menu directly."
+msgstr "Knapperne 1 til 9 åbner et menupunkt direkte."
+
+msgid "An error? Create an error report in the menu and attach the file to your post in the forum."
+msgstr "En fejl? Opret en fejlrapport i menuen, og vedhæft filen til dit indlæg i forummet."
+
+msgid "%s long"
+msgstr "%s langt"
+
+msgid "Keys and functions"
+msgstr "Knapper og funktioner"
+
+msgid "The update is being downloaded and installed. Please wait..."
+msgstr "Opdateringen hentes og installeres. Vent venligst..."
+
+msgid "Installed version: %s"
+msgstr "Installeret version: %s"
+
+msgid "The GUI must be restarted."
+msgstr "GUI skal genstartes."
+
+msgid "New version available: %s"
+msgstr "Ny version tilgængelig: %s"
+
+msgid "The update could not be installed. Nothing was changed."
+msgstr "Opdateringen kunne ikke installeres. Intet blev ændret."
+
+msgid "Install now"
+msgstr "Installer nu"
+
+msgid "Later"
+msgstr "Senere"
+
+msgid "Version %s is installed."
+msgstr "Version %s er installeret."
+
+msgid "Restart now"
+msgstr "Genstart nu"
+
+msgid "LIST AND COVERS"
+msgstr "LISTE OG COVERS"
+
+msgid "Cover search for the whole folder"
+msgstr "Cover-søgning for hele mappen"
+
+msgid "Help"
+msgstr "Hjælp"
+
+msgid "Asking GitHub..."
+msgstr "Spørger GitHub..."
+
+msgid "Error report"
+msgstr "Fejlrapport"
+
+msgid "Movie"
+msgstr "Film"
+
+msgid "Playback"
+msgstr "Afspilning"
+
+msgid "Folder"
+msgstr "Mappe"
+
+msgid "Bookmarks"
+msgstr "Bogmærker"
+
+msgid "Menu"
+msgstr "Menu"
+
+msgid "Functions"
+msgstr "Funktioner"
+
+msgid "Design"
+msgstr "Design"
+
+msgid "Settings"
+msgstr "Indstillinger"
+
+msgid "Blue: favourite on / off"
+msgstr "Blå: favorit til / fra"
+
+msgid "EMC Mod is up to date."
+msgstr "EMC Mod er opdateret."
+
+msgid "Names of movies, addresses and keys are left out. Please read it before you publish it."
+msgstr "Filmnavne, adresser og nøgler udelades. Læs den igennem, før du offentliggør den."
+
+msgid "There is no report yet."
+msgstr "Der er ingen rapport endnu."
+
+msgid "Check now"
+msgstr "Kontroller nu"
+
+msgid "Check when EMC is opened"
+msgstr "Kontroller når EMC åbnes"
+
+msgid "Tips"
+msgstr "Tips"
+
+msgid "What's new"
+msgstr "Nyheder"
+
+msgid "The report could not be saved."
+msgstr "Rapporten kunne ikke gemmes."
+
+msgid "The directory could not be created."
+msgstr "Mappen kunne ikke oprettes."
+
+msgid "Move the marked movies (%s) into the new directory?"
+msgstr "Flyt de markerede film (%s) til den nye mappe?"
+
+msgid "Updates"
+msgstr "Opdateringer"
+
+msgid "Favourite"
+msgstr "Favorit"
+
+msgid "Create report"
+msgstr "Opret rapport"
+
+msgid "Show last report"
+msgstr "Vis seneste rapport"
+
+msgid "Debug output"
+msgstr "Debug-output"
+
+msgid "All settings on one page"
+msgstr "Alle indstillinger på én side"
+
+msgid "The report was saved:"
+msgstr "Rapporten blev gemt:"
+
+msgid "%s available"
+msgstr "%s tilgængelig"
+
+msgid "Number of covers to choose from:"
+msgstr "Antal covers at vælge imellem:"
+
+msgid "Own TMDB key:"
+msgstr "Egen TMDB-nøgle:"
+
+msgid "HELP_Own TMDB key"
+msgstr "Normalt tom. Indtast kun din egen nøgle fra themoviedb.org, hvis cover-søgningen ikke længere virker med den indbyggede."
+
+msgid "Movie list"
+msgstr "Filmliste"
+
+msgid "Look"
+msgstr "Udseende"
+
+msgid "GitHub cannot be reached. Please check the internet connection."
+msgstr "GitHub kan ikke nås. Kontroller internetforbindelsen."
+
+msgid "HELP_Cache recording information"
+msgstr "Keeps the names, dates and channels of the recordings, so that the list opens faster. Useful for network shares."
+
+msgid "Cache recording information (useful for network shares)"
+msgstr "Cache recording information (useful for network shares)"
+
+msgid "Set all settings of this page to their defaults?"
+msgstr "Sæt alle indstillinger på denne side til standard?"
+
+msgid "Dark blue"
+msgstr "Mørkeblå"
+
+msgid "Normal"
+msgstr "Normal"
+
+msgid "Small"
+msgstr "Lille"
+
+msgid "Large"
+msgstr "Stor"
+
+msgid "Colour"
+msgstr "Farve"
+
+msgid "Windows"
+msgstr "Vinduer"
+
+msgid "Transparency"
+msgstr "Gennemsigtighed"
+
+msgid "Text size of the movie list"
+msgstr "Tekststørrelse i filmlisten"
+
+msgid "HELP_Colour"
+msgstr "Farven på filmlisten, menuerne, afspilleren og frontdisplayet. Luk EMC og åbn det igen for at se den."
+
+msgid "HELP_Windows"
+msgstr "Normal: vinduer i én farve. Glas: runde hjørner og lyse kanter, med TV-billedet bagved. Så er der intet lille TV-vindue. Luk EMC og åbn det igen for at se det."
+
+msgid "HELP_Transparency"
+msgstr "TV-billedet skinner gennem vinduerne. Så er der intet lille TV-vindue. Luk EMC og åbn det igen for at se det."
+
+msgid "HELP_Text size of the movie list"
+msgstr "Stor er lettere at læse på afstand, lille viser flere film. Luk EMC og åbn det igen for at se det."
+
+msgid "Glass"
+msgstr "Glas"

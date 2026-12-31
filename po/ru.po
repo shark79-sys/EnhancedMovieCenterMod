@@ -1,3 +1,4 @@
+#
 msgid ""
 msgstr ""
 "Project-Id-Version: EMC V.4.0.0\n"
@@ -10,10 +11,10 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Poedit-Basepath: ..\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
-"X-Poedit-SourceCharset: UTF-8\n"
 "X-Generator: Poedit 2.4.2\n"
+"X-Poedit-Basepath: ..\n"
+"X-Poedit-SourceCharset: UTF-8\n"
 
 msgid " Deleting remotely recorded and it will display an rec-error dialog on the other DB."
 msgstr " Удаление удаленной записи, ошибка записи будет отображаться на другом ресивере."
@@ -612,10 +613,6 @@ msgstr "Настройки поиска обложки"
 
 msgid "EMC Filebrowser"
 msgstr "Файловый браузер"
-
-#, fuzzy
-msgid "EMC Help"
-msgstr "Настройки EMC"
 
 msgid "EMC Playlist - current playlist"
 msgstr "Список воспроизведения - текущий список"
@@ -1662,9 +1659,6 @@ msgstr "Предпочитаемый язык EPG"
 msgid "Preferred cover resolution (if possible):"
 msgstr "Предпочтительное разрешение обложки (если возможно):"
 
-msgid "Press green button to start search"
-msgstr "Нажмите зеленую кнопку, чтобы начать поиск"
-
 msgid "Primary playback audio language"
 msgstr "Выбор языка аудио 1"
 
@@ -1967,9 +1961,6 @@ msgstr "Воспроизвусти все в случайном порядке"
 
 msgid "Shuffle All starting"
 msgstr "Начать воспроизведение в случайном порядке"
-
-msgid "Single Search:"
-msgstr "Простой поиск:"
 
 msgid "Single search"
 msgstr "Простой поиск"
@@ -2378,12 +2369,6 @@ msgstr "themoviedb.org"
 msgid "themoviedb.org + thetvdb.com"
 msgstr "themoviedb.org + thetvdb.com"
 
-msgid "thetvdb cover number (standard cover):"
-msgstr "число обложек thetvdb (по умолчанию):"
-
-msgid "thetvdb cover range per title:"
-msgstr "диапазон обложек thetvdb для заголовка:"
-
 msgid "thetvdb.com"
 msgstr "thetvdb.com"
 
@@ -2423,8 +2408,6 @@ msgstr "Открыть меню дополнений"
 msgid "x"
 msgstr ""
 
-
-
 msgid "Two lines per movie"
 msgstr "Две строки на фильм"
 
@@ -2448,3 +2431,243 @@ msgstr "Клавиатура"
 
 msgid "HELP_Download covers"
 msgstr "Вручную: обложки только через поиск обложек в меню. Автоматически: недостающие обложки ищутся на themoviedb.org и сохраняются как .jpg рядом с фильмом. Существующие обложки никогда не перезаписываются. Неверная обложка, удалённая в поиске обложек, повторно не загружается."
+
+msgid "themoviedb.org cannot be reached. Please check the internet connection."
+msgstr "Сайт themoviedb.org недоступен. Проверьте подключение к интернету."
+
+msgid "themoviedb.org does not accept the key. Please check your own TMDB key in the cover search setup."
+msgstr "themoviedb.org не принимает ключ. Проверьте свой ключ TMDB в настройках поиска обложек."
+
+msgid "Choose cover"
+msgstr "Выбрать обложку"
+
+msgid "Change search text"
+msgstr "Изменить текст поиска"
+
+msgid "new"
+msgstr "новая"
+
+msgid "Nothing found. Press green to change the search text."
+msgstr "Ничего не найдено. Нажмите зелёную кнопку, чтобы изменить текст поиска."
+
+msgid "Covers found: %s"
+msgstr "Найдено обложек: %s"
+
+msgid "Series"
+msgstr "Сериал"
+
+msgid "Finished. New covers: %s"
+msgstr "Готово. Новых обложек: %s"
+
+msgid "Mark several movies with the VIDEO key. Copy, move, delete and cover search then work for all of them."
+msgstr "Отметьте несколько фильмов кнопкой VIDEO. Копирование, перемещение, удаление и поиск обложек тогда действуют для всех."
+
+msgid "A folder for a series: mark the episodes, then choose \"Create directory\" in the menu. EMC offers to move the marked movies into it."
+msgstr "Папка для сериала: отметьте серии и выберите в меню \"Создать каталог\". EMC предложит переместить туда отмеченные фильмы."
+
+msgid "Wrong or no cover: choose \"Cover search\" in the menu. With the green key you can change the search text."
+msgstr "Неверная обложка или её нет: выберите в меню \"Поиск обложки\". Зелёной кнопкой можно изменить текст поиска."
+
+msgid "The functions you use most can be placed at the top of the menu: select the function in its group and press the blue key."
+msgstr "Часто используемые функции можно поместить в начало меню: выберите функцию в её группе и нажмите синюю кнопку."
+
+msgid "The keys 1 to 9 open an entry of the menu directly."
+msgstr "Кнопки от 1 до 9 открывают пункт меню сразу."
+
+msgid "An error? Create an error report in the menu and attach the file to your post in the forum."
+msgstr "Ошибка? Создайте в меню отчёт об ошибках и приложите файл к сообщению на форуме."
+
+msgid "%s long"
+msgstr "%s долго"
+
+msgid "Keys and functions"
+msgstr "Кнопки и функции"
+
+msgid "The update is being downloaded and installed. Please wait..."
+msgstr "Обновление загружается и устанавливается. Подождите..."
+
+msgid "Installed version: %s"
+msgstr "Установленная версия: %s"
+
+msgid "The GUI must be restarted."
+msgstr "Необходимо перезапустить GUI."
+
+msgid "New version available: %s"
+msgstr "Доступна новая версия: %s"
+
+msgid "The update could not be installed. Nothing was changed."
+msgstr "Не удалось установить обновление. Ничего не изменено."
+
+msgid "Install now"
+msgstr "Установить сейчас"
+
+msgid "Later"
+msgstr "Позже"
+
+msgid "Version %s is installed."
+msgstr "Версия %s установлена."
+
+msgid "Restart now"
+msgstr "Перезапустить сейчас"
+
+msgid "LIST AND COVERS"
+msgstr "СПИСОК И ОБЛОЖКИ"
+
+msgid "Cover search for the whole folder"
+msgstr "Поиск обложек для всей папки"
+
+msgid "Help"
+msgstr "Помощь"
+
+msgid "Asking GitHub..."
+msgstr "Запрос к GitHub..."
+
+msgid "Error report"
+msgstr "Отчёт об ошибках"
+
+msgid "Movie"
+msgstr "Фильм"
+
+msgid "Playback"
+msgstr "Воспроизведение"
+
+msgid "Folder"
+msgstr "Папка"
+
+msgid "Bookmarks"
+msgstr "Закладки"
+
+msgid "Menu"
+msgstr "Меню"
+
+msgid "Functions"
+msgstr "Функции"
+
+msgid "Design"
+msgstr "Дизайн"
+
+msgid "Settings"
+msgstr "Настройки"
+
+msgid "Blue: favourite on / off"
+msgstr "Синяя: избранное вкл. / выкл."
+
+msgid "EMC Mod is up to date."
+msgstr "Установлена последняя версия EMC Mod."
+
+msgid "Names of movies, addresses and keys are left out. Please read it before you publish it."
+msgstr "Названия фильмов, адреса и ключи не включаются. Прочитайте отчёт перед публикацией."
+
+msgid "There is no report yet."
+msgstr "Отчёта пока нет."
+
+msgid "Check now"
+msgstr "Проверить сейчас"
+
+msgid "Check when EMC is opened"
+msgstr "Проверять при открытии EMC"
+
+msgid "Tips"
+msgstr "Советы"
+
+msgid "What's new"
+msgstr "Что нового"
+
+msgid "The report could not be saved."
+msgstr "Не удалось сохранить отчёт."
+
+msgid "The directory could not be created."
+msgstr "Не удалось создать каталог."
+
+msgid "Move the marked movies (%s) into the new directory?"
+msgstr "Переместить отмеченные фильмы (%s) в новый каталог?"
+
+msgid "Updates"
+msgstr "Обновления"
+
+msgid "Favourite"
+msgstr "Избранное"
+
+msgid "Create report"
+msgstr "Создать отчёт"
+
+msgid "Show last report"
+msgstr "Показать последний отчёт"
+
+msgid "Debug output"
+msgstr "Отладочный вывод"
+
+msgid "All settings on one page"
+msgstr "Все настройки на одной странице"
+
+msgid "The report was saved:"
+msgstr "Отчёт сохранён:"
+
+msgid "%s available"
+msgstr "доступна %s"
+
+msgid "Number of covers to choose from:"
+msgstr "Количество обложек для выбора:"
+
+msgid "Own TMDB key:"
+msgstr "Свой ключ TMDB:"
+
+msgid "HELP_Own TMDB key"
+msgstr "Обычно пусто. Введите свой ключ с themoviedb.org, только если поиск обложек перестал работать со встроенным."
+
+msgid "Movie list"
+msgstr "Список фильмов"
+
+msgid "Look"
+msgstr "Внешний вид"
+
+msgid "GitHub cannot be reached. Please check the internet connection."
+msgstr "Сайт GitHub недоступен. Проверьте подключение к интернету."
+
+msgid "HELP_Cache recording information"
+msgstr "Keeps the names, dates and channels of the recordings, so that the list opens faster. Useful for network shares."
+
+msgid "Cache recording information (useful for network shares)"
+msgstr "Cache recording information (useful for network shares)"
+
+msgid "Set all settings of this page to their defaults?"
+msgstr "Сбросить все настройки этой страницы на значения по умолчанию?"
+
+msgid "Dark blue"
+msgstr "Тёмно-синий"
+
+msgid "Normal"
+msgstr "Обычный"
+
+msgid "Small"
+msgstr "Мелкий"
+
+msgid "Large"
+msgstr "Крупный"
+
+msgid "Colour"
+msgstr "Цвет"
+
+msgid "Windows"
+msgstr "Окна"
+
+msgid "Transparency"
+msgstr "Прозрачность"
+
+msgid "Text size of the movie list"
+msgstr "Размер текста списка фильмов"
+
+msgid "HELP_Colour"
+msgstr "Цвет списка фильмов, меню, плеера и переднего дисплея. Виден после закрытия и повторного открытия EMC."
+
+msgid "HELP_Windows"
+msgstr "Обычный: окна одного цвета. Стекло: круглые углы и светлые края, позади ТВ-изображение. Тогда маленького ТВ-окна нет. Видно после закрытия и повторного открытия EMC."
+
+msgid "HELP_Transparency"
+msgstr "ТВ-изображение просвечивает сквозь окна. Тогда маленького ТВ-окна нет. Видно после закрытия и повторного открытия EMC."
+
+msgid "HELP_Text size of the movie list"
+msgstr "Крупный легче читать издалека, мелкий показывает больше фильмов. Видно после закрытия и повторного открытия EMC."
+
+msgid "Glass"
+msgstr "Стекло"

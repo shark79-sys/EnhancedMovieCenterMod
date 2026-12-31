@@ -3,6 +3,43 @@
 Changes compared to the original
 [Enhanced Movie Center](https://github.com/oe-mirrors/EnhancedMovieCenter). Mod by shark79.
 
+## 5.2.0 (2026-12-31)
+
+### New look
+
+* **Five colours** in the setup under Design: dark blue, black, grey, dark red and dark green, for the
+  movie list, the menus, the player and the front display, with fitting icons.
+* **Glass style:** round corners, light edges and a shining selected row, with the TV picture behind it
+  (not with 4K menus).
+* **Transparency** from 0 to 40 % for the normal windows, the TV picture shines through the windows.
+* **Text size** of the movie list: small, normal or large.
+* The short description is no longer shown after the title in the list. It can be switched on again under
+  Settings, "Try to load extra title and more from .meta files".
+* The date below a long title stays visible while the title moves in the selected row.
+* The texts of the settings lists keep a gap to the edge of the row on every image.
+
+### New functions
+
+* **Movie list:** always up to date when EMC opens. New recordings appear by themselves, also when
+  the disk has to wake up first or when they are in another folder. The cursor stays on its movie.
+* The version is shown at the bottom right of the movie list.
+* **New menu** with Functions, Design, Settings, Updates, Error report and Help. The number keys open
+  an entry directly. The settings are split into pages.
+* **Favourites:** the most used functions are at the top of the functions, the blue key changes them.
+* **Cover search:** opens directly with up to 10 covers from themoviedb.org, for movies **and**
+  series. The green key changes the search text. TheTVDB and IMDb are gone, they no longer answered.
+  An own TMDB key can be entered.
+* **Updates:** EMC tells when there is a new version on GitHub, and installs it if you want. The
+  check runs at most once a day and can be switched off.
+* **Error report:** one file with version, image, settings and the last crash for the forum, without
+  names of movies, addresses and keys.
+* **Help:** a page of its own with all keys, tips and information.
+* **Rename:** the title comes first, it is the name in the list. A new title is now also shown for
+  mp4, mkv and other files, and the cursor stays on the movie.
+  The preset "Performance" no longer switches off the titles from the .meta files.
+* Setup: the values have the same size as the names.
+* **Create directory** uses the on-screen keyboard and offers to move the marked movies into it.
+
 ## 5.0.2 (2026-12-31)
 
 * **Front displays:** new layout for all six sizes. The title is bold, on the left, and has room

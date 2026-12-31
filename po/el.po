@@ -16,8 +16,8 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Poedit-Basepath: ..\n"
 "X-Generator: Poedit 2.0.6\n"
+"X-Poedit-Basepath: ..\n"
 "X-Poedit-SearchPath-0: src\n"
 
 msgid " Deleting remotely recorded and it will display an rec-error dialog on the other DB."
@@ -176,7 +176,7 @@ msgid "Available plugins menu"
 msgstr "Διαθέσιμο μενού προσθέτων"
 
 msgid "Black"
-msgstr ""
+msgstr "Μαύρο"
 
 msgid "Blue button function"
 msgstr "Λειτουργία μπλε πλήκτρου"
@@ -388,7 +388,7 @@ msgid "Daily cleanup time"
 msgstr "Ώρα καθημερινής εκκαθάρισης"
 
 msgid "Dark green"
-msgstr ""
+msgstr "Σκούρο πράσινο"
 
 msgid "Dark grey"
 msgstr ""
@@ -397,7 +397,7 @@ msgid "Dark orange"
 msgstr ""
 
 msgid "Dark red"
-msgstr ""
+msgstr "Σκούρο κόκκινο"
 
 msgid "Date format"
 msgstr "Μορφή ημερομηνίας"
@@ -616,10 +616,6 @@ msgstr "EMC Ρυθμίσεις αναζήτησης εξωφύλλου"
 msgid "EMC Filebrowser"
 msgstr "EMC Πλοηγός Αρχείων"
 
-#, fuzzy
-msgid "EMC Help"
-msgstr "Ρυθμίσεις EMC"
-
 msgid "EMC Playlist - current playlist"
 msgstr "EMC Λίστα Αναπαραγωγής - τρέχουσα λίστα"
 
@@ -786,7 +782,7 @@ msgid "Green"
 msgstr ""
 
 msgid "Grey"
-msgstr ""
+msgstr "Γκρι"
 
 msgid "HELP_About"
 msgstr "ΒΟΗΘΕΙΑ_Περί"
@@ -1637,9 +1633,6 @@ msgstr "Προτιμώμενη γλώσσα EPG"
 msgid "Preferred cover resolution (if possible):"
 msgstr "Προτιμώμενη ανάλυση εξωφύλλου (αν είναι δυνατό):"
 
-msgid "Press green button to start search"
-msgstr "Πατήστε το πράσινο κουμπί για να ξεκινήσετε την αναζήτηση"
-
 msgid "Primary playback audio language"
 msgstr "Κύρια γλώσσα ήχου αναπαραγωγής"
 
@@ -1944,9 +1937,6 @@ msgstr "Τυχαία αναπαραγωγή Όλων"
 
 msgid "Shuffle All starting"
 msgstr "Εκκίνηση Τυχαίας Αναπαραγωγής Όλων"
-
-msgid "Single Search:"
-msgstr "Μονή Αναζήτηση:"
 
 msgid "Single search"
 msgstr "Μονή αναζήτηση"
@@ -2363,12 +2353,6 @@ msgstr "themoviedb.org"
 msgid "themoviedb.org + thetvdb.com"
 msgstr "themoviedb.org + thetvdb.com"
 
-msgid "thetvdb cover number (standard cover):"
-msgstr "αριθμός εξωφύλλου thetvdb (στάνταρ εξώφυλλο):"
-
-msgid "thetvdb cover range per title:"
-msgstr "εύρος εξωφύλλων thetvdb ανά τίτλο:"
-
 msgid "thetvdb.com"
 msgstr "thetvdb.com"
 
@@ -2408,8 +2392,6 @@ msgstr "εμφάνιση επεκτάσεων..."
 msgid "x"
 msgstr ""
 
-
-
 msgid "Two lines per movie"
 msgstr "Δύο γραμμές ανά ταινία"
 
@@ -2433,3 +2415,243 @@ msgstr "Πληκτρολόγιο"
 
 msgid "HELP_Download covers"
 msgstr "Χειροκίνητα: εξώφυλλα μόνο με την αναζήτηση εξωφύλλων στο μενού. Αυτόματα: τα εξώφυλλα που λείπουν αναζητούνται στο themoviedb.org και αποθηκεύονται ως .jpg δίπλα στην ταινία. Τα υπάρχοντα εξώφυλλα δεν αντικαθίστανται ποτέ. Ένα λάθος εξώφυλλο που διαγράφεται στην αναζήτηση εξωφύλλων δεν κατεβαίνει ξανά."
+
+msgid "themoviedb.org cannot be reached. Please check the internet connection."
+msgstr "Το themoviedb.org δεν είναι προσβάσιμο. Ελέγξτε τη σύνδεση στο διαδίκτυο."
+
+msgid "themoviedb.org does not accept the key. Please check your own TMDB key in the cover search setup."
+msgstr "Το themoviedb.org δεν δέχεται το κλειδί. Ελέγξτε το δικό σας κλειδί TMDB στις ρυθμίσεις αναζήτησης εξωφύλλων."
+
+msgid "Choose cover"
+msgstr "Επιλογή εξωφύλλου"
+
+msgid "Change search text"
+msgstr "Αλλαγή κειμένου αναζήτησης"
+
+msgid "new"
+msgstr "νέο"
+
+msgid "Nothing found. Press green to change the search text."
+msgstr "Δεν βρέθηκε τίποτα. Πατήστε πράσινο για αλλαγή του κειμένου αναζήτησης."
+
+msgid "Covers found: %s"
+msgstr "Εξώφυλλα που βρέθηκαν: %s"
+
+msgid "Series"
+msgstr "Σειρά"
+
+msgid "Finished. New covers: %s"
+msgstr "Τέλος. Νέα εξώφυλλα: %s"
+
+msgid "Mark several movies with the VIDEO key. Copy, move, delete and cover search then work for all of them."
+msgstr "Επιλέξτε πολλές ταινίες με το πλήκτρο VIDEO. Η αντιγραφή, μετακίνηση, διαγραφή και αναζήτηση εξωφύλλων ισχύουν τότε για όλες."
+
+msgid "A folder for a series: mark the episodes, then choose \"Create directory\" in the menu. EMC offers to move the marked movies into it."
+msgstr "Φάκελος για μια σειρά: επιλέξτε τα επεισόδια και μετά \"Δημιουργία φακέλου\" στο μενού. Το EMC προτείνει τη μετακίνηση των επιλεγμένων ταινιών εκεί."
+
+msgid "Wrong or no cover: choose \"Cover search\" in the menu. With the green key you can change the search text."
+msgstr "Λάθος ή κανένα εξώφυλλο: επιλέξτε \"Αναζήτηση εξωφύλλου\" στο μενού. Με το πράσινο πλήκτρο αλλάζετε το κείμενο αναζήτησης."
+
+msgid "The functions you use most can be placed at the top of the menu: select the function in its group and press the blue key."
+msgstr "Οι λειτουργίες που χρησιμοποιείτε συχνά μπορούν να μπουν στην αρχή του μενού: επιλέξτε τη λειτουργία στην ομάδα της και πατήστε το μπλε πλήκτρο."
+
+msgid "The keys 1 to 9 open an entry of the menu directly."
+msgstr "Τα πλήκτρα 1 έως 9 ανοίγουν απευθείας ένα στοιχείο του μενού."
+
+msgid "An error? Create an error report in the menu and attach the file to your post in the forum."
+msgstr "Σφάλμα; Δημιουργήστε μια αναφορά σφαλμάτων στο μενού και επισυνάψτε το αρχείο στο μήνυμά σας στο φόρουμ."
+
+msgid "%s long"
+msgstr "%s παρατεταμένα"
+
+msgid "Keys and functions"
+msgstr "Πλήκτρα και λειτουργίες"
+
+msgid "The update is being downloaded and installed. Please wait..."
+msgstr "Η ενημέρωση λαμβάνεται και εγκαθίσταται. Παρακαλώ περιμένετε..."
+
+msgid "Installed version: %s"
+msgstr "Εγκατεστημένη έκδοση: %s"
+
+msgid "The GUI must be restarted."
+msgstr "Απαιτείται επανεκκίνηση του GUI."
+
+msgid "New version available: %s"
+msgstr "Διαθέσιμη νέα έκδοση: %s"
+
+msgid "The update could not be installed. Nothing was changed."
+msgstr "Η ενημέρωση δεν μπόρεσε να εγκατασταθεί. Δεν άλλαξε τίποτα."
+
+msgid "Install now"
+msgstr "Εγκατάσταση τώρα"
+
+msgid "Later"
+msgstr "Αργότερα"
+
+msgid "Version %s is installed."
+msgstr "Η έκδοση %s εγκαταστάθηκε."
+
+msgid "Restart now"
+msgstr "Επανεκκίνηση τώρα"
+
+msgid "LIST AND COVERS"
+msgstr "ΛΙΣΤΑ ΚΑΙ ΕΞΩΦΥΛΛΑ"
+
+msgid "Cover search for the whole folder"
+msgstr "Αναζήτηση εξωφύλλων για όλο τον φάκελο"
+
+msgid "Help"
+msgstr "Βοήθεια"
+
+msgid "Asking GitHub..."
+msgstr "Ερώτηση στο GitHub..."
+
+msgid "Error report"
+msgstr "Αναφορά σφαλμάτων"
+
+msgid "Movie"
+msgstr "Ταινία"
+
+msgid "Playback"
+msgstr "Αναπαραγωγή"
+
+msgid "Folder"
+msgstr "Φάκελος"
+
+msgid "Bookmarks"
+msgstr "Σελιδοδείκτες"
+
+msgid "Menu"
+msgstr "Μενού"
+
+msgid "Functions"
+msgstr "Λειτουργίες"
+
+msgid "Design"
+msgstr "Σχεδίαση"
+
+msgid "Settings"
+msgstr "Ρυθμίσεις"
+
+msgid "Blue: favourite on / off"
+msgstr "Μπλε: αγαπημένο ναι / όχι"
+
+msgid "EMC Mod is up to date."
+msgstr "Το EMC Mod είναι ενημερωμένο."
+
+msgid "Names of movies, addresses and keys are left out. Please read it before you publish it."
+msgstr "Ονόματα ταινιών, διευθύνσεις και κλειδιά παραλείπονται. Διαβάστε την πριν τη δημοσιεύσετε."
+
+msgid "There is no report yet."
+msgstr "Δεν υπάρχει ακόμη αναφορά."
+
+msgid "Check now"
+msgstr "Έλεγχος τώρα"
+
+msgid "Check when EMC is opened"
+msgstr "Έλεγχος κατά το άνοιγμα του EMC"
+
+msgid "Tips"
+msgstr "Συμβουλές"
+
+msgid "What's new"
+msgstr "Τι νέο υπάρχει"
+
+msgid "The report could not be saved."
+msgstr "Η αναφορά δεν μπόρεσε να αποθηκευτεί."
+
+msgid "The directory could not be created."
+msgstr "Ο κατάλογος δεν μπόρεσε να δημιουργηθεί."
+
+msgid "Move the marked movies (%s) into the new directory?"
+msgstr "Μετακίνηση των επιλεγμένων ταινιών (%s) στον νέο κατάλογο;"
+
+msgid "Updates"
+msgstr "Ενημερώσεις"
+
+msgid "Favourite"
+msgstr "Αγαπημένο"
+
+msgid "Create report"
+msgstr "Δημιουργία αναφοράς"
+
+msgid "Show last report"
+msgstr "Εμφάνιση τελευταίας αναφοράς"
+
+msgid "Debug output"
+msgstr "Έξοδος αποσφαλμάτωσης"
+
+msgid "All settings on one page"
+msgstr "Όλες οι ρυθμίσεις σε μία σελίδα"
+
+msgid "The report was saved:"
+msgstr "Η αναφορά αποθηκεύτηκε:"
+
+msgid "%s available"
+msgstr "%s διαθέσιμη"
+
+msgid "Number of covers to choose from:"
+msgstr "Αριθμός εξωφύλλων για επιλογή:"
+
+msgid "Own TMDB key:"
+msgstr "Δικό σας κλειδί TMDB:"
+
+msgid "HELP_Own TMDB key"
+msgstr "Συνήθως κενό. Εισαγάγετε δικό σας κλειδί από το themoviedb.org μόνο αν η αναζήτηση εξωφύλλων δεν λειτουργεί πλέον με το ενσωματωμένο."
+
+msgid "Movie list"
+msgstr "Λίστα ταινιών"
+
+msgid "Look"
+msgstr "Εμφάνιση"
+
+msgid "GitHub cannot be reached. Please check the internet connection."
+msgstr "Το GitHub δεν είναι προσβάσιμο. Ελέγξτε τη σύνδεση στο διαδίκτυο."
+
+msgid "HELP_Cache recording information"
+msgstr "Keeps the names, dates and channels of the recordings, so that the list opens faster. Useful for network shares."
+
+msgid "Cache recording information (useful for network shares)"
+msgstr "Cache recording information (useful for network shares)"
+
+msgid "Set all settings of this page to their defaults?"
+msgstr "Επαναφορά όλων των ρυθμίσεων αυτής της σελίδας στις προεπιλογές;"
+
+msgid "Dark blue"
+msgstr "Σκούρο μπλε"
+
+msgid "Normal"
+msgstr "Κανονικό"
+
+msgid "Small"
+msgstr "Μικρό"
+
+msgid "Large"
+msgstr "Μεγάλο"
+
+msgid "Colour"
+msgstr "Χρώμα"
+
+msgid "Windows"
+msgstr "Παράθυρα"
+
+msgid "Transparency"
+msgstr "Διαφάνεια"
+
+msgid "Text size of the movie list"
+msgstr "Μέγεθος κειμένου της λίστας ταινιών"
+
+msgid "HELP_Colour"
+msgstr "Το χρώμα της λίστας ταινιών, των μενού, του player και της οθόνης πρόσοψης. Φαίνεται όταν κλείσετε και ανοίξετε ξανά το EMC."
+
+msgid "HELP_Windows"
+msgstr "Κανονικό: παράθυρα με ένα χρώμα. Γυαλί: στρογγυλές γωνίες και φωτεινές άκρες, με την εικόνα TV από πίσω. Τότε δεν υπάρχει μικρό παράθυρο TV. Φαίνεται όταν κλείσετε και ανοίξετε ξανά το EMC."
+
+msgid "HELP_Transparency"
+msgstr "Η εικόνα TV φαίνεται μέσα από τα παράθυρα. Τότε δεν υπάρχει μικρό παράθυρο TV. Φαίνεται όταν κλείσετε και ανοίξετε ξανά το EMC."
+
+msgid "HELP_Text size of the movie list"
+msgstr "Το μεγάλο διαβάζεται ευκολότερα από μακριά, το μικρό δείχνει περισσότερες ταινίες. Φαίνεται όταν κλείσετε και ανοίξετε ξανά το EMC."
+
+msgid "Glass"
+msgstr "Γυαλί"

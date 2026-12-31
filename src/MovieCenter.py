@@ -42,7 +42,7 @@ from .DelayedFunction import DelayedFunction
 from .E2Bookmarks import E2Bookmarks
 from .EMCBookmarks import EMCBookmarks
 from .EMCFileCache import DIR_FACTS_TTL, movieFileCache, scanDirectory
-from .EMCMetaCache import META_CREATED, META_DESCRIPTION, META_FILESIZE, META_LENGTH, META_NAME, META_REF, metaCache, nameFromFilename
+from .EMCMetaCache import META_CREATED, META_DESCRIPTION, META_FILESIZE, META_LENGTH, META_NAME, META_REF, metaCache, nameFromFilename, readMeta
 from .EMCMountPoints import mountPoints
 from .EMCTasker import emcDebugOut
 from .PermanentSort import PermanentSort
@@ -278,6 +278,41 @@ def getMovieNameWithoutPhrases(moviename=""):
 	for (phrase, sub) in substitutelist:
 		moviename = moviename.replace(phrase, sub)
 	return moviename
+
+
+# The files that belong to a movie, they do not make a row in the list
+SIDE_FILES = frozenset([".meta", ".eit", ".ap", ".sc", ".cuts", ".cutsr", ".gm", ".jpg", ".jpeg", ".png", ".txt", ".srt", ".sub", ".idx", ".nfo", ".xml", ".part", ".lock"])
+folderStates = {}
+
+
+def folderState(path):
+	"""(time of the last change, names of the movies and folders), or None if the folder cannot be read."""
+	try:
+		stamp = os.stat(path).st_mtime_ns
+		return stamp, frozenset(name for name in os.listdir(path) if os.path.splitext(name)[1].lower() not in SIDE_FILES)
+	except OSError:
+		return None
+
+
+def folderChanged(path):
+	"""Whether movies or folders were added or removed since the list has read this folder."""
+	known = folderStates.get(path)
+	if known is None:
+		# The latest recordings are collected from several folders
+		return path.endswith("Latest Recordings") and "recording" in folderStates
+	try:
+		if os.stat(path).st_mtime_ns == known[0]:
+			return False
+	except OSError:
+		return False
+	state = folderState(path)
+	if state is None:
+		return False
+	if state[1] == known[1]:
+		# Only a cover, a marker file or the like
+		folderStates[path] = state
+		return False
+	return True
 
 
 def findPicon(metaref):
@@ -1157,6 +1192,11 @@ class MovieCenterData(VlcPluginInterfaceList, PermanentSort, E2Bookmarks, EMCBoo
 			# Snapshots of earlier loads describe the directories as they were then
 			movieFileCache.keepSnapshots(())
 
+			if not simulate:
+				# For the check when the list is opened the next time
+				folderStates.clear()
+				folderStates[currentPath] = folderState(currentPath)
+
 			# Read subdirectories and filenames
 			if not recursive:
 				subdirlist, filelist = self.createDirList(currentPath, True)
@@ -1188,6 +1228,7 @@ class MovieCenterData(VlcPluginInterfaceList, PermanentSort, E2Bookmarks, EMCBoo
 			elif currentPath.endswith("Latest Recordings"):
 				emcDebugOut("[EMC] Latest Recordings")
 				movieFileCache.keepSnapshots(())
+				folderStates.clear()
 				filelist = self.createLatestRecordingsList()
 				customlist = self.createCustomList(currentPath, extend=False)
 				# Set date descending as next sort mode
@@ -1397,6 +1438,10 @@ class MovieCenterData(VlcPluginInterfaceList, PermanentSort, E2Bookmarks, EMCBoo
 					# Media file: Enigma2 knows no more about it than its name and time
 					if movie_metaload and not isExtHDDSleeping:
 						metastring = filename
+						if snapshot.mayHave(filename + ".ts.meta"):
+							# The title that was entered with "Rename"
+							meta = readMeta(path + ".ts")
+							metastring = meta and meta[META_NAME] or filename
 						if not date:
 							date = datetime.fromtimestamp(st[8])
 					metaref = ""
@@ -1568,6 +1613,15 @@ class MovieCenterData(VlcPluginInterfaceList, PermanentSort, E2Bookmarks, EMCBoo
 		except:
 			pass
 
+	def addRecording(self, filename, attempt=0):
+		"""The file does not exist right away, a sleeping disk needs some seconds."""
+		if any(entry[4] == filename for entry in self.list):
+			return
+		if os.path.isfile(filename):
+			self.globalReload(filename)
+		elif attempt < 5:
+			DelayedFunction(1000 * 2 ** attempt, self.addRecording, filename, attempt + 1)
+
 	def globalRefresh(self):
 		try:
 			global moviecenter
@@ -1578,6 +1632,8 @@ class MovieCenterData(VlcPluginInterfaceList, PermanentSort, E2Bookmarks, EMCBoo
 
 	def recStateChange(self, timer):
 		if timer:
+			if timer.state == TimerEntry.StateRunning:
+				folderStates["recording"] = None
 			path = os.path.dirname(timer.Filename)
 			if os.path.realpath(path) == os.path.realpath(self.currentPath):
 				# EMC shows the directory which contains the recording
@@ -1592,7 +1648,7 @@ class MovieCenterData(VlcPluginInterfaceList, PermanentSort, E2Bookmarks, EMCBoo
 						# We have to add the new recording
 						emcDebugOut("[MC] Timer started - add recording")
 						# Timer filname is without extension
-						DelayedFunction(500, self.globalReload, filename)
+						DelayedFunction(500, self.addRecording, filename)
 				elif timer.state == TimerEntry.StateEnded:
 					#MAYBE Just refresh the ended record
 					# But it is fast enough
@@ -2419,6 +2475,11 @@ class MovieCenter(GUIComponent):
 							CoolDatePos += self.CoolMoviePiconPos - self.CoolMoviePos		# next to the picon, like the title
 						append(MultiContentEntryText(pos=(CoolDatePos, self.CoolDateHPos), size=(self.CoolDateWidth, globalHeight), font=usedDateFont, text=datetext, color=colordate, color_sel=colorhighlight, flags=halign))
 
+					# A long title moves in the selected row on some images, which clears its box. The date below must not be in it.
+					titleHeight = globalHeight
+					if self.CoolDateBelowTitle and self.CoolDateHPos > self.CoolMovieHPos:
+						titleHeight = self.CoolDateHPos - self.CoolMovieHPos + 3
+
 					# Media files left side
 					if movie_metaload:
 						if eventtitle != "":
@@ -2476,7 +2537,7 @@ class MovieCenter(GUIComponent):
 									progressadd = self.CoolBarSizeSa.width()
 									if self.CoolBarPos < self.CoolMoviePiconPos:
 										progresssub = self.CoolBarSizeSa.width()
-							append(MultiContentEntryText(pos=(self.CoolMoviePiconPos - numsub - progresssub, self.CoolMovieHPos), size=(self.CoolMoviePiconSize + numsub + progressadd, globalHeight), font=usedFont, flags=RT_HALIGN_LEFT, text=title, color=colortitle, color_sel=colorhighlight))
+							append(MultiContentEntryText(pos=(self.CoolMoviePiconPos - numsub - progresssub, self.CoolMovieHPos), size=(self.CoolMoviePiconSize + numsub + progressadd, titleHeight), font=usedFont, flags=RT_HALIGN_LEFT, text=title, color=colortitle, color_sel=colorhighlight))
 						else:
 							progresssub = 0
 							progressadd = 0
@@ -2493,7 +2554,7 @@ class MovieCenter(GUIComponent):
 									progressadd = self.CoolBarSizeSa.width()
 									if self.CoolBarPos <= self.CoolMoviePos:
 										progresssub = self.CoolBarSizeSa.width()
-							append(MultiContentEntryText(pos=(self.CoolMoviePos - numsub - progresssub, self.CoolMovieHPos), size=(self.CoolMovieSize + numsub + progressadd, globalHeight), font=usedFont, flags=RT_HALIGN_LEFT, text=title, color=colortitle, color_sel=colorhighlight))
+							append(MultiContentEntryText(pos=(self.CoolMoviePos - numsub - progresssub, self.CoolMovieHPos), size=(self.CoolMovieSize + numsub + progressadd, titleHeight), font=usedFont, flags=RT_HALIGN_LEFT, text=title, color=colortitle, color_sel=colorhighlight))
 					else:
 						progresssub = 0
 						progressadd = 0
@@ -2510,7 +2571,7 @@ class MovieCenter(GUIComponent):
 								progressadd = self.CoolBarSizeSa.width()
 								if self.CoolBarPos < self.CoolMoviePos:
 									progresssub = self.CoolBarSizeSa.width()
-						append(MultiContentEntryText(pos=(self.CoolMoviePos - numsub - progresssub, self.CoolMovieHPos), size=(self.CoolMovieSize + numsub + progressadd, globalHeight), font=usedFont, flags=RT_HALIGN_LEFT, text=title, color=colortitle, color_sel=colorhighlight))
+						append(MultiContentEntryText(pos=(self.CoolMoviePos - numsub - progresssub, self.CoolMovieHPos), size=(self.CoolMovieSize + numsub + progressadd, titleHeight), font=usedFont, flags=RT_HALIGN_LEFT, text=title, color=colortitle, color_sel=colorhighlight))
 
 			else:
 				# Directory and vlc directories
@@ -2838,7 +2899,8 @@ class MovieCenter(GUIComponent):
 			if single:
 				selList.append(single[0])
 		else:
-			selList = self.selectionList
+			# There is no list as long as nothing was marked
+			selList = self.selectionList or []
 		return selList
 
 	def unselectService(self, service):

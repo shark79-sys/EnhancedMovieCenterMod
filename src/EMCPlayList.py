@@ -21,6 +21,7 @@ from .CommonSupport import getMetaTitleFromDescription, plyDVB
 from . import _
 from .EMCTasker import emcDebugOut
 from . import LineSkin
+from .configlistext import withMargin
 
 
 sz_w = getDesktop(0).size().width()
@@ -389,6 +390,8 @@ class EMCPlaylistSetup(Setup):
 	def __init__(self, session):
 		Setup.__init__(self, session, "EMCPlaylistSetup", plugin="Extensions/EMCMod", PluginLanguageDomain="EMCMod")
 		LineSkin.applyTo(self, LineSkin.pluginSetupSkin)
+		withMargin(self["config"].l)
+		self["config"].list = self["config"].list
 
 	def keySelect(self):
 		item = self.getCurrentItem()

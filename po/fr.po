@@ -175,7 +175,7 @@ msgid "Available plugins menu"
 msgstr "Menu des plugins disponible"
 
 msgid "Black"
-msgstr ""
+msgstr "Noir"
 
 msgid "Blue button function"
 msgstr "Fonction du bouton bleu"
@@ -387,7 +387,7 @@ msgid "Daily cleanup time"
 msgstr "Heure du nettoyage quotidien"
 
 msgid "Dark green"
-msgstr ""
+msgstr "Vert foncé"
 
 msgid "Dark grey"
 msgstr ""
@@ -396,7 +396,7 @@ msgid "Dark orange"
 msgstr ""
 
 msgid "Dark red"
-msgstr ""
+msgstr "Rouge foncé"
 
 msgid "Date format"
 msgstr "Format de la date"
@@ -616,10 +616,6 @@ msgid "EMC Filebrowser"
 msgstr "Gestionnaire de fichier EMC"
 
 #, fuzzy
-msgid "EMC Help"
-msgstr "Configuration EMC"
-
-#, fuzzy
 msgid "EMC Playlist - current playlist"
 msgstr "Lire la liste de lecture courante"
 
@@ -786,7 +782,7 @@ msgid "Green"
 msgstr ""
 
 msgid "Grey"
-msgstr ""
+msgstr "Gris"
 
 msgid "HELP_About"
 msgstr "AIDE_à propos"
@@ -1643,9 +1639,6 @@ msgstr "Langue préférée pour l’EPG"
 msgid "Preferred cover resolution (if possible):"
 msgstr "résolution des affiches de themoviedb:"
 
-msgid "Press green button to start search"
-msgstr "Appuyer sur le bouton vert pour lancer une recherche"
-
 msgid "Primary playback audio language"
 msgstr "Première langue audio en lecture"
 
@@ -1951,9 +1944,6 @@ msgstr "Mélanger tout"
 
 msgid "Shuffle All starting"
 msgstr "Tout mélanger au démarrage"
-
-msgid "Single Search:"
-msgstr "Recherche simple:"
 
 msgid "Single search"
 msgstr "Recherche simple"
@@ -2377,13 +2367,6 @@ msgstr "themoviedb.org"
 msgid "themoviedb.org + thetvdb.com"
 msgstr "themoviedb.org"
 
-msgid "thetvdb cover number (standard cover):"
-msgstr ""
-
-#, fuzzy
-msgid "thetvdb cover range per title:"
-msgstr "résolution des affiches de themoviedb:"
-
 msgid "thetvdb.com"
 msgstr "thetvdb.com"
 
@@ -2423,8 +2406,6 @@ msgstr "voir les extensions…"
 msgid "x"
 msgstr ""
 
-
-
 msgid "Two lines per movie"
 msgstr "Deux lignes par film"
 
@@ -2448,3 +2429,243 @@ msgstr "Clavier"
 
 msgid "HELP_Download covers"
 msgstr "Manuellement : affiches uniquement avec la recherche d'affiches du menu. Automatiquement : les affiches manquantes sont cherchées sur themoviedb.org et enregistrées en .jpg à côté du film. Les affiches existantes ne sont jamais remplacées. Une mauvaise affiche supprimée dans la recherche d'affiches n'est pas téléchargée à nouveau."
+
+msgid "themoviedb.org cannot be reached. Please check the internet connection."
+msgstr "themoviedb.org est injoignable. Veuillez vérifier la connexion Internet."
+
+msgid "themoviedb.org does not accept the key. Please check your own TMDB key in the cover search setup."
+msgstr "themoviedb.org n'accepte pas la clé. Veuillez vérifier votre propre clé TMDB dans les réglages de la recherche d'affiches."
+
+msgid "Choose cover"
+msgstr "Choisir l'affiche"
+
+msgid "Change search text"
+msgstr "Modifier le texte recherché"
+
+msgid "new"
+msgstr "nouveau"
+
+msgid "Nothing found. Press green to change the search text."
+msgstr "Rien trouvé. Appuyez sur vert pour modifier le texte recherché."
+
+msgid "Covers found: %s"
+msgstr "Affiches trouvées : %s"
+
+msgid "Series"
+msgstr "Série"
+
+msgid "Finished. New covers: %s"
+msgstr "Terminé. Nouvelles affiches : %s"
+
+msgid "Mark several movies with the VIDEO key. Copy, move, delete and cover search then work for all of them."
+msgstr "Marquez plusieurs films avec la touche VIDEO. Copier, déplacer, supprimer et la recherche d'affiches s'appliquent alors à tous."
+
+msgid "A folder for a series: mark the episodes, then choose \"Create directory\" in the menu. EMC offers to move the marked movies into it."
+msgstr "Un dossier pour une série : marquez les épisodes, puis choisissez \"Créer un répertoire\" dans le menu. EMC propose d'y déplacer les films marqués."
+
+msgid "Wrong or no cover: choose \"Cover search\" in the menu. With the green key you can change the search text."
+msgstr "Affiche fausse ou absente : choisissez \"Recherche des affiches\" dans le menu. La touche verte permet de modifier le texte recherché."
+
+msgid "The functions you use most can be placed at the top of the menu: select the function in its group and press the blue key."
+msgstr "Vos fonctions préférées peuvent être placées en haut du menu : sélectionnez la fonction dans son groupe et appuyez sur la touche bleue."
+
+msgid "The keys 1 to 9 open an entry of the menu directly."
+msgstr "Les touches 1 à 9 ouvrent directement une entrée du menu."
+
+msgid "An error? Create an error report in the menu and attach the file to your post in the forum."
+msgstr "Une erreur ? Créez un rapport d'erreur dans le menu et joignez le fichier à votre message sur le forum."
+
+msgid "%s long"
+msgstr "%s long"
+
+msgid "Keys and functions"
+msgstr "Touches et fonctions"
+
+msgid "The update is being downloaded and installed. Please wait..."
+msgstr "La mise à jour est téléchargée et installée. Veuillez patienter..."
+
+msgid "Installed version: %s"
+msgstr "Version installée : %s"
+
+msgid "The GUI must be restarted."
+msgstr "L'interface doit être redémarrée."
+
+msgid "New version available: %s"
+msgstr "Nouvelle version disponible : %s"
+
+msgid "The update could not be installed. Nothing was changed."
+msgstr "La mise à jour n'a pas pu être installée. Rien n'a été modifié."
+
+msgid "Install now"
+msgstr "Installer maintenant"
+
+msgid "Later"
+msgstr "Plus tard"
+
+msgid "Version %s is installed."
+msgstr "La version %s est installée."
+
+msgid "Restart now"
+msgstr "Redémarrer maintenant"
+
+msgid "LIST AND COVERS"
+msgstr "LISTE ET AFFICHES"
+
+msgid "Cover search for the whole folder"
+msgstr "Recherche d'affiches pour tout le dossier"
+
+msgid "Help"
+msgstr "Aide"
+
+msgid "Asking GitHub..."
+msgstr "Interrogation de GitHub..."
+
+msgid "Error report"
+msgstr "Rapport d'erreur"
+
+msgid "Movie"
+msgstr "Film"
+
+msgid "Playback"
+msgstr "Lecture"
+
+msgid "Folder"
+msgstr "Dossier"
+
+msgid "Bookmarks"
+msgstr "Signets"
+
+msgid "Menu"
+msgstr "Menu"
+
+msgid "Functions"
+msgstr "Fonctions"
+
+msgid "Design"
+msgstr "Design"
+
+msgid "Settings"
+msgstr "Réglages"
+
+msgid "Blue: favourite on / off"
+msgstr "Bleu : favori oui / non"
+
+msgid "EMC Mod is up to date."
+msgstr "EMC Mod est à jour."
+
+msgid "Names of movies, addresses and keys are left out. Please read it before you publish it."
+msgstr "Les noms de films, adresses et clés sont omis. Veuillez le relire avant de le publier."
+
+msgid "There is no report yet."
+msgstr "Il n'y a pas encore de rapport."
+
+msgid "Check now"
+msgstr "Vérifier maintenant"
+
+msgid "Check when EMC is opened"
+msgstr "Vérifier à l'ouverture d'EMC"
+
+msgid "Tips"
+msgstr "Astuces"
+
+msgid "What's new"
+msgstr "Nouveautés"
+
+msgid "The report could not be saved."
+msgstr "Le rapport n'a pas pu être enregistré."
+
+msgid "The directory could not be created."
+msgstr "Le répertoire n'a pas pu être créé."
+
+msgid "Move the marked movies (%s) into the new directory?"
+msgstr "Déplacer les films marqués (%s) dans le nouveau répertoire ?"
+
+msgid "Updates"
+msgstr "Mises à jour"
+
+msgid "Favourite"
+msgstr "Favori"
+
+msgid "Create report"
+msgstr "Créer un rapport"
+
+msgid "Show last report"
+msgstr "Afficher le dernier rapport"
+
+msgid "Debug output"
+msgstr "Sortie de débogage"
+
+msgid "All settings on one page"
+msgstr "Tous les réglages sur une page"
+
+msgid "The report was saved:"
+msgstr "Le rapport a été enregistré :"
+
+msgid "%s available"
+msgstr "%s disponible"
+
+msgid "Number of covers to choose from:"
+msgstr "Nombre d'affiches au choix :"
+
+msgid "Own TMDB key:"
+msgstr "Clé TMDB personnelle :"
+
+msgid "HELP_Own TMDB key"
+msgstr "Normalement vide. Saisissez une clé personnelle de themoviedb.org seulement si la recherche d'affiches ne fonctionne plus avec la clé intégrée."
+
+msgid "Movie list"
+msgstr "Liste des films"
+
+msgid "Look"
+msgstr "Apparence"
+
+msgid "GitHub cannot be reached. Please check the internet connection."
+msgstr "GitHub est injoignable. Veuillez vérifier la connexion Internet."
+
+msgid "HELP_Cache recording information"
+msgstr "Keeps the names, dates and channels of the recordings, so that the list opens faster. Useful for network shares."
+
+msgid "Cache recording information (useful for network shares)"
+msgstr "Cache recording information (useful for network shares)"
+
+msgid "Set all settings of this page to their defaults?"
+msgstr "Remettre tous les réglages de cette page par défaut ?"
+
+msgid "Dark blue"
+msgstr "Bleu foncé"
+
+msgid "Normal"
+msgstr "Normal"
+
+msgid "Small"
+msgstr "Petit"
+
+msgid "Large"
+msgstr "Grand"
+
+msgid "Colour"
+msgstr "Couleur"
+
+msgid "Windows"
+msgstr "Fenêtres"
+
+msgid "Transparency"
+msgstr "Transparence"
+
+msgid "Text size of the movie list"
+msgstr "Taille du texte de la liste des films"
+
+msgid "HELP_Colour"
+msgstr "La couleur de la liste des films, des menus, du lecteur et de l'afficheur. Fermez et rouvrez EMC pour la voir."
+
+msgid "HELP_Windows"
+msgstr "Normal : fenêtres d'une seule couleur. Verre : coins arrondis et bords clairs, avec l'image TV derrière. Il n'y a alors pas de petite fenêtre TV. Fermez et rouvrez EMC pour le voir."
+
+msgid "HELP_Transparency"
+msgstr "L'image TV est visible à travers les fenêtres. Il n'y a alors pas de petite fenêtre TV. Fermez et rouvrez EMC pour le voir."
+
+msgid "HELP_Text size of the movie list"
+msgstr "Grand se lit mieux de loin, petit montre plus de films. Fermez et rouvrez EMC pour le voir."
+
+msgid "Glass"
+msgstr "Verre"

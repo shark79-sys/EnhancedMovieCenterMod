@@ -13,10 +13,10 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 "X-Generator: Poedit 3.9\n"
-"X-Poedit-KeywordsList: _;gettext;gettext_noop;_\n"
 "X-Poedit-Basepath: ..\n"
-"X-Poedit-SourceCharset: UTF-8\n"
+"X-Poedit-KeywordsList: _;gettext;gettext_noop;_\n"
 "X-Poedit-SearchPath-0: src\n"
+"X-Poedit-SourceCharset: UTF-8\n"
 
 msgid " Deleting remotely recorded and it will display an rec-error dialog on the other DB."
 msgstr " Uzaktan kaydedilen siliniyor ve diğer DB üzerinde bir kayıt hatası iletişim kutusu görüntülenecek."
@@ -611,9 +611,6 @@ msgstr "EMC Kapak arama ayarı"
 
 msgid "EMC Filebrowser"
 msgstr "EMC Dosya gezgini"
-
-msgid "EMC Help"
-msgstr "EMC Yardım"
 
 msgid "EMC Playlist - current playlist"
 msgstr "EMC Oynatma Listesi - geçerli oynatma listesi"
@@ -1623,9 +1620,6 @@ msgstr "Tercih edilen EPG dili"
 msgid "Preferred cover resolution (if possible):"
 msgstr "Tercih edilen kapak çözünürlüğü (mümkünse):"
 
-msgid "Press green button to start search"
-msgstr "Aramayı başlatmak için yeşil tuşa basın"
-
 msgid "Primary playback audio language"
 msgstr "Birincil oynatma ses dili"
 
@@ -1927,9 +1921,6 @@ msgstr "Tümünü karıştır"
 
 msgid "Shuffle All starting"
 msgstr "Tümünü karıştırarak başlat"
-
-msgid "Single Search:"
-msgstr "Tekli Arama:"
 
 msgid "Single search"
 msgstr "Tekli arama"
@@ -2341,12 +2332,6 @@ msgstr "themoviedb.org"
 msgid "themoviedb.org + thetvdb.com"
 msgstr "themoviedb.org + thetvdb.com"
 
-msgid "thetvdb cover number (standard cover):"
-msgstr "thetvdb kapak numarası (standart kapak):"
-
-msgid "thetvdb cover range per title:"
-msgstr "başlık başına thetvdb kapak aralığı:"
-
 msgid "thetvdb.com"
 msgstr "thetvdb.com"
 
@@ -2386,8 +2371,6 @@ msgstr "uzantıları görüntüle..."
 msgid "x"
 msgstr "x"
 
-
-
 msgid "Two lines per movie"
 msgstr "Film başına iki satır"
 
@@ -2411,3 +2394,243 @@ msgstr "Klavye"
 
 msgid "HELP_Download covers"
 msgstr "Elle: kapaklar yalnızca menüdeki kapak aramasıyla. Otomatik: eksik kapaklar themoviedb.org sitesinde aranır ve filmin yanına .jpg olarak kaydedilir. Var olan kapakların üzerine asla yazılmaz. Kapak aramasında silinen yanlış bir kapak tekrar indirilmez."
+
+msgid "themoviedb.org cannot be reached. Please check the internet connection."
+msgstr "themoviedb.org sitesine ulaşılamıyor. Lütfen internet bağlantısını kontrol edin."
+
+msgid "themoviedb.org does not accept the key. Please check your own TMDB key in the cover search setup."
+msgstr "themoviedb.org anahtarı kabul etmiyor. Lütfen kapak arama ayarlarındaki kendi TMDB anahtarınızı kontrol edin."
+
+msgid "Choose cover"
+msgstr "Kapak seç"
+
+msgid "Change search text"
+msgstr "Arama metnini değiştir"
+
+msgid "new"
+msgstr "yeni"
+
+msgid "Nothing found. Press green to change the search text."
+msgstr "Hiçbir şey bulunamadı. Arama metnini değiştirmek için yeşile basın."
+
+msgid "Covers found: %s"
+msgstr "Bulunan kapaklar: %s"
+
+msgid "Series"
+msgstr "Dizi"
+
+msgid "Finished. New covers: %s"
+msgstr "Bitti. Yeni kapaklar: %s"
+
+msgid "Mark several movies with the VIDEO key. Copy, move, delete and cover search then work for all of them."
+msgstr "VIDEO tuşuyla birden fazla film işaretleyin. Kopyalama, taşıma, silme ve kapak arama o zaman hepsi için geçerli olur."
+
+msgid "A folder for a series: mark the episodes, then choose \"Create directory\" in the menu. EMC offers to move the marked movies into it."
+msgstr "Bir dizi için klasör: bölümleri işaretleyin ve menüden \"Dizin oluştur\" seçin. EMC işaretli filmleri oraya taşımayı önerir."
+
+msgid "Wrong or no cover: choose \"Cover search\" in the menu. With the green key you can change the search text."
+msgstr "Yanlış veya eksik kapak: menüden \"Kapak arama\" seçin. Yeşil tuşla arama metnini değiştirebilirsiniz."
+
+msgid "The functions you use most can be placed at the top of the menu: select the function in its group and press the blue key."
+msgstr "En çok kullanılan işlevler menünün başında durabilir: işlevi grubunda seçin ve mavi tuşa basın."
+
+msgid "The keys 1 to 9 open an entry of the menu directly."
+msgstr "1 ile 9 arasındaki tuşlar bir menü öğesini doğrudan açar."
+
+msgid "An error? Create an error report in the menu and attach the file to your post in the forum."
+msgstr "Hata mı var? Menüde bir hata raporu oluşturun ve dosyayı forumdaki iletinize ekleyin."
+
+msgid "%s long"
+msgstr "%s uzun"
+
+msgid "Keys and functions"
+msgstr "Tuşlar ve işlevler"
+
+msgid "The update is being downloaded and installed. Please wait..."
+msgstr "Güncelleme indiriliyor ve kuruluyor. Lütfen bekleyin..."
+
+msgid "Installed version: %s"
+msgstr "Kurulu sürüm: %s"
+
+msgid "The GUI must be restarted."
+msgstr "Arayüz yeniden başlatılmalıdır."
+
+msgid "New version available: %s"
+msgstr "Yeni sürüm mevcut: %s"
+
+msgid "The update could not be installed. Nothing was changed."
+msgstr "Güncelleme kurulamadı. Hiçbir şey değiştirilmedi."
+
+msgid "Install now"
+msgstr "Şimdi kur"
+
+msgid "Later"
+msgstr "Daha sonra"
+
+msgid "Version %s is installed."
+msgstr "%s sürümü kuruldu."
+
+msgid "Restart now"
+msgstr "Şimdi yeniden başlat"
+
+msgid "LIST AND COVERS"
+msgstr "LİSTE VE KAPAKLAR"
+
+msgid "Cover search for the whole folder"
+msgstr "Tüm klasör için kapak arama"
+
+msgid "Help"
+msgstr "Yardım"
+
+msgid "Asking GitHub..."
+msgstr "GitHub sorgulanıyor..."
+
+msgid "Error report"
+msgstr "Hata raporu"
+
+msgid "Movie"
+msgstr "Film"
+
+msgid "Playback"
+msgstr "Oynatma"
+
+msgid "Folder"
+msgstr "Klasör"
+
+msgid "Bookmarks"
+msgstr "Yer imleri"
+
+msgid "Menu"
+msgstr "Menü"
+
+msgid "Functions"
+msgstr "İşlevler"
+
+msgid "Design"
+msgstr "Tasarım"
+
+msgid "Settings"
+msgstr "Ayarlar"
+
+msgid "Blue: favourite on / off"
+msgstr "Mavi: favori açık / kapalı"
+
+msgid "EMC Mod is up to date."
+msgstr "EMC Mod güncel."
+
+msgid "Names of movies, addresses and keys are left out. Please read it before you publish it."
+msgstr "Film adları, adresler ve anahtarlar çıkarılır. Yayımlamadan önce lütfen okuyun."
+
+msgid "There is no report yet."
+msgstr "Henüz rapor yok."
+
+msgid "Check now"
+msgstr "Şimdi denetle"
+
+msgid "Check when EMC is opened"
+msgstr "EMC açılırken denetle"
+
+msgid "Tips"
+msgstr "İpuçları"
+
+msgid "What's new"
+msgstr "Yenilikler"
+
+msgid "The report could not be saved."
+msgstr "Rapor kaydedilemedi."
+
+msgid "The directory could not be created."
+msgstr "Dizin oluşturulamadı."
+
+msgid "Move the marked movies (%s) into the new directory?"
+msgstr "İşaretli filmler (%s) yeni dizine taşınsın mı?"
+
+msgid "Updates"
+msgstr "Güncellemeler"
+
+msgid "Favourite"
+msgstr "Favori"
+
+msgid "Create report"
+msgstr "Rapor oluştur"
+
+msgid "Show last report"
+msgstr "Son raporu göster"
+
+msgid "Debug output"
+msgstr "Hata ayıklama çıktısı"
+
+msgid "All settings on one page"
+msgstr "Tüm ayarlar tek sayfada"
+
+msgid "The report was saved:"
+msgstr "Rapor kaydedildi:"
+
+msgid "%s available"
+msgstr "%s mevcut"
+
+msgid "Number of covers to choose from:"
+msgstr "Seçilebilecek kapak sayısı:"
+
+msgid "Own TMDB key:"
+msgstr "Kendi TMDB anahtarı:"
+
+msgid "HELP_Own TMDB key"
+msgstr "Normalde boştur. Yalnızca kapak arama yerleşik anahtarla artık çalışmıyorsa themoviedb.org'dan kendi anahtarınızı girin."
+
+msgid "Movie list"
+msgstr "Film listesi"
+
+msgid "Look"
+msgstr "Görünüm"
+
+msgid "GitHub cannot be reached. Please check the internet connection."
+msgstr "GitHub sitesine ulaşılamıyor. Lütfen internet bağlantısını kontrol edin."
+
+msgid "HELP_Cache recording information"
+msgstr "Keeps the names, dates and channels of the recordings, so that the list opens faster. Useful for network shares."
+
+msgid "Cache recording information (useful for network shares)"
+msgstr "Cache recording information (useful for network shares)"
+
+msgid "Set all settings of this page to their defaults?"
+msgstr "Bu sayfadaki tüm ayarlar varsayılana döndürülsün mü?"
+
+msgid "Dark blue"
+msgstr "Koyu mavi"
+
+msgid "Normal"
+msgstr "Normal"
+
+msgid "Small"
+msgstr "Küçük"
+
+msgid "Large"
+msgstr "Büyük"
+
+msgid "Colour"
+msgstr "Renk"
+
+msgid "Windows"
+msgstr "Pencereler"
+
+msgid "Transparency"
+msgstr "Saydamlık"
+
+msgid "Text size of the movie list"
+msgstr "Film listesinin yazı boyutu"
+
+msgid "HELP_Colour"
+msgstr "Film listesinin, menülerin, oynatıcının ve ön ekranın rengi. EMC kapatılıp yeniden açıldığında görünür."
+
+msgid "HELP_Windows"
+msgstr "Normal: tek renk pencereler. Cam: yuvarlak köşeler ve açık kenarlar, arkasında TV görüntüsü. O zaman küçük TV penceresi olmaz. EMC kapatılıp yeniden açıldığında görünür."
+
+msgid "HELP_Transparency"
+msgstr "TV görüntüsü pencerelerin arkasından görünür. O zaman küçük TV penceresi olmaz. EMC kapatılıp yeniden açıldığında görünür."
+
+msgid "HELP_Text size of the movie list"
+msgstr "Büyük uzaktan daha kolay okunur, küçük daha çok film gösterir. EMC kapatılıp yeniden açıldığında görünür."
+
+msgid "Glass"
+msgstr "Cam"

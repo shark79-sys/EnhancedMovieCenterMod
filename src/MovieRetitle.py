@@ -6,7 +6,7 @@ from os.path import basename, dirname, exists, isdir, isfile, join, splitext
 from . import _
 
 from Screens.Screen import Screen
-from Components.config import config, ConfigText, getConfigListEntry, ConfigPassword
+from Components.config import config, configfile, ConfigText, getConfigListEntry, ConfigPassword
 from Components.ActionMap import ActionMap
 from .configlistext import ConfigListScreenExt
 from Components.Sources.StaticText import StaticText
@@ -110,9 +110,10 @@ class MovieRetitle(Screen, ConfigListScreenExt):
 		if self.is_dir:
 			self.list.append(getConfigListEntry(_("Foldername:"), self.input_file))
 		else:
-			self.list.append(getConfigListEntry(_("Filename:"), self.input_file))
+			# The title comes first, it is the name that the list shows
 			self.list.append(getConfigListEntry(_("Movietitle:"), self.input_title))
 			self.list.append(getConfigListEntry(_("Description:"), self.input_descr))
+			self.list.append(getConfigListEntry(_("Filename:"), self.input_file))
 		self["config"].setList(self.list)
 
 	def handleInputHelpers(self):
@@ -169,6 +170,11 @@ class MovieRetitle(Screen, ConfigListScreenExt):
 		else:
 			if self.input_title.getText() != self.original_name or self.input_descr.getText() != self.original_desc:
 				self.setTitleDescr(self.service, self.input_title.getText(), self.input_descr.getText())
+				if not config.EMCMod.movie_metaload.value:
+					# The list would not show the new title
+					config.EMCMod.movie_metaload.value = True
+					config.EMCMod.movie_metaload.save()
+					configfile.save()
 				self.original_name = self.input_title.getText()
 				self.original_desc = self.input_descr.getText()
 			if self.input_file.getText() != self.original_file:
@@ -179,10 +185,15 @@ class MovieRetitle(Screen, ConfigListScreenExt):
 			service = self.services.pop()
 			self.buildSetup(service)
 		else:
-			self.close()
+			self.keyCancel()
 
 	def keyCancel(self):
-		self.close()
+		# The list looks for the movie with this name, a renamed file has another path
+		path = self.service.getPath()
+		if self.is_dir:
+			self.close(join(dirname(self.directory), self.original_file))
+		else:
+			self.close(join(dirname(path), self.original_file + splitext(path)[1]))
 
 	def setTitleDescr(self, service, title, descr):
 		#TODO Use MetaSupport class

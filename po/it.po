@@ -609,10 +609,6 @@ msgstr "Impostazioni ricerca cover EMC"
 msgid "EMC Filebrowser"
 msgstr "Browser file EMC"
 
-#, fuzzy
-msgid "EMC Help"
-msgstr "Impostazioni EMC"
-
 msgid "EMC Playlist - current playlist"
 msgstr "Playlist EMC - playlist corrente"
 
@@ -1698,9 +1694,6 @@ msgstr "Lingua EPG preferita"
 msgid "Preferred cover resolution (if possible):"
 msgstr "Risoluzione cover preferita (se possibile):"
 
-msgid "Press green button to start search"
-msgstr "Premi il pulsante VERDE per avviare la ricerca"
-
 msgid "Primary playback audio language"
 msgstr "Lingua primaria per riproduzione audio"
 
@@ -2003,9 +1996,6 @@ msgstr "Mescola tutto"
 
 msgid "Shuffle All starting"
 msgstr "Mescola tutto all'avvio"
-
-msgid "Single Search:"
-msgstr "Ricerca singola:"
 
 msgid "Single search"
 msgstr "Ricerca singola"
@@ -2414,12 +2404,6 @@ msgstr "themoviedb.org"
 msgid "themoviedb.org + thetvdb.com"
 msgstr "themoviedb.org + thetvdb.com"
 
-msgid "thetvdb cover number (standard cover):"
-msgstr "numero cover thetvdb (cover standard):"
-
-msgid "thetvdb cover range per title:"
-msgstr "intervallo di cover thetvdb per titolo:"
-
 msgid "thetvdb.com"
 msgstr "thetvdb.com"
 
@@ -2459,8 +2443,6 @@ msgstr "visualizza estensioni..."
 msgid "x"
 msgstr ""
 
-
-
 msgid "Two lines per movie"
 msgstr "Due righe per film"
 
@@ -2484,3 +2466,243 @@ msgstr "Tastiera"
 
 msgid "HELP_Download covers"
 msgstr "Manualmente: copertine solo con la ricerca copertine nel menu. Automaticamente: le copertine mancanti vengono cercate su themoviedb.org e salvate come .jpg accanto al film. Le copertine esistenti non vengono mai sovrascritte. Una copertina errata eliminata nella ricerca copertine non viene scaricata di nuovo."
+
+msgid "themoviedb.org cannot be reached. Please check the internet connection."
+msgstr "themoviedb.org non è raggiungibile. Controllare la connessione a Internet."
+
+msgid "themoviedb.org does not accept the key. Please check your own TMDB key in the cover search setup."
+msgstr "themoviedb.org non accetta la chiave. Controllare la propria chiave TMDB nelle impostazioni della ricerca copertine."
+
+msgid "Choose cover"
+msgstr "Scegli copertina"
+
+msgid "Change search text"
+msgstr "Cambia testo di ricerca"
+
+msgid "new"
+msgstr "nuovo"
+
+msgid "Nothing found. Press green to change the search text."
+msgstr "Nessun risultato. Premere verde per cambiare il testo di ricerca."
+
+msgid "Covers found: %s"
+msgstr "Copertine trovate: %s"
+
+msgid "Series"
+msgstr "Serie"
+
+msgid "Finished. New covers: %s"
+msgstr "Finito. Nuove copertine: %s"
+
+msgid "Mark several movies with the VIDEO key. Copy, move, delete and cover search then work for all of them."
+msgstr "Selezionare più film con il tasto VIDEO. Copia, sposta, elimina e la ricerca copertine valgono poi per tutti."
+
+msgid "A folder for a series: mark the episodes, then choose \"Create directory\" in the menu. EMC offers to move the marked movies into it."
+msgstr "Una cartella per una serie: selezionare gli episodi e scegliere \"Crea directory\" nel menu. EMC propone di spostarvi i film selezionati."
+
+msgid "Wrong or no cover: choose \"Cover search\" in the menu. With the green key you can change the search text."
+msgstr "Copertina errata o mancante: scegliere \"Ricerca cover\" nel menu. Con il tasto verde si può cambiare il testo di ricerca."
+
+msgid "The functions you use most can be placed at the top of the menu: select the function in its group and press the blue key."
+msgstr "Le funzioni più usate possono stare in cima al menu: selezionare la funzione nel suo gruppo e premere il tasto blu."
+
+msgid "The keys 1 to 9 open an entry of the menu directly."
+msgstr "I tasti da 1 a 9 aprono direttamente una voce del menu."
+
+msgid "An error? Create an error report in the menu and attach the file to your post in the forum."
+msgstr "Un errore? Creare un rapporto errori nel menu e allegare il file al messaggio nel forum."
+
+msgid "%s long"
+msgstr "%s lungo"
+
+msgid "Keys and functions"
+msgstr "Tasti e funzioni"
+
+msgid "The update is being downloaded and installed. Please wait..."
+msgstr "L'aggiornamento viene scaricato e installato. Attendere..."
+
+msgid "Installed version: %s"
+msgstr "Versione installata: %s"
+
+msgid "The GUI must be restarted."
+msgstr "La GUI deve essere riavviata."
+
+msgid "New version available: %s"
+msgstr "Nuova versione disponibile: %s"
+
+msgid "The update could not be installed. Nothing was changed."
+msgstr "Impossibile installare l'aggiornamento. Nulla è stato modificato."
+
+msgid "Install now"
+msgstr "Installa ora"
+
+msgid "Later"
+msgstr "Più tardi"
+
+msgid "Version %s is installed."
+msgstr "La versione %s è installata."
+
+msgid "Restart now"
+msgstr "Riavvia ora"
+
+msgid "LIST AND COVERS"
+msgstr "LISTA E COPERTINE"
+
+msgid "Cover search for the whole folder"
+msgstr "Ricerca copertine per l'intera cartella"
+
+msgid "Help"
+msgstr "Aiuto"
+
+msgid "Asking GitHub..."
+msgstr "Richiesta a GitHub..."
+
+msgid "Error report"
+msgstr "Rapporto errori"
+
+msgid "Movie"
+msgstr "Film"
+
+msgid "Playback"
+msgstr "Riproduzione"
+
+msgid "Folder"
+msgstr "Cartella"
+
+msgid "Bookmarks"
+msgstr "Segnalibri"
+
+msgid "Menu"
+msgstr "Menu"
+
+msgid "Functions"
+msgstr "Funzioni"
+
+msgid "Design"
+msgstr "Design"
+
+msgid "Settings"
+msgstr "Impostazioni"
+
+msgid "Blue: favourite on / off"
+msgstr "Blu: preferito sì / no"
+
+msgid "EMC Mod is up to date."
+msgstr "EMC Mod è aggiornato."
+
+msgid "Names of movies, addresses and keys are left out. Please read it before you publish it."
+msgstr "Nomi di film, indirizzi e chiavi vengono omessi. Rileggerlo prima di pubblicarlo."
+
+msgid "There is no report yet."
+msgstr "Non esiste ancora un rapporto."
+
+msgid "Check now"
+msgstr "Controlla ora"
+
+msgid "Check when EMC is opened"
+msgstr "Controlla all'apertura di EMC"
+
+msgid "Tips"
+msgstr "Suggerimenti"
+
+msgid "What's new"
+msgstr "Novità"
+
+msgid "The report could not be saved."
+msgstr "Impossibile salvare il rapporto."
+
+msgid "The directory could not be created."
+msgstr "Impossibile creare la directory."
+
+msgid "Move the marked movies (%s) into the new directory?"
+msgstr "Spostare i film selezionati (%s) nella nuova directory?"
+
+msgid "Updates"
+msgstr "Aggiornamenti"
+
+msgid "Favourite"
+msgstr "Preferito"
+
+msgid "Create report"
+msgstr "Crea rapporto"
+
+msgid "Show last report"
+msgstr "Mostra l'ultimo rapporto"
+
+msgid "Debug output"
+msgstr "Output di debug"
+
+msgid "All settings on one page"
+msgstr "Tutte le impostazioni in una pagina"
+
+msgid "The report was saved:"
+msgstr "Il rapporto è stato salvato:"
+
+msgid "%s available"
+msgstr "%s disponibile"
+
+msgid "Number of covers to choose from:"
+msgstr "Numero di copertine tra cui scegliere:"
+
+msgid "Own TMDB key:"
+msgstr "Chiave TMDB propria:"
+
+msgid "HELP_Own TMDB key"
+msgstr "Normalmente vuoto. Inserire una chiave propria di themoviedb.org solo se la ricerca copertine non funziona più con quella integrata."
+
+msgid "Movie list"
+msgstr "Lista dei film"
+
+msgid "Look"
+msgstr "Aspetto"
+
+msgid "GitHub cannot be reached. Please check the internet connection."
+msgstr "GitHub non è raggiungibile. Controllare la connessione a Internet."
+
+msgid "HELP_Cache recording information"
+msgstr "Keeps the names, dates and channels of the recordings, so that the list opens faster. Useful for network shares."
+
+msgid "Cache recording information (useful for network shares)"
+msgstr "Cache recording information (useful for network shares)"
+
+msgid "Set all settings of this page to their defaults?"
+msgstr "Ripristinare i valori predefiniti di tutte le impostazioni di questa pagina?"
+
+msgid "Dark blue"
+msgstr "Blu scuro"
+
+msgid "Normal"
+msgstr "Normale"
+
+msgid "Small"
+msgstr "Piccolo"
+
+msgid "Large"
+msgstr "Grande"
+
+msgid "Colour"
+msgstr "Colore"
+
+msgid "Windows"
+msgstr "Finestre"
+
+msgid "Transparency"
+msgstr "Trasparenza"
+
+msgid "Text size of the movie list"
+msgstr "Dimensione del testo della lista dei film"
+
+msgid "HELP_Colour"
+msgstr "Il colore della lista dei film, dei menu, del lettore e del display frontale. Chiudere e riaprire EMC per vederlo."
+
+msgid "HELP_Windows"
+msgstr "Normale: finestre in un solo colore. Vetro: angoli arrotondati e bordi chiari, con l'immagine TV dietro. In tal caso non c'è la piccola finestra TV. Chiudere e riaprire EMC per vederlo."
+
+msgid "HELP_Transparency"
+msgstr "L'immagine TV traspare attraverso le finestre. In tal caso non c'è la piccola finestra TV. Chiudere e riaprire EMC per vederlo."
+
+msgid "HELP_Text size of the movie list"
+msgstr "Grande si legge meglio da lontano, piccolo mostra più film. Chiudere e riaprire EMC per vederlo."
+
+msgid "Glass"
+msgstr "Vetro"

@@ -5,6 +5,45 @@ from Components.config import KEY_LEFT, KEY_RIGHT, KEY_HOME, KEY_END, KEY_0, KEY
 from Components.ActionMap import NumberActionMap, ActionMap
 from enigma import eListbox, eListboxPythonConfigContent, ePoint, eTimer
 
+from . import _, LineSkin
+
+GAP = "\u00a0\u00a0"
+
+
+def withMargin(content):
+	"""Some images draw the texts of a settings list up to its very edge. This keeps a gap there, content: the .l of the list."""
+	if not LineSkin.isActive():
+		return
+	entries = []
+	setList, getSelection, getIndex = content.setList, content.getCurrentSelection, content.getCurrentSelectionIndex
+
+	def value(element):
+		def paint(selected):
+			result = element(selected)
+			if isinstance(result, tuple) and len(result) > 1 and result[0] in ("text", "mtext"):
+				return (result[0], str(result[1]) + GAP) + result[2:]
+			return result
+		return paint
+
+	def entry(item):
+		if not isinstance(item, tuple) or not item or item[0] == "---":
+			return item
+		if len(item) < 2:
+			return (GAP + str(item[0]),)
+		# Without a text on the left side the value is drawn there
+		return (GAP + str(item[0]) if item[0] else "", value(item[1])) if callable(item[1]) else item
+
+	def setEntries(items):
+		entries[:] = items or []
+		setList([entry(item) for item in entries])
+
+	def currentEntry():
+		# The texts of the drawn entries are changed, the plugin needs its own
+		index = getIndex()
+		return entries[index] if getSelection() is not None and 0 <= index < len(entries) else None
+
+	content.setList, content.getCurrentSelection = setEntries, currentEntry
+
 
 class ConfigListExt(GUIComponent):
 	def __init__(self, list, session=None):
@@ -17,6 +56,7 @@ class ConfigListExt(GUIComponent):
 			self.l.setDividerHeight(sizes.get("dividerHeight", 2))
 		except:
 			self.l.setSeperation(400)
+		withMargin(self.l)
 		self.timer = eTimer()
 		self._headers = []
 		self.list = list

@@ -1,3 +1,4 @@
+#
 msgid ""
 msgstr ""
 "Project-Id-Version: EMC V.4.0.0\n"
@@ -11,8 +12,8 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Poedit-Basepath: ..\n"
 "X-Generator: Poedit 3.0.1\n"
+"X-Poedit-Basepath: ..\n"
 "X-Poedit-SearchPath-0: src\n"
 
 msgid " Deleting remotely recorded and it will display an rec-error dialog on the other DB."
@@ -608,9 +609,6 @@ msgstr "EMC cover zoeken instellingen"
 
 msgid "EMC Filebrowser"
 msgstr "EMC bestandsbrowser"
-
-msgid "EMC Help"
-msgstr "EMC Help"
 
 msgid "EMC Playlist - current playlist"
 msgstr "ECM afspeellijst - huidige afspeellijst"
@@ -1691,9 +1689,6 @@ msgstr "EPG taal voorkeur"
 msgid "Preferred cover resolution (if possible):"
 msgstr "Voorkeurs resolutie cover (als mogelijk):"
 
-msgid "Press green button to start search"
-msgstr "Druk op de groene knop om zoeken te starten"
-
 msgid "Primary playback audio language"
 msgstr "Eerste voorkeur voor geluidsspoor"
 
@@ -1996,9 +1991,6 @@ msgstr "Alles willekeurig afspelen"
 
 msgid "Shuffle All starting"
 msgstr "Start alles afspelen in willekeurige volgorde"
-
-msgid "Single Search:"
-msgstr "Enkele zoekopdracht:"
 
 msgid "Single search"
 msgstr "Enkele zoekopdracht"
@@ -2407,12 +2399,6 @@ msgstr "themoviedb.org"
 msgid "themoviedb.org + thetvdb.com"
 msgstr "themoviedb.org + thetvdb.com"
 
-msgid "thetvdb cover number (standard cover):"
-msgstr "thetvdb cover nummer (standaard cover):"
-
-msgid "thetvdb cover range per title:"
-msgstr "thetvdb cover bereik per titel::"
-
 msgid "thetvdb.com"
 msgstr "thetvdb.com"
 
@@ -2452,8 +2438,6 @@ msgstr "Open extensie menu..."
 msgid "x"
 msgstr "x"
 
-
-
 msgid "Two lines per movie"
 msgstr "Twee regels per film"
 
@@ -2477,3 +2461,243 @@ msgstr "Toetsenbord"
 
 msgid "HELP_Download covers"
 msgstr "Handmatig: covers alleen met de cover-zoekfunctie in het menu. Automatisch: ontbrekende covers worden op themoviedb.org gezocht en als .jpg naast de film opgeslagen. Bestaande covers worden nooit overschreven. Een verkeerde cover die in de cover-zoekfunctie wordt verwijderd, wordt niet opnieuw gedownload."
+
+msgid "themoviedb.org cannot be reached. Please check the internet connection."
+msgstr "themoviedb.org is niet bereikbaar. Controleer de internetverbinding."
+
+msgid "themoviedb.org does not accept the key. Please check your own TMDB key in the cover search setup."
+msgstr "themoviedb.org accepteert de sleutel niet. Controleer uw eigen TMDB-sleutel in de instellingen van de cover-zoekfunctie."
+
+msgid "Choose cover"
+msgstr "Cover kiezen"
+
+msgid "Change search text"
+msgstr "Zoektekst wijzigen"
+
+msgid "new"
+msgstr "nieuw"
+
+msgid "Nothing found. Press green to change the search text."
+msgstr "Niets gevonden. Druk op groen om de zoektekst te wijzigen."
+
+msgid "Covers found: %s"
+msgstr "Covers gevonden: %s"
+
+msgid "Series"
+msgstr "Serie"
+
+msgid "Finished. New covers: %s"
+msgstr "Klaar. Nieuwe covers: %s"
+
+msgid "Mark several movies with the VIDEO key. Copy, move, delete and cover search then work for all of them."
+msgstr "Markeer meerdere films met de VIDEO-toets. Kopiëren, verplaatsen, verwijderen en covers zoeken gelden dan voor allemaal."
+
+msgid "A folder for a series: mark the episodes, then choose \"Create directory\" in the menu. EMC offers to move the marked movies into it."
+msgstr "Een map voor een serie: markeer de afleveringen en kies \"Creëer map\" in het menu. EMC biedt aan de gemarkeerde films erin te verplaatsen."
+
+msgid "Wrong or no cover: choose \"Cover search\" in the menu. With the green key you can change the search text."
+msgstr "Verkeerde of geen cover: kies \"Cover zoeken\" in het menu. Met de groene toets kunt u de zoektekst wijzigen."
+
+msgid "The functions you use most can be placed at the top of the menu: select the function in its group and press the blue key."
+msgstr "De meest gebruikte functies kunnen bovenaan in het menu staan: selecteer de functie in haar groep en druk op de blauwe toets."
+
+msgid "The keys 1 to 9 open an entry of the menu directly."
+msgstr "De toetsen 1 tot 9 openen een menupunt direct."
+
+msgid "An error? Create an error report in the menu and attach the file to your post in the forum."
+msgstr "Een fout? Maak in het menu een foutrapport en voeg het bestand toe aan uw bericht op het forum."
+
+msgid "%s long"
+msgstr "%s lang"
+
+msgid "Keys and functions"
+msgstr "Toetsen en functies"
+
+msgid "The update is being downloaded and installed. Please wait..."
+msgstr "De update wordt gedownload en geïnstalleerd. Even geduld..."
+
+msgid "Installed version: %s"
+msgstr "Geïnstalleerde versie: %s"
+
+msgid "The GUI must be restarted."
+msgstr "De GUI moet opnieuw worden gestart."
+
+msgid "New version available: %s"
+msgstr "Nieuwe versie beschikbaar: %s"
+
+msgid "The update could not be installed. Nothing was changed."
+msgstr "De update kon niet worden geïnstalleerd. Er is niets gewijzigd."
+
+msgid "Install now"
+msgstr "Nu installeren"
+
+msgid "Later"
+msgstr "Later"
+
+msgid "Version %s is installed."
+msgstr "Versie %s is geïnstalleerd."
+
+msgid "Restart now"
+msgstr "Nu herstarten"
+
+msgid "LIST AND COVERS"
+msgstr "LIJST EN COVERS"
+
+msgid "Cover search for the whole folder"
+msgstr "Covers zoeken voor de hele map"
+
+msgid "Help"
+msgstr "Hulp"
+
+msgid "Asking GitHub..."
+msgstr "GitHub wordt gevraagd..."
+
+msgid "Error report"
+msgstr "Foutrapport"
+
+msgid "Movie"
+msgstr "Film"
+
+msgid "Playback"
+msgstr "Afspelen"
+
+msgid "Folder"
+msgstr "Map"
+
+msgid "Bookmarks"
+msgstr "Bladwijzers"
+
+msgid "Menu"
+msgstr "Menu"
+
+msgid "Functions"
+msgstr "Functies"
+
+msgid "Design"
+msgstr "Ontwerp"
+
+msgid "Settings"
+msgstr "Instellingen"
+
+msgid "Blue: favourite on / off"
+msgstr "Blauw: favoriet aan / uit"
+
+msgid "EMC Mod is up to date."
+msgstr "EMC Mod is actueel."
+
+msgid "Names of movies, addresses and keys are left out. Please read it before you publish it."
+msgstr "Filmnamen, adressen en sleutels worden weggelaten. Lees het door voordat u het publiceert."
+
+msgid "There is no report yet."
+msgstr "Er is nog geen rapport."
+
+msgid "Check now"
+msgstr "Nu controleren"
+
+msgid "Check when EMC is opened"
+msgstr "Controleren bij het openen van EMC"
+
+msgid "Tips"
+msgstr "Tips"
+
+msgid "What's new"
+msgstr "Nieuw in deze versie"
+
+msgid "The report could not be saved."
+msgstr "Het rapport kon niet worden opgeslagen."
+
+msgid "The directory could not be created."
+msgstr "De map kon niet worden gemaakt."
+
+msgid "Move the marked movies (%s) into the new directory?"
+msgstr "De gemarkeerde films (%s) naar de nieuwe map verplaatsen?"
+
+msgid "Updates"
+msgstr "Updates"
+
+msgid "Favourite"
+msgstr "Favoriet"
+
+msgid "Create report"
+msgstr "Rapport maken"
+
+msgid "Show last report"
+msgstr "Laatste rapport tonen"
+
+msgid "Debug output"
+msgstr "Debug-uitvoer"
+
+msgid "All settings on one page"
+msgstr "Alle instellingen op één pagina"
+
+msgid "The report was saved:"
+msgstr "Het rapport is opgeslagen:"
+
+msgid "%s available"
+msgstr "%s beschikbaar"
+
+msgid "Number of covers to choose from:"
+msgstr "Aantal covers om uit te kiezen:"
+
+msgid "Own TMDB key:"
+msgstr "Eigen TMDB-sleutel:"
+
+msgid "HELP_Own TMDB key"
+msgstr "Normaal leeg. Voer alleen een eigen sleutel van themoviedb.org in als covers zoeken met de ingebouwde sleutel niet meer werkt."
+
+msgid "Movie list"
+msgstr "Filmlijst"
+
+msgid "Look"
+msgstr "Uiterlijk"
+
+msgid "GitHub cannot be reached. Please check the internet connection."
+msgstr "GitHub is niet bereikbaar. Controleer de internetverbinding."
+
+msgid "HELP_Cache recording information"
+msgstr "Keeps the names, dates and channels of the recordings, so that the list opens faster. Useful for network shares."
+
+msgid "Cache recording information (useful for network shares)"
+msgstr "Cache recording information (useful for network shares)"
+
+msgid "Set all settings of this page to their defaults?"
+msgstr "Alle instellingen van deze pagina op standaard zetten?"
+
+msgid "Dark blue"
+msgstr "Donkerblauw"
+
+msgid "Normal"
+msgstr "Normaal"
+
+msgid "Small"
+msgstr "Klein"
+
+msgid "Large"
+msgstr "Groot"
+
+msgid "Colour"
+msgstr "Kleur"
+
+msgid "Windows"
+msgstr "Vensters"
+
+msgid "Transparency"
+msgstr "Transparantie"
+
+msgid "Text size of the movie list"
+msgstr "Tekstgrootte van de filmlijst"
+
+msgid "HELP_Colour"
+msgstr "De kleur van de filmlijst, de menu's, de speler en het frontdisplay. Sluit en open EMC opnieuw om het te zien."
+
+msgid "HELP_Windows"
+msgstr "Normaal: vensters in één kleur. Glas: ronde hoeken en lichte randen, met het tv-beeld erachter. Er is dan geen klein tv-venster. Sluit en open EMC opnieuw om het te zien."
+
+msgid "HELP_Transparency"
+msgstr "Het tv-beeld schijnt door de vensters. Er is dan geen klein tv-venster. Sluit en open EMC opnieuw om het te zien."
+
+msgid "HELP_Text size of the movie list"
+msgstr "Groot is van ver beter leesbaar, klein toont meer films. Sluit en open EMC opnieuw om het te zien."
+
+msgid "Glass"
+msgstr "Glas"

@@ -21,24 +21,22 @@ import os
 from shlex import quote
 import struct
 
-from Components.config import config
+from Components.config import config, configfile
 from Components.PluginComponent import plugins
-from Components.ActionMap import ActionMap
+from Components.ActionMap import ActionMap, NumberActionMap
 from Components.Sources.List import List
 from Components.Sources.StaticText import StaticText
 from Plugins.Plugin import PluginDescriptor
 from Screens.Screen import Screen
 from Screens.MessageBox import MessageBox
-from Screens.InputBox import InputBox
+from Screens.VirtualKeyBoard import VirtualKeyBoard
 from Screens.LocationBox import LocationBox
-from Screens.HelpMenu import HelpMenu
 from Tools.BoundFunction import boundFunction
 from enigma import getDesktop
 
 from .EMCFileCache import movieFileCache
 from .EMCTasker import emcTasker, emcDebugOut
 from . import _
-from Plugins.Extensions.EMCMod.plugin import pluginOpen as emcsetup
 from .E2Bookmarks import E2Bookmarks
 from .EMCBookmarks import EMCBookmarks
 from .RogueFileCheck import RogueFileCheck
@@ -46,10 +44,17 @@ from .RogueFileCheck import RogueFileCheck
 global extTS, extMedia
 from .CommonSupport import extTS, extMedia
 from . import LineSkin
+from .EMCAutoCover import cleanTitle, searchTitles
+from .EMCHelp import EMCHelp, EMCText, tips
+from .EMCReport import createReport, lastReport
+from .EMCStartup import EMCVersion
+from .EMCUpdate import emcUpdate
 
 cutsParser = struct.Struct('>QI')  # big-endian, 64-bit PTS and 32-bit type
 
 sz_w = getDesktop(0).size().width()
+
+lastIndex = {}		# {page: index}, the menu remembers the place on every page
 
 
 class MovieMenu(Screen, E2Bookmarks, EMCBookmarks):
@@ -84,127 +89,13 @@ class MovieMenu(Screen, E2Bookmarks, EMCBookmarks):
 		self._helplist = _helplist
 
 		self.menu = []
+		self.page = None
+		self["hint"] = StaticText("")
 		if menumode == "normal":
-			self["title"] = StaticText(_("Choose operation"))
-
-			if os.path.realpath(self.currentPath) != os.path.realpath(config.EMCMod.movie_homepath.value):
-				self.menu.append((_("Movie home"), boundFunction(self.close, "Movie home")))
-
-			if currentPath == config.EMCMod.movie_pathlimit.value:
-				self.menu.append((_("Directory up"), boundFunction(self.close, "dirup")))
-
-			self.menu.append((_("Reload current directory"), boundFunction(self.close, "reloadwithoutcache")))
-
-			self.menu.append((_("Playlist Options"), boundFunction(self.close, "emcPlaylist")))
-			if service is not None:
-				ext = os.path.splitext(service.getPath())[1].lower()
-				if ext in extMedia:
-					self.menu.append((_("Add to current Playlist"), boundFunction(self.close, "addPlaylist")))
-
-			self.menu.append((_("Play last"), boundFunction(self.close, "Play last")))
-
-			self.menu.append((_("Play All"), boundFunction(self.close, "playall")))
-			self.menu.append((_("Shuffle All"), boundFunction(self.close, "shuffleall")))
-
-			self.menu.append((_("Cover search"), boundFunction(self.close, "imdb")))
-			if service is not None:
-				path = service.getPath()
-				if os.path.isdir(path) and not path == config.EMCMod.movie_trashcan_path.value and not path.endswith(os.sep + '..'):
-					self.menu.append((_("Directory-Cover search"), boundFunction(self.close, "imdbdirectory")))
-			if self.selections:
-				self.menu.append((_("Delete"), boundFunction(self.close, "del", self.selections)))
-			else:
-				self.menu.append((_("Delete"), boundFunction(self.close, "del")))
-
-			if config.EMCMod.movie_trashcan_enable.value and os.path.exists(config.EMCMod.movie_trashcan_path.value):
-				if service is not None:
-					if self.selections:
-						self.menu.append((_("Delete permanently"), boundFunction(self.close, "delete", self.selections)))
-					else:
-						self.menu.append((_("Delete permanently"), boundFunction(self.close, "delete")))
-				self.menu.append((_("Empty trashcan"), boundFunction(self.emptyTrash)))
-				self.menu.append((_("Go to trashcan"), boundFunction(self.close, "trash")))
-
-			self.menu.append((_("Mark all movies"), boundFunction(self.close, "markall")))
-			self.menu.append((_("Remove rogue files"), boundFunction(self.remRogueFiles)))
-
-			self.menu.append((_("Delete cut file(s)"), boundFunction(self.deleteCutFileQ)))
-
-			self.menu.append((_("Create link"), boundFunction(self.createLink, currentPath)))
-			self.menu.append((_("Create directory"), boundFunction(self.createDir, currentPath)))
-
-			self.menu.append((_("(Un-)Lock Directory"), boundFunction(self.lockDir, currentPath)))
-
-			if service is not None:
-				if os.path.isfile(service.getPath()):
-					# can we use it for both ?
-					# selections comes also with one file !!! so we can it use.
-					if self.selections:
-						self.menu.append((_("Copy Files"), boundFunction(self.close, "Copy Movie", self.selections)))
-						self.menu.append((_("Move Files"), boundFunction(self.close, "Move Movie", self.selections)))
-					else:
-						self.menu.append((_("Copy File"), boundFunction(self.close, "Copy Movie")))
-						self.menu.append((_("Move File"), boundFunction(self.close, "Move Movie")))
-					#self.menu.append((_("Download Movie Information"), boundFunction(self.close, "Movie Information")))
-				if service.getPath() != config.EMCMod.movie_trashcan_path.value:
-					if not service.getPath().endswith("/..") and not service.getPath().endswith("/Latest Recordings"):
-						self.menu.append((_("Download Movie Information"), boundFunction(self.close, "Movie Information")))
-						#self.menu.append((_("Download Movie Cover"), boundFunction(self.close, "dlcover")))
-
-			if self.service is not None or self.selections:
-				self.menu.append((_("Rename selected movie(s)"), boundFunction(self.renameMovies)))
-				self.menu.append((_("Remove cut list marker"), boundFunction(self.remCutListMarker)))
-				self.menu.append((_("Reset marker from selected movie(s)"), boundFunction(self.resMarker)))
-				show_plugins = True
-				if self.selections:
-					for service in self.selections:
-						ext = os.path.splitext(service.getPath())[1].lower()
-						if ext not in extTS:
-							show_plugins = False
-							break
-				else:
-					ext = os.path.splitext(self.service.getPath())[1].lower()
-					if ext not in extTS:
-						show_plugins = False
-				if show_plugins:
-					# Only valid for ts files: CutListEditor, DVDBurn, ...
-					self.menu.extend([(p.description, boundFunction(self.execPlugin, p)) for p in plugins.getPlugins(PluginDescriptor.WHERE_MOVIELIST)])
-					# add new TagEditor
-					try:
-						from Screens.TagEditor import TagEditor
-						self.menu.append((_("Edit Tags"), boundFunction(self.do_tageditor, self.service)))
-					except ImportError:
-						pass
-
-			self.menu.append((_("Open E2 Bookmark path"), boundFunction(self.close, "openE2Bookmarks")))
-			if not self.isE2Bookmark(currentPath):
-				self.menu.append((_("Add directory to E2 Bookmarks"), boundFunction(self.addDirToE2Bookmarks, currentPath)))
-			else:
-				self.menu.append((_("Remove directory from E2 Bookmarks"), boundFunction(self.removeDirFromE2Bookmarks, currentPath)))
-			if service is not None:
-				if self.isE2Bookmark(service.getPath()):
-					self.menu.append((_("Remove selected E2 Bookmark"), boundFunction(self.close, "removeE2Bookmark", service)))
-
-			self.menu.append((_("Open EMC Bookmark path"), boundFunction(self.close, "openEMCBookmarks")))
-			if not self.isEMCBookmark(currentPath):
-				self.menu.append((_("Add directory to EMC Bookmarks"), boundFunction(self.addDirToEMCBookmarks, currentPath)))
-			else:
-				self.menu.append((_("Remove directory from EMC Bookmarks"), boundFunction(self.removeDirFromEMCBookmarks, currentPath)))
-			if service is not None:
-				if self.isEMCBookmark(service.getPath()):
-					self.menu.append((_("Remove selected EMC Bookmark"), boundFunction(self.close, "removeEMCBookmark", service)))
-
-			self.menu.append((_("Set permanent sort"), boundFunction(self.setPermanentSort, currentPath, mlist.actualSort)))
-			if mlist.hasFolderPermanentSort(currentPath):
-				self.menu.append((_("Remove permanent sort"), boundFunction(self.removePermanentSort, currentPath)))
-			else:
-				path = mlist.hasParentPermanentSort(currentPath)
-				if path:
-					self.menu.append((_("Remove permanent sort from parent"), boundFunction(self.removePermanentSort, path)))
-
-			#self.menu.append((_("Open shell script menu"), boundFunction(self.close, "oscripts")))
-			self.menu.append((_("EMC Setup"), boundFunction(self.execPlugin, emcsetup)))
-			self.menu.append((_("EMC Help"), boundFunction(self.execPlugin, None, True)))
+			self["title"] = StaticText("")
+			self.functions = {"movie": [], "play": [], "folder": [], "trash": [], "bookmarks": []}
+			self.collectFunctions()
+			self.showPage("main")
 
 		elif menumode == "plugins":
 			self["title"] = StaticText(_("Choose plugin"))
@@ -232,14 +123,301 @@ class MovieMenu(Screen, E2Bookmarks, EMCBookmarks):
 				self.menu.append((_("Delete current Playlist"), boundFunction(self.close, "delPlaylist")))
 			self.menu.append((_("Playlist Setup"), boundFunction(self.close, "setupPlaylist")))
 
-		self["menu"] = List(self.menu)
+		if self.page is None:
+			self.menu = [entry + ("", "") for entry in self.menu]
+			self["menu"] = List(self.menu)
 		self["actions"] = ActionMap(["OkCancelActions", "ColorActions"],
 			{
 				"ok": self.okButton,
-				"cancel": self.close,
+				"cancel": self.back,
 				"red": self.redButton,
+				"blue": self.toggleFavourite,
 			})
+		self["numbers"] = NumberActionMap(["NumberActions"], {str(number): self.openNumber for number in range(10)})
 		self.onShow.append(self.onDialogShow)
+		self.onLayoutFinish.append(self.restoreIndex)
+
+	# --- the pages of the menu
+
+	def collectFunctions(self):
+		"""The functions that fit to the selected movie or folder, sorted into groups."""
+		service, currentPath, mlist = self.service, self.currentPath, self.mlist
+
+		def add(group, name, text, function):
+			self.functions[group].append((name, text, function))
+
+		if os.path.realpath(self.currentPath) != os.path.realpath(config.EMCMod.movie_homepath.value):
+			add("folder", "home", _("Movie home"), boundFunction(self.close, "Movie home"))
+
+		if currentPath == config.EMCMod.movie_pathlimit.value:
+			add("folder", "dirup", _("Directory up"), boundFunction(self.close, "dirup"))
+
+		add("folder", "reload", _("Reload current directory"), boundFunction(self.close, "reloadwithoutcache"))
+
+		add("play", "playlist", _("Playlist Options"), boundFunction(self.close, "emcPlaylist"))
+		if service is not None:
+			ext = os.path.splitext(service.getPath())[1].lower()
+			if ext in extMedia:
+				add("play", "addplaylist", _("Add to current Playlist"), boundFunction(self.close, "addPlaylist"))
+
+		add("play", "playlast", _("Play last"), boundFunction(self.close, "Play last"))
+
+		add("play", "playall", _("Play All"), boundFunction(self.close, "playall"))
+		add("play", "shuffle", _("Shuffle All"), boundFunction(self.close, "shuffleall"))
+
+		add("movie", "coversearch", _("Cover search"), boundFunction(self.close, "imdb"))
+		add("folder", "coverfolder", _("Cover search for the whole folder"), boundFunction(self.close, "coverfolder"))
+		if service is not None:
+			path = service.getPath()
+			if os.path.isdir(path) and not path == config.EMCMod.movie_trashcan_path.value and not path.endswith(os.sep + '..'):
+				add("folder", "foldercover", _("Directory-Cover search"), boundFunction(self.close, "imdbdirectory"))
+		if self.selections:
+			add("movie", "delete", _("Delete"), boundFunction(self.close, "del", self.selections))
+		else:
+			add("movie", "delete", _("Delete"), boundFunction(self.close, "del"))
+
+		if config.EMCMod.movie_trashcan_enable.value and os.path.exists(config.EMCMod.movie_trashcan_path.value):
+			if service is not None:
+				if self.selections:
+					add("movie", "deleteforever", _("Delete permanently"), boundFunction(self.close, "delete", self.selections))
+				else:
+					add("movie", "deleteforever", _("Delete permanently"), boundFunction(self.close, "delete"))
+			add("trash", "emptytrash", _("Empty trashcan"), boundFunction(self.emptyTrash))
+			add("trash", "trash", _("Go to trashcan"), boundFunction(self.close, "trash"))
+
+		add("movie", "markall", _("Mark all movies"), boundFunction(self.close, "markall"))
+		add("folder", "rogue", _("Remove rogue files"), boundFunction(self.remRogueFiles))
+
+		add("movie", "deletecuts", _("Delete cut file(s)"), boundFunction(self.deleteCutFileQ))
+
+		add("folder", "createlink", _("Create link"), boundFunction(self.createLink, currentPath))
+		add("folder", "createdir", _("Create directory"), boundFunction(self.createDir, currentPath))
+
+		add("folder", "lock", _("(Un-)Lock Directory"), boundFunction(self.lockDir, currentPath))
+
+		if service is not None:
+			if os.path.isfile(service.getPath()):
+				# can we use it for both ?
+				# selections comes also with one file !!! so we can it use.
+				if self.selections:
+					add("movie", "copy", _("Copy Files"), boundFunction(self.close, "Copy Movie", self.selections))
+					add("movie", "move", _("Move Files"), boundFunction(self.close, "Move Movie", self.selections))
+				else:
+					add("movie", "copy", _("Copy File"), boundFunction(self.close, "Copy Movie"))
+					add("movie", "move", _("Move File"), boundFunction(self.close, "Move Movie"))
+			if service.getPath() != config.EMCMod.movie_trashcan_path.value:
+				if not service.getPath().endswith("/..") and not service.getPath().endswith("/Latest Recordings"):
+					add("movie", "information", _("Download Movie Information"), boundFunction(self.close, "Movie Information"))
+
+		if self.service is not None or self.selections:
+			add("movie", "rename", _("Rename selected movie(s)"), boundFunction(self.renameMovies))
+			add("movie", "cutmarker", _("Remove cut list marker"), boundFunction(self.remCutListMarker))
+			add("movie", "resetmarker", _("Reset marker from selected movie(s)"), boundFunction(self.resMarker))
+			show_plugins = True
+			if self.selections:
+				for service in self.selections:
+					ext = os.path.splitext(service.getPath())[1].lower()
+					if ext not in extTS:
+						show_plugins = False
+						break
+			else:
+				ext = os.path.splitext(self.service.getPath())[1].lower()
+				if ext not in extTS:
+					show_plugins = False
+			if show_plugins:
+				# Only valid for ts files: CutListEditor, DVDBurn, ...
+				for p in plugins.getPlugins(PluginDescriptor.WHERE_MOVIELIST):
+					add("movie", "plugin:" + str(p.name).replace(",", " "), p.description or p.name, boundFunction(self.execPlugin, p))
+				# add new TagEditor
+				try:
+					from Screens.TagEditor import TagEditor
+					add("movie", "tags", _("Edit Tags"), boundFunction(self.do_tageditor, self.service))
+				except ImportError:
+					pass
+
+		add("bookmarks", "e2open", _("Open E2 Bookmark path"), boundFunction(self.close, "openE2Bookmarks"))
+		if not self.isE2Bookmark(currentPath):
+			add("bookmarks", "e2add", _("Add directory to E2 Bookmarks"), boundFunction(self.addDirToE2Bookmarks, currentPath))
+		else:
+			add("bookmarks", "e2remove", _("Remove directory from E2 Bookmarks"), boundFunction(self.removeDirFromE2Bookmarks, currentPath))
+		if service is not None:
+			if self.isE2Bookmark(service.getPath()):
+				add("bookmarks", "e2removeselected", _("Remove selected E2 Bookmark"), boundFunction(self.close, "removeE2Bookmark", service))
+
+		add("bookmarks", "emcopen", _("Open EMC Bookmark path"), boundFunction(self.close, "openEMCBookmarks"))
+		if not self.isEMCBookmark(currentPath):
+			add("bookmarks", "emcadd", _("Add directory to EMC Bookmarks"), boundFunction(self.addDirToEMCBookmarks, currentPath))
+		else:
+			add("bookmarks", "emcremove", _("Remove directory from EMC Bookmarks"), boundFunction(self.removeDirFromEMCBookmarks, currentPath))
+		if service is not None:
+			if self.isEMCBookmark(service.getPath()):
+				add("bookmarks", "emcremoveselected", _("Remove selected EMC Bookmark"), boundFunction(self.close, "removeEMCBookmark", service))
+
+		add("folder", "sort", _("Set permanent sort"), boundFunction(self.setPermanentSort, currentPath, mlist.actualSort))
+		if mlist.hasFolderPermanentSort(currentPath):
+			add("folder", "sortremove", _("Remove permanent sort"), boundFunction(self.removePermanentSort, currentPath))
+		else:
+			path = mlist.hasParentPermanentSort(currentPath)
+			if path:
+				add("folder", "sortremoveparent", _("Remove permanent sort from parent"), boundFunction(self.removePermanentSort, path))
+
+	def favourites(self):
+		return [name for name in config.EMCMod.menu_favourites.value.split(",") if name]
+
+	def openPage(self, page):
+		return boundFunction(self.showPage, page)
+
+	def openSetup(self, section=None):
+		from .EnhancedMovieCenter import EnhancedMovieCenterMenu
+		return boundFunction(self.session.open, EnhancedMovieCenterMenu, section)
+
+	def setupPages(self, pages):
+		from .EnhancedMovieCenter import sectionTitle
+		return [(sectionTitle(section), self.openSetup(section)) for section, level in pages if config.usage.setup_level.index >= level]
+
+	def groups(self):
+		return (("movie", _("Movie")), ("play", _("Playback")), ("folder", _("Folder")), ("trash", _("Trashcan")), ("bookmarks", _("Bookmarks")))
+
+	def pageEntries(self, page):
+		"""Returns (title, entries), an entry is (text, function, text on the right, name)."""
+		yes, no = _("Yes"), _("No")
+		if page == "main":
+			newVersion = emcUpdate.newVersion()
+			return _("Menu"), [
+				(_("Functions"), self.openPage("functions")),
+				(_("Design"), self.openPage("design")),
+				(_("Settings"), self.openPage("settings")),
+				(_("Updates"), self.openPage("updates"), _("%s available") % newVersion if newVersion else ""),
+				(_("Error report"), self.openPage("report")),
+				(_("Help"), self.openPage("help"))]
+		if page == "functions":
+			known = {name: (text, function) for entries in self.functions.values() for name, text, function in entries}
+			entries = [known[name] + (_("Favourite"), name) for name in self.favourites() if name in known]
+			return _("Functions"), entries + [(text, self.openPage(group)) for group, text in self.groups() if self.functions[group]]
+		if page in self.functions:
+			favourites = self.favourites()
+			return dict(self.groups())[page], [(text, function, _("Favourite") if name in favourites else "", name) for name, text, function in self.functions[page]]
+		if page == "design":
+			from .EnhancedMovieCenter import DESIGN_PAGES
+			return _("Design"), self.setupPages(DESIGN_PAGES)
+		if page == "settings":
+			from .EnhancedMovieCenter import SETUP_PAGES
+			return _("Settings"), self.setupPages(SETUP_PAGES) + [(_("All settings on one page"), self.openSetup())]
+		if page == "updates":
+			entries = [(_("Check now"), self.checkUpdate)]
+			if emcUpdate.release:
+				entries.append((_("What's new"), self.showNews, emcUpdate.release["text"]))
+			entries.append((_("Check when EMC is opened"), boundFunction(self.toggleSetting, config.EMCMod.update_check), yes if config.EMCMod.update_check.value else no))
+			return _("Updates") + "  -  " + _("Installed version: %s") % EMCVersion, entries
+		if page == "report":
+			return _("Error report"), [
+				(_("Create report"), self.createReport),
+				(_("Show last report"), self.showReport),
+				(_("Debug output"), boundFunction(self.toggleSetting, config.EMCMod.debug), yes if config.EMCMod.debug.value else no)]
+		return _("Help"), [
+			(_("Keys and functions"), self.showKeys),
+			(_("Tips"), boundFunction(self.session.open, EMCText, _("Tips"), tips())),
+			(_("About"), self.showAbout)]
+
+	def showPage(self, page):
+		self.rememberIndex()
+		self.page = page
+		title, entries = self.pageEntries(page)
+		numbers = iter("1234567890")
+		self.menu = []
+		for entry in entries:
+			text, function, right, name = (entry + ("", ""))[:4]
+			# Functions have a name, everything else opens a page or does something at once
+			self.menu.append((str(text), function, "" if name else next(numbers, ""), right or ("" if name or page in ("updates", "report") else ">"), name))
+		self["title"].setText(title)
+		self["hint"].setText(_("Blue: favourite on / off") if any(entry[4] for entry in self.menu) else "")
+		if "menu" in self:
+			self["menu"].setList(self.menu)
+			self.restoreIndex()
+		else:
+			self["menu"] = List(self.menu)
+
+	def rememberIndex(self):
+		if self.page and "menu" in self:
+			lastIndex[self.page] = self["menu"].getIndex() or 0
+
+	def restoreIndex(self):
+		if self.page and self.menu:
+			self["menu"].setIndex(min(lastIndex.get(self.page, 0), len(self.menu) - 1))
+
+	def back(self):
+		if self.page in (None, "main"):
+			self.close()
+		else:
+			self.showPage("functions" if self.page in self.functions else "main")
+
+	def openNumber(self, number):
+		for index, entry in enumerate(self.menu):
+			if entry[2] == str(number):
+				self["menu"].setIndex(index)
+				entry[1]()
+				break
+
+	def toggleFavourite(self):
+		current = self.page and self["menu"].getCurrent()
+		if not current or not current[4]:
+			return
+		favourites = self.favourites()
+		if current[4] in favourites:
+			favourites.remove(current[4])
+		else:
+			favourites.append(current[4])
+		config.EMCMod.menu_favourites.value = ",".join(favourites)
+		config.EMCMod.menu_favourites.save()
+		configfile.save()
+		self.showPage(self.page)
+
+	def toggleSetting(self, element):
+		element.value = not element.value
+		element.save()
+		configfile.save()
+		self.showPage(self.page)
+
+	# --- updates, error report and help
+
+	def checkUpdate(self):
+		self["hint"].setText(_("Asking GitHub..."))
+		emcUpdate.check(self.updateChecked, self.updateFailed)
+
+	def updateChecked(self):
+		if self.page != "updates" or self.session.current_dialog is not self:
+			return
+		self.showPage("updates")
+		if emcUpdate.newVersion():
+			emcUpdate.asked = True
+			emcUpdate.offer(self.session)
+		else:
+			self["hint"].setText(_("EMC Mod is up to date."))
+
+	def updateFailed(self):
+		if self.page == "updates" and self.session.current_dialog is self:
+			self["hint"].setText(_("GitHub cannot be reached. Please check the internet connection."))
+
+	def showNews(self):
+		self.session.open(EMCText, _("What's new") + "  -  " + emcUpdate.release["text"], emcUpdate.release["notes"])
+
+	def createReport(self):
+		try:
+			text = _("The report was saved:") + "\n" + createReport() + "\n\n" + _("Names of movies, addresses and keys are left out. Please read it before you publish it.")
+			self.session.open(MessageBox, text, MessageBox.TYPE_INFO)
+		except Exception as err:
+			emcDebugOut("[EMCMM] createReport exception:\n" + str(err))
+			self.session.open(MessageBox, _("The report could not be saved."), MessageBox.TYPE_ERROR)
+
+	def showReport(self):
+		self.session.open(EMCText, _("Error report"), lastReport() or _("There is no report yet."))
+
+	def showKeys(self):
+		self.session.open(EMCHelp, self._helplist or [])
+
+	def showAbout(self):
+		from .EnhancedMovieCenter import EMCAbout, EMCLegal
+		self.session.open(EMCText, _("About"), EMCAbout + EMCLegal)
 
 	def redButton(self):
 		if self.mode != "emcBookmarks":
@@ -256,26 +434,36 @@ class MovieMenu(Screen, E2Bookmarks, EMCBookmarks):
 				self.reloadafterclose = True
 
 	def createDir(self, currentPath):
-		self.session.openWithCallback(
-				boundFunction(self.createDirCB, currentPath),
-				InputBox,
-				title=_("Enter name for new directory:"),
-				windowTitle=_("Create directory"))
+		self.marked = list(self.mlist.makeSelectionList(False))
+		# For the episodes of a series the name of the series is a good start
+		name = searchTitles(cleanTitle(self.mlist.getNameOfService(self.marked[0]))[0])[-1] if len(self.marked) > 1 else ""
+		self.session.openWithCallback(boundFunction(self.createDirCB, currentPath), VirtualKeyBoard, title=_("Enter name for new directory:"), text=name.replace("/", " "))
 
-	def createDirCB(self, currentPath, name):
-		if name is not None:
-			name = os.path.join(currentPath, name.strip())
-			if os.path.exists(name):
-				self.session.open(MessageBox, _("Directory %s already exists!") % (name), MessageBox.TYPE_ERROR)
-			else:
-				try:
-					os.mkdir(name)
-					movieFileCache.delPathFromCache(currentPath)
-				except Exception as e:
-					emcDebugOut("[EMCMM] createDir exception:\n" + str(e))
-				self.close("reload")
+	def createDirCB(self, currentPath, name=None):
+		name = name and name.strip().strip("/")
+		if not name:
+			return
+		path = os.path.join(currentPath, name)
+		if os.path.exists(path):
+			self.session.open(MessageBox, _("Directory %s already exists!") % (path), MessageBox.TYPE_ERROR)
+			return
+		try:
+			os.mkdir(path)
+			movieFileCache.delPathFromCache(currentPath)
+		except OSError as e:
+			emcDebugOut("[EMCMM] createDir exception:\n" + str(e))
+			self.session.open(MessageBox, _("The directory could not be created."), MessageBox.TYPE_ERROR)
+			return
+		if self.marked:
+			self.session.openWithCallback(boundFunction(self.moveMarked, path), MessageBox, _("Move the marked movies (%s) into the new directory?") % len(self.marked), MessageBox.TYPE_YESNO)
 		else:
-			self.close(None)
+			self.close("reload")
+
+	def moveMarked(self, path, confirmed=False):
+		if confirmed:
+			self.close("movetofolder", (path, self.marked))
+		else:
+			self.close("reload")
 
 	def lockDir(self, currentPath):
 		self.hide
@@ -438,17 +626,14 @@ class MovieMenu(Screen, E2Bookmarks, EMCBookmarks):
 	def renameMovies(self):
 		self.close("rename")
 
-	def execPlugin(self, plugin, help=False):
-		if help:
-			self.session.open(HelpMenu, self._helplist)
-		else:
-			# Very bad but inspect.getargspec won't work
-			# Plugins should always be designed to accept additional parameters!
-			try:
-				plugin(self.session, self.service, self.selections)
-			except:
-				plugin(session=self.session, service=self.service)
-			#self.close("reload")
+	def execPlugin(self, plugin):
+		# Very bad but inspect.getargspec won't work
+		# Plugins should always be designed to accept additional parameters!
+		try:
+			plugin(self.session, self.service, self.selections)
+		except:
+			plugin(session=self.session, service=self.service)
+		#self.close("reload")
 
 	def addDirToE2Bookmarks(self, path):
 		if path and self.addE2Bookmark(path) \
@@ -523,6 +708,7 @@ class MovieMenu(Screen, E2Bookmarks, EMCBookmarks):
 
 	# Overwrite Screen close function
 	def close(self, parameter=None, selections=None):
+		self.rememberIndex()
 		if parameter is None:
 			if self.reloadafterclose:
 				parameter = "reload"

@@ -31,14 +31,24 @@ Changes by shark79, December 2026
 * Times and bars in the player and on the front display are refreshed every second.
 * Setup pages and the rename window have the same look. Renaming with the on-screen keyboard.
 * Automatic cover download (EMCAutoCover.py), can be switched on in the setup.
+* Cover search with themoviedb.org only, for movies and series.
+* New menu with groups, favourites and setup pages, own help page (EMCHelp.py), updates from GitHub
+  (EMCUpdate.py) and an error report (EMCReport.py).
+* The movie list notices new recordings and changed folders.
+* Five colour themes, glass style (GlassPicture.py), transparency and text size.
 Code written with Claude.
 
 Covers and movie data
 ---------------------
 This product uses the TMDB API but is not endorsed or certified by TMDB.
-Covers and descriptions are loaded from themoviedb.org and thetvdb.com when the user starts the
+Covers and descriptions are loaded from themoviedb.org when the user starts the
 search or switches on the automatic download. They belong to their owners, are not part of this
 package and are meant for private use on the receiver.
+
+Internet access
+---------------
+Once a day EMC asks api.github.com for the newest version, without sending anything about the
+receiver or the user. This can be switched off in the menu under Updates.
 
 Font
 ----

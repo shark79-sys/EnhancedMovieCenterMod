@@ -24,11 +24,14 @@ from Tools.Directories import fileExists
 
 from .CommonSupport import extAudio, extBlu, extDvd, extPlaylist, extTS, plyAll, plyVLC
 from .EMCMountPoints import mountPoints
+from . import LineSkin
 from .LineSkin import PLUGIN_DIR
 from .MovieCenter import cmtBME2, cmtBMEMC, cmtDir, cmtLRec, cmtTrash, cmtUp, cmtVLC, findPicon, getProgress, isDirLocked, movieFileCache, vlcDir, vlcSrv
 
-ICONS = PLUGIN_DIR + "img_lines_lcd/"
-BACKGROUND = "#00101c40"  # the background of the display screens
+
+def iconFile(name):
+	return PLUGIN_DIR + LineSkin.themed("img_lines_lcd/", name + ".png")
+
 
 FOLDERS = {
 	cmtVLC: "vlc", vlcSrv: "vlc", vlcDir: "vlcdir", cmtLRec: "virtual", cmtUp: "back",
@@ -92,17 +95,17 @@ def selectionIcon(movies):
 	service, path, length, ext, piconpath = [movies.getListEntry(movies.getCurrentIndex())[i] for i in (0, 4, 6, 7, 11)]
 	sleeping = config.EMCMod.limit_fileops_noscan.value and mountPoints.isExtHDDSleeping(path, movies)
 	if ext not in plyAll:
-		return ICONS + folderIcon(path, ext, sleeping) + ".png"
+		return iconFile(folderIcon(path, ext, sleeping))
 	if piconpath:
 		return piconpath
 	if sleeping:
-		return ICONS + mediaIcon(ext) + ".png"
-	return recordingPicon(path) or ICONS + movieIcon(movies, service, path, length, ext) + ".png"
+		return iconFile(mediaIcon(ext))
+	return recordingPicon(path) or iconFile(movieIcon(movies, service, path, length, ext))
 
 
 def playerIcon(service):
 	path = service.getPath()
-	return recordingPicon(path) or ICONS + mediaIcon(splitext(path)[1].lower()) + ".png"
+	return recordingPicon(path) or iconFile(mediaIcon(splitext(path)[1].lower()))
 
 
 class DisplayIcon:
@@ -122,7 +125,7 @@ class DisplayIcon:
 		if filename and fileExists(filename):
 			size = icon.size()
 			self.iconLoader = ePicLoad()
-			self.iconLoader.setPara((size.width(), size.height(), 1, 1, False, 1, BACKGROUND))
+			self.iconLoader.setPara((size.width(), size.height(), 1, 1, False, 1, "#00" + LineSkin.THEMES[LineSkin.themeName()][1][1:]))
 			if self.iconLoader.startDecode(filename, 0, 0, False) == 0:
 				picture = self.iconLoader.getData()
 		if picture is not None:

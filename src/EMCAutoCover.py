@@ -38,7 +38,14 @@ PAUSE = 1		# seconds between two movies
 ERROR_PAUSE = 600		# seconds to wait when the server cannot be reached
 SEARCH_URL = "https://api.themoviedb.org/3/search/multi"
 IMAGE_URL = "https://image.tmdb.org/t/p/%s%s"
-API_KEY = bytes.fromhex("38373839636664336662616237646363663132363963336437643836376166666"[:-1]).decode()
+DEFAULT_KEY = bytes.fromhex("38373839636664336662616237646363663132363963336437643836376166666"[:-1]).decode()
+
+
+
+def apiKey():
+	"""The key for themoviedb.org: the one of the user, or the one that comes with EMC."""
+	return config.EMCMod.imdb.tmdb_key.value.strip() or DEFAULT_KEY
+
 
 GENRES = r"(?i)\s(Kom[oö]e?die|Trag[iö]e?kom[oö]e?die|Liebesfilm|Liebeskom[oö]e?die|Drama|Thriller|Krimi|Actionfilm|Horrorfilm|Western|Spielfilm|Fernsehfilm|TV-Film|Comedy)$"
 
@@ -100,9 +107,55 @@ def bestMatch(results, title, year, exact):
 	return max(matches, key=lambda x: x[:2])[2] if matches else None
 
 
-def fetchCover(title, path, languages, size):
-	"""Runs in a thread. True: saved, False: nothing found. Raises an exception on errors."""
+def coverLanguages(first=None):
+	"""The languages for the search, without doubles."""
+	return list(dict.fromkeys(filter(None, (first, language.getLanguage()[:2], config.EMCMod.imdb.language.value, "en"))))
+
+
+def searchMovies(text, lang):
+	"""Movies and series with this name. Runs in a thread. Raises an exception on errors."""
 	from requests import get  # Importing requests takes seconds on a slow receiver.
+	answer = get(SEARCH_URL, params={"api_key": apiKey(), "query": text, "language": lang}, timeout=(5, 10))
+	answer.raise_for_status()
+	return [entry for entry in answer.json().get("results") or [] if entry.get("media_type") in ("movie", "tv") and entry.get("poster_path")]
+
+
+def findCovers(title, languages, limit):
+	"""Covers to choose from: list of (name, year, "movie" or "tv", path of the picture). Runs in a thread."""
+	text, year = cleanTitle(title)
+	covers = {}
+	for name in searchTitles(text):
+		if len(plain(name)) < 1:
+			continue
+		for lang in languages:
+			for entry in searchMovies(name, lang):
+				date = (entry.get("release_date") or entry.get("first_air_date") or "")[:4]
+				covers.setdefault(entry["poster_path"], (entry.get("title") or entry.get("name") or "?", date, entry["media_type"], entry["poster_path"]))
+			if limit and len(covers) >= limit:
+				break
+		if limit and len(covers) >= limit:
+			break
+	covers = list(covers.values())
+	if year:
+		covers.sort(key=lambda cover: cover[1] != str(year))
+	return covers[:limit] if limit else covers
+
+
+def loadPicture(picture, size):
+	from requests import get  # Importing requests takes seconds on a slow receiver.
+	answer = get(IMAGE_URL % (size, picture), timeout=(5, 15))
+	answer.raise_for_status()
+	return answer.content
+
+
+def saveDescription(stem, text):
+	if text and not exists(stem + ".txt"):
+		with open(stem + ".txt", "w", encoding="utf-8") as output:
+			output.write(text)
+
+
+def fetchCover(title, path, languages, size, description=False):
+	"""Runs in a thread. True: saved, False: nothing found. Raises an exception on errors."""
 	stem, ext = splitext(path)
 	target = stem + ".jpg"
 	title, year = cleanTitle(title)
@@ -111,25 +164,24 @@ def fetchCover(title, path, languages, size):
 	year = year or yearFromMeta(stem, ext)
 	for number, text in enumerate(searchTitles(title)):
 		for lang in languages:
-			answer = get(SEARCH_URL, params={"api_key": API_KEY, "query": text, "language": lang}, timeout=(5, 10))
-			answer.raise_for_status()
-			entry = bestMatch(answer.json().get("results") or [], text, year if number == 0 else 0, number > 0)
+			entry = bestMatch(searchMovies(text, lang), text, year if number == 0 else 0, number > 0)
 			if entry:
-				picture = get(IMAGE_URL % (size, entry["poster_path"]), timeout=(5, 15))
-				picture.raise_for_status()
-				if not picture.content.startswith(b"\xff\xd8"):
+				picture = loadPicture(entry["poster_path"], size)
+				if not picture.startswith(b"\xff\xd8"):
 					return False
 				if exists(target):
 					return False
 				part = target + ".part"
 				try:
 					with open(part, "wb") as output:
-						output.write(picture.content)
+						output.write(picture)
 					replace(part, target)
 				except OSError:
 					if exists(part):
 						remove(part)
 					raise
+				if description:
+					saveDescription(stem, entry.get("overview"))
 				print(f"[EMC] AutoCover: '{basename(path)}' -> '{entry.get('title') or entry.get('name')}'")
 				return True
 	return False
@@ -208,10 +260,7 @@ class AutoCover:
 			title, path = self.queue.popleft()
 			if self.isWanted(path, self.hasCover):
 				self.busy = path
-				own = config.EMCMod.imdb.language.value
-				box = language.getLanguage()[:2]
-				languages = list(dict.fromkeys((box, own, "en")))
-				job = deferToThread(fetchCover, title, path, languages, config.EMCMod.imdb.preferred_coversize.value)
+				job = deferToThread(fetchCover, title, path, coverLanguages(), config.EMCMod.imdb.preferred_coversize.value)
 				job.addCallbacks(self.done, self.failed)
 				return
 		if self.queue:

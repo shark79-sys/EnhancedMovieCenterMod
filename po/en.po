@@ -11,8 +11,8 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Poedit 1.8.7\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Generator: Poedit 1.8.7\n"
 
 msgid " Deleting remotely recorded and it will display an rec-error dialog on the other DB."
 msgstr ""
@@ -164,7 +164,7 @@ msgid "Available plugins menu"
 msgstr ""
 
 msgid "Black"
-msgstr ""
+msgstr "Black"
 
 msgid "Blue button function"
 msgstr ""
@@ -363,7 +363,7 @@ msgid "Daily cleanup time"
 msgstr ""
 
 msgid "Dark green"
-msgstr ""
+msgstr "Dark green"
 
 msgid "Dark grey"
 msgstr ""
@@ -372,7 +372,7 @@ msgid "Dark orange"
 msgstr ""
 
 msgid "Dark red"
-msgstr ""
+msgstr "Dark red"
 
 msgid "Date format"
 msgstr ""
@@ -576,9 +576,6 @@ msgstr ""
 msgid "EMC Filebrowser"
 msgstr ""
 
-msgid "EMC Help"
-msgstr ""
-
 msgid "EMC Playlist - current playlist"
 msgstr ""
 
@@ -733,7 +730,7 @@ msgid "Green"
 msgstr ""
 
 msgid "Grey"
-msgstr ""
+msgstr "Grey"
 
 msgid "HELP_About"
 msgstr "Opens the About dialog box."
@@ -1638,9 +1635,6 @@ msgstr ""
 msgid "Preferred cover resolution (if possible):"
 msgstr ""
 
-msgid "Press green button to start search"
-msgstr ""
-
 msgid "Primary playback audio language"
 msgstr ""
 
@@ -1944,9 +1938,6 @@ msgid "Shuffle All"
 msgstr ""
 
 msgid "Shuffle All starting"
-msgstr ""
-
-msgid "Single Search:"
 msgstr ""
 
 msgid "Single search"
@@ -2345,12 +2336,6 @@ msgstr ""
 msgid "themoviedb.org + thetvdb.com"
 msgstr ""
 
-msgid "thetvdb cover number (standard cover):"
-msgstr ""
-
-msgid "thetvdb cover range per title:"
-msgstr ""
-
 msgid "thetvdb.com"
 msgstr ""
 
@@ -2413,3 +2398,243 @@ msgstr "Manually: covers only with the cover search in the menu. Automatically: 
 
 msgid "Keyboard"
 msgstr ""
+
+msgid "themoviedb.org cannot be reached. Please check the internet connection."
+msgstr "themoviedb.org cannot be reached. Please check the internet connection."
+
+msgid "themoviedb.org does not accept the key. Please check your own TMDB key in the cover search setup."
+msgstr "themoviedb.org does not accept the key. Please check your own TMDB key in the cover search setup."
+
+msgid "Choose cover"
+msgstr "Choose cover"
+
+msgid "Change search text"
+msgstr "Change search text"
+
+msgid "new"
+msgstr "new"
+
+msgid "Nothing found. Press green to change the search text."
+msgstr "Nothing found. Press green to change the search text."
+
+msgid "Covers found: %s"
+msgstr "Covers found: %s"
+
+msgid "Series"
+msgstr "Series"
+
+msgid "Finished. New covers: %s"
+msgstr "Finished. New covers: %s"
+
+msgid "Mark several movies with the VIDEO key. Copy, move, delete and cover search then work for all of them."
+msgstr "Mark several movies with the VIDEO key. Copy, move, delete and cover search then work for all of them."
+
+msgid "A folder for a series: mark the episodes, then choose \"Create directory\" in the menu. EMC offers to move the marked movies into it."
+msgstr "A folder for a series: mark the episodes, then choose \"Create directory\" in the menu. EMC offers to move the marked movies into it."
+
+msgid "Wrong or no cover: choose \"Cover search\" in the menu. With the green key you can change the search text."
+msgstr "Wrong or no cover: choose \"Cover search\" in the menu. With the green key you can change the search text."
+
+msgid "The functions you use most can be placed at the top of the menu: select the function in its group and press the blue key."
+msgstr "The functions you use most can be placed at the top of the menu: select the function in its group and press the blue key."
+
+msgid "The keys 1 to 9 open an entry of the menu directly."
+msgstr "The keys 1 to 9 open an entry of the menu directly."
+
+msgid "An error? Create an error report in the menu and attach the file to your post in the forum."
+msgstr "An error? Create an error report in the menu and attach the file to your post in the forum."
+
+msgid "%s long"
+msgstr "%s long"
+
+msgid "Keys and functions"
+msgstr "Keys and functions"
+
+msgid "The update is being downloaded and installed. Please wait..."
+msgstr "The update is being downloaded and installed. Please wait..."
+
+msgid "Installed version: %s"
+msgstr "Installed version: %s"
+
+msgid "The GUI must be restarted."
+msgstr "The GUI must be restarted."
+
+msgid "New version available: %s"
+msgstr "New version available: %s"
+
+msgid "The update could not be installed. Nothing was changed."
+msgstr "The update could not be installed. Nothing was changed."
+
+msgid "Install now"
+msgstr "Install now"
+
+msgid "Later"
+msgstr "Later"
+
+msgid "Version %s is installed."
+msgstr "Version %s is installed."
+
+msgid "Restart now"
+msgstr "Restart now"
+
+msgid "LIST AND COVERS"
+msgstr "LIST AND COVERS"
+
+msgid "Cover search for the whole folder"
+msgstr "Cover search for the whole folder"
+
+msgid "Help"
+msgstr "Help"
+
+msgid "Asking GitHub..."
+msgstr "Asking GitHub..."
+
+msgid "Error report"
+msgstr "Error report"
+
+msgid "Movie"
+msgstr "Movie"
+
+msgid "Playback"
+msgstr "Playback"
+
+msgid "Folder"
+msgstr "Folder"
+
+msgid "Bookmarks"
+msgstr "Bookmarks"
+
+msgid "Menu"
+msgstr "Menu"
+
+msgid "Functions"
+msgstr "Functions"
+
+msgid "Design"
+msgstr "Design"
+
+msgid "Settings"
+msgstr "Settings"
+
+msgid "Blue: favourite on / off"
+msgstr "Blue: favourite on / off"
+
+msgid "EMC Mod is up to date."
+msgstr "EMC Mod is up to date."
+
+msgid "Names of movies, addresses and keys are left out. Please read it before you publish it."
+msgstr "Names of movies, addresses and keys are left out. Please read it before you publish it."
+
+msgid "There is no report yet."
+msgstr "There is no report yet."
+
+msgid "Check now"
+msgstr "Check now"
+
+msgid "Check when EMC is opened"
+msgstr "Check when EMC is opened"
+
+msgid "Tips"
+msgstr "Tips"
+
+msgid "What's new"
+msgstr "What's new"
+
+msgid "The report could not be saved."
+msgstr "The report could not be saved."
+
+msgid "The directory could not be created."
+msgstr "The directory could not be created."
+
+msgid "Move the marked movies (%s) into the new directory?"
+msgstr "Move the marked movies (%s) into the new directory?"
+
+msgid "Updates"
+msgstr "Updates"
+
+msgid "Favourite"
+msgstr "Favourite"
+
+msgid "Create report"
+msgstr "Create report"
+
+msgid "Show last report"
+msgstr "Show last report"
+
+msgid "Debug output"
+msgstr "Debug output"
+
+msgid "All settings on one page"
+msgstr "All settings on one page"
+
+msgid "The report was saved:"
+msgstr "The report was saved:"
+
+msgid "%s available"
+msgstr "%s available"
+
+msgid "Number of covers to choose from:"
+msgstr "Number of covers to choose from:"
+
+msgid "Own TMDB key:"
+msgstr "Own TMDB key:"
+
+msgid "HELP_Own TMDB key"
+msgstr "Usually empty. Enter a key of your own from themoviedb.org only if the cover search no longer works with the built-in one."
+
+msgid "Movie list"
+msgstr "Movie list"
+
+msgid "Look"
+msgstr "Look"
+
+msgid "GitHub cannot be reached. Please check the internet connection."
+msgstr "GitHub cannot be reached. Please check the internet connection."
+
+msgid "HELP_Cache recording information"
+msgstr "Keeps the names, dates and channels of the recordings, so that the list opens faster. Useful for network shares."
+
+msgid "Cache recording information (useful for network shares)"
+msgstr "Cache recording information (useful for network shares)"
+
+msgid "Set all settings of this page to their defaults?"
+msgstr "Set all settings of this page to their defaults?"
+
+msgid "Dark blue"
+msgstr "Dark blue"
+
+msgid "Normal"
+msgstr "Normal"
+
+msgid "Small"
+msgstr "Small"
+
+msgid "Large"
+msgstr "Large"
+
+msgid "Colour"
+msgstr "Colour"
+
+msgid "Windows"
+msgstr "Windows"
+
+msgid "Transparency"
+msgstr "Transparency"
+
+msgid "Text size of the movie list"
+msgstr "Text size of the movie list"
+
+msgid "HELP_Colour"
+msgstr "The colour of the movie list, the menus, the player and the front display. Close EMC and open it again to see it."
+
+msgid "HELP_Windows"
+msgstr "Normal: windows with one colour. Glass: round corners and light edges, with the TV picture behind it. Then there is no small TV window. Close EMC and open it again to see it."
+
+msgid "HELP_Transparency"
+msgstr "The TV picture shines through the windows. Then there is no small TV window. Close EMC and open it again to see it."
+
+msgid "HELP_Text size of the movie list"
+msgstr "Large is easier to read from far away, small shows more movies. Close EMC and open it again to see it."
+
+msgid "Glass"
+msgstr "Glass"

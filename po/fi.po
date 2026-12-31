@@ -1,3 +1,4 @@
+#
 msgid ""
 msgstr ""
 "Project-Id-Version: EMC\n"
@@ -11,8 +12,8 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Poedit-Basepath: ..\n"
 "X-Generator: Poedit 3.0\n"
+"X-Poedit-Basepath: ..\n"
 "X-Poedit-SearchPath-0: src\n"
 
 msgid " Deleting remotely recorded and it will display an rec-error dialog on the other DB."
@@ -603,10 +604,6 @@ msgstr "EMC Kansikuvahaun asetukset"
 
 msgid "EMC Filebrowser"
 msgstr ""
-
-#, fuzzy
-msgid "EMC Help"
-msgstr "EMC asetukset"
 
 #, fuzzy
 msgid "EMC Playlist - current playlist"
@@ -1703,9 +1700,6 @@ msgstr "Ensisijainen ohjelmaoppaan kieli"
 msgid "Preferred cover resolution (if possible):"
 msgstr ""
 
-msgid "Press green button to start search"
-msgstr "Paina vihreää näppäintä aloittaaksesi haku"
-
 #, fuzzy
 msgid "Primary playback audio language"
 msgstr "Valitse ääniraita automaattisesti"
@@ -2025,9 +2019,6 @@ msgstr "Toista kaikki satunnaisessa järjestyksessä"
 #, fuzzy
 msgid "Shuffle All starting"
 msgstr "Toista kaikki satunnaisessa järjestyksessä"
-
-msgid "Single Search:"
-msgstr "Yksittäinen haku"
 
 msgid "Single search"
 msgstr "Yksittäinen haku"
@@ -2438,12 +2429,6 @@ msgstr "themoviedb.org"
 msgid "themoviedb.org + thetvdb.com"
 msgstr "themoviedb.org"
 
-msgid "thetvdb cover number (standard cover):"
-msgstr ""
-
-msgid "thetvdb cover range per title:"
-msgstr ""
-
 msgid "thetvdb.com"
 msgstr "thetvdb.com"
 
@@ -2483,8 +2468,6 @@ msgstr ""
 msgid "x"
 msgstr ""
 
-
-
 msgid "Two lines per movie"
 msgstr "Kaksi riviä elokuvaa kohti"
 
@@ -2508,3 +2491,243 @@ msgstr "Näppäimistö"
 
 msgid "HELP_Download covers"
 msgstr "Käsin: kansikuvat vain valikon kansikuvahaulla. Automaattisesti: puuttuvat kansikuvat haetaan themoviedb.org-palvelusta ja tallennetaan .jpg-tiedostona elokuvan viereen. Olemassa olevia kansikuvia ei koskaan korvata. Kansikuvahaussa poistettua väärää kansikuvaa ei ladata uudelleen."
+
+msgid "themoviedb.org cannot be reached. Please check the internet connection."
+msgstr "themoviedb.org ei vastaa. Tarkista internetyhteys."
+
+msgid "themoviedb.org does not accept the key. Please check your own TMDB key in the cover search setup."
+msgstr "themoviedb.org ei hyväksy avainta. Tarkista oma TMDB-avaimesi kansikuvahaun asetuksista."
+
+msgid "Choose cover"
+msgstr "Valitse kansikuva"
+
+msgid "Change search text"
+msgstr "Muuta hakutekstiä"
+
+msgid "new"
+msgstr "uusi"
+
+msgid "Nothing found. Press green to change the search text."
+msgstr "Mitään ei löytynyt. Muuta hakutekstiä vihreällä."
+
+msgid "Covers found: %s"
+msgstr "Kansikuvia löytyi: %s"
+
+msgid "Series"
+msgstr "Sarja"
+
+msgid "Finished. New covers: %s"
+msgstr "Valmis. Uusia kansikuvia: %s"
+
+msgid "Mark several movies with the VIDEO key. Copy, move, delete and cover search then work for all of them."
+msgstr "Merkitse useita elokuvia VIDEO-näppäimellä. Kopiointi, siirto, poisto ja kansikuvahaku koskevat silloin kaikkia."
+
+msgid "A folder for a series: mark the episodes, then choose \"Create directory\" in the menu. EMC offers to move the marked movies into it."
+msgstr "Kansio sarjalle: merkitse jaksot ja valitse valikosta \"Luo hakemisto\". EMC tarjoutuu siirtämään merkityt elokuvat sinne."
+
+msgid "Wrong or no cover: choose \"Cover search\" in the menu. With the green key you can change the search text."
+msgstr "Väärä tai puuttuva kansikuva: valitse valikosta \"Kansikuvahaku\". Vihreällä näppäimellä voit muuttaa hakutekstiä."
+
+msgid "The functions you use most can be placed at the top of the menu: select the function in its group and press the blue key."
+msgstr "Eniten käytetyt toiminnot voi sijoittaa valikon alkuun: valitse toiminto ryhmästään ja paina sinistä näppäintä."
+
+msgid "The keys 1 to 9 open an entry of the menu directly."
+msgstr "Näppäimet 1–9 avaavat valikon kohdan suoraan."
+
+msgid "An error? Create an error report in the menu and attach the file to your post in the forum."
+msgstr "Virhe? Luo valikossa virheraportti ja liitä tiedosto foorumiviestiisi."
+
+msgid "%s long"
+msgstr "%s pitkään"
+
+msgid "Keys and functions"
+msgstr "Näppäimet ja toiminnot"
+
+msgid "The update is being downloaded and installed. Please wait..."
+msgstr "Päivitystä ladataan ja asennetaan. Odota..."
+
+msgid "Installed version: %s"
+msgstr "Asennettu versio: %s"
+
+msgid "The GUI must be restarted."
+msgstr "Käyttöliittymä on käynnistettävä uudelleen."
+
+msgid "New version available: %s"
+msgstr "Uusi versio saatavilla: %s"
+
+msgid "The update could not be installed. Nothing was changed."
+msgstr "Päivitystä ei voitu asentaa. Mitään ei muutettu."
+
+msgid "Install now"
+msgstr "Asenna nyt"
+
+msgid "Later"
+msgstr "Myöhemmin"
+
+msgid "Version %s is installed."
+msgstr "Versio %s on asennettu."
+
+msgid "Restart now"
+msgstr "Käynnistä uudelleen nyt"
+
+msgid "LIST AND COVERS"
+msgstr "LUETTELO JA KANSIKUVAT"
+
+msgid "Cover search for the whole folder"
+msgstr "Kansikuvahaku koko kansiolle"
+
+msgid "Help"
+msgstr "Ohje"
+
+msgid "Asking GitHub..."
+msgstr "Kysytään GitHubilta..."
+
+msgid "Error report"
+msgstr "Virheraportti"
+
+msgid "Movie"
+msgstr "Elokuva"
+
+msgid "Playback"
+msgstr "Toisto"
+
+msgid "Folder"
+msgstr "Kansio"
+
+msgid "Bookmarks"
+msgstr "Kirjanmerkit"
+
+msgid "Menu"
+msgstr "Valikko"
+
+msgid "Functions"
+msgstr "Toiminnot"
+
+msgid "Design"
+msgstr "Ulkoasu"
+
+msgid "Settings"
+msgstr "Asetukset"
+
+msgid "Blue: favourite on / off"
+msgstr "Sininen: suosikki päälle / pois"
+
+msgid "EMC Mod is up to date."
+msgstr "EMC Mod on ajan tasalla."
+
+msgid "Names of movies, addresses and keys are left out. Please read it before you publish it."
+msgstr "Elokuvien nimet, osoitteet ja avaimet jätetään pois. Lue raportti ennen julkaisemista."
+
+msgid "There is no report yet."
+msgstr "Raporttia ei ole vielä."
+
+msgid "Check now"
+msgstr "Tarkista nyt"
+
+msgid "Check when EMC is opened"
+msgstr "Tarkista EMC:tä avattaessa"
+
+msgid "Tips"
+msgstr "Vinkit"
+
+msgid "What's new"
+msgstr "Uutta"
+
+msgid "The report could not be saved."
+msgstr "Raporttia ei voitu tallentaa."
+
+msgid "The directory could not be created."
+msgstr "Hakemistoa ei voitu luoda."
+
+msgid "Move the marked movies (%s) into the new directory?"
+msgstr "Siirretäänkö merkityt elokuvat (%s) uuteen hakemistoon?"
+
+msgid "Updates"
+msgstr "Päivitykset"
+
+msgid "Favourite"
+msgstr "Suosikki"
+
+msgid "Create report"
+msgstr "Luo raportti"
+
+msgid "Show last report"
+msgstr "Näytä viimeisin raportti"
+
+msgid "Debug output"
+msgstr "Virheenkorjaustuloste"
+
+msgid "All settings on one page"
+msgstr "Kaikki asetukset yhdellä sivulla"
+
+msgid "The report was saved:"
+msgstr "Raportti tallennettiin:"
+
+msgid "%s available"
+msgstr "%s saatavilla"
+
+msgid "Number of covers to choose from:"
+msgstr "Valittavien kansikuvien määrä:"
+
+msgid "Own TMDB key:"
+msgstr "Oma TMDB-avain:"
+
+msgid "HELP_Own TMDB key"
+msgstr "Yleensä tyhjä. Anna oma themoviedb.org-avain vain, jos kansikuvahaku ei enää toimi sisäänrakennetulla avaimella."
+
+msgid "Movie list"
+msgstr "Elokuvaluettelo"
+
+msgid "Look"
+msgstr "Yleisilme"
+
+msgid "GitHub cannot be reached. Please check the internet connection."
+msgstr "GitHub ei vastaa. Tarkista internetyhteys."
+
+msgid "HELP_Cache recording information"
+msgstr "Keeps the names, dates and channels of the recordings, so that the list opens faster. Useful for network shares."
+
+msgid "Cache recording information (useful for network shares)"
+msgstr "Cache recording information (useful for network shares)"
+
+msgid "Set all settings of this page to their defaults?"
+msgstr "Palautetaanko kaikki tämän sivun asetukset oletusarvoihin?"
+
+msgid "Dark blue"
+msgstr "Tummansininen"
+
+msgid "Normal"
+msgstr "Normaali"
+
+msgid "Small"
+msgstr "Pieni"
+
+msgid "Large"
+msgstr "Suuri"
+
+msgid "Colour"
+msgstr "Väri"
+
+msgid "Windows"
+msgstr "Ikkunat"
+
+msgid "Transparency"
+msgstr "Läpinäkyvyys"
+
+msgid "Text size of the movie list"
+msgstr "Elokuvaluettelon tekstin koko"
+
+msgid "HELP_Colour"
+msgstr "Elokuvaluettelon, valikoiden, soittimen ja etupaneelin näytön väri. Näkyy, kun EMC suljetaan ja avataan uudelleen."
+
+msgid "HELP_Windows"
+msgstr "Normaali: yksiväriset ikkunat. Lasi: pyöreät kulmat ja vaaleat reunat, takana TV-kuva. Silloin pientä TV-ikkunaa ei ole. Näkyy, kun EMC suljetaan ja avataan uudelleen."
+
+msgid "HELP_Transparency"
+msgstr "TV-kuva näkyy ikkunoiden läpi. Silloin pientä TV-ikkunaa ei ole. Näkyy, kun EMC suljetaan ja avataan uudelleen."
+
+msgid "HELP_Text size of the movie list"
+msgstr "Suuri on helpompi lukea kaukaa, pieni näyttää enemmän elokuvia. Näkyy, kun EMC suljetaan ja avataan uudelleen."
+
+msgid "Glass"
+msgstr "Lasi"

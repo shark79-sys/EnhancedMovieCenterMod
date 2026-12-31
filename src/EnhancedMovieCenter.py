@@ -28,6 +28,7 @@ from Screens.LocationBox import LocationBox
 from Screens.MessageBox import MessageBox
 from enigma import eTimer, getDesktop
 import os
+from re import sub
 
 from itertools import cycle
 
@@ -101,6 +102,26 @@ def next_predefined_settings(key=""):
 				return k
 
 
+# The pages of the menu: name of the section, setup level of Enigma2 from which it is shown
+SETUP_PAGES = (("GENERAL", 0), ("KEYMAPPING", 0), ("AUTOSTART", 0), ("DISPLAY-SETTINGS", 0), ("DVD / BLU-RAY / FOLDERS", 1),
+	("OTHER", 0), ("TRASHCAN", 0), ("LANGUAGE", 1), ("DELAYS", 2), ("AUDIO METADATA", 0))
+DESIGN_PAGES = (("SKIN-SETTINGS", 0), ("LIST AND COVERS", 0))
+PAGE_TITLES = {"DISPLAY-SETTINGS": "Movie list", "SKIN-SETTINGS": "Look"}
+
+
+def sectionTitle(section):
+	"""The name of a section in normal letters."""
+	if section in PAGE_TITLES:
+		return _(PAGE_TITLES[section])
+
+	def normal(word):
+		if word.group() == "DVD":
+			return "DVD"
+		# Short words like "and" stay small
+		return word.group().lower() if word.start() and len(word.group()) <= 3 and word.group() not in ("BLU", "RAY") else word.group().capitalize()
+	return sub(r"[^\W\d_]+", normal, _(section))
+
+
 class EnhancedMovieCenterMenu(ConfigListScreenExt, Screen):
 	if sz_w == 1920:
 		skin = """
@@ -143,12 +164,14 @@ class EnhancedMovieCenterMenu(ConfigListScreenExt, Screen):
 		<widget source="help" valign="center" render="Label" position="10,513" size="1180,95" font="Regular;20" halign="center" />
 		</screen>"""
 
-	def __init__(self, session):
+	def __init__(self, session, section=None):
+		"""section: the name of the one section to show, or None for all of them."""
 		Screen.__init__(self, session)
+		self.section_shown = section
 		self.skinName = "EnhancedMovieCenterMenu"
 		self.skin = EnhancedMovieCenterMenu.skin
 		LineSkin.applyTo(self, LineSkin.setupSkin)
-		self.screenTitle = _("Setup")
+		self.pageTitle = sectionTitle(section) if section else _("Setup")
 
 		self["actions"] = ActionMap(["SetupActions", "OkCancelActions", "EMCModConfigActions"],
 		{
@@ -300,7 +323,7 @@ class EnhancedMovieCenterMenu(ConfigListScreenExt, Screen):
 			(_("Scan linked folders"), config.EMCMod.scan_linked, None, None, 1, [], _("HELP_scan_linked"), False, True),
 
 			(self.section, _("OTHER"), None, None, 0, [], "", None, None),
-			(_("Try to load titles from .meta files"), config.EMCMod.movie_metaload, None, None, 0, [], _("HELP_Try to load titles from .meta files"), False, True),
+			(_("Try to load titles from .meta files"), config.EMCMod.movie_metaload, None, None, 0, [], _("HELP_Try to load titles from .meta files"), None, True),
 			(_("Try to load extra title and more from .meta files"), config.EMCMod.movie_metaload_all, None, None, 0, [-1], _("HELP_Try to load extra title and more from .meta files"), "no", "title"),
 			(_("Try to load titles from .eit files"), config.EMCMod.movie_eitload, None, None, 0, [], _("HELP_Try to load titles from .eit files"), False, True),
 			(_("Replace special chars in title"), config.EMCMod.replace_specialchars, None, None, 2, [], _("HELP_Replace special chars in title"), False, None),
@@ -374,9 +397,14 @@ class EnhancedMovieCenterMenu(ConfigListScreenExt, Screen):
 			(self.section, _("SKIN-SETTINGS"), None, None, 0, [], "", None, None),
 			(_("Use original EMC-skin (needs reopen)"), config.EMCMod.use_orig_skin, None, None, 0, [], _("HELP_Use original EMC-skin (needs reopen)"), None, None),
 			(_("Style for original EMC-skin (needs reopen)"), config.EMCMod.skinstyle, None, None, 0, [-1], _("HELP_Style for original EMC-skin (needs reopen)"), None, None),
+			(_("Colour"), config.EMCMod.theme, None, None, 0, [-2], _("HELP_Colour"), None, None),
+			(_("Windows"), config.EMCMod.window_style, None, None, 0, [-3], _("HELP_Windows"), None, None),
+			(_("Transparency"), config.EMCMod.transparency, None, None, 0, [-4], _("HELP_Transparency"), None, None),
+			(_("Text size of the movie list"), config.EMCMod.text_size, None, None, 0, [-5], _("HELP_Text size of the movie list"), None, None),
 
 			(_("Listbox is skin able"), config.EMCMod.skin_able, None, None, 0, [], _("HELP_Listbox is skin able"), None, None),
 
+			(self.section, _("LIST AND COVERS"), None, None, 0, [], "", None, None),
 			(_("Date format"), config.EMCMod.movie_date_format, None, None, 0, [], _("HELP_Date format"), None, None),
 			(_("Horizontal alignment for date"), config.EMCMod.movie_date_position, None, None, 0, [], _("HELP_Horizontal alignment for date"), None, None),
 			(_("Horizontal alignment for count / size"), config.EMCMod.count_size_position, None, None, 0, [], _("HELP_Horizontal alignment for count / size"), None, None),
@@ -385,7 +413,7 @@ class EnhancedMovieCenterMenu(ConfigListScreenExt, Screen):
 			(_("Show link arrow"), config.EMCMod.link_icons, None, None, 0, [-1], _("HELP_Show link arrow"), False, True),
 
 			(_("Show movie picons"), config.EMCMod.movie_picons, None, None, 0, [], _("HELP_Show movie picons"), None, None),
-			(_("Position movie picons"), config.EMCMod.movie_picons_pos, None, None, 0, [7, -1], _("HELP_Position movie picons"), None, None),
+			(_("Position movie picons"), config.EMCMod.movie_picons_pos, None, None, 0, [8, -1], _("HELP_Position movie picons"), None, None),
 			(_("Own Path to movie picons"), config.EMCMod.movie_picons_path_own, None, None, 0, [-2], _("HELP_Own Path to movie picons"), None, None),
 			(_("Path to movie picons"), config.EMCMod.movie_picons_path, None, self.openLocationBox, 0, [-3, -1], _("HELP_Path to movie picons"), None, None),
 
@@ -449,11 +477,23 @@ class EnhancedMovieCenterMenu(ConfigListScreenExt, Screen):
 		]
 		)
 
+	def shownConfig(self):
+		"""(index, entry) of the entries of the shown section."""
+		shown = self.section_shown is None
+		for i, conf in enumerate(self.EMCConfig):
+			# A section without a name is only a gap
+			if conf[0] == self.section and conf[1] and self.section_shown:
+				shown = conf[1] == _(self.section_shown)
+				if shown:
+					continue
+			if shown:
+				yield i, conf
+
 	def createConfig(self):
 		list = []
 		pds = get_predefined_columns()
 		pdname = ""
-		for i, conf in enumerate(self.EMCConfig):
+		for i, conf in self.shownConfig():
 			# 0 entry text
 			# 1 variable
 			# 2 validation
@@ -462,6 +502,8 @@ class EnhancedMovieCenterMenu(ConfigListScreenExt, Screen):
 			# 5 parent entries
 			# 6 help text
 			# Config item must be valid for current usage setup level
+			if conf[1] is config.EMCMod.transparency and LineSkin.windowStyle() != "flat":
+				continue		# the glass has a fixed transparency
 			if config.usage.setup_level.index >= conf[4]:
 				# Parent entries must be true
 				for parent in conf[5]:
@@ -476,11 +518,9 @@ class EnhancedMovieCenterMenu(ConfigListScreenExt, Screen):
 					if conf[0] == self.section:
 						if len(list) > 1:
 							list.append(getConfigListEntry("", config.EMCMod.fake_entry, None, None, 0, [], ""))
-						if conf[1] == "":
-							list.append(getConfigListEntry("<DUMMY CONFIGSECTION>"))
-						else:
+						if conf[1]:		# a section without a name is only a gap
 							list.append(getConfigListEntry(conf[1]))
-						list.append(getConfigListEntry(conf[0]))
+							list.append(getConfigListEntry(conf[0]))
 					else:
 						list.append(getConfigListEntry(conf[0], conf[1], conf[2], conf[3], conf[4], conf[5], conf[6]))  # not needed conf[7], conf[8]
 					# Check for predefined config match
@@ -493,21 +533,29 @@ class EnhancedMovieCenterMenu(ConfigListScreenExt, Screen):
 								continue
 		self.list = list
 		self["config"].setList(self.list)
+		if self.section_shown:
+			# The presets are for all settings together
+			self.setTitle(self.pageTitle)
+			self["key_blue"].setText(_("Default"))
+			return
 		if pds:
 			pdname, id = get_predefined_nameid(pds[0])
-			self.setTitle(self.screenTitle + " <" + id + ">")
+			self.setTitle(self.pageTitle + " <" + id + ">")
 		else:
-			self.setTitle(self.screenTitle)
+			self.setTitle(self.pageTitle)
 		self["key_blue"].setText(next_predefined_settings(pdname))
 
 	def loadPredefinedSettings(self):
 		#WORKAROUND E2 doesn't send dedicated short or long pressed key events
 		if self.keylong:
 			self.keylong = False
+		if self.section_shown:
+			self.loadPageDefaults()
+			return
 		# Load next predefined values, Button text indicates already the next values
 		column, id = get_predefined_value(self["key_blue"].getText())
 		# Refresh is done implizit on change
-		for conf in self.EMCConfig:
+		for i, conf in self.shownConfig():
 			#print conf
 			# None values will be ignored
 			if conf[column] is not None:
@@ -515,14 +563,20 @@ class EnhancedMovieCenterMenu(ConfigListScreenExt, Screen):
 				conf[1].value = conf[column]
 		self.createConfig()
 
+	def loadPageDefaults(self):
+		self.session.openWithCallback(self.loadDefaultSettingsCB, MessageBox, _("Set all settings of this page to their defaults?"), MessageBox.TYPE_YESNO, default=False)
+
 	def loadDefaultSettings(self):
 		self.keylong = True
+		if self.section_shown:
+			self.loadPageDefaults()
+			return
 		self.session.openWithCallback(self.loadDefaultSettingsCB, MessageBox, _("Load default settings will overwrite all settings, really load them?"), MessageBox.TYPE_YESNO)
 
 	def loadDefaultSettingsCB(self, result):
 		if result:
 			# Refresh is done implizit on change
-			for conf in self.EMCConfig:
+			for i, conf in self.shownConfig():
 				if len(conf) > 1 and conf[0] != self.section:
 					conf[1].value = conf[1].default
 			self.createConfig()
@@ -585,7 +639,7 @@ class EnhancedMovieCenterMenu(ConfigListScreenExt, Screen):
 						try:
 							if self.list[i + parent][2] is not None:
 								# execute parent value changed -function
-								if self.list[i + parent][2](self.EMCConfig[i + parent][1]) is not None:
+								if self.list[i + parent][2](self.list[i + parent][1]) is not None:
 									# Stop exiting, user has to correct the config
 									config.EMCMod.movie_finished_clean.addNotifier(self.changedEntry, initial_call=False, immediate_feedback=True)
 									return
@@ -606,9 +660,10 @@ class EnhancedMovieCenterMenu(ConfigListScreenExt, Screen):
 		elif isinstance(config.EMCMod.movie_finished_clean.notifiers, list):
 			config.EMCMod.movie_finished_clean.notifiers = []
 
-		for x in self["config"].list:
-			if len(x) > 1:
-				x[1].cancel()
+		# Also the ones that are hidden at the moment, a preset may have changed them
+		for i, conf in self.shownConfig():
+			if conf[0] != self.section:
+				conf[1].cancel()
 		self.close()
 
 	def launchListSet(self, element):

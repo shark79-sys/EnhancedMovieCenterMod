@@ -1,3 +1,4 @@
+#
 msgid ""
 msgstr ""
 "Project-Id-Version: EMC\n"
@@ -10,10 +11,10 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Poedit 1.8.7\n"
-"X-Poedit-KeywordsList: _;gettext;gettext_noop;_()\n"
-"X-Poedit-Basepath: ..\n"
 "Plural-Forms: nplurals=3; plural=(n==1?0:(((n%100>19)||((n%100==0)&&(n!=0)))?2:1));\n"
+"X-Generator: Poedit 1.8.7\n"
+"X-Poedit-Basepath: ..\n"
+"X-Poedit-KeywordsList: _;gettext;gettext_noop;_()\n"
 "X-Poedit-SearchPath-0: src\n"
 
 msgid " Deleting remotely recorded and it will display an rec-error dialog on the other DB."
@@ -171,7 +172,7 @@ msgid "Available plugins menu"
 msgstr "Meniul plugin-uri disponibile"
 
 msgid "Black"
-msgstr ""
+msgstr "Negru"
 
 msgid "Blue button function"
 msgstr "Funcţie butonu albastru"
@@ -370,7 +371,7 @@ msgid "Daily cleanup time"
 msgstr "Ora zilnica de curatare"
 
 msgid "Dark green"
-msgstr ""
+msgstr "Verde închis"
 
 msgid "Dark grey"
 msgstr ""
@@ -379,7 +380,7 @@ msgid "Dark orange"
 msgstr ""
 
 msgid "Dark red"
-msgstr ""
+msgstr "Roșu închis"
 
 msgid "Date format"
 msgstr "Format data"
@@ -587,10 +588,6 @@ msgstr ""
 msgid "EMC Filebrowser"
 msgstr ""
 
-#, fuzzy
-msgid "EMC Help"
-msgstr "Setup EMC"
-
 msgid "EMC Playlist - current playlist"
 msgstr ""
 
@@ -746,7 +743,7 @@ msgid "Green"
 msgstr ""
 
 msgid "Grey"
-msgstr ""
+msgstr "Gri"
 
 msgid "HELP_About"
 msgstr "HELP_Despre"
@@ -1580,9 +1577,6 @@ msgstr "Limba favorita EPG"
 msgid "Preferred cover resolution (if possible):"
 msgstr ""
 
-msgid "Press green button to start search"
-msgstr "Apăsaţi butonul verde pentru a începe cautarea"
-
 msgid "Primary playback audio language"
 msgstr "Limba primara audio"
 
@@ -1887,9 +1881,6 @@ msgstr "Start redare aleatorie"
 
 msgid "Shuffle All starting"
 msgstr "Start redare aleatorie"
-
-msgid "Single Search:"
-msgstr "Cautare singulara:"
 
 msgid "Single search"
 msgstr "Căutare singulara"
@@ -2304,12 +2295,6 @@ msgstr "themoviedb.org"
 msgid "themoviedb.org + thetvdb.com"
 msgstr "themoviedb.org"
 
-msgid "thetvdb cover number (standard cover):"
-msgstr ""
-
-msgid "thetvdb cover range per title:"
-msgstr ""
-
 msgid "thetvdb.com"
 msgstr "thetvdb.com"
 
@@ -2349,8 +2334,6 @@ msgstr "Vezi extensiile..."
 msgid "x"
 msgstr ""
 
-
-
 msgid "Two lines per movie"
 msgstr "Două rânduri per film"
 
@@ -2374,3 +2357,243 @@ msgstr "Tastatură"
 
 msgid "HELP_Download covers"
 msgstr "Manual: coperți doar prin căutarea de coperți din meniu. Automat: coperțile lipsă sunt căutate pe themoviedb.org și salvate ca .jpg lângă film. Coperțile existente nu sunt suprascrise niciodată. O copertă greșită ștearsă în căutarea de coperți nu este descărcată din nou."
+
+msgid "themoviedb.org cannot be reached. Please check the internet connection."
+msgstr "themoviedb.org nu poate fi accesat. Verificați conexiunea la internet."
+
+msgid "themoviedb.org does not accept the key. Please check your own TMDB key in the cover search setup."
+msgstr "themoviedb.org nu acceptă cheia. Verificați propria cheie TMDB în setările căutării de coperți."
+
+msgid "Choose cover"
+msgstr "Alege coperta"
+
+msgid "Change search text"
+msgstr "Schimbă textul căutat"
+
+msgid "new"
+msgstr "nou"
+
+msgid "Nothing found. Press green to change the search text."
+msgstr "Nu s-a găsit nimic. Apăsați verde pentru a schimba textul căutat."
+
+msgid "Covers found: %s"
+msgstr "Coperți găsite: %s"
+
+msgid "Series"
+msgstr "Serial"
+
+msgid "Finished. New covers: %s"
+msgstr "Gata. Coperți noi: %s"
+
+msgid "Mark several movies with the VIDEO key. Copy, move, delete and cover search then work for all of them."
+msgstr "Marcați mai multe filme cu tasta VIDEO. Copierea, mutarea, ștergerea și căutarea de coperți se aplică atunci tuturor."
+
+msgid "A folder for a series: mark the episodes, then choose \"Create directory\" in the menu. EMC offers to move the marked movies into it."
+msgstr "Un dosar pentru un serial: marcați episoadele și alegeți \"Creaza un director\" în meniu. EMC propune mutarea filmelor marcate acolo."
+
+msgid "Wrong or no cover: choose \"Cover search\" in the menu. With the green key you can change the search text."
+msgstr "Copertă greșită sau lipsă: alegeți \"Cauta coperta\" în meniu. Cu tasta verde puteți schimba textul căutat."
+
+msgid "The functions you use most can be placed at the top of the menu: select the function in its group and press the blue key."
+msgstr "Funcțiile cele mai folosite pot sta în partea de sus a meniului: selectați funcția în grupul ei și apăsați tasta albastră."
+
+msgid "The keys 1 to 9 open an entry of the menu directly."
+msgstr "Tastele 1 până la 9 deschid direct o intrare din meniu."
+
+msgid "An error? Create an error report in the menu and attach the file to your post in the forum."
+msgstr "O eroare? Creați un raport de erori în meniu și atașați fișierul la mesajul din forum."
+
+msgid "%s long"
+msgstr "%s lung"
+
+msgid "Keys and functions"
+msgstr "Taste și funcții"
+
+msgid "The update is being downloaded and installed. Please wait..."
+msgstr "Actualizarea se descarcă și se instalează. Vă rugăm așteptați..."
+
+msgid "Installed version: %s"
+msgstr "Versiune instalată: %s"
+
+msgid "The GUI must be restarted."
+msgstr "GUI trebuie repornit."
+
+msgid "New version available: %s"
+msgstr "Versiune nouă disponibilă: %s"
+
+msgid "The update could not be installed. Nothing was changed."
+msgstr "Actualizarea nu a putut fi instalată. Nu s-a schimbat nimic."
+
+msgid "Install now"
+msgstr "Instalează acum"
+
+msgid "Later"
+msgstr "Mai târziu"
+
+msgid "Version %s is installed."
+msgstr "Versiunea %s este instalată."
+
+msgid "Restart now"
+msgstr "Repornește acum"
+
+msgid "LIST AND COVERS"
+msgstr "LISTĂ ȘI COPERȚI"
+
+msgid "Cover search for the whole folder"
+msgstr "Căutare de coperți pentru tot dosarul"
+
+msgid "Help"
+msgstr "Ajutor"
+
+msgid "Asking GitHub..."
+msgstr "Se întreabă GitHub..."
+
+msgid "Error report"
+msgstr "Raport de erori"
+
+msgid "Movie"
+msgstr "Film"
+
+msgid "Playback"
+msgstr "Redare"
+
+msgid "Folder"
+msgstr "Dosar"
+
+msgid "Bookmarks"
+msgstr "Semne de carte"
+
+msgid "Menu"
+msgstr "Meniu"
+
+msgid "Functions"
+msgstr "Funcții"
+
+msgid "Design"
+msgstr "Design"
+
+msgid "Settings"
+msgstr "Setări"
+
+msgid "Blue: favourite on / off"
+msgstr "Albastru: favorit da / nu"
+
+msgid "EMC Mod is up to date."
+msgstr "EMC Mod este actualizat."
+
+msgid "Names of movies, addresses and keys are left out. Please read it before you publish it."
+msgstr "Numele filmelor, adresele și cheile sunt omise. Citiți-l înainte de a-l publica."
+
+msgid "There is no report yet."
+msgstr "Nu există încă un raport."
+
+msgid "Check now"
+msgstr "Verifică acum"
+
+msgid "Check when EMC is opened"
+msgstr "Verifică la deschiderea EMC"
+
+msgid "Tips"
+msgstr "Sfaturi"
+
+msgid "What's new"
+msgstr "Noutăți"
+
+msgid "The report could not be saved."
+msgstr "Raportul nu a putut fi salvat."
+
+msgid "The directory could not be created."
+msgstr "Directorul nu a putut fi creat."
+
+msgid "Move the marked movies (%s) into the new directory?"
+msgstr "Mutați filmele marcate (%s) în noul director?"
+
+msgid "Updates"
+msgstr "Actualizări"
+
+msgid "Favourite"
+msgstr "Favorit"
+
+msgid "Create report"
+msgstr "Creează raport"
+
+msgid "Show last report"
+msgstr "Arată ultimul raport"
+
+msgid "Debug output"
+msgstr "Ieșire de depanare"
+
+msgid "All settings on one page"
+msgstr "Toate setările pe o pagină"
+
+msgid "The report was saved:"
+msgstr "Raportul a fost salvat:"
+
+msgid "%s available"
+msgstr "%s disponibilă"
+
+msgid "Number of covers to choose from:"
+msgstr "Numărul de coperți din care se alege:"
+
+msgid "Own TMDB key:"
+msgstr "Cheie TMDB proprie:"
+
+msgid "HELP_Own TMDB key"
+msgstr "De obicei gol. Introduceți o cheie proprie de la themoviedb.org doar dacă căutarea de coperți nu mai funcționează cu cea integrată."
+
+msgid "Movie list"
+msgstr "Lista de filme"
+
+msgid "Look"
+msgstr "Aspect"
+
+msgid "GitHub cannot be reached. Please check the internet connection."
+msgstr "GitHub nu poate fi accesat. Verificați conexiunea la internet."
+
+msgid "HELP_Cache recording information"
+msgstr "Keeps the names, dates and channels of the recordings, so that the list opens faster. Useful for network shares."
+
+msgid "Cache recording information (useful for network shares)"
+msgstr "Cache recording information (useful for network shares)"
+
+msgid "Set all settings of this page to their defaults?"
+msgstr "Readuceți toate setările acestei pagini la valorile implicite?"
+
+msgid "Dark blue"
+msgstr "Albastru închis"
+
+msgid "Normal"
+msgstr "Normal"
+
+msgid "Small"
+msgstr "Mic"
+
+msgid "Large"
+msgstr "Mare"
+
+msgid "Colour"
+msgstr "Culoare"
+
+msgid "Windows"
+msgstr "Ferestre"
+
+msgid "Transparency"
+msgstr "Transparență"
+
+msgid "Text size of the movie list"
+msgstr "Mărimea textului listei de filme"
+
+msgid "HELP_Colour"
+msgstr "Culoarea listei de filme, a meniurilor, a playerului și a afișajului frontal. Închideți și redeschideți EMC pentru a o vedea."
+
+msgid "HELP_Windows"
+msgstr "Normal: ferestre într-o singură culoare. Sticlă: colțuri rotunde și margini deschise, cu imaginea TV în spate. Atunci nu există fereastra TV mică. Închideți și redeschideți EMC pentru a vedea."
+
+msgid "HELP_Transparency"
+msgstr "Imaginea TV se vede prin ferestre. Atunci nu există fereastra TV mică. Închideți și redeschideți EMC pentru a vedea."
+
+msgid "HELP_Text size of the movie list"
+msgstr "Mare se citește mai ușor de departe, mic arată mai multe filme. Închideți și redeschideți EMC pentru a vedea."
+
+msgid "Glass"
+msgstr "Sticlă"

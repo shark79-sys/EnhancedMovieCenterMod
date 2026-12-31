@@ -1,3 +1,4 @@
+#
 msgid ""
 msgstr ""
 "Project-Id-Version: Translation to Arabic language for EMC Enigma2 plugin\n"
@@ -10,12 +11,12 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Poedit-SourceCharset: UTF-8\n"
-"X-Generator: Poedit 2.2\n"
-"X-Poedit-KeywordsList: -;gettext;gettext_noop;_\n"
-"X-Poedit-Basepath: ../src\n"
 "Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5);\n"
+"X-Generator: Poedit 2.2\n"
+"X-Poedit-Basepath: ../src\n"
+"X-Poedit-KeywordsList: -;gettext;gettext_noop;_\n"
 "X-Poedit-SearchPath-0: .\n"
+"X-Poedit-SourceCharset: UTF-8\n"
 
 msgid " Deleting remotely recorded and it will display an rec-error dialog on the other DB."
 msgstr " حذف المسجلة عن بعد سيتم عرض الحوار rec-خطا علي DB الأخرى."
@@ -612,10 +613,6 @@ msgstr "ضبط بحث عن الغلاف لمركز مشغل الافلام"
 
 msgid "EMC Filebrowser"
 msgstr "تصفح ملفات لمركز مشغل الافلام"
-
-#, fuzzy
-msgid "EMC Help"
-msgstr "ضبط مركز مشغل الافلام"
 
 msgid "EMC Playlist - current playlist"
 msgstr "قائمة التشغيل الحالية مركز مشغل الأفلام - قائمة التشغيل الحالية"
@@ -1626,9 +1623,6 @@ msgstr "اللغة المفضلة لدليل البرامج الإلكتروني
 msgid "Preferred cover resolution (if possible):"
 msgstr "الدقة المفضلة للغلاف (إن وجدت)"
 
-msgid "Press green button to start search"
-msgstr "اضغط علي الزر الأخضر لبدء البحث"
-
 msgid "Primary playback audio language"
 msgstr "لغة القناة الصوتية الرئيسية"
 
@@ -1932,9 +1926,6 @@ msgstr "تشغيل القائمة عشوائيآ"
 
 msgid "Shuffle All starting"
 msgstr "بدء تشغيل القائمة عشوائيآ"
-
-msgid "Single Search:"
-msgstr "بحث منفرد:"
 
 msgid "Single search"
 msgstr "بحث منفرد"
@@ -2343,12 +2334,6 @@ msgstr "themoviedb.org"
 msgid "themoviedb.org + thetvdb.com"
 msgstr "themoviedb.org + thetvdb.com"
 
-msgid "thetvdb cover number (standard cover):"
-msgstr "رقم تغطيه thetvdb (الغطاء القياسي):"
-
-msgid "thetvdb cover range per title:"
-msgstr "نطاق تغطيه thetvdb لكل عنوان:"
-
 msgid "thetvdb.com"
 msgstr "thetvdb.com"
 
@@ -2388,8 +2373,6 @@ msgstr "مشاهدة الملحقات..."
 msgid "x"
 msgstr ""
 
-
-
 msgid "Two lines per movie"
 msgstr "سطران لكل فيلم"
 
@@ -2413,3 +2396,243 @@ msgstr "لوحة المفاتيح"
 
 msgid "HELP_Download covers"
 msgstr "يدويًا: الأغلفة فقط عبر البحث عن الأغلفة في القائمة. تلقائيًا: يتم البحث عن الأغلفة الناقصة في themoviedb.org وحفظها بصيغة .jpg بجانب الفيلم. لا يتم استبدال الأغلفة الموجودة أبدًا. الغلاف الخاطئ الذي يُحذف في البحث عن الأغلفة لا يتم تنزيله مرة أخرى."
+
+msgid "themoviedb.org cannot be reached. Please check the internet connection."
+msgstr "تعذّر الوصول إلى themoviedb.org. يرجى التحقق من الاتصال بالإنترنت."
+
+msgid "themoviedb.org does not accept the key. Please check your own TMDB key in the cover search setup."
+msgstr "لا يقبل themoviedb.org المفتاح. يرجى التحقق من مفتاح TMDB الخاص بك في إعدادات البحث عن الأغلفة."
+
+msgid "Choose cover"
+msgstr "اختيار الغلاف"
+
+msgid "Change search text"
+msgstr "تغيير نص البحث"
+
+msgid "new"
+msgstr "جديد"
+
+msgid "Nothing found. Press green to change the search text."
+msgstr "لم يُعثر على شيء. اضغط الأخضر لتغيير نص البحث."
+
+msgid "Covers found: %s"
+msgstr "الأغلفة الموجودة: %s"
+
+msgid "Series"
+msgstr "مسلسل"
+
+msgid "Finished. New covers: %s"
+msgstr "انتهى. أغلفة جديدة: %s"
+
+msgid "Mark several movies with the VIDEO key. Copy, move, delete and cover search then work for all of them."
+msgstr "حدّد عدة أفلام بزر VIDEO. عندها يسري النسخ والنقل والحذف والبحث عن الأغلفة عليها جميعًا."
+
+msgid "A folder for a series: mark the episodes, then choose \"Create directory\" in the menu. EMC offers to move the marked movies into it."
+msgstr "مجلد لمسلسل: حدّد الحلقات ثم اختر \"إنشاء دليل\" من القائمة. يعرض EMC نقل الأفلام المحددة إليه."
+
+msgid "Wrong or no cover: choose \"Cover search\" in the menu. With the green key you can change the search text."
+msgstr "غلاف خاطئ أو مفقود: اختر \"بحث عن الغلاف\" من القائمة. يمكنك تغيير نص البحث بالزر الأخضر."
+
+msgid "The functions you use most can be placed at the top of the menu: select the function in its group and press the blue key."
+msgstr "يمكن وضع الوظائف الأكثر استخدامًا في أعلى القائمة: اختر الوظيفة في مجموعتها واضغط الزر الأزرق."
+
+msgid "The keys 1 to 9 open an entry of the menu directly."
+msgstr "تفتح الأزرار من 1 إلى 9 عنصر القائمة مباشرة."
+
+msgid "An error? Create an error report in the menu and attach the file to your post in the forum."
+msgstr "هل حدث خطأ؟ أنشئ تقرير أخطاء من القائمة وأرفق الملف بمشاركتك في المنتدى."
+
+msgid "%s long"
+msgstr "%s مطوّلًا"
+
+msgid "Keys and functions"
+msgstr "الأزرار والوظائف"
+
+msgid "The update is being downloaded and installed. Please wait..."
+msgstr "يجري تنزيل التحديث وتثبيته. يرجى الانتظار..."
+
+msgid "Installed version: %s"
+msgstr "الإصدار المثبت: %s"
+
+msgid "The GUI must be restarted."
+msgstr "يجب إعادة تشغيل الواجهة."
+
+msgid "New version available: %s"
+msgstr "يتوفر إصدار جديد: %s"
+
+msgid "The update could not be installed. Nothing was changed."
+msgstr "تعذّر تثبيت التحديث. لم يتغير شيء."
+
+msgid "Install now"
+msgstr "تثبيت الآن"
+
+msgid "Later"
+msgstr "لاحقًا"
+
+msgid "Version %s is installed."
+msgstr "تم تثبيت الإصدار %s."
+
+msgid "Restart now"
+msgstr "إعادة التشغيل الآن"
+
+msgid "LIST AND COVERS"
+msgstr "القائمة والأغلفة"
+
+msgid "Cover search for the whole folder"
+msgstr "البحث عن الأغلفة للمجلد بأكمله"
+
+msgid "Help"
+msgstr "مساعدة"
+
+msgid "Asking GitHub..."
+msgstr "جارٍ سؤال GitHub..."
+
+msgid "Error report"
+msgstr "تقرير الأخطاء"
+
+msgid "Movie"
+msgstr "فيلم"
+
+msgid "Playback"
+msgstr "التشغيل"
+
+msgid "Folder"
+msgstr "مجلد"
+
+msgid "Bookmarks"
+msgstr "الإشارات المرجعية"
+
+msgid "Menu"
+msgstr "القائمة"
+
+msgid "Functions"
+msgstr "الوظائف"
+
+msgid "Design"
+msgstr "التصميم"
+
+msgid "Settings"
+msgstr "الإعدادات"
+
+msgid "Blue: favourite on / off"
+msgstr "الأزرق: المفضلة تشغيل / إيقاف"
+
+msgid "EMC Mod is up to date."
+msgstr "EMC Mod محدّث."
+
+msgid "Names of movies, addresses and keys are left out. Please read it before you publish it."
+msgstr "لا يتضمن أسماء الأفلام والعناوين والمفاتيح. يرجى قراءته قبل نشره."
+
+msgid "There is no report yet."
+msgstr "لا يوجد تقرير بعد."
+
+msgid "Check now"
+msgstr "تحقق الآن"
+
+msgid "Check when EMC is opened"
+msgstr "التحقق عند فتح EMC"
+
+msgid "Tips"
+msgstr "نصائح"
+
+msgid "What's new"
+msgstr "ما الجديد"
+
+msgid "The report could not be saved."
+msgstr "تعذّر حفظ التقرير."
+
+msgid "The directory could not be created."
+msgstr "تعذّر إنشاء المجلد."
+
+msgid "Move the marked movies (%s) into the new directory?"
+msgstr "هل تريد نقل الأفلام المحددة (%s) إلى المجلد الجديد؟"
+
+msgid "Updates"
+msgstr "التحديثات"
+
+msgid "Favourite"
+msgstr "مفضلة"
+
+msgid "Create report"
+msgstr "إنشاء تقرير"
+
+msgid "Show last report"
+msgstr "عرض آخر تقرير"
+
+msgid "Debug output"
+msgstr "مخرجات التصحيح"
+
+msgid "All settings on one page"
+msgstr "كل الإعدادات في صفحة واحدة"
+
+msgid "The report was saved:"
+msgstr "تم حفظ التقرير:"
+
+msgid "%s available"
+msgstr "%s متوفر"
+
+msgid "Number of covers to choose from:"
+msgstr "عدد الأغلفة للاختيار:"
+
+msgid "Own TMDB key:"
+msgstr "مفتاح TMDB خاص:"
+
+msgid "HELP_Own TMDB key"
+msgstr "فارغ عادةً. أدخل مفتاحك الخاص من themoviedb.org فقط إذا لم يعد البحث عن الأغلفة يعمل بالمفتاح المدمج."
+
+msgid "Movie list"
+msgstr "قائمة الأفلام"
+
+msgid "Look"
+msgstr "المظهر"
+
+msgid "GitHub cannot be reached. Please check the internet connection."
+msgstr "تعذّر الوصول إلى GitHub. يرجى التحقق من الاتصال بالإنترنت."
+
+msgid "HELP_Cache recording information"
+msgstr "Keeps the names, dates and channels of the recordings, so that the list opens faster. Useful for network shares."
+
+msgid "Cache recording information (useful for network shares)"
+msgstr "Cache recording information (useful for network shares)"
+
+msgid "Set all settings of this page to their defaults?"
+msgstr "هل تريد إعادة كل إعدادات هذه الصفحة إلى القيم الافتراضية؟"
+
+msgid "Dark blue"
+msgstr "أزرق داكن"
+
+msgid "Normal"
+msgstr "عادي"
+
+msgid "Small"
+msgstr "صغير"
+
+msgid "Large"
+msgstr "كبير"
+
+msgid "Colour"
+msgstr "اللون"
+
+msgid "Windows"
+msgstr "النوافذ"
+
+msgid "Transparency"
+msgstr "الشفافية"
+
+msgid "Text size of the movie list"
+msgstr "حجم نص قائمة الأفلام"
+
+msgid "HELP_Colour"
+msgstr "لون قائمة الأفلام والقوائم والمشغل والشاشة الأمامية. يظهر بعد إغلاق EMC وفتحه من جديد."
+
+msgid "HELP_Windows"
+msgstr "عادي: نوافذ بلون واحد. زجاج: زوايا مستديرة وحواف فاتحة، وخلفه صورة التلفاز. عندها لا توجد نافذة تلفاز صغيرة. يظهر بعد إغلاق EMC وفتحه من جديد."
+
+msgid "HELP_Transparency"
+msgstr "تظهر صورة التلفاز عبر النوافذ. عندها لا توجد نافذة تلفاز صغيرة. يظهر بعد إغلاق EMC وفتحه من جديد."
+
+msgid "HELP_Text size of the movie list"
+msgstr "الكبير أسهل قراءة من بعيد، والصغير يعرض أفلامًا أكثر. يظهر بعد إغلاق EMC وفتحه من جديد."
+
+msgid "Glass"
+msgstr "زجاج"

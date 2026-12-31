@@ -1,3 +1,4 @@
+#
 msgid ""
 msgstr ""
 "Project-Id-Version: EMC - betonme git\n"
@@ -10,12 +11,12 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Poedit 2.4.2\n"
-"X-Poedit-KeywordsList: _;gettext;gettext_noop;_\n"
-"X-Poedit-Basepath: ..\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
-"X-Poedit-SourceCharset: UTF-8\n"
+"X-Generator: Poedit 2.4.2\n"
+"X-Poedit-Basepath: ..\n"
+"X-Poedit-KeywordsList: _;gettext;gettext_noop;_\n"
 "X-Poedit-SearchPath-0: src\n"
+"X-Poedit-SourceCharset: UTF-8\n"
 
 msgid " Deleting remotely recorded and it will display an rec-error dialog on the other DB."
 msgstr " Nuotolinių įrašų pašalinimas ir kitoje DB parodys REC klaidos pranešimą."
@@ -613,10 +614,6 @@ msgstr "EMC viršelių paieškos sąranka"
 
 msgid "EMC Filebrowser"
 msgstr "EMC failų naršyklė"
-
-#, fuzzy
-msgid "EMC Help"
-msgstr "EMC sąranka"
 
 msgid "EMC Playlist - current playlist"
 msgstr "EMC grojaraštis - dabartinis grojaraštis"
@@ -1696,9 +1693,6 @@ msgstr "Pageidaujama EPG kalba"
 msgid "Preferred cover resolution (if possible):"
 msgstr "Pageidautina viršelių rezoliucija (jei galima):"
 
-msgid "Press green button to start search"
-msgstr "Paieškai pradėti, spauskite 'ŽALIĄ' mygtuką"
-
 msgid "Primary playback audio language"
 msgstr "Pagrindinė garso takelio kalba"
 
@@ -2001,9 +1995,6 @@ msgstr "Sumaišyti"
 
 msgid "Shuffle All starting"
 msgstr "Sumaišomi visi"
-
-msgid "Single Search:"
-msgstr "Atskira paieška:"
 
 msgid "Single search"
 msgstr "Atskira paieška"
@@ -2412,12 +2403,6 @@ msgstr "themoviedb.org"
 msgid "themoviedb.org + thetvdb.com"
 msgstr "themoviedb.org + thetvdb.com"
 
-msgid "thetvdb cover number (standard cover):"
-msgstr "thetvdb viršelių skaičius (įprastiniai viršeliai):"
-
-msgid "thetvdb cover range per title:"
-msgstr "thetvdb viršelių apimtis kūriniui:"
-
 msgid "thetvdb.com"
 msgstr "thetvdb.com"
 
@@ -2457,8 +2442,6 @@ msgstr "rodyti plėtinius..."
 msgid "x"
 msgstr ""
 
-
-
 msgid "Two lines per movie"
 msgstr "Dvi eilutės filmui"
 
@@ -2482,3 +2465,243 @@ msgstr "Klaviatūra"
 
 msgid "HELP_Download covers"
 msgstr "Rankiniu būdu: viršeliai tik per viršelių paiešką meniu. Automatiškai: trūkstamų viršelių ieškoma themoviedb.org ir jie išsaugomi kaip .jpg šalia filmo. Esami viršeliai niekada neperrašomi. Netinkamas viršelis, ištrintas viršelių paieškoje, daugiau neatsiunčiamas."
+
+msgid "themoviedb.org cannot be reached. Please check the internet connection."
+msgstr "themoviedb.org nepasiekiamas. Patikrinkite interneto ryšį."
+
+msgid "themoviedb.org does not accept the key. Please check your own TMDB key in the cover search setup."
+msgstr "themoviedb.org nepriima rakto. Patikrinkite savo TMDB raktą viršelių paieškos nustatymuose."
+
+msgid "Choose cover"
+msgstr "Pasirinkti viršelį"
+
+msgid "Change search text"
+msgstr "Keisti paieškos tekstą"
+
+msgid "new"
+msgstr "naujas"
+
+msgid "Nothing found. Press green to change the search text."
+msgstr "Nieko nerasta. Paspauskite žalią, kad pakeistumėte paieškos tekstą."
+
+msgid "Covers found: %s"
+msgstr "Rasta viršelių: %s"
+
+msgid "Series"
+msgstr "Serialas"
+
+msgid "Finished. New covers: %s"
+msgstr "Baigta. Nauji viršeliai: %s"
+
+msgid "Mark several movies with the VIDEO key. Copy, move, delete and cover search then work for all of them."
+msgstr "Pažymėkite kelis filmus VIDEO mygtuku. Kopijavimas, perkėlimas, trynimas ir viršelių paieška tada galioja visiems."
+
+msgid "A folder for a series: mark the episodes, then choose \"Create directory\" in the menu. EMC offers to move the marked movies into it."
+msgstr "Aplankas serialui: pažymėkite serijas ir meniu pasirinkite \"Sukurti katalogą\". EMC pasiūlys perkelti ten pažymėtus filmus."
+
+msgid "Wrong or no cover: choose \"Cover search\" in the menu. With the green key you can change the search text."
+msgstr "Netinkamas viršelis arba jo nėra: meniu pasirinkite \"Viršelių paieška\". Žaliu mygtuku galima pakeisti paieškos tekstą."
+
+msgid "The functions you use most can be placed at the top of the menu: select the function in its group and press the blue key."
+msgstr "Dažniausiai naudojamos funkcijos gali būti meniu viršuje: pasirinkite funkciją jos grupėje ir paspauskite mėlyną mygtuką."
+
+msgid "The keys 1 to 9 open an entry of the menu directly."
+msgstr "Mygtukai nuo 1 iki 9 atidaro meniu punktą tiesiogiai."
+
+msgid "An error? Create an error report in the menu and attach the file to your post in the forum."
+msgstr "Klaida? Meniu sukurkite klaidų ataskaitą ir pridėkite failą prie įrašo forume."
+
+msgid "%s long"
+msgstr "%s ilgai"
+
+msgid "Keys and functions"
+msgstr "Mygtukai ir funkcijos"
+
+msgid "The update is being downloaded and installed. Please wait..."
+msgstr "Atnaujinimas atsiunčiamas ir diegiamas. Palaukite..."
+
+msgid "Installed version: %s"
+msgstr "Įdiegta versija: %s"
+
+msgid "The GUI must be restarted."
+msgstr "GUI reikia paleisti iš naujo."
+
+msgid "New version available: %s"
+msgstr "Yra nauja versija: %s"
+
+msgid "The update could not be installed. Nothing was changed."
+msgstr "Atnaujinimo įdiegti nepavyko. Niekas nepakeista."
+
+msgid "Install now"
+msgstr "Įdiegti dabar"
+
+msgid "Later"
+msgstr "Vėliau"
+
+msgid "Version %s is installed."
+msgstr "Versija %s įdiegta."
+
+msgid "Restart now"
+msgstr "Paleisti iš naujo dabar"
+
+msgid "LIST AND COVERS"
+msgstr "SĄRAŠAS IR VIRŠELIAI"
+
+msgid "Cover search for the whole folder"
+msgstr "Viršelių paieška visam aplankui"
+
+msgid "Help"
+msgstr "Pagalba"
+
+msgid "Asking GitHub..."
+msgstr "Klausiama GitHub..."
+
+msgid "Error report"
+msgstr "Klaidų ataskaita"
+
+msgid "Movie"
+msgstr "Filmas"
+
+msgid "Playback"
+msgstr "Atkūrimas"
+
+msgid "Folder"
+msgstr "Aplankas"
+
+msgid "Bookmarks"
+msgstr "Žymės"
+
+msgid "Menu"
+msgstr "Meniu"
+
+msgid "Functions"
+msgstr "Funkcijos"
+
+msgid "Design"
+msgstr "Dizainas"
+
+msgid "Settings"
+msgstr "Nustatymai"
+
+msgid "Blue: favourite on / off"
+msgstr "Mėlynas: mėgstama įj. / išj."
+
+msgid "EMC Mod is up to date."
+msgstr "EMC Mod yra naujausias."
+
+msgid "Names of movies, addresses and keys are left out. Please read it before you publish it."
+msgstr "Filmų pavadinimai, adresai ir raktai praleidžiami. Prieš skelbdami perskaitykite."
+
+msgid "There is no report yet."
+msgstr "Ataskaitos dar nėra."
+
+msgid "Check now"
+msgstr "Tikrinti dabar"
+
+msgid "Check when EMC is opened"
+msgstr "Tikrinti atidarant EMC"
+
+msgid "Tips"
+msgstr "Patarimai"
+
+msgid "What's new"
+msgstr "Kas naujo"
+
+msgid "The report could not be saved."
+msgstr "Ataskaitos išsaugoti nepavyko."
+
+msgid "The directory could not be created."
+msgstr "Katalogo sukurti nepavyko."
+
+msgid "Move the marked movies (%s) into the new directory?"
+msgstr "Perkelti pažymėtus filmus (%s) į naują katalogą?"
+
+msgid "Updates"
+msgstr "Atnaujinimai"
+
+msgid "Favourite"
+msgstr "Mėgstama"
+
+msgid "Create report"
+msgstr "Sukurti ataskaitą"
+
+msgid "Show last report"
+msgstr "Rodyti paskutinę ataskaitą"
+
+msgid "Debug output"
+msgstr "Derinimo išvestis"
+
+msgid "All settings on one page"
+msgstr "Visi nustatymai viename puslapyje"
+
+msgid "The report was saved:"
+msgstr "Ataskaita išsaugota:"
+
+msgid "%s available"
+msgstr "yra %s"
+
+msgid "Number of covers to choose from:"
+msgstr "Viršelių skaičius pasirinkimui:"
+
+msgid "Own TMDB key:"
+msgstr "Savas TMDB raktas:"
+
+msgid "HELP_Own TMDB key"
+msgstr "Paprastai tuščia. Savo themoviedb.org raktą įveskite tik tada, kai viršelių paieška su integruotu raktu nebeveikia."
+
+msgid "Movie list"
+msgstr "Filmų sąrašas"
+
+msgid "Look"
+msgstr "Išvaizda"
+
+msgid "GitHub cannot be reached. Please check the internet connection."
+msgstr "GitHub nepasiekiamas. Patikrinkite interneto ryšį."
+
+msgid "HELP_Cache recording information"
+msgstr "Keeps the names, dates and channels of the recordings, so that the list opens faster. Useful for network shares."
+
+msgid "Cache recording information (useful for network shares)"
+msgstr "Cache recording information (useful for network shares)"
+
+msgid "Set all settings of this page to their defaults?"
+msgstr "Atkurti visų šio puslapio nustatymų numatytąsias reikšmes?"
+
+msgid "Dark blue"
+msgstr "Tamsiai mėlyna"
+
+msgid "Normal"
+msgstr "Įprasta"
+
+msgid "Small"
+msgstr "Mažas"
+
+msgid "Large"
+msgstr "Didelis"
+
+msgid "Colour"
+msgstr "Spalva"
+
+msgid "Windows"
+msgstr "Langai"
+
+msgid "Transparency"
+msgstr "Skaidrumas"
+
+msgid "Text size of the movie list"
+msgstr "Filmų sąrašo teksto dydis"
+
+msgid "HELP_Colour"
+msgstr "Filmų sąrašo, meniu, grotuvo ir priekinio ekrano spalva. Matoma uždarius ir vėl atidarius EMC."
+
+msgid "HELP_Windows"
+msgstr "Įprasta: vienos spalvos langai. Stiklas: apvalūs kampai ir šviesūs kraštai, už jo TV vaizdas. Tada mažo TV lango nėra. Matoma uždarius ir vėl atidarius EMC."
+
+msgid "HELP_Transparency"
+msgstr "TV vaizdas persišviečia pro langus. Tada mažo TV lango nėra. Matoma uždarius ir vėl atidarius EMC."
+
+msgid "HELP_Text size of the movie list"
+msgstr "Didelis geriau įskaitomas iš toli, mažas rodo daugiau filmų. Matoma uždarius ir vėl atidarius EMC."
+
+msgid "Glass"
+msgstr "Stiklas"

@@ -1,3 +1,4 @@
+#
 msgid ""
 msgstr ""
 "Project-Id-Version: EMC V.4.0.0\n"
@@ -10,11 +11,11 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Poedit-SourceCharset: UTF-8\n"
+"Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
 "X-Generator: Poedit 1.8.7\n"
 "X-Poedit-Basepath: ..\n"
-"Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
 "X-Poedit-SearchPath-0: src\n"
+"X-Poedit-SourceCharset: UTF-8\n"
 
 msgid " Deleting remotely recorded and it will display an rec-error dialog on the other DB."
 msgstr "Odebrání vzdálených nahrávek a zobrazení dialogu chyb nahrávání na druhém přístroji."
@@ -174,7 +175,7 @@ msgid "Available plugins menu"
 msgstr "Menu dostupných pluginů"
 
 msgid "Black"
-msgstr ""
+msgstr "Černá"
 
 msgid "Blue button function"
 msgstr "Funkce modrého tlačítka"
@@ -373,7 +374,7 @@ msgid "Daily cleanup time"
 msgstr "Vyprázdnit koš každý den v ..."
 
 msgid "Dark green"
-msgstr ""
+msgstr "Tmavě zelená"
 
 msgid "Dark grey"
 msgstr ""
@@ -382,7 +383,7 @@ msgid "Dark orange"
 msgstr ""
 
 msgid "Dark red"
-msgstr ""
+msgstr "Tmavě červená"
 
 msgid "Date format"
 msgstr "Formát datumu"
@@ -596,10 +597,6 @@ msgstr "EMC - nastavení vyhledávání potisků"
 msgid "EMC Filebrowser"
 msgstr ""
 
-#, fuzzy
-msgid "EMC Help"
-msgstr "Nastavení EMC"
-
 msgid "EMC Playlist - current playlist"
 msgstr ""
 
@@ -759,7 +756,7 @@ msgid "Green"
 msgstr ""
 
 msgid "Grey"
-msgstr ""
+msgstr "Šedá"
 
 msgid "HELP_About"
 msgstr "Nápověda - informace o pluginu"
@@ -1601,9 +1598,6 @@ msgstr "Preferovaný jazyk EPG"
 msgid "Preferred cover resolution (if possible):"
 msgstr ""
 
-msgid "Press green button to start search"
-msgstr "Hledat přes zelené tlačítko"
-
 msgid "Primary playback audio language"
 msgstr "První audio stopa při přehrávání"
 
@@ -1908,9 +1902,6 @@ msgstr "Přehrát s náhodným výběrem"
 
 msgid "Shuffle All starting"
 msgstr "Přehrát vše náhodně"
-
-msgid "Single Search:"
-msgstr "Jednoltivé vyhledávání:"
 
 msgid "Single search"
 msgstr "Samostatné vyhledání"
@@ -2326,12 +2317,6 @@ msgstr "themoviedb.org"
 msgid "themoviedb.org + thetvdb.com"
 msgstr "themoviedb.org"
 
-msgid "thetvdb cover number (standard cover):"
-msgstr ""
-
-msgid "thetvdb cover range per title:"
-msgstr ""
-
 msgid "thetvdb.com"
 msgstr "thetvdb.com"
 
@@ -2371,8 +2356,6 @@ msgstr "otevřít rozšířené menu..."
 msgid "x"
 msgstr ""
 
-
-
 msgid "Two lines per movie"
 msgstr "Dva řádky na film"
 
@@ -2396,3 +2379,243 @@ msgstr "Klávesnice"
 
 msgid "HELP_Download covers"
 msgstr "Ručně: obaly pouze přes vyhledávání obalů v menu. Automaticky: chybějící obaly se hledají na themoviedb.org a ukládají jako .jpg vedle filmu. Existující obaly se nikdy nepřepíší. Chybný obal smazaný ve vyhledávání obalů se znovu nestáhne."
+
+msgid "themoviedb.org cannot be reached. Please check the internet connection."
+msgstr "Server themoviedb.org není dostupný. Zkontrolujte připojení k internetu."
+
+msgid "themoviedb.org does not accept the key. Please check your own TMDB key in the cover search setup."
+msgstr "themoviedb.org nepřijímá klíč. Zkontrolujte vlastní klíč TMDB v nastavení vyhledávání obalů."
+
+msgid "Choose cover"
+msgstr "Vybrat obal"
+
+msgid "Change search text"
+msgstr "Změnit hledaný text"
+
+msgid "new"
+msgstr "nový"
+
+msgid "Nothing found. Press green to change the search text."
+msgstr "Nic nenalezeno. Zeleným tlačítkem změníte hledaný text."
+
+msgid "Covers found: %s"
+msgstr "Nalezené obaly: %s"
+
+msgid "Series"
+msgstr "Seriál"
+
+msgid "Finished. New covers: %s"
+msgstr "Hotovo. Nové obaly: %s"
+
+msgid "Mark several movies with the VIDEO key. Copy, move, delete and cover search then work for all of them."
+msgstr "Označte více filmů tlačítkem VIDEO. Kopírování, přesun, mazání a vyhledávání obalů pak platí pro všechny."
+
+msgid "A folder for a series: mark the episodes, then choose \"Create directory\" in the menu. EMC offers to move the marked movies into it."
+msgstr "Složka pro seriál: označte díly a v menu zvolte \"Vytvořit složku\". EMC nabídne přesun označených filmů do ní."
+
+msgid "Wrong or no cover: choose \"Cover search\" in the menu. With the green key you can change the search text."
+msgstr "Špatný nebo žádný obal: v menu zvolte \"Vyhledat obal\". Zeleným tlačítkem lze změnit hledaný text."
+
+msgid "The functions you use most can be placed at the top of the menu: select the function in its group and press the blue key."
+msgstr "Nejpoužívanější funkce mohou být v menu nahoře: vyberte funkci v její skupině a stiskněte modré tlačítko."
+
+msgid "The keys 1 to 9 open an entry of the menu directly."
+msgstr "Tlačítka 1 až 9 otevřou položku menu přímo."
+
+msgid "An error? Create an error report in the menu and attach the file to your post in the forum."
+msgstr "Chyba? Vytvořte v menu zprávu o chybách a přiložte soubor k příspěvku ve fóru."
+
+msgid "%s long"
+msgstr "%s dlouze"
+
+msgid "Keys and functions"
+msgstr "Tlačítka a funkce"
+
+msgid "The update is being downloaded and installed. Please wait..."
+msgstr "Aktualizace se stahuje a instaluje. Čekejte prosím..."
+
+msgid "Installed version: %s"
+msgstr "Nainstalovaná verze: %s"
+
+msgid "The GUI must be restarted."
+msgstr "GUI je nutné restartovat."
+
+msgid "New version available: %s"
+msgstr "K dispozici je nová verze: %s"
+
+msgid "The update could not be installed. Nothing was changed."
+msgstr "Aktualizaci nelze nainstalovat. Nic nebylo změněno."
+
+msgid "Install now"
+msgstr "Instalovat nyní"
+
+msgid "Later"
+msgstr "Později"
+
+msgid "Version %s is installed."
+msgstr "Verze %s je nainstalována."
+
+msgid "Restart now"
+msgstr "Restartovat nyní"
+
+msgid "LIST AND COVERS"
+msgstr "SEZNAM A OBALY"
+
+msgid "Cover search for the whole folder"
+msgstr "Vyhledávání obalů pro celou složku"
+
+msgid "Help"
+msgstr "Nápověda"
+
+msgid "Asking GitHub..."
+msgstr "Dotaz na GitHub..."
+
+msgid "Error report"
+msgstr "Zpráva o chybách"
+
+msgid "Movie"
+msgstr "Film"
+
+msgid "Playback"
+msgstr "Přehrávání"
+
+msgid "Folder"
+msgstr "Složka"
+
+msgid "Bookmarks"
+msgstr "Záložky"
+
+msgid "Menu"
+msgstr "Menu"
+
+msgid "Functions"
+msgstr "Funkce"
+
+msgid "Design"
+msgstr "Design"
+
+msgid "Settings"
+msgstr "Nastavení"
+
+msgid "Blue: favourite on / off"
+msgstr "Modré: oblíbené zap. / vyp."
+
+msgid "EMC Mod is up to date."
+msgstr "EMC Mod je aktuální."
+
+msgid "Names of movies, addresses and keys are left out. Please read it before you publish it."
+msgstr "Názvy filmů, adresy a klíče jsou vynechány. Před zveřejněním si zprávu přečtěte."
+
+msgid "There is no report yet."
+msgstr "Zatím neexistuje žádná zpráva."
+
+msgid "Check now"
+msgstr "Zkontrolovat nyní"
+
+msgid "Check when EMC is opened"
+msgstr "Kontrolovat při otevření EMC"
+
+msgid "Tips"
+msgstr "Tipy"
+
+msgid "What's new"
+msgstr "Novinky"
+
+msgid "The report could not be saved."
+msgstr "Zprávu nelze uložit."
+
+msgid "The directory could not be created."
+msgstr "Adresář nelze vytvořit."
+
+msgid "Move the marked movies (%s) into the new directory?"
+msgstr "Přesunout označené filmy (%s) do nového adresáře?"
+
+msgid "Updates"
+msgstr "Aktualizace"
+
+msgid "Favourite"
+msgstr "Oblíbené"
+
+msgid "Create report"
+msgstr "Vytvořit zprávu"
+
+msgid "Show last report"
+msgstr "Zobrazit poslední zprávu"
+
+msgid "Debug output"
+msgstr "Ladicí výstup"
+
+msgid "All settings on one page"
+msgstr "Všechna nastavení na jedné stránce"
+
+msgid "The report was saved:"
+msgstr "Zpráva byla uložena:"
+
+msgid "%s available"
+msgstr "%s k dispozici"
+
+msgid "Number of covers to choose from:"
+msgstr "Počet obalů na výběr:"
+
+msgid "Own TMDB key:"
+msgstr "Vlastní klíč TMDB:"
+
+msgid "HELP_Own TMDB key"
+msgstr "Obvykle prázdné. Vlastní klíč z themoviedb.org zadejte jen tehdy, když vyhledávání obalů s vestavěným klíčem přestane fungovat."
+
+msgid "Movie list"
+msgstr "Seznam filmů"
+
+msgid "Look"
+msgstr "Vzhled"
+
+msgid "GitHub cannot be reached. Please check the internet connection."
+msgstr "Server GitHub není dostupný. Zkontrolujte připojení k internetu."
+
+msgid "HELP_Cache recording information"
+msgstr "Keeps the names, dates and channels of the recordings, so that the list opens faster. Useful for network shares."
+
+msgid "Cache recording information (useful for network shares)"
+msgstr "Cache recording information (useful for network shares)"
+
+msgid "Set all settings of this page to their defaults?"
+msgstr "Obnovit výchozí hodnoty všech nastavení na této stránce?"
+
+msgid "Dark blue"
+msgstr "Tmavě modrá"
+
+msgid "Normal"
+msgstr "Normální"
+
+msgid "Small"
+msgstr "Malé"
+
+msgid "Large"
+msgstr "Velké"
+
+msgid "Colour"
+msgstr "Barva"
+
+msgid "Windows"
+msgstr "Okna"
+
+msgid "Transparency"
+msgstr "Průhlednost"
+
+msgid "Text size of the movie list"
+msgstr "Velikost textu seznamu filmů"
+
+msgid "HELP_Colour"
+msgstr "Barva seznamu filmů, menu, přehrávače a čelního displeje. Projeví se po zavření a novém otevření EMC."
+
+msgid "HELP_Windows"
+msgstr "Normální: okna v jedné barvě. Sklo: kulaté rohy a světlé okraje, za ním TV obraz. Malé TV okno pak není. Projeví se po zavření a novém otevření EMC."
+
+msgid "HELP_Transparency"
+msgstr "TV obraz prosvítá okny. Malé TV okno pak není. Projeví se po zavření a novém otevření EMC."
+
+msgid "HELP_Text size of the movie list"
+msgstr "Velké se lépe čte z dálky, malé ukáže více filmů. Projeví se po zavření a novém otevření EMC."
+
+msgid "Glass"
+msgstr "Sklo"

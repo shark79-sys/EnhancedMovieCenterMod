@@ -17,12 +17,14 @@
 # All coordinates are in HD pixels (1280x720) and are scaled to the screen by S().
 
 from os.path import exists
+from re import sub
 from xml.etree.ElementTree import fromstring, parse, tostring
 
 from enigma import addFont, getDesktop
 from Components.config import config
 
 from . import _
+from .GlassPicture import rowPicture, windowPicture
 
 try:
 	from skin import DISPLAY_SKIN_ID
@@ -37,10 +39,15 @@ STYLE_ROWS = "twolines"		# two lines per movie, like the timers in CronTimer
 STYLE_COMPACT = "oneline"		# one line per movie, more movies on a page
 STYLES = (STYLE_ROWS, STYLE_COMPACT)
 
-BG, CARD, LINE = "#0b1430", "#101c40", "#1f2f5e"
-ACCENT, SEL = "#3d63d8", "#3652b5"
-TXT, SUB, KEYTXT = "#e9eefc", "#9aa7e8", "#cfd8fa"
-HILITE, DATE = "#8fb2ff", "#aab6ee"
+# The colours of the themes: window, card, lines, accent, selected row, text, less important text, highlighted text, date
+THEMES = {
+	"blue": ("#0b1430", "#101c40", "#1f2f5e", "#3d63d8", "#3652b5", "#e9eefc", "#9aa7e8", "#8fb2ff", "#aab6ee"),
+	"black": ("#000000", "#0c0d0f", "#2b2d32", "#8b93a1", "#41464f", "#f2f3f5", "#a4a9b3", "#c6ccd8", "#b3b8c2"),
+	"grey": ("#1b1f25", "#262b33", "#3c434e", "#7f97b5", "#4c6078", "#f0f2f5", "#aab5c3", "#b9cbe0", "#b9c2cd"),
+	"red": ("#16080b", "#220d12", "#4c1d27", "#c8404f", "#8c2937", "#fbeef0", "#d6a2aa", "#ff9da8", "#dcb5ba"),
+	"green": ("#06140e", "#0b1f17", "#1b4434", "#2fa877", "#1d7150", "#ecf8f2", "#93c6b0", "#84e2ba", "#a9d3c1")}
+BG, CARD, LINE, ACCENT, SEL, TXT, SUB, HILITE, DATE = THEMES["blue"]		# set by useTheme()
+KEYTXT = "#cfd8fa"
 GREEN, RED, YELLOW, BLUE = "#34c98c", "#e0534e", "#e2b93b", "#4a78f0"
 
 # The width of progress.png and progress_rec.png. Their right end marks the position in the
@@ -48,12 +55,55 @@ GREEN, RED, YELLOW, BLUE = "#34c98c", "#e0534e", "#e2b93b", "#4a78f0"
 POINTER_WIDTH = 2600
 
 boldName = None
+GLASS = (0.82, 0.92)		# how much of the TV picture is hidden by the window, and by the boxes with the texts
+noPictures = False		# set when the pictures of the glass style cannot be written
 
 ONE_LINE = 'wrap="ellipsis"'
 
 W, H = 1180, 660
 M, GAP, TOP = 14, 14, 76
 BOTTOM = H - 58
+
+
+def themeName():
+	name = config.EMCMod.theme.value
+	return name if name in THEMES else "blue"
+
+
+def windowStyle():
+	"""flat or glasstv (glass, the TV picture shines through)."""
+	# The pictures for a 4K menu would need too much memory
+	return config.EMCMod.window_style.value if getDesktop(0).size().width() <= 2560 and not noPictures else "flat"
+
+
+def opacity():
+	return 1 - int(config.EMCMod.transparency.value) / 100
+
+
+def showsTv():
+	"""Whether the TV picture is behind the list. The small TV window would take it away from there."""
+	return windowStyle() == "glasstv" or windowStyle() == "flat" and opacity() < 1
+
+
+def useTheme(window=False):
+	"""Sets the colours for the screen that is built next."""
+	global BG, CARD, LINE, ACCENT, SEL, TXT, SUB, HILITE, DATE, KEYTXT
+	BG, CARD, LINE, ACCENT, SEL, TXT, SUB, HILITE, DATE = THEMES[themeName()]
+	if window and windowStyle() == "glasstv":
+		# The TV picture can be bright, so the darker texts are lighter there
+		TXT = "#ffffff"
+		SUB, DATE, HILITE = (lighter(color) for color in (SUB, DATE, HILITE))
+	KEYTXT = "#cfd8fa" if themeName() == "blue" else SUB
+
+
+def lighter(color):
+	return "#" + "".join(f"{(int(color[i:i + 2], 16) + 255) // 2:02x}" for i in (1, 3, 5))
+
+
+def seeThrough(color):
+	"""The colour for a background: with the transparency in the notation of Enigma2, 00 is not transparent."""
+	alpha = round(255 * (1 - opacity())) if windowStyle() == "flat" else 0
+	return f"#{alpha:02x}{color[1:]}" if alpha else color
 
 
 def isActive():
@@ -74,7 +124,13 @@ def S(value):
 def imagePath(name):
 	width = getDesktop(0).size().width()
 	folder = "img_lines/" if width <= 1280 else "img_lines_fhd/" if width <= 1920 else "img_lines_wqhd/" if width <= 2560 else "img_lines_uhd/"
-	return PLUGIN_DIR + folder + name
+	return PLUGIN_DIR + themed(folder, name)
+
+
+def themed(folder, name):
+	"""The icon in the colour of the theme, if it has one of its own."""
+	own = f"{folder}{themeName()}/{name}"
+	return own if themeName() != "blue" and exists(PLUGIN_DIR + own) else folder + name
 
 
 def findImage(name):
@@ -91,24 +147,44 @@ def themeColor(element, color):
 	return color if element.value == element.default else element.value
 
 
-# Unknown attributes are only logged, the names differ between the images
-SCROLLBAR = f'scrollbarSliderForegroundColor="{ACCENT}" scrollbarSliderBorderColor="{LINE}" scrollbarBackgroundColor="{CARD}"'
+def scrollbar():
+	# Unknown attributes are only logged, the names differ between the images
+	return f'scrollbarSliderForegroundColor="{ACCENT}" scrollbarSliderBorderColor="{LINE}" scrollbarBackgroundColor="{CARD}"'
 
 
 class SkinBuilder:
-	def __init__(self, width=W, height=H):
+	def __init__(self, width=W, height=H, glass=True):
+		useTheme(glass)
 		self.width, self.height, self.parts = width, height, []
+		self.glass = glass and windowStyle() != "flat"
+		self.cards, self.lines = [], []		# they become part of the glass picture
 
 	def add(self, xml):
 		self.parts.append(xml)
 
 	def bar(self, x, y, w, h, color):
+		if self.glass and color == LINE:
+			self.lines.append((S(x), S(y), max(1, S(w)), max(1, S(h))))
+			return
 		# Enigma2 creates eLabels after the named widgets. Without zPosition -1 they would cover them.
 		self.add(f'<eLabel position="{S(x)},{S(y)}" size="{max(1, S(w))},{max(1, S(h))}" backgroundColor="{color}" zPosition="-1" />')
 
 	def card(self, x, y, w, h):
+		if self.glass:
+			self.cards.append((S(x), S(y), S(w), S(h)))
+			return
 		self.bar(x, y, w, h, LINE)
-		self.bar(x + 1, y + 1, w - 2, h - 2, CARD)
+		self.bar(x + 1, y + 1, w - 2, h - 2, seeThrough(CARD))
+
+	def border(self):
+		"""The line around the window, the glass picture has one of its own."""
+		if self.glass:
+			return
+		w, h = self.width, self.height
+		self.bar(0, 0, w, 2, ACCENT)
+		self.bar(0, 2, 1, h - 2, LINE)
+		self.bar(w - 1, 2, 1, h - 2, LINE)
+		self.bar(0, h - 1, w, 1, LINE)
 
 	def attributes(self, x, y, w, h, font, color, extra):
 		if ONE_LINE in extra:
@@ -123,20 +199,23 @@ class SkinBuilder:
 			extra += ' halign="left"'		# buttons are centered otherwise
 		return f'position="{S(x)},{S(y)}" size="{S(w)},{S(h)}" font="Regular;{S(font)}" foregroundColor="{color}" transparent="1" zPosition="1" {extra}'
 
-	def text(self, name, x, y, w, h, font, color=TXT, extra=""):
-		self.add(f'<widget name="{name}" {self.attributes(x, y, w, h, font, color, extra)} />')
+	def text(self, name, x, y, w, h, font, color=None, extra=""):
+		self.add(f'<widget name="{name}" {self.attributes(x, y, w, h, font, color or TXT, extra)} />')
 
-	def label(self, source, converters, x, y, w, h, font, color=TXT, extra=""):
+	def label(self, source, converters, x, y, w, h, font, color=None, extra=""):
 		convert = "".join(f'<convert type="{kind}">{args}</convert>' for kind, args in converters)
-		self.add(f'<widget source="{source}" render="Label" {self.attributes(x, y, w, h, font, color, extra)}>{convert}</widget>')
+		self.add(f'<widget source="{source}" render="Label" {self.attributes(x, y, w, h, font, color or TXT, extra)}>{convert}</widget>')
 
 	def listbox(self, what, x, y, w, h, extra="", convert=""):
 		"""what: name="..." or source="..." render="Listbox" """
-		self.add(f'<widget {what} position="{S(x)},{S(y)}" size="{S(w)},{h}" backgroundColor="{CARD}" foregroundColor="{TXT}" '
-			f'backgroundColorSelected="{SEL}" foregroundColorSelected="#ffffff" scrollbarMode="showOnDemand" {SCROLLBAR} enableWrapAround="1" zPosition="1" {extra}>{convert}</widget>')
+		look = 'transparent="1"' if self.glass else f'backgroundColor="{seeThrough(CARD)}"'
+		self.add(f'<widget {what} position="{S(x)},{S(y)}" size="{S(w)},{h}" {look} foregroundColor="{TXT}" '
+			f'backgroundColorSelected="{SEL}" foregroundColorSelected="#ffffff" scrollbarMode="showOnDemand" {scrollbar()} enableWrapAround="1" zPosition="1" {extra}>{convert}</widget>')
 
 	def rows(self, x, y, w, h, itemHeight, what, extra="", convert=""):
 		"""A list that shows whole rows only. itemHeight is in real pixels."""
+		if self.glass:
+			extra += f' selectionPixmap="{rowPicture(S(w), itemHeight, ACCENT, SEL, CARD, GLASS[1], S(9), S(1))}"'
 		self.listbox(what, x, y, w, S(h) // itemHeight * itemHeight, f'itemHeight="{itemHeight}" {extra}', convert)
 
 	def image(self, name, x, y, w, h, z=1):
@@ -146,11 +225,8 @@ class SkinBuilder:
 		self.add(f'<widget name="{name}" position="{S(x)},{S(y)}" size="{S(w)},{S(h)}" alphatest="blend" {extra} />')
 
 	def frame(self, clock=True):
-		w, h = self.width, self.height
-		self.bar(0, 0, w, 2, ACCENT)
-		self.bar(0, 2, 1, h - 2, LINE)
-		self.bar(w - 1, 2, 1, h - 2, LINE)
-		self.bar(0, h - 1, w, 1, LINE)
+		w = self.width
+		self.border()
 		self.label("Title", [], 22, 12, w - (270 if clock else 44), 44, 26, TXT, 'valign="center" wrap="ellipsis"')
 		if clock:
 			self.label("global.CurrentTime", [("ClockToText", "Format:%a %d.%m.   %H:%M")], w - 242, 12, 220, 44, 20, SUB, 'halign="right" valign="center"')
@@ -175,43 +251,48 @@ class SkinBuilder:
 			room = slot - indent - 6 - (reserve if index == len(keys) - 1 else 0)
 			self.text(key[0], x + indent, y + 6, room, 38, 20, KEYTXT, 'valign="center" wrap="ellipsis"')
 
-	def xml(self, name, position="center,center", background=BG):
+	def xml(self, name, position="center,center", background=None):
 		# Some images set a picture of their own for a screen, and crash if the skin has no place for it
 		self.add('<widget name="Image" position="0,0" size="0,0" alphatest="blend" conditional="Image" transparent="1" />')
-		return (f'<screen name="{name}" position="{position}" size="{S(self.width)},{S(self.height)}" backgroundColor="{background}" '
-			f'flags="wfNoBorder" title=" ">{"".join(self.parts)}</screen>')
+		width, height, parts = S(self.width), S(self.height), "".join(self.parts)
+		if self.glass:
+			background = "#ff000000"
+			# The TV picture is not blurred, so the glass is not very transparent. The transparency setting is only for the normal windows.
+			picture = windowPicture(width, height, tuple(self.cards), tuple(self.lines), (BG, CARD), GLASS, (S(17), S(12)), S(1))
+			# Copied and not blended: there is nothing below, and the picture knows how much of the TV is visible
+			parts = f'<ePixmap pixmap="{picture}" position="0,0" size="{width},{height}" zPosition="-2" />' + parts
+		return (f'<screen name="{name}" position="{position}" size="{width},{height}" backgroundColor="{background or seeThrough(BG)}" '
+			f'flags="wfNoBorder" title=" ">{parts}</screen>')
 
 
 COLOR_KEYS = [("key_red", RED), ("key_green", GREEN), ("key_yellow", YELLOW), ("key_blue", BLUE)]
 
 
 def movieList(sb, x, y, w, h, compact):
-	font, small = (20, 17) if compact else (22, 17)
-	rowHeight = S(36 if compact else 56)
-	icon = 32 if compact else 42
+	size = config.EMCMod.text_size.value
+	# title, date, height of a row, icon, picon, then the places of title, date, name and info of a folder, bar
+	font, small, row, icon, piconWidth, piconHeight, titleY, dateY, folderY, infoY, barY = {
+		(True, "small"): (17, 14, 30, 27, 38, 23, 4, 6, 4, 6, 11),
+		(True, "normal"): (20, 17, 36, 32, 46, 28, 5, 7, 5, 7, 14),
+		(True, "large"): (25, 20, 45, 40, 58, 35, 6, 10, 6, 10, 18),
+		(False, "small"): (18, 14, 46, 34, 54, 33, 3, 26, 11, 14, 19),
+		(False, "normal"): (22, 17, 56, 42, 66, 40, 4, 32, 14, 18, 24),
+		(False, "large"): (28, 21, 72, 50, 84, 51, 4, 41, 18, 23, 32)}[(compact, size if size in ("small", "large") else "normal")]
+	rowHeight = S(row)
 	iconX = 8
 	barWidth = 90 if compact else 110
 	right = w - 24						# room for the scroll bar
 	titleX = S(iconX) + S(icon) + 5		# EMC puts the names of folders there, so the movies follow
 	if compact:
-		dateWidth = 160
+		dateWidth = {"small": 135, "large": 195}.get(size, 160)
 		dateX = right - dateWidth
 		barX = dateX - barWidth - 8
-		titleY = dateY = folderY = infoY = 0
-		titleY = folderY = 5
-		dateY = infoY = 7
-		barY = 14
 	else:
-		dateWidth = 260
+		dateWidth = 320 if size == "large" else 260
 		dateX = None					# below the title
 		barX = right - barWidth
-		titleY, dateY = 4, 32
-		folderY, infoY = 14, 18
-		barY = 24
 	titleWidth = S(barX) - titleX - S(12)
-	infoWidth = 200
-	piconWidth = 46 if compact else 66
-	piconHeight = 28 if compact else 40
+	infoWidth = 240 if size == "large" else 200
 	values = {
 		"CoolFont": f"Regular;{S(font)}",
 		"CoolSelectFont": f"Regular;{S(font)}",
@@ -273,14 +354,18 @@ def selectionSkin():
 	x += 14
 	width -= 28
 	# Mini TV, and the cover on top of it
-	pigHeight = width * 9 // 16
+	behind = showsTv()
+	pigHeight = width * 9 // 16 if not behind or config.EMCMod.movie_cover.value or config.EMCMod.movie_preview.value else 0
 	y = TOP + 14
-	sb.add(f'<widget source="session.VideoPicture" render="Pig" position="{S(x)},{S(y)}" size="{S(width)},{S(pigHeight)}" backgroundColor="#ff000000" zPosition="1" />')
-	sb.add(f'<widget name="CoverBgLbl" position="{S(x)},{S(y)}" size="{S(width)},{S(pigHeight)}" backgroundColor="{BG}" zPosition="2" />')
-	coverHeight = pigHeight - 8
+	if not behind:
+		sb.add(f'<widget source="session.VideoPicture" render="Pig" position="{S(x)},{S(y)}" size="{S(width)},{S(pigHeight)}" backgroundColor="#ff000000" zPosition="1" />')
+	# It covers the TV picture as long as a cover is shown
+	cover = 'transparent="1"' if behind else f'backgroundColor="{CARD if sb.glass else BG}"'
+	sb.add(f'<widget name="CoverBgLbl" position="{S(x)},{S(y)}" size="{S(width)},{S(pigHeight)}" {cover} zPosition="2" />')
+	coverHeight = max(pigHeight, 60) - 8
 	coverWidth = coverHeight * 2 // 3
 	sb.pixmap("Cover", x + (width - coverWidth) // 2, y + 4, coverWidth, coverHeight, 'zPosition="3"')
-	y += pigHeight + 10
+	y += pigHeight + 10 if pigHeight else 0
 	# Recordings and video files
 	sb.label("Service", [("EventName", "Name")], x, y, width, 30, 22, TXT, 'wrap="ellipsis"')
 	third = width // 3
@@ -290,7 +375,8 @@ def selectionSkin():
 	sb.label("Service", [("MovieInfo", "RecordServiceName")], x, y + 60, width, 24, 17, HILITE, 'wrap="ellipsis"')
 	sb.label("Service", [("EMCModShortInfo", "ShortDescription")], x, y + 86, width, 24, 17, YELLOW, 'wrap="ellipsis"')
 	textY = y + 114
-	sb.label("Service", [("EventName", "ExtendedDescription")], x, textY, width, (BOTTOM - 8 - textY) // 24 * 24 - 1, 17, TXT)
+	font, line = (19, 26) if sb.glass else (17, 24)		# larger in front of the TV picture
+	sb.label("Service", [("EventName", "ExtendedDescription")], x, textY, width, (BOTTOM - 8 - textY) // line * line - 1, font, TXT)
 	# Music. EMC fills either these or the ones above.
 	sb.text("name", x, y, width, 60, 22, TXT)
 	for index, name in enumerate(("artistAT", "albumAT", "genreAT", "runtimeAT")):
@@ -301,18 +387,19 @@ def selectionSkin():
 	sb.text("size", x + width - 106, y + 196, 106, 26, 17, SUB, 'halign="right"')
 
 	sb.footer(COLOR_KEYS, reserve=62)
+	from .EMCStartup import EMCVersion
 	first, second = MOD.rsplit(" ", 1)
-	for text, y in ((first, H - 41), (second, H - 25)):
-		sb.add(f'<eLabel text="{text}" position="{S(W - 90)},{S(y)}" size="{S(70)},{S(17)}" font="Regular;{S(12)}" foregroundColor="#6b78ad" halign="right" valign="center" transparent="1" zPosition="2" />')
+	for text, y in ((first, H - 48), (second, H - 33), ("v" + EMCVersion, H - 18)):
+		sb.add(f'<eLabel text="{text}" position="{S(W - 90)},{S(y)}" size="{S(70)},{S(16)}" font="Regular;{S(12)}" foregroundColor="{SUB}" halign="right" valign="center" transparent="1" zPosition="2" />')
 	return sb.xml("EMCSelectionLines")
 
 
 def playerSkin():
 	width, height = 1280, 218
-	sb = SkinBuilder(width, height)
+	sb = SkinBuilder(width, height, glass=False)
 	x, y, w, h = 20, 24, 1240, 174
 	sb.bar(x, y, w, h, LINE)
-	sb.bar(x + 1, y + 1, w - 2, h - 2, BG)
+	sb.bar(x + 1, y + 1, w - 2, h - 2, seeThrough(BG))
 	sb.bar(x, y, w, 2, ACCENT)
 	# Cover, or the EMC logo behind it
 	sb.image("emc.png", x + 21, y + 38, 98, 98, 0)
@@ -380,7 +467,7 @@ def configFrame():
 	helpHeight = 112
 	listHeight = BOTTOM - TOP - helpHeight - 10
 	sb.card(M, TOP, W - 2 * M, listHeight)
-	sb.rows(M + 6, TOP + 6, W - 2 * M - 12, listHeight - 12, S(36), 'name="config"', f'font="Regular;{S(20)}"')
+	sb.rows(M + 6, TOP + 6, W - 2 * M - 12, listHeight - 12, S(36), 'name="config"', f'font="Regular;{S(20)}" secondfont="Regular;{S(20)}"')
 	y = BOTTOM - helpHeight
 	sb.card(M, y, W - 2 * M, helpHeight)
 	return sb, (M + 18, y + 8, W - 2 * M - 36, helpHeight - 16)
@@ -421,17 +508,44 @@ def renameSkin():
 	return sb.xml("MovieRetitleLines")
 
 
+def templated(rowHeight, columns, fonts):
+	"""columns: (index of the text, x, width, font, colour, right), in the units of this file."""
+	entries = ", ".join(f"MultiContentEntryText(pos=({S(x)}, 0), size=({S(w)}, {rowHeight}), font={font}, flags=RT_HALIGN_{'RIGHT' if right else 'LEFT'}|RT_VALIGN_CENTER, "
+		f"text={index}, color=0x{color[1:]}, color_sel=0xffffff)" for index, x, w, font, color, right in columns)
+	sizes = ", ".join(f'gFont("Regular", {S(size)})' for size in fonts)
+	return f'<convert type="TemplatedMultiContent">{{"template": [{entries}], "fonts": [{sizes}], "itemHeight": {rowHeight}}}</convert>'
+
+
 def menuSkin():
-	sb = SkinBuilder(620, 580)
-	sb.bar(0, 0, 620, 2, ACCENT)
-	sb.bar(0, 2, 1, 578, LINE)
-	sb.bar(619, 2, 1, 578, LINE)
-	sb.bar(0, 579, 620, 1, LINE)
-	sb.label("title", [], 22, 12, 576, 44, 26, TXT, 'valign="center" wrap="ellipsis"')
-	sb.bar(M, 66, 620 - 2 * M, 1, LINE)
-	sb.card(M, TOP, 620 - 2 * M, 580 - TOP - M)
-	sb.rows(M + 6, TOP + 6, 620 - 2 * M - 12, 580 - TOP - M - 12, S(36), 'source="menu" render="Listbox"', f'font="Regular;{S(20)}"', '<convert type="StringList" />')
+	"""The entries are (text, function, number, text on the right, ...)."""
+	sb = SkinBuilder(740, 612)
+	sb.border()
+	sb.label("title", [], 22, 12, 696, 44, 26, TXT, 'valign="center" wrap="ellipsis"')
+	sb.bar(M, 66, 740 - 2 * M, 1, LINE)
+	sb.card(M, TOP, 740 - 2 * M, 492)
+	columns = [(2, 14, 30, 1, HILITE, False), (0, 50, 470, 0, TXT, False), (3, 525, 140, 1, SUB, True)]
+	sb.rows(M + 6, TOP + 6, 740 - 2 * M - 12, 480, S(40), 'source="menu" render="Listbox"', "", templated(S(40), columns, (21, 18)))
+	sb.label("hint", [], 22, 572, 696, 34, 17, SUB, 'valign="center" wrap="ellipsis"')
 	return sb.xml("EMCMenuLines")
+
+
+def helpSkin():
+	sb = SkinBuilder()
+	sb.frame()
+	height = H - M - TOP
+	sb.card(M, TOP, W - 2 * M, height)
+	columns = [(0, 14, 790, 0, TXT, False), (1, 810, 290, 0, HILITE, True)]
+	sb.rows(M + 6, TOP + 6, W - 2 * M - 12, height - 12, S(36), 'source="menu" render="Listbox"', "", templated(S(36), columns, (20,)))
+	return sb.xml("EMCHelpLines")
+
+
+def textSkin():
+	sb = SkinBuilder()
+	sb.frame()
+	height = H - M - TOP
+	sb.card(M, TOP, W - 2 * M, height)
+	sb.text("text", M + 18, TOP + 14, W - 2 * M - 36, height - 28, 21, TXT)
+	return sb.xml("EMCTextLines")
 
 
 def playlistSkin():
@@ -482,7 +596,7 @@ def coverSearchSkin():
 def coverSelectSkin():
 	sb = SkinBuilder()
 	sb.frame()
-	bottom = H - M
+	bottom = BOTTOM
 	height = bottom - TOP
 	leftWidth = 290
 	sb.card(M, TOP, leftWidth, height)
@@ -495,6 +609,7 @@ def coverSelectSkin():
 	sb.text("m_info", x + 14, TOP + 8, w - 28, 32, 22, TXT, 'valign="center" wrap="ellipsis"')
 	sb.bar(x + 10, TOP + 46, w - 20, 1, LINE)
 	sb.rows(x + 6, TOP + 52, w - 12, height - 58, S(30), 'name="menulist"')
+	sb.footer([(None, None), ("ButtonGreenText", GREEN), (None, None)])
 	return sb.xml("getCoverLines")
 
 
@@ -535,10 +650,20 @@ def movieInfoSkin():
 	return sb.xml("MovieInfoTMDbLines")
 
 
+def buildSkin(build):
+	global noPictures
+	try:
+		return build()
+	except OSError as err:
+		print(f"[EMC] No glass style: {err}")
+		noPictures = True
+		return build()
+
+
 def applyTo(screen, build):
 	"""Give the screen this look when the style is active. Call it after the screen has set its skinName."""
 	if isActive():
-		screen.skin = build()
+		screen.skin = buildSkin(build)
 		# A name of its own, or the skin of the image would replace it
 		screen.skinName = [fromstring(screen.skin).attrib["name"]]
 
@@ -558,6 +683,16 @@ def boldFont():
 	return boldName
 
 
+def themedDisplay(xml):
+	"""The file has the colours of the blue theme."""
+	if themeName() == "blue":
+		return xml
+	useTheme()
+	for blue, color in (("#101c40", CARD), ("#3d63d8", ACCENT), ("#2b3f7d", LINE), ("#6f93ff", ACCENT), ("#e9eefc", TXT), ("#9aa7e8", SUB), ("#8fb2ff", HILITE)):
+		xml = xml.replace(blue, color)
+	return sub(r'img_lines_fhd/(\w+\.png)', lambda image: themed("img_lines_fhd/", image.group(1)), xml)
+
+
 def displaySkin(name):
 	"""The front display screen with this name that has the size of the display, or None.
 
@@ -569,7 +704,7 @@ def displaySkin(name):
 			if screen.attrib.get("name") == name and screen.attrib.get("size", "").replace(" ", "") == wanted:
 				screen.attrib.pop("id", None)
 				screen.attrib["name"] = name + "Lines"
-				return tostring(screen, encoding="unicode").replace("EMCModBold;", boldFont() + ";")
+				return themedDisplay(tostring(screen, encoding="unicode")).replace("EMCModBold;", boldFont() + ";")
 	except Exception as err:
 		print(f"[EMC] No front display skin: {err}")
 	return None
