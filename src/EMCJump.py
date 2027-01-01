@@ -1,4 +1,4 @@
-# Adapted jump width: with every change of the direction the jumps get smaller
+# The keys for the quick jumps and how far they jump, in the info bar of the player
 # Copyright (C) 2027 shark79
 #
 #	This program is free software: you can redistribute it and/or modify
@@ -15,70 +15,93 @@
 #	<http://www.gnu.org/licenses/>.
 #
 
-from time import time
-
 from Components.config import config
 from Components.Label import Label
-from Screens.Screen import Screen
-from enigma import eTimer
+from enigma import eServiceReference, eTimer
 from skin import parseColor
 
 from . import _
 from . import LineSkin
 
-WIDTHS = {"60": (60, 30, 15, 8, 4), "120": (120, 60, 30, 15, 8), "240": (240, 120, 60, 30, 15)}
-AGAIN = 12			# seconds without a jump, then it starts with the first width
-SHOWN = 3000		# milliseconds
-END = 5				# seconds before the end of the movie that are never skipped
+KEYS = LineSkin.JUMP_KEYS	# in the order of the row
+SHOWN = 3000		# milliseconds, as long as the pressed key is marked
 
 
 def widthText(seconds):
-	return _("%d min") % (seconds // 60) if seconds >= 60 else _("%d s") % seconds
+	return _("%d s") % seconds if seconds < 60 or seconds % 60 else _("%d min") % (seconds // 60)
 
 
-class JumpWidth:
+def jumpWidths():
+	"""{key: seconds}, as set in the image. Empty if the image does not have these settings."""
+	widths = {}
+	for name, back, forward in (("13", 1, 3), ("46", 4, 6), ("79", 7, 9)):
+		try:
+			seconds = int(getattr(config.seek, "selfdefined_" + name).value)
+		except (AttributeError, KeyError, TypeError, ValueError):
+			return {}
+		widths[back], widths[forward] = -seconds, seconds
+	return widths
+
+
+class JumpKeys:
+	"""For the player, in front of InfoBarSeek in the list of its base classes."""
+
 	def __init__(self):
-		self.step, self.direction, self.last = 0, 0, 0
+		self.jumpKey = None
+		for key in KEYS:
+			self[f"jumpMark{key}"] = Label("")
+			self[f"jumpKey{key}"] = Label("")
+			self[f"jumpText{key}"] = Label("")
+			self[f"jumpMark{key}"].hide()
+		self.jumpColors = [parseColor(color) for color in (LineSkin.HILITE, LineSkin.SUB, "#ffffff")]
+		self.jumpTimer = eTimer()
+		self.jumpTimer.callback.append(self.unmarkJump)
+		self.onShow.append(self.showJumpKeys)
+		self.onClose.append(self.jumpTimer.stop)
 
-	def widths(self):
-		return WIDTHS[config.EMCMod.jump_first.value]
+	def showJumpKeys(self):
+		# A DVD shows the chapter in this place
+		dvd = self.service and self.service.type == eServiceReference.idServiceDVD
+		widths = {} if dvd else jumpWidths()
+		for key in KEYS:
+			seconds = widths.get(key)
+			self[f"jumpKey{key}"].setText(str(key) if seconds else "")
+			self[f"jumpText{key}"].setText(("+ " if seconds > 0 else "\u2212 ") + widthText(abs(seconds)) if seconds else "")
+			for name in ("jumpKey", "jumpText"):
+				if seconds:
+					self[f"{name}{key}"].show()
+				else:
+					self[f"{name}{key}"].hide()
+			if not seconds:
+				self[f"jumpMark{key}"].hide()
 
-	def next(self, direction):
-		"""The seconds to jump, direction is 1 or -1."""
-		now = time()
-		if not 0 <= now - self.last < AGAIN:
-			self.step = 0
-		elif direction != self.direction:
-			self.step = min(self.step + 1, len(self.widths()) - 1)
-		self.last, self.direction = now, direction
-		return self.widths()[self.step]
+	def markJump(self, key):
+		if self.jumpKey is not None and self.jumpKey != key:
+			self.colorJump(self.jumpKey, False)
+		self.jumpKey = key
+		self.colorJump(key, True)
+		self.jumpTimer.start(SHOWN, True)
 
+	def unmarkJump(self):
+		if self.jumpKey is not None:
+			self.colorJump(self.jumpKey, False)
+			self.jumpKey = None
 
-class EMCJumpBox(Screen):
-	"""The small box above the info bar."""
+	def colorJump(self, key, marked):
+		if marked:
+			self[f"jumpMark{key}"].show()
+		else:
+			self[f"jumpMark{key}"].hide()
+		for name, color in (("jumpKey", 0), ("jumpText", 1)):
+			label = self[f"{name}{key}"].instance
+			if label:
+				label.setForegroundColor(self.jumpColors[2 if marked else color])
 
-	def __init__(self, session):
-		Screen.__init__(self, session)
-		self.skin = LineSkin.buildSkin(LineSkin.jumpSkin)
-		self.skinName = ["EMCJumpLines"]
-		self["text"] = Label("")
-		self["caption"] = Label(_("Jump width"))
-		for index in range(5):
-			self[f"width{index}"] = Label("")
-		self.colors = [parseColor(color) for color in (LineSkin.CARD, LineSkin.SUB, LineSkin.ACCENT, "#ffffff")]
-		self.timer = eTimer()
-		self.timer.callback.append(self.hide)
-		self.onClose.append(self.timer.stop)
-
-	def showJump(self, jump):
-		text = widthText(jump.widths()[jump.step])
-		self["text"].setText("\u00bb " + _("%s forward") % text if jump.direction > 0 else "\u00ab " + _("%s back") % text)
-		for index, seconds in enumerate(jump.widths()):
-			cell = self[f"width{index}"]
-			cell.setText(widthText(seconds))
-			if cell.instance:
-				back, front = self.colors[2:] if index == jump.step else self.colors[:2]
-				cell.instance.setBackgroundColor(back)
-				cell.instance.setForegroundColor(front)
-		self.show()
-		self.timer.start(SHOWN, True)
+	def doSeekRelative(self, pts):
+		"""All jumps come here, also those of the other keys."""
+		if not (self.service and self.service.type == eServiceReference.idServiceDVD):
+			for key, seconds in jumpWidths().items():
+				if pts and pts == seconds * 90000:
+					self.markJump(key)
+					break
+		super().doSeekRelative(pts)

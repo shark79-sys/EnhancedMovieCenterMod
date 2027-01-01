@@ -420,6 +420,9 @@ def selectionSkin():
 	return sb.xml("EMCSelectionLines")
 
 
+JUMP_KEYS = (7, 4, 1, 3, 6, 9)
+
+
 def playerSkin():
 	width, height = 1280, 218
 	sb = SkinBuilder(width, height, glass=False)
@@ -440,6 +443,16 @@ def playerSkin():
 	sb.bar(left, y + 54, right - left, 1, LINE)
 
 	sb.text("chapterLabel", left + 110, y + 58, right - left - 220, 22, 16, SUB, 'halign="center"')
+	# The quick jumps, above the middle of the bar
+	cell, gap, middleGap = 100, 4, 16
+	jumpX = (left + right) // 2 - (len(JUMP_KEYS) * cell + 4 * gap + middleGap) // 2
+	for index, key in enumerate(JUMP_KEYS):
+		if index == len(JUMP_KEYS) // 2:
+			jumpX += middleGap - gap
+		sb.add(f'<widget name="jumpMark{key}" position="{S(jumpX)},{S(y + 60)}" size="{S(cell)},{S(22)}" backgroundColor="{ACCENT}" zPosition="0" />')
+		sb.text(f"jumpKey{key}", jumpX + 4, y + 60, 20, 22, 13, HILITE, 'halign="center" valign="center"')
+		sb.text(f"jumpText{key}", jumpX + 24, y + 60, cell - 26, 22, 15, SUB, 'halign="center" valign="center"')
+		jumpX += cell + gap
 	timeY = y + 80
 	sb.label("Service", [("EMCModServicePosition", "Position,ShowHours")], left, timeY, 100, 30, 20, TXT, 'valign="center"')
 	sb.label("Service", [("EMCModServicePosition", "Remaining,Negate,ShowHours")], right - 100, timeY, 100, 30, 20, TXT, 'halign="right" valign="center"')
@@ -484,18 +497,6 @@ def playerSkin():
 		'<convert type="ServiceInfo">VideoWidth</convert><convert type="ValueRange">1,99999</convert><convert type="ConditionalShowHide" /></widget>')
 	sb.label("Service", [("ServiceInfo", "VideoHeight")], right - 62, lineY, 62, 26, 18, SUB)
 	return sb.xml("EMCMediaCenterLines", f"0,{S(720 - height)}", "#ffffffff")
-
-
-def jumpSkin():
-	"""The box with the jump width, just above the info bar."""
-	sb = SkinBuilder(420, 88, glass=False)
-	sb.border()
-	sb.text("text", 14, 8, 240, 36, 24, TXT, 'valign="center" wrap="ellipsis"')
-	sb.text("caption", 226, 8, 180, 36, 17, SUB, 'halign="right" valign="center" wrap="ellipsis"')
-	for index in range(5):
-		sb.add(f'<widget name="width{index}" position="{S(14 + index * 80)},{S(50)}" size="{S(72)},{S(26)}" font="Regular;{S(16)}" '
-			f'foregroundColor="{SUB}" backgroundColor="{CARD}" halign="center" valign="center" zPosition="1" />')
-	return sb.xml("EMCJumpLines", f"center,{S(430)}")
 
 
 def configFrame():

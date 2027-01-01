@@ -2710,21 +2710,6 @@ msgstr "1 个结果"
 msgid "%d hits"
 msgstr "%d 个结果"
 
-msgid "%s forward"
-msgstr "前进 %s"
-
-msgid "%s back"
-msgstr "后退 %s"
-
-msgid "Jump width"
-msgstr "跳转幅度"
-
-msgid "Jump forward, the other direction makes the jumps smaller"
-msgstr "向前跳转，改变方向会缩小跳转幅度"
-
-msgid "Jump back, the other direction makes the jumps smaller"
-msgstr "向后跳转，改变方向会缩小跳转幅度"
-
 msgid "Show the search field"
 msgstr "显示搜索栏"
 
@@ -2737,12 +2722,6 @@ msgstr "继续观看：最长保留（天）"
 msgid "Trashcan at the end of the list"
 msgstr "垃圾桶放在列表末尾"
 
-msgid "Adapted jump width with CH+ / CH-"
-msgstr "用 CH+ / CH- 自适应跳转"
-
-msgid "First jump"
-msgstr "首次跳转"
-
 msgid "HELP_Show the search field"
 msgstr "搜索栏是影片列表的第一行。即使不显示，也可以用数字键 5 和菜单打开搜索。"
 
@@ -2754,9 +2733,3 @@ msgstr "超过这个天数没有继续观看的影片不再显示在那里。"
 
 msgid "HELP_Trashcan at the end of the list"
 msgstr "关闭时，垃圾桶位于文件夹上方。"
-
-msgid "HELP_Adapted jump width"
-msgstr "CH+ 向前跳转，CH- 向后跳转。改变方向后，下一次跳转会更短，这样可以很快找到某个场景。播放 DVD 时，这两个按键仍然切换章节。"
-
-msgid "HELP_First jump"
-msgstr "第一次按 CH+ 或 CH- 时的跳转幅度。12 秒内没有跳转时，会重新从这个幅度开始。"

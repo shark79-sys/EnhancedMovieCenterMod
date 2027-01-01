@@ -2702,21 +2702,6 @@ msgstr "1 hit"
 msgid "%d hits"
 msgstr "%d hits"
 
-msgid "%s forward"
-msgstr "%s forward"
-
-msgid "%s back"
-msgstr "%s back"
-
-msgid "Jump width"
-msgstr "Jump width"
-
-msgid "Jump forward, the other direction makes the jumps smaller"
-msgstr "Jump forward, the other direction makes the jumps smaller"
-
-msgid "Jump back, the other direction makes the jumps smaller"
-msgstr "Jump back, the other direction makes the jumps smaller"
-
 msgid "Show the search field"
 msgstr "Show the search field"
 
@@ -2729,12 +2714,6 @@ msgstr "Continue watching: not after (days)"
 msgid "Trashcan at the end of the list"
 msgstr "Trashcan at the end of the list"
 
-msgid "Adapted jump width with CH+ / CH-"
-msgstr "Adapted jump width with CH+ / CH-"
-
-msgid "First jump"
-msgstr "First jump"
-
 msgid "HELP_Show the search field"
 msgstr "The search field is the first row of the movie list. The key 5 and the menu open the search also without it."
 
@@ -2746,9 +2725,3 @@ msgstr "Movies that you have not watched any further for so many days are no lon
 
 msgid "HELP_Trashcan at the end of the list"
 msgstr "If this is off, the trashcan is above the folders."
-
-msgid "HELP_Adapted jump width"
-msgstr "CH+ jumps forward, CH- jumps back. If you change the direction, the next jump is smaller, so you find a scene quickly. On a DVD the keys change the chapter as before."
-
-msgid "HELP_First jump"
-msgstr "So far the first press of CH+ or CH- jumps. After 12 seconds without a jump it starts with this width again."

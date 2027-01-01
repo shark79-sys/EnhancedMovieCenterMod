@@ -2703,21 +2703,6 @@ msgstr "1 resultat"
 msgid "%d hits"
 msgstr "%d resultater"
 
-msgid "%s forward"
-msgstr "%s frem"
-
-msgid "%s back"
-msgstr "%s tilbage"
-
-msgid "Jump width"
-msgstr "Springlængde"
-
-msgid "Jump forward, the other direction makes the jumps smaller"
-msgstr "Spring frem, den anden retning gør springene mindre"
-
-msgid "Jump back, the other direction makes the jumps smaller"
-msgstr "Spring tilbage, den anden retning gør springene mindre"
-
 msgid "Show the search field"
 msgstr "Vis søgefeltet"
 
@@ -2730,12 +2715,6 @@ msgstr "Se videre: ikke efter (dage)"
 msgid "Trashcan at the end of the list"
 msgstr "Skraldespand sidst på listen"
 
-msgid "Adapted jump width with CH+ / CH-"
-msgstr "Tilpasset spring med CH+ / CH-"
-
-msgid "First jump"
-msgstr "Første spring"
-
 msgid "HELP_Show the search field"
 msgstr "Søgefeltet er den første række i filmlisten. Tast 5 og menuen åbner også søgningen uden feltet."
 
@@ -2747,9 +2726,3 @@ msgstr "Film, som du ikke har set videre på i så mange dage, vises ikke længe
 
 msgid "HELP_Trashcan at the end of the list"
 msgstr "Når dette er slået fra, står skraldespanden over mapperne."
-
-msgid "HELP_Adapted jump width"
-msgstr "CH+ springer frem, CH- springer tilbage. Skifter du retning, bliver det næste spring mindre, så du hurtigt finder en scene. På en dvd skifter tasterne kapitel som før."
-
-msgid "HELP_First jump"
-msgstr "Så langt springer det første tryk på CH+ eller CH-. Efter 12 sekunder uden spring begynder det igen med denne længde."

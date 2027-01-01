@@ -57,7 +57,7 @@ receiver.
 * **Menu** with groups, favourites and number keys. The settings are split into pages.
 * **Cover search** on themoviedb.org for movies and series, opens directly with the covers.
 * **Movie list** that is always up to date, new recordings appear by themselves.
-* **Search field**, **Continue watching** and an **adapted jump width** with CH+ / CH- in the player.
+* **Search field** and **Continue watching**, and the keys for the quick jumps in the info bar of the player.
 * **Updates** from GitHub: a message tells when there is a new version, and installs it if you want.
   Once a day EMC asks api.github.com for it, this can be switched off.
 * **Help** page with all keys, and an **error report** without personal data for the forum.

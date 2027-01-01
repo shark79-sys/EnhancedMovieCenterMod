@@ -46,7 +46,7 @@ from .EMCTasker import emcDebugOut
 from .DelayedFunction import DelayedFunction
 from .CutListSupport import CUTS_EXT, CutList, E2_NATIVE_CUTFILE
 from .InfoBarSupport import InfoBarSupport
-from .EMCJump import END as JUMP_END, EMCJumpBox, JumpWidth
+from .EMCJump import JumpKeys
 from Components.Sources.EMCModCurrentService import EMCModCurrentService
 from .ServiceSupport import ServiceCenter
 
@@ -128,7 +128,7 @@ class InfoBarTimeshift:
 		pass
 
 
-class EMCMediaCenter(CutList, Screen, HelpableScreen, InfoBarTimeshift, InfoBarSupport, PositionRefresh):
+class EMCMediaCenter(CutList, Screen, HelpableScreen, InfoBarTimeshift, JumpKeys, InfoBarSupport, PositionRefresh):
 
 	ENABLE_RESUME_SUPPORT = True
 	ALLOW_SUSPEND = True
@@ -241,8 +241,6 @@ class EMCMediaCenter(CutList, Screen, HelpableScreen, InfoBarTimeshift, InfoBarS
 				"nextTitle": (self.nextTitle, _("jump forward to the next title")),
 				"prevTitle": (self.prevTitle, _("jump back to the previous title")),
 				"movieInfo": (self.infoMovie, _("Movie information")),
-				"jumpFwd": (self.jumpFwd, _("Jump forward, the other direction makes the jumps smaller")),
-				"jumpBack": (self.jumpBack, _("Jump back, the other direction makes the jumps smaller")),
 			}, -2)  # default priority
 
 		self["MenuActions"].prio = 2
@@ -252,9 +250,8 @@ class EMCMediaCenter(CutList, Screen, HelpableScreen, InfoBarTimeshift, InfoBarS
 			emcDebugOut("[EMCMediaCenter] teletext plugin not installed")
 		self["NumberActions"].prio = 2
 
-		self.jumpWidth = JumpWidth()
-		self.jumpBox = None
-		self.longJumpKey = 0
+		self.service = None
+		JumpKeys.__init__(self)
 
 		# Cover Anzeige
 		self["Cover"] = Pixmap()
@@ -586,9 +583,6 @@ class EMCMediaCenter(CutList, Screen, HelpableScreen, InfoBarTimeshift, InfoBarS
 		self.updateFromCuesheet()
 
 	def __onClose(self):
-		if self.jumpBox:
-			self.session.deleteDialog(self.jumpBox)
-			self.jumpBox = None
 		if self.picload:
 			del self.picload
 		if self.lastservice:
@@ -844,36 +838,7 @@ class EMCMediaCenter(CutList, Screen, HelpableScreen, InfoBarTimeshift, InfoBarS
 				# InfoBarSeek
 				self.showAfterSeek()
 
-	def jumpFwd(self):
-		return self.jump(1)
-
-	def jumpBack(self):
-		return self.jump(-1)
-
-	def jump(self, direction):
-		held, self.longJumpKey = 0 <= time() - self.longJumpKey < 3, 0
-		if held:
-			# The key was held for the next title and is released now
-			return 1
-		if not config.EMCMod.jump_width.value or self.in_menu or not self.service or self.service.type == eServiceReference.idServiceDVD:
-			return 0		# the key keeps its other function
-		length, position = self.getSeekLength(), self.getSeekPlayPosition()
-		if not length or length <= 0 or position is None:
-			return 1
-		pts = self.jumpWidth.next(direction) * 90000
-		if direction > 0:
-			pts = min(pts, length - position - JUMP_END * 90000)
-		else:
-			pts = -min(pts, position)
-		if pts * direction > 0:
-			self.doSeekRelative(pts)
-		if self.jumpBox is None:
-			self.jumpBox = self.session.instantiateDialog(EMCJumpBox)
-		self.jumpBox.showJump(self.jumpWidth)
-		return 1
-
 	def nextTitle(self):
-		self.longJumpKey = time()
 		if self.dvdScreen:
 			if self.sendKey(iServiceKeys.keyUser + 5):
 				if config.usage.show_infobar_on_skip.value:
@@ -884,7 +849,6 @@ class EMCMediaCenter(CutList, Screen, HelpableScreen, InfoBarTimeshift, InfoBarS
 				self.evEOF(False)
 
 	def prevTitle(self):
-		self.longJumpKey = time()
 		if self.dvdScreen:
 			if self.sendKey(iServiceKeys.keyUser + 6):
 				if config.usage.show_infobar_on_skip.value:

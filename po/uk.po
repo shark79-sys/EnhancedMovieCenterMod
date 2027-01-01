@@ -2716,21 +2716,6 @@ msgstr "1 результат"
 msgid "%d hits"
 msgstr "результати: %d"
 
-msgid "%s forward"
-msgstr "%s вперед"
-
-msgid "%s back"
-msgstr "%s назад"
-
-msgid "Jump width"
-msgstr "Довжина стрибка"
-
-msgid "Jump forward, the other direction makes the jumps smaller"
-msgstr "Стрибок вперед, зміна напрямку зменшує стрибки"
-
-msgid "Jump back, the other direction makes the jumps smaller"
-msgstr "Стрибок назад, зміна напрямку зменшує стрибки"
-
 msgid "Show the search field"
 msgstr "Показувати поле пошуку"
 
@@ -2743,12 +2728,6 @@ msgstr "Продовжити перегляд: не довше (днів)"
 msgid "Trashcan at the end of the list"
 msgstr "Смітник у кінці списку"
 
-msgid "Adapted jump width with CH+ / CH-"
-msgstr "Підлаштований стрибок кнопками CH+ / CH-"
-
-msgid "First jump"
-msgstr "Перший стрибок"
-
 msgid "HELP_Show the search field"
 msgstr "Поле пошуку це перший рядок списку фільмів. Кнопка 5 і меню відкривають пошук і без нього."
 
@@ -2760,9 +2739,3 @@ msgstr "Фільми, які ви стільки днів не дивилися 
 
 msgid "HELP_Trashcan at the end of the list"
 msgstr "Якщо вимкнено, смітник розташований над теками."
-
-msgid "HELP_Adapted jump width"
-msgstr "CH+ стрибає вперед, CH- назад. Після зміни напрямку наступний стрибок коротший, тож ви швидко знайдете сцену. На DVD кнопки, як і раніше, перемикають розділи."
-
-msgid "HELP_First jump"
-msgstr "На стільки стрибає перше натискання CH+ або CH-. Через 12 секунд без стрибків усе починається знову з цієї довжини."

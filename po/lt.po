@@ -2769,21 +2769,6 @@ msgstr "1 rezultatas"
 msgid "%d hits"
 msgstr "rezultatai: %d"
 
-msgid "%s forward"
-msgstr "%s pirmyn"
-
-msgid "%s back"
-msgstr "%s atgal"
-
-msgid "Jump width"
-msgstr "Šuolio ilgis"
-
-msgid "Jump forward, the other direction makes the jumps smaller"
-msgstr "Šuolis pirmyn, pakeitus kryptį šuoliai trumpėja"
-
-msgid "Jump back, the other direction makes the jumps smaller"
-msgstr "Šuolis atgal, pakeitus kryptį šuoliai trumpėja"
-
 msgid "Show the search field"
 msgstr "Rodyti paieškos lauką"
 
@@ -2796,12 +2781,6 @@ msgstr "Žiūrėti toliau: ne ilgiau kaip (dienos)"
 msgid "Trashcan at the end of the list"
 msgstr "Šiukšliadėžė sąrašo pabaigoje"
 
-msgid "Adapted jump width with CH+ / CH-"
-msgstr "Pritaikytas šuolis su CH+ / CH-"
-
-msgid "First jump"
-msgstr "Pirmas šuolis"
-
 msgid "HELP_Show the search field"
 msgstr "Paieškos laukas yra pirmoji filmų sąrašo eilutė. Mygtukas 5 ir meniu atveria paiešką ir be jo."
 
@@ -2813,9 +2792,3 @@ msgstr "Filmai, kurių tiek dienų nežiūrėjote toliau, ten neberodomi."
 
 msgid "HELP_Trashcan at the end of the list"
 msgstr "Kai išjungta, šiukšliadėžė yra virš aplankų."
-
-msgid "HELP_Adapted jump width"
-msgstr "CH+ šoka pirmyn, CH- atgal. Pakeitus kryptį kitas šuolis trumpesnis, todėl greitai rasite sceną. DVD atveju mygtukai kaip ir anksčiau keičia skyrių."
-
-msgid "HELP_First jump"
-msgstr "Tiek nušoka pirmas CH+ arba CH- paspaudimas. Po 12 sekundžių be šuolio vėl pradedama nuo šio ilgio."

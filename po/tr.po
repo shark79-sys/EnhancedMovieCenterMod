@@ -2698,21 +2698,6 @@ msgstr "1 sonuç"
 msgid "%d hits"
 msgstr "%d sonuç"
 
-msgid "%s forward"
-msgstr "%s ileri"
-
-msgid "%s back"
-msgstr "%s geri"
-
-msgid "Jump width"
-msgstr "Atlama süresi"
-
-msgid "Jump forward, the other direction makes the jumps smaller"
-msgstr "İleri atla, yön değiştirmek atlamaları kısaltır"
-
-msgid "Jump back, the other direction makes the jumps smaller"
-msgstr "Geri atla, yön değiştirmek atlamaları kısaltır"
-
 msgid "Show the search field"
 msgstr "Arama alanını göster"
 
@@ -2725,12 +2710,6 @@ msgstr "İzlemeye devam et: en fazla (gün)"
 msgid "Trashcan at the end of the list"
 msgstr "Çöp kutusu listenin sonunda"
 
-msgid "Adapted jump width with CH+ / CH-"
-msgstr "CH+ / CH- ile uyarlanan atlama"
-
-msgid "First jump"
-msgstr "İlk atlama"
-
 msgid "HELP_Show the search field"
 msgstr "Arama alanı film listesinin ilk satırıdır. 5 tuşu ve menü aramayı bu alan olmadan da açar."
 
@@ -2742,9 +2721,3 @@ msgstr "Bu kadar gündür izlemeye devam etmediğiniz filmler artık orada göst
 
 msgid "HELP_Trashcan at the end of the list"
 msgstr "Kapalıysa çöp kutusu klasörlerin üstündedir."
-
-msgid "HELP_Adapted jump width"
-msgstr "CH+ ileri, CH- geri atlar. Yön değiştirirseniz sonraki atlama kısalır, böylece bir sahneyi çabuk bulursunuz. DVD'de tuşlar eskisi gibi bölüm değiştirir."
-
-msgid "HELP_First jump"
-msgstr "CH+ veya CH- tuşuna ilk basışta bu kadar atlanır. 12 saniye atlama yapılmazsa yeniden bu süreyle başlanır."

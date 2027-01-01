@@ -2629,21 +2629,6 @@ msgstr ""
 msgid "%d hits"
 msgstr ""
 
-msgid "%s forward"
-msgstr ""
-
-msgid "%s back"
-msgstr ""
-
-msgid "Jump width"
-msgstr ""
-
-msgid "Jump forward, the other direction makes the jumps smaller"
-msgstr ""
-
-msgid "Jump back, the other direction makes the jumps smaller"
-msgstr ""
-
 msgid "Show the search field"
 msgstr ""
 
@@ -2656,12 +2641,6 @@ msgstr ""
 msgid "Trashcan at the end of the list"
 msgstr ""
 
-msgid "Adapted jump width with CH+ / CH-"
-msgstr ""
-
-msgid "First jump"
-msgstr ""
-
 msgid "HELP_Show the search field"
 msgstr ""
 
@@ -2672,10 +2651,4 @@ msgid "HELP_Continue watching: not after (days)"
 msgstr ""
 
 msgid "HELP_Trashcan at the end of the list"
-msgstr ""
-
-msgid "HELP_Adapted jump width"
-msgstr ""
-
-msgid "HELP_First jump"
 msgstr ""

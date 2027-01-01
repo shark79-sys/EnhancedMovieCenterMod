@@ -2770,21 +2770,6 @@ msgstr "1 risultato"
 msgid "%d hits"
 msgstr "%d risultati"
 
-msgid "%s forward"
-msgstr "%s avanti"
-
-msgid "%s back"
-msgstr "%s indietro"
-
-msgid "Jump width"
-msgstr "Ampiezza del salto"
-
-msgid "Jump forward, the other direction makes the jumps smaller"
-msgstr "Salta avanti, cambiando direzione i salti si accorciano"
-
-msgid "Jump back, the other direction makes the jumps smaller"
-msgstr "Salta indietro, cambiando direzione i salti si accorciano"
-
 msgid "Show the search field"
 msgstr "Mostra il campo di ricerca"
 
@@ -2797,12 +2782,6 @@ msgstr "Continua a guardare: non oltre (giorni)"
 msgid "Trashcan at the end of the list"
 msgstr "Cestino alla fine della lista"
 
-msgid "Adapted jump width with CH+ / CH-"
-msgstr "Salto adattato con CH+ / CH-"
-
-msgid "First jump"
-msgstr "Primo salto"
-
 msgid "HELP_Show the search field"
 msgstr "Il campo di ricerca è la prima riga della lista dei film. Il tasto 5 e il menu aprono la ricerca anche senza il campo."
 
@@ -2814,9 +2793,3 @@ msgstr "I film che non hai continuato a guardare da così tanti giorni non vengo
 
 msgid "HELP_Trashcan at the end of the list"
 msgstr "Se disattivato, il cestino è sopra le cartelle."
-
-msgid "HELP_Adapted jump width"
-msgstr "CH+ salta avanti, CH- salta indietro. Se cambi direzione, il salto successivo è più corto, così trovi subito una scena. Con un DVD i tasti cambiano capitolo come prima."
-
-msgid "HELP_First jump"
-msgstr "Ampiezza del primo salto con CH+ o CH-. Dopo 12 secondi senza salti si riparte da questa ampiezza."

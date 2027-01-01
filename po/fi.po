@@ -2795,21 +2795,6 @@ msgstr "1 osuma"
 msgid "%d hits"
 msgstr "%d osumaa"
 
-msgid "%s forward"
-msgstr "%s eteenpäin"
-
-msgid "%s back"
-msgstr "%s taaksepäin"
-
-msgid "Jump width"
-msgstr "Hypyn pituus"
-
-msgid "Jump forward, the other direction makes the jumps smaller"
-msgstr "Hyppää eteenpäin, suunnan vaihto lyhentää hyppyjä"
-
-msgid "Jump back, the other direction makes the jumps smaller"
-msgstr "Hyppää taaksepäin, suunnan vaihto lyhentää hyppyjä"
-
 msgid "Show the search field"
 msgstr "Näytä hakukenttä"
 
@@ -2822,12 +2807,6 @@ msgstr "Jatka katselua: ei enää jälkeen (päivää)"
 msgid "Trashcan at the end of the list"
 msgstr "Roskakori luettelon loppuun"
 
-msgid "Adapted jump width with CH+ / CH-"
-msgstr "Mukautuva hyppy näppäimillä CH+ / CH-"
-
-msgid "First jump"
-msgstr "Ensimmäinen hyppy"
-
 msgid "HELP_Show the search field"
 msgstr "Hakukenttä on elokuvaluettelon ensimmäinen rivi. Näppäin 5 ja valikko avaavat haun myös ilman kenttää."
 
@@ -2839,9 +2818,3 @@ msgstr "Elokuvia, joiden katselua et ole jatkanut näin moneen päivään, ei en
 
 msgid "HELP_Trashcan at the end of the list"
 msgstr "Jos tämä on pois päältä, roskakori on kansioiden yläpuolella."
-
-msgid "HELP_Adapted jump width"
-msgstr "CH+ hyppää eteenpäin, CH- taaksepäin. Kun vaihdat suuntaa, seuraava hyppy on lyhyempi, joten löydät kohtauksen nopeasti. DVD:llä näppäimet vaihtavat lukua kuten ennenkin."
-
-msgid "HELP_First jump"
-msgstr "Näin pitkälle CH+ tai CH- hyppää ensimmäisellä painalluksella. Kun 12 sekuntiin ei ole hypätty, aloitetaan taas tästä pituudesta."

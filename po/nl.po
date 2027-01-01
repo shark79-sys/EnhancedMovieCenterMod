@@ -2765,21 +2765,6 @@ msgstr "1 resultaat"
 msgid "%d hits"
 msgstr "%d resultaten"
 
-msgid "%s forward"
-msgstr "%s vooruit"
-
-msgid "%s back"
-msgstr "%s terug"
-
-msgid "Jump width"
-msgstr "Sprongafstand"
-
-msgid "Jump forward, the other direction makes the jumps smaller"
-msgstr "Vooruit springen, de andere richting maakt de sprongen kleiner"
-
-msgid "Jump back, the other direction makes the jumps smaller"
-msgstr "Terug springen, de andere richting maakt de sprongen kleiner"
-
 msgid "Show the search field"
 msgstr "Zoekveld tonen"
 
@@ -2792,12 +2777,6 @@ msgstr "Verder kijken: niet meer na (dagen)"
 msgid "Trashcan at the end of the list"
 msgstr "Prullenbak aan het einde van de lijst"
 
-msgid "Adapted jump width with CH+ / CH-"
-msgstr "Aangepaste sprong met CH+ / CH-"
-
-msgid "First jump"
-msgstr "Eerste sprong"
-
 msgid "HELP_Show the search field"
 msgstr "Het zoekveld is de eerste regel van de filmlijst. Toets 5 en het menu openen het zoeken ook zonder het veld."
 
@@ -2809,9 +2788,3 @@ msgstr "Films die je zoveel dagen niet verder hebt gekeken, worden daar niet mee
 
 msgid "HELP_Trashcan at the end of the list"
 msgstr "Als dit uit staat, staat de prullenbak boven de mappen."
-
-msgid "HELP_Adapted jump width"
-msgstr "CH+ springt vooruit, CH- springt terug. Als je van richting wisselt, wordt de volgende sprong kleiner. Zo vind je snel een scène. Bij een dvd wisselen de toetsen zoals voorheen van hoofdstuk."
-
-msgid "HELP_First jump"
-msgstr "Zo ver springt de eerste druk op CH+ of CH-. Na 12 seconden zonder sprong begint het weer met deze afstand."

@@ -2661,21 +2661,6 @@ msgstr "1 rezultat"
 msgid "%d hits"
 msgstr "rezultate: %d"
 
-msgid "%s forward"
-msgstr "%s înainte"
-
-msgid "%s back"
-msgstr "%s înapoi"
-
-msgid "Jump width"
-msgstr "Lungimea saltului"
-
-msgid "Jump forward, the other direction makes the jumps smaller"
-msgstr "Salt înainte, schimbarea direcției scurtează salturile"
-
-msgid "Jump back, the other direction makes the jumps smaller"
-msgstr "Salt înapoi, schimbarea direcției scurtează salturile"
-
 msgid "Show the search field"
 msgstr "Afișează câmpul de căutare"
 
@@ -2688,12 +2673,6 @@ msgstr "Continuă vizionarea: nu după (zile)"
 msgid "Trashcan at the end of the list"
 msgstr "Coșul de gunoi la sfârșitul listei"
 
-msgid "Adapted jump width with CH+ / CH-"
-msgstr "Salt adaptat cu CH+ / CH-"
-
-msgid "First jump"
-msgstr "Primul salt"
-
 msgid "HELP_Show the search field"
 msgstr "Câmpul de căutare este primul rând din lista de filme. Tasta 5 și meniul deschid căutarea și fără el."
 
@@ -2705,9 +2684,3 @@ msgstr "Filmele pe care nu le-ai mai continuat de atâtea zile nu mai sunt afiș
 
 msgid "HELP_Trashcan at the end of the list"
 msgstr "Dacă este oprit, coșul de gunoi se află deasupra dosarelor."
-
-msgid "HELP_Adapted jump width"
-msgstr "CH+ sare înainte, CH- sare înapoi. Dacă schimbi direcția, următorul salt este mai scurt, astfel găsești repede o scenă. La un DVD tastele schimbă capitolul ca înainte."
-
-msgid "HELP_First jump"
-msgstr "Atât sare prima apăsare pe CH+ sau CH-. După 12 secunde fără salt se începe din nou cu această lungime."

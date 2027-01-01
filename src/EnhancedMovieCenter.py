@@ -340,8 +340,6 @@ class EnhancedMovieCenterMenu(ConfigListScreenExt, Screen):
 		[
 			(self.section, "", None, None, 0, [], "", None, None),
 			(_("Show message if file added to playlist"), config.EMCMod.playlist_message, None, None, 0, [], _("HELP_Show message if file added to playlist"), None, None),
-			(_("Adapted jump width with CH+ / CH-"), config.EMCMod.jump_width, None, None, 0, [], _("HELP_Adapted jump width"), None, None),
-			(_("First jump"), config.EMCMod.jump_first, None, None, 0, [-1], _("HELP_First jump"), None, None),
 			(_("No resume below 10 seconds"), config.EMCMod.movie_ignore_firstcuts, None, None, 1, [], _("HELP_No resume below 10 seconds"), None, None),
 			(_("Jump to first mark when playing movie"), config.EMCMod.movie_jump_first_mark, None, None, 1, [], _("HELP_Jump to first mark when playing movie"), None, None),
 			(_("Rewind finished movies before playing"), config.EMCMod.movie_rewind_finished, None, None, 1, [], _("HELP_Rewind finished movies before playing"), None, None),

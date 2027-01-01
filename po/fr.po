@@ -2733,21 +2733,6 @@ msgstr "1 résultat"
 msgid "%d hits"
 msgstr "%d résultats"
 
-msgid "%s forward"
-msgstr "%s en avant"
-
-msgid "%s back"
-msgstr "%s en arrière"
-
-msgid "Jump width"
-msgstr "Longueur du saut"
-
-msgid "Jump forward, the other direction makes the jumps smaller"
-msgstr "Saut en avant, changer de sens réduit les sauts"
-
-msgid "Jump back, the other direction makes the jumps smaller"
-msgstr "Saut en arrière, changer de sens réduit les sauts"
-
 msgid "Show the search field"
 msgstr "Afficher le champ de recherche"
 
@@ -2760,12 +2745,6 @@ msgstr "Reprendre la lecture : plus après (jours)"
 msgid "Trashcan at the end of the list"
 msgstr "Corbeille à la fin de la liste"
 
-msgid "Adapted jump width with CH+ / CH-"
-msgstr "Saut adapté avec CH+ / CH-"
-
-msgid "First jump"
-msgstr "Premier saut"
-
 msgid "HELP_Show the search field"
 msgstr "Le champ de recherche est la première ligne de la liste des films. La touche 5 et le menu ouvrent la recherche même sans ce champ."
 
@@ -2777,9 +2756,3 @@ msgstr "Les films que vous n'avez pas repris depuis ce nombre de jours n'y sont 
 
 msgid "HELP_Trashcan at the end of the list"
 msgstr "Si désactivé, la corbeille est au-dessus des dossiers."
-
-msgid "HELP_Adapted jump width"
-msgstr "CH+ saute en avant, CH- en arrière. Si vous changez de sens, le saut suivant est plus court, vous trouvez ainsi vite une scène. Sur un DVD, les touches changent de chapitre comme avant."
-
-msgid "HELP_First jump"
-msgstr "Longueur du premier saut avec CH+ ou CH-. Après 12 secondes sans saut, on recommence avec cette longueur."

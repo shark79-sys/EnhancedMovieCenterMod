@@ -2719,21 +2719,6 @@ msgstr "1 αποτέλεσμα"
 msgid "%d hits"
 msgstr "%d αποτελέσματα"
 
-msgid "%s forward"
-msgstr "%s μπροστά"
-
-msgid "%s back"
-msgstr "%s πίσω"
-
-msgid "Jump width"
-msgstr "Μήκος άλματος"
-
-msgid "Jump forward, the other direction makes the jumps smaller"
-msgstr "Άλμα μπροστά, η αλλαγή κατεύθυνσης μικραίνει τα άλματα"
-
-msgid "Jump back, the other direction makes the jumps smaller"
-msgstr "Άλμα πίσω, η αλλαγή κατεύθυνσης μικραίνει τα άλματα"
-
 msgid "Show the search field"
 msgstr "Εμφάνιση πεδίου αναζήτησης"
 
@@ -2746,12 +2731,6 @@ msgstr "Συνέχεια προβολής: όχι μετά από (ημέρες)
 msgid "Trashcan at the end of the list"
 msgstr "Κάδος αχρήστων στο τέλος της λίστας"
 
-msgid "Adapted jump width with CH+ / CH-"
-msgstr "Προσαρμοσμένο άλμα με CH+ / CH-"
-
-msgid "First jump"
-msgstr "Πρώτο άλμα"
-
 msgid "HELP_Show the search field"
 msgstr "Το πεδίο αναζήτησης είναι η πρώτη γραμμή της λίστας ταινιών. Το πλήκτρο 5 και το μενού ανοίγουν την αναζήτηση και χωρίς αυτό."
 
@@ -2763,9 +2742,3 @@ msgstr "Οι ταινίες που δεν συνεχίσατε για τόσες
 
 msgid "HELP_Trashcan at the end of the list"
 msgstr "Αν είναι ανενεργό, ο κάδος αχρήστων βρίσκεται πάνω από τους φακέλους."
-
-msgid "HELP_Adapted jump width"
-msgstr "Το CH+ πηδά μπροστά, το CH- πίσω. Αν αλλάξετε κατεύθυνση, το επόμενο άλμα είναι μικρότερο και βρίσκετε γρήγορα μια σκηνή. Σε DVD τα πλήκτρα αλλάζουν κεφάλαιο όπως πριν."
-
-msgid "HELP_First jump"
-msgstr "Τόσο πηδά το πρώτο πάτημα του CH+ ή CH-. Μετά από 12 δευτερόλεπτα χωρίς άλμα αρχίζει ξανά με αυτό το μήκος."

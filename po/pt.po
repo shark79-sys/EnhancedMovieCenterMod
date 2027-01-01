@@ -2728,21 +2728,6 @@ msgstr "1 resultado"
 msgid "%d hits"
 msgstr "%d resultados"
 
-msgid "%s forward"
-msgstr "%s para a frente"
-
-msgid "%s back"
-msgstr "%s para trás"
-
-msgid "Jump width"
-msgstr "Tamanho do salto"
-
-msgid "Jump forward, the other direction makes the jumps smaller"
-msgstr "Saltar para a frente, mudar de direção encurta os saltos"
-
-msgid "Jump back, the other direction makes the jumps smaller"
-msgstr "Saltar para trás, mudar de direção encurta os saltos"
-
 msgid "Show the search field"
 msgstr "Mostrar o campo de procura"
 
@@ -2755,12 +2740,6 @@ msgstr "Continuar a ver: não depois de (dias)"
 msgid "Trashcan at the end of the list"
 msgstr "Reciclagem no fim da lista"
 
-msgid "Adapted jump width with CH+ / CH-"
-msgstr "Salto adaptado com CH+ / CH-"
-
-msgid "First jump"
-msgstr "Primeiro salto"
-
 msgid "HELP_Show the search field"
 msgstr "O campo de procura é a primeira linha da lista de filmes. A tecla 5 e o menu abrem a procura também sem ele."
 
@@ -2772,9 +2751,3 @@ msgstr "Os filmes que não continuou a ver durante este número de dias deixam d
 
 msgid "HELP_Trashcan at the end of the list"
 msgstr "Se estiver desligado, a reciclagem fica acima das pastas."
-
-msgid "HELP_Adapted jump width"
-msgstr "CH+ salta para a frente, CH- salta para trás. Se mudar de direção, o salto seguinte é mais curto e assim encontra depressa uma cena. Num DVD as teclas mudam de capítulo como antes."
-
-msgid "HELP_First jump"
-msgstr "Tamanho do primeiro salto com CH+ ou CH-. Após 12 segundos sem saltar, recomeça com este tamanho."

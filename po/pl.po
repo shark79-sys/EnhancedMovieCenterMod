@@ -2706,21 +2706,6 @@ msgstr "1 wynik"
 msgid "%d hits"
 msgstr "wyniki: %d"
 
-msgid "%s forward"
-msgstr "%s do przodu"
-
-msgid "%s back"
-msgstr "%s do tyłu"
-
-msgid "Jump width"
-msgstr "Długość skoku"
-
-msgid "Jump forward, the other direction makes the jumps smaller"
-msgstr "Skok do przodu, zmiana kierunku skraca skoki"
-
-msgid "Jump back, the other direction makes the jumps smaller"
-msgstr "Skok do tyłu, zmiana kierunku skraca skoki"
-
 msgid "Show the search field"
 msgstr "Pokaż pole wyszukiwania"
 
@@ -2733,12 +2718,6 @@ msgstr "Oglądaj dalej: nie dłużej niż (dni)"
 msgid "Trashcan at the end of the list"
 msgstr "Kosz na końcu listy"
 
-msgid "Adapted jump width with CH+ / CH-"
-msgstr "Dopasowany skok klawiszami CH+ / CH-"
-
-msgid "First jump"
-msgstr "Pierwszy skok"
-
 msgid "HELP_Show the search field"
 msgstr "Pole wyszukiwania to pierwszy wiersz listy filmów. Klawisz 5 i menu otwierają wyszukiwanie także bez tego pola."
 
@@ -2750,9 +2729,3 @@ msgstr "Filmy nieoglądane dalej przez tyle dni nie są tam już pokazywane."
 
 msgid "HELP_Trashcan at the end of the list"
 msgstr "Gdy wyłączone, kosz jest nad folderami."
-
-msgid "HELP_Adapted jump width"
-msgstr "CH+ skacze do przodu, CH- do tyłu. Po zmianie kierunku następny skok jest krótszy, więc szybko znajdziesz scenę. Na DVD klawisze jak dotąd zmieniają rozdział."
-
-msgid "HELP_First jump"
-msgstr "Tak daleko skacze pierwsze naciśnięcie CH+ lub CH-. Po 12 sekundach bez skoku zaczyna się znowu od tej długości."

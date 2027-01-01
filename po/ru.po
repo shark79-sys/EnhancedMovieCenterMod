@@ -2735,21 +2735,6 @@ msgstr "1 результат"
 msgid "%d hits"
 msgstr "результаты: %d"
 
-msgid "%s forward"
-msgstr "%s вперёд"
-
-msgid "%s back"
-msgstr "%s назад"
-
-msgid "Jump width"
-msgstr "Длина прыжка"
-
-msgid "Jump forward, the other direction makes the jumps smaller"
-msgstr "Прыжок вперёд, смена направления уменьшает прыжки"
-
-msgid "Jump back, the other direction makes the jumps smaller"
-msgstr "Прыжок назад, смена направления уменьшает прыжки"
-
 msgid "Show the search field"
 msgstr "Показывать поле поиска"
 
@@ -2762,12 +2747,6 @@ msgstr "Продолжить просмотр: не дольше (дней)"
 msgid "Trashcan at the end of the list"
 msgstr "Корзина в конце списка"
 
-msgid "Adapted jump width with CH+ / CH-"
-msgstr "Подстраиваемый прыжок кнопками CH+ / CH-"
-
-msgid "First jump"
-msgstr "Первый прыжок"
-
 msgid "HELP_Show the search field"
 msgstr "Поле поиска это первая строка списка фильмов. Кнопка 5 и меню открывают поиск и без него."
 
@@ -2779,9 +2758,3 @@ msgstr "Фильмы, которые вы столько дней не смот�
 
 msgid "HELP_Trashcan at the end of the list"
 msgstr "Если выключено, корзина находится над папками."
-
-msgid "HELP_Adapted jump width"
-msgstr "CH+ прыгает вперёд, CH- назад. При смене направления следующий прыжок короче, так вы быстро найдёте сцену. На DVD кнопки, как и раньше, переключают главы."
-
-msgid "HELP_First jump"
-msgstr "На столько прыгает первое нажатие CH+ или CH-. Через 12 секунд без прыжков всё начинается снова с этой длины."
