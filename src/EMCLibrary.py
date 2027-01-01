@@ -29,13 +29,15 @@ from Components.config import config
 from enigma import ePythonMessagePump
 
 from .CommonSupport import extBlu, extIfo, extMedia, extTS, extVideo
-from .EMCMetaCache import META_LENGTH, META_NAME, nameFromFilename, readMeta
+from .EMCMetaCache import META_DESCRIPTION, META_LENGTH, META_NAME, nameFromFilename, readMeta
 from .EMCMountPoints import mountPoints
+from .EMCSeries import episodeOf
 
 # The last part of the path of the folders that do not exist on the disk
 CONTINUE = "Continue Watching"
 SEARCH = "Search Results"
 LATEST = "Latest Recordings"
+SERIES = ".emcseries"	# behind the name of the series
 
 CUT_LAST, CUT_LENGTH = 3, 5
 READ_AGAIN = 900		# seconds, some file systems do not update the time of a folder
@@ -60,7 +62,16 @@ def searchKey(title):
 
 def isVirtual(path, *names):
 	"""Whether this is one of the folders that do not exist on the disk."""
-	return bool(path) and os.path.basename(path) in (names or (CONTINUE, SEARCH, LATEST)) and not os.path.isdir(path)
+	if not path:
+		return False
+	name = os.path.basename(path)
+	name = SERIES if name.endswith(SERIES) else name
+	return name in (names or (CONTINUE, SEARCH, LATEST, SERIES)) and not os.path.isdir(path)
+
+
+def folderOnDisk(path):
+	"""The episodes of a series are in the folder where the series is shown."""
+	return os.path.dirname(path) if isVirtual(path, SERIES) else path
 
 
 class Folder:
@@ -70,7 +81,7 @@ class Folder:
 		self.dirs = []			# (path, real path)
 		self.movies = []		# (path, name, extension), like the lists of the MovieCenter
 		self.names = set()		# the files next to the movies
-		self.titles = {}		# {path: (title, key)}
+		self.titles = {}		# {path: (title, key, Episode or None)}
 		self.dates = {}			# {path: time of the recording or of the file}
 		self.other = False		# there is something else to play, music for example
 
@@ -81,6 +92,9 @@ class EMCLibrary:
 		self.cuts = {}			# {path of the movie: (time and size of the cut file, last position, length)}
 		self.started = []		# (path, name, extension, title, seconds left, time when it was played, date), the last played first
 		self.contents = {}		# {path of a folder: ([(title, seconds left: 0 if watched, None if not begun, date)], folders, other files)}
+		self.left = {}			# {path of a movie: seconds left, 0 if watched, None if not begun}
+		self.episodes = {}		# {path of a movie: Episode}, only with a known number
+		self.series = {}		# {key of the series: [(season, number, path, name, extension)]}
 		self.latest = None		# number of the latest recordings
 		self.ready = False		# the folders were read at least once
 		self.text, self.hits = "", []
@@ -172,11 +186,13 @@ class EMCLibrary:
 				self.result = (started, latest, search)
 			self.pump.send(0)
 			# Afterwards, because the titles of all movies are needed for it
-			if config.EMCMod.folder_preview.value:
+			if config.EMCMod.folder_preview.value or config.EMCMod.series_group.value:
 				contents = self.attempt("contents", lambda: self.listContents(folders), None)
 				if contents is not None:
-					self.contents = contents
+					self.contents, self.left = contents
 					self.pump.send(0)
+			if config.EMCMod.next_episode.value != "off":
+				self.episodes, self.series = self.attempt("episodes", lambda: self.findEpisodes(folders), (self.episodes, self.series))
 
 	def attempt(self, name, function, otherwise):
 		"""An error in one part must not stop the others."""
@@ -277,11 +293,11 @@ class EMCLibrary:
 		return None
 
 	def titleOf(self, folder, movie):
-		"""(title, search key)"""
+		"""(title, search key, Episode or None)"""
 		path, name, ext = movie
 		known = folder.titles.get(path)
 		if known is None:
-			title = ""
+			title, meta = "", None
 			if ext in extTS:
 				meta = readMeta(path) if name + ".meta" in folder.names else None
 				title = meta and meta[META_NAME] or nameFromFilename(name)
@@ -295,7 +311,7 @@ class EMCLibrary:
 					title = title.replace("_", " ").replace(".", " ")
 			elif title.lower().endswith(ext):
 				title = title[:-len(ext)]
-			known = folder.titles[path] = (title, searchKey(title.replace("_", " ").replace(".", " ")))
+			known = folder.titles[path] = (title, searchKey(title.replace("_", " ").replace(".", " ")), episodeOf(title, meta and meta[META_DESCRIPTION] or ""))
 		return known
 
 	def search(self, folders, text):
@@ -384,7 +400,7 @@ class EMCLibrary:
 		"""What is in the folders, for the text on the right. None if something else has to be done first."""
 		begun, done = int(config.EMCMod.movie_watching_percent.value), int(config.EMCMod.movie_finished_percent.value)
 		trash = config.EMCMod.movie_trashcan_path.value and os.path.realpath(config.EMCMod.movie_trashcan_path.value)
-		contents = {}
+		contents, lefts = {}, {}
 		for real, folder in folders.items():
 			movies = []
 			for movie in sorted(folder.movies, key=lambda movie: self.dateOf(folder, movie), reverse=True):
@@ -394,10 +410,35 @@ class EMCLibrary:
 				left = None		# not watched yet
 				if progress and progress[3] >= max(begun, 1):
 					left = 0 if progress[3] >= done else max(1, int(progress[2] - progress[1]))
+				lefts[movie[0]] = left
 				movies.append((self.titleOf(folder, movie)[0], left, self.dateOf(folder, movie)))
 			dirs = sorted((os.path.basename(path) for path, where in folder.dirs if where != trash), key=sortKey)
 			contents[folder.path] = contents[real] = (movies, dirs, folder.other)
-		return contents
+		return contents, lefts
+
+	def findEpisodes(self, folders):
+		episodes, series = {}, {}
+		for folder in folders.values():
+			for movie in folder.movies:
+				path, name, ext = movie
+				episode = self.titleOf(folder, movie)[2]
+				if episode and episode.number is not None:
+					episodes[path] = episode
+					series.setdefault(episode.key, []).append((episode.season, episode.number, path, name, ext))
+		return episodes, series
+
+	def nextEpisode(self, path):
+		"""(path, name, extension, Episode) of the episode after this one, in all folders, or None."""
+		episode = self.episodes.get(path)
+		if not episode:
+			return None
+		folder = os.path.dirname(path)
+		later = [entry for entry in self.series.get(episode.key, []) if entry[:2] > (episode.season, episode.number) and bool(entry[0]) == bool(episode.season)]
+		# If it was recorded twice: the one in the same folder
+		for _season, _number, path, name, ext in sorted(later, key=lambda entry: (entry[:2], os.path.dirname(entry[2]) != folder, entry[2])):
+			if os.path.exists(path):
+				return path, name, ext, self.episodes[path]
+		return None
 
 	def findStarted(self, folders):
 		if not config.EMCMod.continue_watching.value:

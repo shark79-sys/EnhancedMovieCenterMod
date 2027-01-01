@@ -2837,3 +2837,33 @@ msgstr "Mappák tartalmának megjelenítése jobb oldalon"
 
 msgid "HELP_Show the contents of folders"
 msgstr "Ha a kurzor egy mappán áll, jobb oldalon a filmjei láthatók, a legújabbak elöl. A hosszú lista magától gördül. A mappákat a háttérben olvassa be, a lapozás gyors marad."
+
+msgid "%d episodes"
+msgstr "%d epizód"
+
+msgid "Play the next episode?"
+msgstr "Lejátsszam a következő epizódot?"
+
+msgid "Ask"
+msgstr "Kérdezzen rá"
+
+msgid "Play after 15 seconds"
+msgstr "Lejátszás 15 másodperc után"
+
+msgid "Group the episodes of a series"
+msgstr "Sorozatok epizódjainak csoportosítása"
+
+msgid "Offer the next episode"
+msgstr "Következő epizód felajánlása"
+
+msgid "Sort new episodes into the folder of the series"
+msgstr "Új epizódok áthelyezése a sorozat mappájába"
+
+msgid "HELP_Group the episodes of a series"
+msgstr "Egy sorozat egy mappában lévő epizódjai egyetlen sorba kerülnek. Az OK megnyitja, évad és epizód szerint rendezve, a kurzor az első meg nem nézett epizódon áll. A fájlok a helyükön maradnak. Az egyetlen sorozatnak szánt mappában nincs csoportosítás."
+
+msgid "HELP_Offer the next episode"
+msgstr "Egy epizód végén az EMC felajánlja a következőt, más mappákból is. A \"Kérdezzen rá\" egy percig vár a válaszra, utána a film a szokásos módon ér véget. Akkor működik, ha a cím vagy a leírás tartalmazza az epizód számát."
+
+msgid "HELP_Sort new episodes into the folder of the series"
+msgstr "Az új felvétel a befejezése után átkerül, ha ugyanazon a lemezen van a sorozat nevét viselő mappa. Ha abban van mappa az évadnak, oda kerül. Az EMC nem hoz létre mappákat, a régebbi felvételek a helyükön maradnak."

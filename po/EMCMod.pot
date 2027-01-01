@@ -2682,3 +2682,33 @@ msgstr ""
 
 msgid "HELP_Show the contents of folders"
 msgstr ""
+
+msgid "%d episodes"
+msgstr ""
+
+msgid "Play the next episode?"
+msgstr ""
+
+msgid "Ask"
+msgstr ""
+
+msgid "Play after 15 seconds"
+msgstr ""
+
+msgid "Group the episodes of a series"
+msgstr ""
+
+msgid "Offer the next episode"
+msgstr ""
+
+msgid "Sort new episodes into the folder of the series"
+msgstr ""
+
+msgid "HELP_Group the episodes of a series"
+msgstr ""
+
+msgid "HELP_Offer the next episode"
+msgstr ""
+
+msgid "HELP_Sort new episodes into the folder of the series"
+msgstr ""

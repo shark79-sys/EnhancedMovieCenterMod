@@ -2755,3 +2755,33 @@ msgstr "Show the contents of folders on the right"
 
 msgid "HELP_Show the contents of folders"
 msgstr "When the cursor is on a folder, its movies are shown on the right, the newest first. A long list scrolls by itself. The folders are read in the background, moving in the list stays fast."
+
+msgid "%d episodes"
+msgstr "%d episodes"
+
+msgid "Play the next episode?"
+msgstr "Play the next episode?"
+
+msgid "Ask"
+msgstr "Ask"
+
+msgid "Play after 15 seconds"
+msgstr "Play after 15 seconds"
+
+msgid "Group the episodes of a series"
+msgstr "Group the episodes of a series"
+
+msgid "Offer the next episode"
+msgstr "Offer the next episode"
+
+msgid "Sort new episodes into the folder of the series"
+msgstr "Sort new episodes into the folder of the series"
+
+msgid "HELP_Group the episodes of a series"
+msgstr "The episodes of a series in one folder become one row. OK opens it, sorted by season and episode, with the cursor on the first one you have not watched. The files stay where they are. Nothing is grouped in a folder that is made for one series."
+
+msgid "HELP_Offer the next episode"
+msgstr "When an episode is over, EMC offers the next one, also from other folders. \"Ask\" waits for your answer for one minute, then the movie ends as usual. This works if the title or the description contains the number of the episode."
+
+msgid "HELP_Sort new episodes into the folder of the series"
+msgstr "A new recording is moved when it is finished, if there is a folder with the name of the series on the same disk. If that folder has one for the season, it goes there. EMC does not create folders, and older recordings stay where they are."

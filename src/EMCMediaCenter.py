@@ -31,6 +31,7 @@ from Screens.InfoBarGenerics import InfoBarShowHide
 from Screens.InfoBar import InfoBar
 from Screens.MessageBox import MessageBox
 from Screens.HelpMenu import HelpableScreen
+from Tools.BoundFunction import boundFunction
 from Tools.Directories import fileExists, resolveFilename, SCOPE_PLUGINS
 from .ISO639 import LanguageCodes as langC
 from Components.Language import language
@@ -54,7 +55,8 @@ from .ServiceSupport import ServiceCenter
 from Components.AVSwitch import AVSwitch
 from enigma import ePicLoad
 
-from .MovieCenter import toggleProgressService, getPosterPath
+from .EMCLibrary import library
+from .MovieCenter import getPlayerService, getPosterPath, movieFileCache, toggleProgressService
 
 from .RecordingsControl import getRecording
 from . import LineSkin
@@ -499,10 +501,37 @@ class EMCMediaCenter(CutList, Screen, HelpableScreen, InfoBarTimeshift, JumpKeys
 				self.session.open(MessageBox, _("Skipping movie, the file does not exist.\n\n") + service.getPath(), MessageBox.TYPE_ERROR, 10)
 				self.evEOF(needToClose)
 
-		else:
+		elif not (self.endReached and not needToClose and not prevTitle and self.offerNextEpisode()):
 			if needToClose or config.usage.on_movie_eof.value != "pause":
 				self.closedByDelete = needToClose
 				self.leavePlayer(False)
+
+	def offerNextEpisode(self):
+		"""After the end of an episode. Returns whether there is a next one."""
+		mode = config.EMCMod.next_episode.value
+		found = self.service and mode != "off" and library.nextEpisode(self.service.getPath())
+		if not found:
+			return False
+		path, _name, ext, episode = found
+		options = {"timeout": 15, "default": True}
+		if mode == "ask":
+			# Without an answer the movie ends as usual, somebody may have fallen asleep
+			options["timeout"] = 60
+			if "timeout_default" in MessageBox.__init__.__code__.co_varnames:
+				options["timeout_default"] = False
+			else:
+				options["default"] = False
+		self.session.openWithCallback(boundFunction(self.nextEpisodeAnswered, getPlayerService(path, episode.title, ext)), MessageBox, _("Play the next episode?") + "\n\n" + episode.title, MessageBox.TYPE_YESNO, **options)
+		return True
+
+	def nextEpisodeAnswered(self, service, answer=False):
+		if answer:
+			played = self.playlist[:self.playcount + 1]
+			self.playlist, self.playcount = played + [service], len(played) - 1
+			movieFileCache.noteFile(service.getPath() + ".cuts")
+			self.evEOF()
+		elif config.usage.on_movie_eof.value != "pause":
+			self.leavePlayer(False)
 
 	def leavePlayer(self, stopped=True):
 		#TEST is stopped really necessary

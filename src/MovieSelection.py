@@ -78,8 +78,9 @@ from .MovieCenter import getMovieNameWithoutExt, getMovieNameWithoutPhrases, get
 global extList, extVideo, extDir, plyAll, plyDVD, plyVideo, cmtBME2, cmtBMEMC, cmtDir, plyDVB, extPlaylist, extAudio
 
 from .CommonSupport import getInfoFile, extList, extVideo, extDir, extPlaylist, extAudio, plyAll, plyDVD, plyVideo, plyDVB
-from .MovieCenter import cmtBME2, cmtBMEMC, cmtCont, cmtDir, cmtSearch, cmtUp, folderContents, folderSize, movieRows, rowsText, startedMovies
-from .EMCLibrary import CONTINUE, SEARCH, isVirtual, library
+from .MovieCenter import cmtBME2, cmtBMEMC, cmtCont, cmtDir, cmtSearch, cmtSeries, cmtUp, folderContents, folderSize, movieRows, rowsText, seriesRows, seriesText, startedMovies
+from .EMCSorter import sorter
+from .EMCLibrary import CONTINUE, SEARCH, SERIES, folderOnDisk, isVirtual, library
 from . import LineSkin
 from .DisplayIcon import SelectionIcon
 from .EMCHelp import EMCHelp
@@ -288,6 +289,10 @@ class SelectionEventInfo:
 			if rows and not LineSkin.isActive():
 				text = _("You have not watched these movies to the end:") + "\n\n" + rowsText(rows)
 			return TextEvent(_("Continue watching?"), startedMovies() if library.ready else "", text, "", rows)
+		if row == cmtSeries:
+			name, episodes = self["list"].getCurrentSelName(), self["list"].currentEpisodes()
+			rows = seriesRows(name, episodes)
+			return TextEvent(name, seriesText(episodes), "" if LineSkin.isActive() else rowsText(rows), "", rows)
 		if row == cmtUp:
 			return TextEvent(_("Directory up"))
 		if row in (cmtDir, cmtBME2, cmtBMEMC):
@@ -347,6 +352,11 @@ class SelectionEventInfo:
 		if library.started and self["list"].currentSelType() == cmtCont:
 			path = library.started[0][0]
 		jpgpath = getPosterPath(path)
+		for entry in self["list"].currentEpisodes()[:10]:
+			# The cover of the first episode that has one
+			jpgpath = getPosterPath(entry[4])
+			if os.path.exists(jpgpath):
+				break
 
 		# lets try if audio-file selected and tags contains cover and we using mutagen for embedded covers
 		ext = os.path.splitext(service.getPath())[1].lower()
@@ -689,6 +699,7 @@ class EMCSelection(Screen, HelpableScreen, SelectionEventInfo, VlcPluginInterfac
 		self.shownStarted = None
 		library.listeners.append(self.libraryChanged)
 		self.onClose.append(self.leaveLibrary)
+		sorter.listeners.append(self.recordingsSorted)
 
 		self.coverFolder = None
 		self.onClose.append(autoCover.stop)
@@ -727,12 +738,19 @@ class EMCSelection(Screen, HelpableScreen, SelectionEventInfo, VlcPluginInterfac
 		library.cancelSearch()
 		if self.libraryChanged in library.listeners:
 			library.listeners.remove(self.libraryChanged)
+		if self.recordingsSorted in sorter.listeners:
+			sorter.listeners.remove(self.recordingsSorted)
+
+	def recordingsSorted(self, _moved):
+		if self.shown and self.folderHasChanged() and not any(self["list"].serviceBusy(entry[0]) for entry in self["list"].getList()):
+			self.returnService = self.returnService or self.getCurrent()
+			self.reloadList()
 
 	def inSearch(self):
 		return isVirtual(self.currentPath, SEARCH)
 
 	def updateLibrary(self):
-		if not self.browsingVLC() and (config.EMCMod.continue_watching.value or config.EMCMod.folder_preview.value or config.EMCMod.latest_recordings.value and config.EMCMod.directories_info.value in ("C", "CS")):
+		if not self.browsingVLC() and (config.EMCMod.continue_watching.value or config.EMCMod.folder_preview.value or config.EMCMod.series_group.value or config.EMCMod.next_episode.value != "off" or config.EMCMod.latest_recordings.value and config.EMCMod.directories_info.value in ("C", "CS")):
 			self["list"].updateLibrary()
 
 	def libraryChanged(self, searched):
@@ -741,7 +759,7 @@ class EMCSelection(Screen, HelpableScreen, SelectionEventInfo, VlcPluginInterfac
 			self.showHits()
 			return
 		self.updateFolderText()
-		shown = (library.latest, [(entry[0], entry[4], entry[5]) for entry in library.started])
+		shown = (library.latest, [(entry[0], entry[4], entry[5]) for entry in library.started], library.left)
 		if shown == self.shownStarted:
 			return
 		self.shownStarted = shown
@@ -751,12 +769,12 @@ class EMCSelection(Screen, HelpableScreen, SelectionEventInfo, VlcPluginInterfac
 			self.reloadList()
 		else:
 			movies.refreshList()
-			if movies.currentSelType() == cmtCont:
+			if movies.currentSelType() in (cmtCont, cmtSeries):
 				self.updateInfo()
 
 	def updateFolderText(self):
 		"""The contents of the selected folder were read, or have changed."""
-		if self["list"].currentSelType() not in (cmtDir, cmtBME2, cmtBMEMC) or self.delayTimer.isActive() or not self.shown:
+		if self["list"].currentSelType() not in (cmtDir, cmtBME2, cmtBMEMC, cmtSeries) or self.delayTimer.isActive() or not self.shown:
 			return
 		new, old = self.rowText(), self["Service"].textEvent
 		if new and (not old or vars(new) != vars(old)):
@@ -1045,7 +1063,7 @@ class EMCSelection(Screen, HelpableScreen, SelectionEventInfo, VlcPluginInterfac
 	def reloadListWithoutCache(self):
 		# realod files and directories for current path without using cache
 		if config.EMCMod.files_cache.value:
-			self["list"].reloadDirList(self.currentPath)
+			self["list"].reloadDirList(folderOnDisk(self.currentPath))
 		self.reloadList(self.currentPath)
 
 	def CoolKey0(self):
@@ -1437,7 +1455,7 @@ class EMCSelection(Screen, HelpableScreen, SelectionEventInfo, VlcPluginInterfac
 			selectedlist = self["list"].reload(self.currentPath, simulate=True, recursive=True)
 			filelist = [(title, path) for (service, sorttitle, date, title, path, selnum, length, ext, cutnr, sorteventtitle, eventtitle, piconpath, sortyear, sortmonth, sortday, sorthour, sortmin) in selectedlist if ext in plyVideo]
 		else:
-			filelist = [(title, path) for (service, sorttitle, date, title, path, selnum, length, ext, cutnr, sorteventtitle, eventtitle, piconpath, sortyear, sortmonth, sortday, sorthour, sortmin) in self["list"].getList() if ext in plyVideo]
+			filelist = [(title, path) for (service, sorttitle, date, title, path, selnum, length, ext, cutnr, sorteventtitle, eventtitle, piconpath, sortyear, sortmonth, sortday, sorthour, sortmin) in self["list"].getList() + self["list"].allEpisodes() if ext in plyVideo]
 
 		# Collect imdb data
 		self.checkHideMiniTV_beforeFullscreen()
@@ -1555,7 +1573,7 @@ class EMCSelection(Screen, HelpableScreen, SelectionEventInfo, VlcPluginInterfac
 		if config.EMCMod.limit_fileops_noscan.value and mountPoints.isExtHDDSleeping(folder, movies):
 			return
 		# service, sorttitle, date, title, path, selnum, length, ext, ...
-		wanted = [(getMovieNameWithoutExt(entry[3]), entry[4]) for entry in movies.getList() if entry[7] in extVideo]
+		wanted = [(getMovieNameWithoutExt(entry[3]), entry[4]) for entry in movies.getList() + movies.allEpisodes() if entry[7] in extVideo]
 		selected = [movie for movie in wanted if movie[1] == current.getPath()]
 		autoCover.listener = self.coverDownloaded
 		if mode == "folder" and self.coverFolder != folder:
@@ -1595,6 +1613,8 @@ class EMCSelection(Screen, HelpableScreen, SelectionEventInfo, VlcPluginInterfac
 
 		# Display the current path
 		path = self.currentPath
+		if path.endswith(SERIES):
+			path = os.path.dirname(path) + "/" + (self["list"].seriesName or os.path.basename(path)[:-len(SERIES)])
 		path = path.replace(config.EMCMod.movie_homepath.value + "/" + CONTINUE, _("Continue watching"))
 		path = path.replace(config.EMCMod.movie_homepath.value + "/Latest Recordings", _("Latest Recordings"))
 		path = path.replace(config.EMCMod.movie_homepath.value + "/trashcan", _("trashcan"))
@@ -1623,7 +1643,7 @@ class EMCSelection(Screen, HelpableScreen, SelectionEventInfo, VlcPluginInterfac
 		else:
 			spacefree = ""
 			try:
-				stat = os.statvfs(self.currentPath)
+				stat = os.statvfs(folderOnDisk(self.currentPath))
 				free = (stat.f_bavail if stat.f_bavail != 0 else stat.f_bfree) * stat.f_bsize / 1024 / 1024
 				if free >= 10240:  # unit in Giga bytes if more than 10 GB free
 					spacefree = " [%s%d GB]" % (_("Free: "), free / 1024)
@@ -1872,6 +1892,8 @@ class EMCSelection(Screen, HelpableScreen, SelectionEventInfo, VlcPluginInterfac
 			#TODOret
 			print("EMC ret initCursor movetop correct ????")
 			self.moveTop()
+			if isVirtual(self.currentPath, SERIES):
+				self.moveToIndex(self["list"].firstUnwatched())
 
 		self.updateInfo()
 
@@ -1956,7 +1978,7 @@ class EMCSelection(Screen, HelpableScreen, SelectionEventInfo, VlcPluginInterfac
 		elif not isReload and self.folderHasChanged():
 			# A new recording, or files that were copied, removed or renamed by something else
 			self.returnService = self.returnService or self.getCurrent()
-			movieFileCache.delPathFromCache(self.currentPath)
+			movieFileCache.delPathFromCache(folderOnDisk(self.currentPath))
 			self.initList()
 
 		#elif config.EMCMod.CoolStartHome.value == "true":
@@ -2145,7 +2167,7 @@ class EMCSelection(Screen, HelpableScreen, SelectionEventInfo, VlcPluginInterfac
 		#TODOret
 		if self.returnService:
 			print("EMC ret triSer " + str(self.returnService.toString()))
-		movieFileCache.delPathFromCache(self.currentPath)
+		movieFileCache.delPathFromCache(folderOnDisk(self.currentPath))
 		self.reloadList()
 
 	def reloadList(self, path=None):
@@ -2176,6 +2198,9 @@ class EMCSelection(Screen, HelpableScreen, SelectionEventInfo, VlcPluginInterfac
 		self.spaceFreeCache = None
 
 		if self["list"].reload(path):
+			if isVirtual(path, SERIES):
+				# Without any episode left it is the folder again
+				path = self["list"].currentPath
 			self.currentPath = path
 			self.initButtons()
 			self.initCursor()
@@ -2406,7 +2431,7 @@ class EMCSelection(Screen, HelpableScreen, SelectionEventInfo, VlcPluginInterfac
 			DelayedFunction(1000, self.openPlayer, self.lastPlayed)
 
 	def playAll(self):
-		if self["list"].currentSelIsSpecial():
+		if self["list"].currentSelIsSpecial() and not self["list"].currentEpisodes():
 			return
 		# Avoid starting several times in different modes
 		if self.busy:
@@ -2427,7 +2452,7 @@ class EMCSelection(Screen, HelpableScreen, SelectionEventInfo, VlcPluginInterfac
 		DelayedFunction(1000, self.openPlayer, playlist, playall)
 
 	def shuffleAll(self):
-		if self["list"].currentSelIsSpecial():
+		if self["list"].currentSelIsSpecial() and not self["list"].currentEpisodes():
 			return
 		# Avoid starting several times in different modes
 		if self.busy:
@@ -3224,6 +3249,10 @@ class EMCSelection(Screen, HelpableScreen, SelectionEventInfo, VlcPluginInterfac
 			# this we need to get the new position values,
 			# otherwise no select for other files in the same directory after that
 			self["list"].reload(self.currentPath)
+			if isVirtual(self.currentPath, SERIES) and self["list"].currentPath != self.currentPath:
+				# The last episode is gone, this is the folder again
+				self.currentPath = self["list"].currentPath
+				self.moveTop()
 			self.updateLibrary()
 		except Exception as e:
 			print(('[EMC] postFileOp exception: ', str(e)))

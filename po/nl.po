@@ -2818,3 +2818,33 @@ msgstr "Inhoud van mappen rechts tonen"
 
 msgid "HELP_Show the contents of folders"
 msgstr "Staat de cursor op een map, dan zie je rechts de films, de nieuwste eerst. Een lange lijst schuift vanzelf door. De mappen worden op de achtergrond gelezen, bladeren blijft snel."
+
+msgid "%d episodes"
+msgstr "%d afleveringen"
+
+msgid "Play the next episode?"
+msgstr "Volgende aflevering afspelen?"
+
+msgid "Ask"
+msgstr "Vragen"
+
+msgid "Play after 15 seconds"
+msgstr "Na 15 seconden afspelen"
+
+msgid "Group the episodes of a series"
+msgstr "Afleveringen van een serie groeperen"
+
+msgid "Offer the next episode"
+msgstr "Volgende aflevering aanbieden"
+
+msgid "Sort new episodes into the folder of the series"
+msgstr "Nieuwe afleveringen naar de map van de serie verplaatsen"
+
+msgid "HELP_Group the episodes of a series"
+msgstr "De afleveringen van een serie in een map worden één regel. OK opent die, gesorteerd op seizoen en aflevering, met de cursor op de eerste die je nog niet hebt gezien. De bestanden blijven waar ze zijn. In een map die voor één serie is gemaakt wordt niets gegroepeerd."
+
+msgid "HELP_Offer the next episode"
+msgstr "Na het einde van een aflevering biedt EMC de volgende aan, ook uit andere mappen. \"Vragen\" wacht een minuut op je antwoord, daarna eindigt de film zoals gewoonlijk. Dit werkt als het nummer van de aflevering in de titel of de beschrijving staat."
+
+msgid "HELP_Sort new episodes into the folder of the series"
+msgstr "Een nieuwe opname wordt na afloop verplaatst als er op dezelfde schijf een map met de naam van de serie is. Heeft die een map voor het seizoen, dan komt de opname daar. EMC maakt geen mappen aan en oudere opnames blijven waar ze zijn."

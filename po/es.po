@@ -2864,3 +2864,33 @@ msgstr "Mostrar el contenido de las carpetas a la derecha"
 
 msgid "HELP_Show the contents of folders"
 msgstr "Cuando el cursor está en una carpeta, sus películas aparecen a la derecha, las más nuevas primero. Una lista larga se desplaza sola. Las carpetas se leen en segundo plano, moverse por la lista sigue siendo rápido."
+
+msgid "%d episodes"
+msgstr "%d episodios"
+
+msgid "Play the next episode?"
+msgstr "¿Reproducir el siguiente episodio?"
+
+msgid "Ask"
+msgstr "Preguntar"
+
+msgid "Play after 15 seconds"
+msgstr "Reproducir tras 15 segundos"
+
+msgid "Group the episodes of a series"
+msgstr "Agrupar los episodios de una serie"
+
+msgid "Offer the next episode"
+msgstr "Ofrecer el siguiente episodio"
+
+msgid "Sort new episodes into the folder of the series"
+msgstr "Mover los episodios nuevos a la carpeta de la serie"
+
+msgid "HELP_Group the episodes of a series"
+msgstr "Los episodios de una serie en una carpeta se convierten en una sola línea. OK la abre, ordenada por temporada y episodio, con el cursor en el primero que no has visto. Los archivos se quedan donde están. No se agrupa nada en una carpeta hecha para una sola serie."
+
+msgid "HELP_Offer the next episode"
+msgstr "Al terminar un episodio, EMC ofrece el siguiente, también de otras carpetas. \"Preguntar\" espera tu respuesta un minuto y después la película termina como siempre. Funciona si el título o la descripción contiene el número del episodio."
+
+msgid "HELP_Sort new episodes into the folder of the series"
+msgstr "Una grabación nueva se mueve al terminar si en el mismo disco hay una carpeta con el nombre de la serie. Si esta tiene una carpeta para la temporada, va allí. EMC no crea carpetas y las grabaciones antiguas se quedan donde están."

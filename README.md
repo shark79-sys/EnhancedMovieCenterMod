@@ -58,6 +58,8 @@ receiver.
 * **Cover search** on themoviedb.org for movies and series, opens directly with the covers.
 * **Movie list** that is always up to date, new recordings appear by themselves.
 * **Search field** and **Continue watching**, and the keys for the quick jumps in the info bar of the player.
+* **Series**: the episodes in a folder are one row, sorted by season and episode inside. At the end of an
+  episode the next one is offered, and new recordings can be moved into the folder of their series.
 * **Updates** from GitHub: a message tells when there is a new version, and installs it if you want.
   Once a day EMC asks api.github.com for it, this can be switched off.
 * **Help** page with all keys, and an **error report** without personal data for the forum.

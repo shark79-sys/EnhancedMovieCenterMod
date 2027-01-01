@@ -2753,3 +2753,33 @@ msgstr "إظهار محتوى المجلدات على اليمين"
 
 msgid "HELP_Show the contents of folders"
 msgstr "عندما يكون المؤشر على مجلد تظهر أفلامه على اليمين، الأحدث أولاً. القائمة الطويلة تتحرك تلقائيًا. تُقرأ المجلدات في الخلفية ويبقى التنقل سريعًا."
+
+msgid "%d episodes"
+msgstr "%d حلقات"
+
+msgid "Play the next episode?"
+msgstr "تشغيل الحلقة التالية؟"
+
+msgid "Ask"
+msgstr "السؤال"
+
+msgid "Play after 15 seconds"
+msgstr "التشغيل بعد 15 ثانية"
+
+msgid "Group the episodes of a series"
+msgstr "تجميع حلقات المسلسل"
+
+msgid "Offer the next episode"
+msgstr "عرض الحلقة التالية"
+
+msgid "Sort new episodes into the folder of the series"
+msgstr "نقل الحلقات الجديدة إلى مجلد المسلسل"
+
+msgid "HELP_Group the episodes of a series"
+msgstr "تصبح حلقات المسلسل في المجلد سطرا واحدا. يفتحه OK مرتبا حسب الموسم والحلقة، ويقف المؤشر على أول حلقة لم تشاهدها. تبقى الملفات في مكانها. لا يتم التجميع في مجلد مخصص لمسلسل واحد."
+
+msgid "HELP_Offer the next episode"
+msgstr "عند انتهاء الحلقة يعرض EMC الحلقة التالية، من مجلدات أخرى أيضا. خيار \"السؤال\" ينتظر إجابتك دقيقة واحدة، ثم ينتهي الفيلم كالمعتاد. يعمل ذلك إذا كان العنوان أو الوصف يحتوي على رقم الحلقة."
+
+msgid "HELP_Sort new episodes into the folder of the series"
+msgstr "يتم نقل التسجيل الجديد بعد انتهائه إذا وجد على القرص نفسه مجلد باسم المسلسل. وإذا كان فيه مجلد للموسم ينقل إليه. لا ينشئ EMC مجلدات، وتبقى التسجيلات القديمة في مكانها."

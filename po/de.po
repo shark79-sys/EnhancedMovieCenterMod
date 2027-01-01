@@ -2871,3 +2871,33 @@ msgstr "Inhalt von Ordnern rechts anzeigen"
 
 msgid "HELP_Show the contents of folders"
 msgstr "Steht der Cursor auf einem Ordner, siehst du rechts seine Filme, die neuesten zuerst. Eine lange Liste läuft von selbst weiter. Die Ordner werden im Hintergrund gelesen, das Blättern bleibt schnell."
+
+msgid "%d episodes"
+msgstr "%d Folgen"
+
+msgid "Play the next episode?"
+msgstr "Nächste Folge abspielen?"
+
+msgid "Ask"
+msgstr "Nachfragen"
+
+msgid "Play after 15 seconds"
+msgstr "Nach 15 Sekunden abspielen"
+
+msgid "Group the episodes of a series"
+msgstr "Folgen einer Serie zusammenfassen"
+
+msgid "Offer the next episode"
+msgstr "Nächste Folge anbieten"
+
+msgid "Sort new episodes into the folder of the series"
+msgstr "Neue Folgen in den Ordner der Serie verschieben"
+
+msgid "HELP_Group the episodes of a series"
+msgstr "Die Folgen einer Serie in einem Ordner werden zu einer Zeile. OK öffnet sie, sortiert nach Staffel und Folge, der Cursor steht auf der ersten, die du noch nicht gesehen hast. Die Dateien bleiben, wo sie sind. In einem Ordner, der nur für eine Serie da ist, wird nichts zusammengefasst."
+
+msgid "HELP_Offer the next episode"
+msgstr "Ist eine Folge zu Ende, bietet EMC die nächste an, auch aus anderen Ordnern. \"Nachfragen\" wartet eine Minute auf deine Antwort, danach endet der Film wie gewohnt. Das geht, wenn im Titel oder in der Beschreibung die Nummer der Folge steht."
+
+msgid "HELP_Sort new episodes into the folder of the series"
+msgstr "Eine neue Aufnahme wird nach ihrem Ende verschoben, wenn es auf derselben Festplatte einen Ordner mit dem Namen der Serie gibt. Hat dieser einen Ordner für die Staffel, kommt sie dorthin. EMC legt keine Ordner an, und ältere Aufnahmen bleiben, wo sie sind."

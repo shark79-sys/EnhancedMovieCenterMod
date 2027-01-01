@@ -2781,3 +2781,33 @@ msgstr "Mostrar o conteúdo das pastas à direita"
 
 msgid "HELP_Show the contents of folders"
 msgstr "Quando o cursor está numa pasta, os seus filmes aparecem à direita, os mais recentes primeiro. Uma lista longa desliza sozinha. As pastas são lidas em segundo plano, a navegação continua rápida."
+
+msgid "%d episodes"
+msgstr "%d episódios"
+
+msgid "Play the next episode?"
+msgstr "Reproduzir o próximo episódio?"
+
+msgid "Ask"
+msgstr "Perguntar"
+
+msgid "Play after 15 seconds"
+msgstr "Reproduzir após 15 segundos"
+
+msgid "Group the episodes of a series"
+msgstr "Agrupar os episódios de uma série"
+
+msgid "Offer the next episode"
+msgstr "Oferecer o próximo episódio"
+
+msgid "Sort new episodes into the folder of the series"
+msgstr "Mover novos episódios para a pasta da série"
+
+msgid "HELP_Group the episodes of a series"
+msgstr "Os episódios de uma série numa pasta passam a ser uma só linha. OK abre-a, ordenada por temporada e episódio, com o cursor no primeiro que ainda não viu. Os ficheiros ficam onde estão. Nada é agrupado numa pasta feita para uma só série."
+
+msgid "HELP_Offer the next episode"
+msgstr "No fim de um episódio, o EMC oferece o seguinte, também de outras pastas. \"Perguntar\" espera um minuto pela resposta e depois o filme termina como habitualmente. Funciona se o título ou a descrição contiver o número do episódio."
+
+msgid "HELP_Sort new episodes into the folder of the series"
+msgstr "Uma nova gravação é movida quando termina, se no mesmo disco houver uma pasta com o nome da série. Se esta tiver uma pasta para a temporada, vai para lá. O EMC não cria pastas e as gravações antigas ficam onde estão."

@@ -2763,3 +2763,33 @@ msgstr "在右侧显示文件夹内容"
 
 msgid "HELP_Show the contents of folders"
 msgstr "光标位于文件夹上时，右侧显示其中的影片，最新的在前。列表较长时会自动滚动。文件夹在后台读取，浏览列表仍然很快。"
+
+msgid "%d episodes"
+msgstr "%d 集"
+
+msgid "Play the next episode?"
+msgstr "播放下一集？"
+
+msgid "Ask"
+msgstr "询问"
+
+msgid "Play after 15 seconds"
+msgstr "15 秒后播放"
+
+msgid "Group the episodes of a series"
+msgstr "合并剧集的各集"
+
+msgid "Offer the next episode"
+msgstr "提供下一集"
+
+msgid "Sort new episodes into the folder of the series"
+msgstr "将新剧集移到该剧的文件夹"
+
+msgid "HELP_Group the episodes of a series"
+msgstr "同一文件夹中一部剧的各集合并为一行。按 OK 打开，按季和集排序，光标停在第一个未观看的剧集上。文件保持原位。专为一部剧建立的文件夹中不会合并。"
+
+msgid "HELP_Offer the next episode"
+msgstr "一集结束后，EMC 提供下一集，也包括其他文件夹中的。“询问”等待一分钟，之后影片照常结束。标题或描述中有集数时才有效。"
+
+msgid "HELP_Sort new episodes into the folder of the series"
+msgstr "新录像结束后，如果同一磁盘上有以该剧命名的文件夹，就会移到那里。如果其中有该季的文件夹，则移到该季文件夹。EMC 不会创建文件夹，旧录像保持原位。"

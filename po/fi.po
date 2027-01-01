@@ -2848,3 +2848,33 @@ msgstr "Näytä kansioiden sisältö oikealla"
 
 msgid "HELP_Show the contents of folders"
 msgstr "Kun kohdistin on kansion päällä, sen elokuvat näkyvät oikealla, uusimmat ensin. Pitkä luettelo vierii itsestään. Kansiot luetaan taustalla, joten selaaminen pysyy nopeana."
+
+msgid "%d episodes"
+msgstr "%d jaksoa"
+
+msgid "Play the next episode?"
+msgstr "Toistetaanko seuraava jakso?"
+
+msgid "Ask"
+msgstr "Kysy"
+
+msgid "Play after 15 seconds"
+msgstr "Toista 15 sekunnin kuluttua"
+
+msgid "Group the episodes of a series"
+msgstr "Ryhmitä sarjan jaksot"
+
+msgid "Offer the next episode"
+msgstr "Tarjoa seuraavaa jaksoa"
+
+msgid "Sort new episodes into the folder of the series"
+msgstr "Siirrä uudet jaksot sarjan kansioon"
+
+msgid "HELP_Group the episodes of a series"
+msgstr "Sarjan samassa kansiossa olevat jaksot näytetään yhtenä rivinä. OK avaa sen kauden ja jakson mukaan järjestettynä, ja kohdistin on ensimmäisessä katsomattomassa. Tiedostot pysyvät paikoillaan. Yhdelle sarjalle tehdyssä kansiossa ei ryhmitellä mitään."
+
+msgid "HELP_Offer the next episode"
+msgstr "Kun jakso päättyy, EMC tarjoaa seuraavaa, myös muista kansioista. \"Kysy\" odottaa vastausta minuutin, sitten elokuva päättyy tavalliseen tapaan. Tämä toimii, jos nimessä tai kuvauksessa on jakson numero."
+
+msgid "HELP_Sort new episodes into the folder of the series"
+msgstr "Uusi tallenne siirretään sen päätyttyä, jos samalla levyllä on sarjan niminen kansio. Jos siinä on kansio kaudelle, tallenne menee sinne. EMC ei luo kansioita, ja vanhemmat tallenteet pysyvät paikoillaan."

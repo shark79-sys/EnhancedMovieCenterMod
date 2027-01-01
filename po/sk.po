@@ -2866,3 +2866,33 @@ msgstr "Zobraziť obsah priečinkov vpravo"
 
 msgid "HELP_Show the contents of folders"
 msgstr "Keď je kurzor na priečinku, vpravo sa zobrazia jeho filmy, najnovšie prvé. Dlhý zoznam sa posúva sám. Priečinky sa čítajú na pozadí, pohyb v zozname zostáva rýchly."
+
+msgid "%d episodes"
+msgstr "epizódy: %d"
+
+msgid "Play the next episode?"
+msgstr "Prehrať ďalšiu epizódu?"
+
+msgid "Ask"
+msgstr "Opýtať sa"
+
+msgid "Play after 15 seconds"
+msgstr "Prehrať po 15 sekundách"
+
+msgid "Group the episodes of a series"
+msgstr "Zoskupiť epizódy seriálu"
+
+msgid "Offer the next episode"
+msgstr "Ponúknuť ďalšiu epizódu"
+
+msgid "Sort new episodes into the folder of the series"
+msgstr "Presúvať nové epizódy do priečinka seriálu"
+
+msgid "HELP_Group the episodes of a series"
+msgstr "Epizódy seriálu v jednom priečinku sa zobrazia ako jeden riadok. OK ho otvorí, zoradený podľa série a epizódy, s kurzorom na prvej nepozretej. Súbory zostanú na svojom mieste. V priečinku určenom pre jeden seriál sa nič nezoskupuje."
+
+msgid "HELP_Offer the next episode"
+msgstr "Na konci epizódy ponúkne EMC ďalšiu, aj z iných priečinkov. \"Opýtať sa\" čaká minútu na odpoveď, potom sa film skončí ako zvyčajne. Funguje to, ak názov alebo popis obsahuje číslo epizódy."
+
+msgid "HELP_Sort new episodes into the folder of the series"
+msgstr "Nová nahrávka sa po skončení presunie, ak je na rovnakom disku priečinok s názvom seriálu. Ak má priečinok pre danú sériu, presunie sa tam. EMC priečinky nevytvára a staršie nahrávky zostanú na svojom mieste."

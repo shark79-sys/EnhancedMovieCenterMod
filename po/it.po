@@ -2823,3 +2823,33 @@ msgstr "Mostra il contenuto delle cartelle a destra"
 
 msgid "HELP_Show the contents of folders"
 msgstr "Quando il cursore è su una cartella, i suoi film appaiono a destra, prima i più recenti. Una lista lunga scorre da sola. Le cartelle vengono lette in background, lo scorrimento resta veloce."
+
+msgid "%d episodes"
+msgstr "%d episodi"
+
+msgid "Play the next episode?"
+msgstr "Riprodurre l'episodio successivo?"
+
+msgid "Ask"
+msgstr "Chiedi"
+
+msgid "Play after 15 seconds"
+msgstr "Riproduci dopo 15 secondi"
+
+msgid "Group the episodes of a series"
+msgstr "Raggruppa gli episodi di una serie"
+
+msgid "Offer the next episode"
+msgstr "Proponi l'episodio successivo"
+
+msgid "Sort new episodes into the folder of the series"
+msgstr "Sposta i nuovi episodi nella cartella della serie"
+
+msgid "HELP_Group the episodes of a series"
+msgstr "Gli episodi di una serie in una cartella diventano una sola riga. OK la apre, ordinata per stagione ed episodio, con il cursore sul primo che non hai visto. I file restano dove sono. In una cartella fatta per una sola serie non viene raggruppato nulla."
+
+msgid "HELP_Offer the next episode"
+msgstr "Alla fine di un episodio EMC propone il successivo, anche da altre cartelle. \"Chiedi\" aspetta la risposta per un minuto, poi il film termina come al solito. Funziona se il titolo o la descrizione contiene il numero dell'episodio."
+
+msgid "HELP_Sort new episodes into the folder of the series"
+msgstr "Una nuova registrazione viene spostata quando è finita, se sullo stesso disco c'è una cartella con il nome della serie. Se questa ha una cartella per la stagione, va lì. EMC non crea cartelle e le registrazioni più vecchie restano dove sono."

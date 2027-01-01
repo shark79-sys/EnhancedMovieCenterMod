@@ -2786,3 +2786,33 @@ msgstr "Afficher le contenu des dossiers à droite"
 
 msgid "HELP_Show the contents of folders"
 msgstr "Quand le curseur est sur un dossier, ses films s'affichent à droite, les plus récents en premier. Une longue liste défile toute seule. Les dossiers sont lus en arrière-plan, la navigation reste rapide."
+
+msgid "%d episodes"
+msgstr "%d épisodes"
+
+msgid "Play the next episode?"
+msgstr "Lire l'épisode suivant ?"
+
+msgid "Ask"
+msgstr "Demander"
+
+msgid "Play after 15 seconds"
+msgstr "Lire après 15 secondes"
+
+msgid "Group the episodes of a series"
+msgstr "Regrouper les épisodes d'une série"
+
+msgid "Offer the next episode"
+msgstr "Proposer l'épisode suivant"
+
+msgid "Sort new episodes into the folder of the series"
+msgstr "Ranger les nouveaux épisodes dans le dossier de la série"
+
+msgid "HELP_Group the episodes of a series"
+msgstr "Les épisodes d'une série dans un dossier deviennent une seule ligne. OK l'ouvre, triée par saison et épisode, avec le curseur sur le premier que vous n'avez pas vu. Les fichiers restent à leur place. Rien n'est regroupé dans un dossier réservé à une seule série."
+
+msgid "HELP_Offer the next episode"
+msgstr "À la fin d'un épisode, EMC propose le suivant, même s'il est dans un autre dossier. \"Demander\" attend votre réponse pendant une minute, puis le film se termine comme d'habitude. Cela fonctionne si le titre ou la description contient le numéro de l'épisode."
+
+msgid "HELP_Sort new episodes into the folder of the series"
+msgstr "Un nouvel enregistrement est déplacé à la fin, s'il existe sur le même disque un dossier portant le nom de la série. Si celui-ci contient un dossier pour la saison, il y est placé. EMC ne crée pas de dossiers et les anciens enregistrements restent à leur place."

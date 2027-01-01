@@ -2822,3 +2822,33 @@ msgstr "Rodyti aplankų turinį dešinėje"
 
 msgid "HELP_Show the contents of folders"
 msgstr "Kai žymeklis yra ant aplanko, dešinėje rodomi jo filmai, naujausi pirmi. Ilgas sąrašas slenka pats. Aplankai skaitomi fone, todėl sąrašas lieka greitas."
+
+msgid "%d episodes"
+msgstr "serijos: %d"
+
+msgid "Play the next episode?"
+msgstr "Leisti kitą seriją?"
+
+msgid "Ask"
+msgstr "Klausti"
+
+msgid "Play after 15 seconds"
+msgstr "Leisti po 15 sekundžių"
+
+msgid "Group the episodes of a series"
+msgstr "Grupuoti serialo serijas"
+
+msgid "Offer the next episode"
+msgstr "Siūlyti kitą seriją"
+
+msgid "Sort new episodes into the folder of the series"
+msgstr "Perkelti naujas serijas į serialo aplanką"
+
+msgid "HELP_Group the episodes of a series"
+msgstr "Vieno aplanko serialo serijos tampa viena eilute. OK ją atidaro, surūšiuotą pagal sezoną ir seriją, o žymeklis stovi ties pirma nežiūrėta. Failai lieka savo vietoje. Vienam serialui skirtame aplanke niekas negrupuojama."
+
+msgid "HELP_Offer the next episode"
+msgstr "Serijai pasibaigus EMC pasiūlo kitą, taip pat iš kitų aplankų. \"Klausti\" minutę laukia atsakymo, po to filmas baigiasi kaip įprasta. Tai veikia, jei pavadinime arba aprašyme yra serijos numeris."
+
+msgid "HELP_Sort new episodes into the folder of the series"
+msgstr "Naujas įrašas pasibaigęs perkeliamas, jei tame pačiame diske yra aplankas serialo pavadinimu. Jei jame yra sezono aplankas, įrašas patenka ten. EMC aplankų nekuria, o senesni įrašai lieka savo vietoje."

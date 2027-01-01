@@ -2751,3 +2751,33 @@ msgstr "Klasörlerin içeriğini sağda göster"
 
 msgid "HELP_Show the contents of folders"
 msgstr "İmleç bir klasörün üzerindeyken filmleri sağda görünür, en yeniler önce. Uzun liste kendiliğinden kayar. Klasörler arka planda okunur, listede gezinmek hızlı kalır."
+
+msgid "%d episodes"
+msgstr "%d bölüm"
+
+msgid "Play the next episode?"
+msgstr "Sonraki bölüm oynatılsın mı?"
+
+msgid "Ask"
+msgstr "Sor"
+
+msgid "Play after 15 seconds"
+msgstr "15 saniye sonra oynat"
+
+msgid "Group the episodes of a series"
+msgstr "Dizi bölümlerini grupla"
+
+msgid "Offer the next episode"
+msgstr "Sonraki bölümü öner"
+
+msgid "Sort new episodes into the folder of the series"
+msgstr "Yeni bölümleri dizinin klasörüne taşı"
+
+msgid "HELP_Group the episodes of a series"
+msgstr "Bir klasördeki dizi bölümleri tek satır olur. OK bu satırı sezona ve bölüme göre sıralı açar, imleç izlemediğiniz ilk bölümde durur. Dosyalar yerinde kalır. Tek bir dizi için yapılmış klasörde gruplama yapılmaz."
+
+msgid "HELP_Offer the next episode"
+msgstr "Bir bölüm bitince EMC sonrakini önerir, başka klasörlerden de. \"Sor\" yanıtınızı bir dakika bekler, sonra film her zamanki gibi biter. Başlıkta veya açıklamada bölüm numarası varsa çalışır."
+
+msgid "HELP_Sort new episodes into the folder of the series"
+msgstr "Yeni kayıt bitince, aynı diskte dizinin adını taşıyan bir klasör varsa oraya taşınır. Klasörde sezon için bir klasör varsa kayıt oraya gider. EMC klasör oluşturmaz, eski kayıtlar yerinde kalır."

@@ -3,7 +3,7 @@
 # Needs: ar, tar, python3 with polib (pip install polib)
 set -e
 cd "$(dirname "$0")"
-VERSION=${1:-5.3.5}
+VERSION=${1:-5.4.0}
 PKG=enigma2-plugin-extensions-emcmod
 PY=build/data/usr/lib/enigma2/python
 DEST=$PY/Plugins/Extensions/EMCMod

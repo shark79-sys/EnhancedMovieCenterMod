@@ -2756,3 +2756,33 @@ msgstr "Vis indholdet af mapper til højre"
 
 msgid "HELP_Show the contents of folders"
 msgstr "Når markøren står på en mappe, vises dens film til højre, de nyeste først. En lang liste ruller af sig selv. Mapperne læses i baggrunden, så listen forbliver hurtig."
+
+msgid "%d episodes"
+msgstr "%d afsnit"
+
+msgid "Play the next episode?"
+msgstr "Afspil næste afsnit?"
+
+msgid "Ask"
+msgstr "Spørg"
+
+msgid "Play after 15 seconds"
+msgstr "Afspil efter 15 sekunder"
+
+msgid "Group the episodes of a series"
+msgstr "Saml afsnit af en serie"
+
+msgid "Offer the next episode"
+msgstr "Tilbyd næste afsnit"
+
+msgid "Sort new episodes into the folder of the series"
+msgstr "Flyt nye afsnit til seriens mappe"
+
+msgid "HELP_Group the episodes of a series"
+msgstr "Afsnit af en serie i en mappe bliver til én linje. OK åbner den, sorteret efter sæson og afsnit, med markøren på det første, du ikke har set. Filerne bliver, hvor de er. I en mappe, der er lavet til én serie, samles intet."
+
+msgid "HELP_Offer the next episode"
+msgstr "Når et afsnit er slut, tilbyder EMC det næste, også fra andre mapper. \"Spørg\" venter et minut på dit svar, derefter slutter filmen som normalt. Det virker, hvis titlen eller beskrivelsen indeholder afsnittets nummer."
+
+msgid "HELP_Sort new episodes into the folder of the series"
+msgstr "En ny optagelse flyttes, når den er færdig, hvis der på samme disk er en mappe med seriens navn. Har den en mappe til sæsonen, kommer optagelsen derhen. EMC opretter ingen mapper, og ældre optagelser bliver, hvor de er."

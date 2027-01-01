@@ -42,7 +42,8 @@ from .DelayedFunction import DelayedFunction
 from .E2Bookmarks import E2Bookmarks
 from .EMCBookmarks import EMCBookmarks
 from .EMCFileCache import DIR_FACTS_TTL, DirSnapshot, movieFileCache, scanDirectory
-from .EMCLibrary import CONTINUE, LATEST, SEARCH, isVirtual, library, sortKey
+from .EMCSeries import episodeOf, episodeOrder, episodeTitle, isSeries, seriesKey, withoutName
+from .EMCLibrary import CONTINUE, LATEST, SEARCH, SERIES, folderOnDisk, isVirtual, library, sortKey
 from .EMCMetaCache import META_CREATED, META_DESCRIPTION, META_FILESIZE, META_LENGTH, META_NAME, META_REF, metaCache, nameFromFilename, readMeta
 from .EMCMountPoints import mountPoints
 from .EMCTasker import emcDebugOut
@@ -56,7 +57,7 @@ from .VlcPluginInterface import DEFAULT_AUDIO_PID, DEFAULT_VIDEO_PID, ENIGMA_SER
 sz_w = getDesktop(0).size().width()
 
 global extAudio, extDvd, extVideo, extPlaylist, extList, extMedia, extBlu
-global cmtSearch, cmtCont, cmtDir, cmtUp, cmtTrash, cmtLRec, cmtVLC, cmtBME2, cmtBMEMC, virVLC, virAll, virToE, virToD
+global cmtSearch, cmtCont, cmtSeries, cmtDir, cmtUp, cmtTrash, cmtLRec, cmtVLC, cmtBME2, cmtBMEMC, virVLC, virAll, virToE, virToD
 global vlcSrv, vlcDir, vlcFil
 global plyDVB, plyM2TS, plyDVD, plyMP3, plyVLC, plyAll
 
@@ -75,6 +76,7 @@ cmtLRec = "2"
 cmtBME2 = "BE2"
 cmtBMEMC = "BEMC"
 cmtDir = "D"
+cmtSeries = "S"		# the episodes of a series in this folder, sorted like a movie
 cmtVLC = "V"
 
 substitutelist = [(".", " "), ("_", " "), ("-", " "), ("1080p", ""), ("720p", ""), ("x264", ""), ("h264", ""), ("1080i", ""), ("AC3", "")]
@@ -84,7 +86,7 @@ metaTitles = {}
 
 # Grouped custom types
 virVLC = frozenset([cmtVLC, vlcSrv, vlcDir])
-virAll = frozenset([cmtSearch, cmtCont, cmtBME2, cmtBMEMC, cmtVLC, cmtLRec, cmtTrash, cmtUp, cmtDir, vlcSrv, vlcDir])
+virAll = frozenset([cmtSearch, cmtCont, cmtSeries, cmtBME2, cmtBMEMC, cmtVLC, cmtLRec, cmtTrash, cmtUp, cmtDir, vlcSrv, vlcDir])
 virToE = frozenset([cmtSearch, cmtCont, cmtBME2, cmtBMEMC, cmtVLC, cmtLRec, cmtTrash, cmtUp, vlcSrv, vlcDir])
 
 if config.EMCMod.directories_ontop.value:
@@ -338,6 +340,16 @@ def movieRows(movies):
 	return rows
 
 
+def seriesText(entries):
+	"""How many episodes, and how many of them were watched."""
+	watched = sum(1 for entry in entries if library.left.get(entry[4]) == 0)
+	return _("%d episodes") % len(entries) + (", " + _("%d watched") % watched if watched else "")
+
+
+def seriesRows(name, entries):
+	return movieRows([(withoutName(entry[3], name), library.left.get(entry[4]), entry[2].timestamp()) for entry in entries])
+
+
 def rowsText(rows):
 	return "\n".join(f"{title}, {below}" if below else title for _kind, title, below in rows)
 
@@ -367,6 +379,7 @@ def folderState(path):
 
 def folderChanged(path):
 	"""Whether movies or folders were added or removed since the list has read this folder."""
+	path = folderOnDisk(path)
 	known = folderStates.get(path)
 	if known is None:
 		# The latest recordings are collected from several folders
@@ -747,6 +760,9 @@ class MovieCenterData(VlcPluginInterfaceList, PermanentSort, E2Bookmarks, EMCBoo
 		self.currentPath = config.EMCMod.movie_homepath.value
 
 		self.list = []
+		self.seriesName = ""	# of the series whose episodes are shown
+		self.rowEpisodes = {}	# {path of a movie in the list: (Episode or None, title)}
+		self.groups = {}		# {path of a series: its entries in the order of the episodes}
 		from Plugins.Extensions.EMCMod.plugin import sort_modes
 		self.actualSort = sort_modes.get(config.EMCMod.moviecenter_sort.value)[1]
 		self.returnSort = None
@@ -805,7 +821,7 @@ class MovieCenterData(VlcPluginInterfaceList, PermanentSort, E2Bookmarks, EMCBoo
 		tmplist = []
 		restlist = []
 		for i in sortlist:
-			if i[7] in virToD or i[3] in topdirlist:
+			if i[7] in virToD and i[7] != cmtSeries or i[3] in topdirlist:
 				tmplist.append(i)
 			else:
 				restlist.append(i)
@@ -1319,6 +1335,8 @@ class MovieCenterData(VlcPluginInterfaceList, PermanentSort, E2Bookmarks, EMCBoo
 		resetlist = True
 		nextSort = None
 		played = {}
+		episodes = {}
+		folder = currentPath
 
 		if config.EMCMod.remote_recordings.value:
 			# get a list of current remote recordings
@@ -1372,6 +1390,17 @@ class MovieCenterData(VlcPluginInterfaceList, PermanentSort, E2Bookmarks, EMCBoo
 				customlist = self.createCustomList(currentPath, extend=False)
 				# Set date descending as next sort mode
 				nextSort = ("D", False)
+
+			elif isVirtual(currentPath, SERIES):
+				# All movies of the folder are read, the others are left out at the end
+				folder = folderOnDisk(currentPath)
+				movieFileCache.keepSnapshots(())
+				if not simulate:
+					folderStates.clear()
+					folderStates[folder] = folderState(folder)
+				filelist = self.createDirList(folder, True)[1]
+				customlist = self.createCustomList(currentPath, extend=False)
+				nextSort = ("D", True)
 
 			elif isVirtual(currentPath, CONTINUE, SEARCH):
 				movieFileCache.keepSnapshots(())
@@ -1472,11 +1501,13 @@ class MovieCenterData(VlcPluginInterfaceList, PermanentSort, E2Bookmarks, EMCBoo
 			isExtHDDSleeping = config.EMCMod.limit_fileops_noscan.value and mountPoints.isExtHDDSleeping(str(currentPath), self)
 			getSnapshot = movieFileCache.getSnapshot
 			needMeta = (movie_metaload or movie_picons) and not isExtHDDSleeping
+			grouping = not recursive and not simulate and config.EMCMod.series_group.value and not isVirtual(currentPath, CONTINUE, SEARCH, LATEST) and "VLC servers" not in str(currentPath) and not self.inTrash(currentPath) or isVirtual(currentPath, SERIES)
 			for path, filename, ext in filelist:
 				# Filename, Title, Date, Sortingkeys handling
 				# First we extract as much as possible informations from the filename
 				service = None
 				serviceInfo = None
+				meta = None
 				title, date, cutnr = "", "", ""
 				length = 0
 				#TODO metalength, eitlength and priority handling
@@ -1660,6 +1691,9 @@ class MovieCenterData(VlcPluginInterfaceList, PermanentSort, E2Bookmarks, EMCBoo
 				if isinstance(title, bytes):
 					print("[EMC] DEBUG: title is bytes after fallback for path: " + str(path) + " | value: " + repr(title))
 
+				if grouping and ext in plyAll and ext not in extAudio:
+					episodes[path] = episodeOf(title, meta and meta[META_DESCRIPTION] or ""), title
+
 				# Set date priority here
 				# Fallback get date from filesystem
 				if files_cache and not date:
@@ -1707,10 +1741,18 @@ class MovieCenterData(VlcPluginInterfaceList, PermanentSort, E2Bookmarks, EMCBoo
 				# date is used to sort with other values
 				append((service, sorttitle, date, title, path, 0, length, ext, int(cutnr or 0), sorteventtitle, eventtitle, piconpath, *(played.get(path) or (date.year, date.month, date.day, date.hour, date.minute))))
 			if not recursive and resetlist:
-				metaCache.finish(currentPath, filelist)
+				metaCache.finish(folder, filelist)
 			if resetlist:
 				# Only the snapshot of the directory that is shown is of further use
-				movieFileCache.keepSnapshots((currentPath,))
+				movieFileCache.keepSnapshots((folder,))
+
+		if not simulate and currentPath is not None:
+			self.seriesName = ""
+		if isVirtual(currentPath, SERIES):
+			tmplist = self.episodesOf(currentPath, tmplist, episodes)
+			if not any(entry[7] not in virAll for entry in tmplist) and not simulate:
+				# The last episode was moved or deleted
+				return self.reloadInternal(folder)
 
 		# Cleanup before continue
 		del append
@@ -1748,7 +1790,11 @@ class MovieCenterData(VlcPluginInterfaceList, PermanentSort, E2Bookmarks, EMCBoo
 			if resetlist:
 				self.list = []
 			else:
-				tmplist = self.list + tmplist
+				tmplist = [entry for entry in self.list if entry[7] != cmtSeries] + self.allEpisodes() + tmplist
+				episodes = {**self.rowEpisodes, **episodes}
+			self.rowEpisodes, self.groups = episodes, {}
+			if episodes and not isVirtual(self.currentPath, SERIES):
+				tmplist = self.groupSeries(tmplist)
 
 			self.list = self.doListSort(tmplist)
 			return self.list
@@ -1756,6 +1802,64 @@ class MovieCenterData(VlcPluginInterfaceList, PermanentSort, E2Bookmarks, EMCBoo
 		else:
 			# Simulate only
 			return self.doListSort(tmplist)
+
+	def inTrash(self, path):
+		return bool(path) and os.path.realpath(path) == os.path.realpath(config.EMCMod.movie_trashcan_path.value)
+
+	def allEpisodes(self):
+		"""The entries of all series in the list."""
+		return [entry for entries in self.groups.values() for entry in entries]
+
+	def nameEpisode(self, entry, episode, title):
+		"""Recordings of a series often have only its name as title, then the number and the name of the episode are added."""
+		name = episodeTitle(title, episode)
+		if name == title:
+			return entry
+		return (*entry[:3], name + entry[3][len(title):], *entry[4:10], "", *entry[11:])
+
+	def episodesOf(self, path, rows, episodes):
+		"""The rows for the folder of a series."""
+		key = seriesKey(os.path.basename(path)[:-len(SERIES)])
+		shown = []
+		for entry in rows:
+			if entry[7] in virAll:
+				shown.append(entry)
+				continue
+			episode, title = episodes.get(entry[4]) or (None, "")
+			if episode and episode.key == key:
+				self.seriesName = episode.name
+				# Sorted by the number instead of the date
+				season, number, _date = episodeOrder(episode, None)
+				year, month, day, hour, minute = entry[12:17]
+				shown.append((*self.nameEpisode(entry, episode, title)[:12], season, number, year * 10000 + month * 100 + day, hour, minute))
+		return shown
+
+	def groupSeries(self, rows):
+		"""One row for all episodes of a series in this folder."""
+		series, movies = {}, 0
+		for entry in rows:
+			if entry[7] in virAll:
+				continue
+			movies += 1
+			episode, title = self.rowEpisodes.get(entry[4]) or (None, "")
+			if episode:
+				series.setdefault(episode.key, []).append((episode, title, entry))
+		folder = self.currentPath
+		names = [seriesKey(name) for name in folder.split("/")[-2:]]
+		isHome = os.path.realpath(folder) == os.path.realpath(config.EMCMod.movie_homepath.value)
+		grouped, groups = set(), []
+		for key, found in series.items():
+			# Not in a folder that is made for this series
+			if not isSeries([episode for episode, _title, _entry in found]) or key in names or len(found) == movies and not isHome:
+				continue
+			newest = max(found, key=lambda item: item[2][12:17])
+			name = newest[0].name
+			found.sort(key=lambda item: episodeOrder(item[0], item[2][12:17]))
+			path = os.path.join(folder, name.replace("/", " ").replace(":", "") + SERIES)
+			self.groups[path] = [self.nameEpisode(entry, episode, title) for episode, title, entry in found]
+			grouped.update(entry[4] for _episode, _title, entry in found)
+			groups.append((getPlayerService(path, name), sortKey(name), newest[2][2], name, path, 0, 0, cmtSeries, 0, "", "", "", *newest[2][12:17]))
+		return [entry for entry in rows if entry[4] not in grouped] + groups if groups else rows
 
 	def globalReload(self, arg):
 		try:
@@ -1767,7 +1871,7 @@ class MovieCenterData(VlcPluginInterfaceList, PermanentSort, E2Bookmarks, EMCBoo
 
 	def addRecording(self, filename, attempt=0):
 		"""The file does not exist right away, a sleeping disk needs some seconds."""
-		if any(entry[4] == filename for entry in self.list):
+		if any(entry[4] == filename for entry in self.list) or filename in self.rowEpisodes:
 			return
 		if os.path.isfile(filename):
 			self.globalReload(filename)
@@ -1831,6 +1935,10 @@ class MovieCenterData(VlcPluginInterfaceList, PermanentSort, E2Bookmarks, EMCBoo
 					service = entry[0]
 					if not self.serviceBusy(service):
 						yield service
+		elif self.list[idx][7] == cmtSeries:
+			for entry in self.groups.get(self.list[idx][4], []):
+				if not self.serviceBusy(entry[0]):
+					yield entry[0]
 		# TODO : allow also bookmark folders (cmtBME2)
 		elif self.list[idx][7] == cmtDir:
 			# Cursor marks a directory
@@ -1879,6 +1987,11 @@ class MovieCenterData(VlcPluginInterfaceList, PermanentSort, E2Bookmarks, EMCBoo
 					service = entry[0]
 					if not self.serviceBusy(service):
 						yield service
+		elif self.list[idx][7] == cmtSeries:
+			entries = self.groups.get(self.list[idx][4], [])
+			for entry in random.sample(entries, len(entries)):
+				if not self.serviceBusy(entry[0]):
+					yield entry[0]
 		elif self.list[idx][7] == cmtDir:
 			# Cursor marks a directory
 			#IDEA: Optionally play also the following movielist items (folders and movies)
@@ -2168,6 +2281,7 @@ class MovieCenter(GUIComponent):
 		self.pic_latest = loadPix('virtual.png')
 		self.pic_search = loadPix('search.png')
 		self.pic_col_dir = loadPix('coldir.png')
+		self.pic_series = loadPix('series.png')
 
 		self.onSelectionChanged = []
 
@@ -2309,7 +2423,7 @@ class MovieCenter(GUIComponent):
 			res = [None]
 			append = res.append
 
-			if ext in (cmtSearch, cmtCont):
+			if ext in (cmtSearch, cmtCont, cmtSeries):
 				isLink = False
 			else:
 				isLink = movieFileCache.isLink(path)
@@ -2647,6 +2761,8 @@ class MovieCenter(GUIComponent):
 
 					# A long title moves in the selected row on some images, which clears its box. The date below must not be in it.
 					titleHeight = globalHeight
+					if self.seriesName:
+						title = withoutName(title, self.seriesName)
 					if self.CoolDateBelowTitle and self.CoolDateHPos > self.CoolMovieHPos:
 						titleHeight = self.CoolDateHPos - self.CoolMovieHPos + 3
 
@@ -2787,6 +2903,13 @@ class MovieCenter(GUIComponent):
 					if library.ready:
 						datetext = "( %d )" % len(library.started)
 						below = startedMovies()
+
+				elif ext == cmtSeries:
+					pixmap = self.pic_series
+					datepic = None
+					entries = self.groups.get(path, [])
+					below = seriesText(entries)
+					datetext = "( %d )" % len(entries)
 
 				elif ext == cmtUp:
 					pixmap = self.pic_back
@@ -3203,6 +3326,8 @@ class MovieCenter(GUIComponent):
 	def moveToService(self, service):
 		if service:
 			index = self.getIndexOfService(service)
+			if index < 0:
+				index = self.indexOfSeriesWith(service)
 			# Not found: not the search field
 			self.instance.moveSelectionTo(index if index > 0 else self.firstIndex())
 
@@ -3226,12 +3351,30 @@ class MovieCenter(GUIComponent):
 
 	def currentSelIsSpecial(self):
 		"""A row that is neither a movie nor a folder on the disk."""
-		return self.currentSelType() in (cmtSearch, cmtCont, cmtLRec)
+		return self.currentSelType() in (cmtSearch, cmtCont, cmtLRec, cmtSeries)
+
+	def currentEpisodes(self):
+		"""The entries of the selected series."""
+		return self.groups.get(self.getCurrentSelDir(), []) if self.currentSelType() == cmtSeries else []
+
+	def indexOfSeriesWith(self, service):
+		"""The row of the series that a movie belongs to, or -1."""
+		for index, entry in enumerate(self.getList()):
+			if entry[7] == cmtSeries and any(episode[0] == service for episode in self.groups.get(entry[4], [])):
+				return index
+		return -1
+
+	def firstUnwatched(self):
+		"""The first episode that was not watched to the end."""
+		for index, entry in enumerate(self.getList()):
+			if entry[7] in plyAll and getProgress(entry[0], entry[6])[0] < int(config.EMCMod.movie_finished_percent.value):
+				return index
+		return self.firstIndex()
 
 	def firstIndex(self):
 		"""The first row below the search field, and the first movie if the list is made of movies from several folders."""
 		entries = self.getList()
-		if isVirtual(self.currentPath, CONTINUE, SEARCH):
+		if isVirtual(self.currentPath, CONTINUE, SEARCH, SERIES):
 			for index, entry in enumerate(entries):
 				if entry[7] in extMedia:
 					return index
