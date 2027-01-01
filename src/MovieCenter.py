@@ -284,6 +284,9 @@ def getMovieNameWithoutPhrases(moviename=""):
 	return moviename
 
 
+CONTENTS = 100		# so many titles of a folder are shown on the right
+
+
 def folderText(path):
 	"""The folder of a movie, below the movie home without the way to it."""
 	folder = os.path.dirname(path)
@@ -299,6 +302,43 @@ def durationText(seconds):
 def startedMovies():
 	count = len(library.started)
 	return _("1 movie started") if count == 1 else _("%d movies started") % count if count else _("No movies started")
+
+
+def folderContents(path):
+	"""(how many movies, their titles) for a folder, None if it was not read yet."""
+	contents = library.contents.get(path.rstrip("/")) if config.EMCMod.folder_preview.value else None
+	if contents is None:
+		return None
+	movies, folders, other = contents
+	if not movies and not folders:
+		return ("", "") if other else (_("This folder is empty"), "")
+	counts, lines = [], []
+	if folders:
+		counts.append(_("1 folder") if len(folders) == 1 else _("%d folders") % len(folders))
+	if movies:
+		counts.append(_("1 movie") if len(movies) == 1 else _("%d movies") % len(movies))
+		started = sum(1 for _title, left in movies if left)
+		watched = sum(1 for _title, left in movies if left == 0)
+		if started:
+			counts.append(_("%d started") % started)
+		if watched:
+			counts.append(_("%d watched") % watched)
+	for title, left in movies[:CONTENTS]:
+		lines.append(title if left is None else f"{title}, " + (_("%s left") % durationText(left) if left else _("watched")))
+	if len(movies) > CONTENTS:
+		lines.append("...")
+	if folders:
+		lines += ([""] if movies else []) + folders[:CONTENTS]
+	return ", ".join(counts), "\n".join(lines)
+
+
+def folderSize(path):
+	"""The size as in the list, if it is known already."""
+	known = movieFileCache.getCountSizeFromCache(path)
+	size = known and known[1]
+	if not size:
+		return ""
+	return f"{size:.0f} GB" if size >= 1 else f"{size * 1024:.0f} MB"
 
 
 # The files that belong to a movie, they do not make a row in the list

@@ -2729,3 +2729,33 @@ msgstr "Filmy nieoglądane dalej przez tyle dni nie są tam już pokazywane."
 
 msgid "HELP_Trashcan at the end of the list"
 msgstr "Gdy wyłączone, kosz jest nad folderami."
+
+msgid "1 movie"
+msgstr "1 film"
+
+msgid "%d movies"
+msgstr "filmy: %d"
+
+msgid "1 folder"
+msgstr "1 folder"
+
+msgid "%d folders"
+msgstr "foldery: %d"
+
+msgid "%d started"
+msgstr "rozpoczęte: %d"
+
+msgid "%d watched"
+msgstr "obejrzane: %d"
+
+msgid "watched"
+msgstr "obejrzany"
+
+msgid "This folder is empty"
+msgstr "Ten folder jest pusty"
+
+msgid "Show the contents of folders on the right"
+msgstr "Pokaż zawartość folderów po prawej"
+
+msgid "HELP_Show the contents of folders"
+msgstr "Gdy kursor jest na folderze, po prawej widać jego filmy, najnowsze na początku. Długa lista przewija się sama. Foldery są czytane w tle, przewijanie listy pozostaje szybkie."

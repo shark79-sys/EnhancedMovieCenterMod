@@ -2684,3 +2684,33 @@ msgstr "Filmele pe care nu le-ai mai continuat de atâtea zile nu mai sunt afiș
 
 msgid "HELP_Trashcan at the end of the list"
 msgstr "Dacă este oprit, coșul de gunoi se află deasupra dosarelor."
+
+msgid "1 movie"
+msgstr "1 film"
+
+msgid "%d movies"
+msgstr "filme: %d"
+
+msgid "1 folder"
+msgstr "1 dosar"
+
+msgid "%d folders"
+msgstr "dosare: %d"
+
+msgid "%d started"
+msgstr "începute: %d"
+
+msgid "%d watched"
+msgstr "vizionate: %d"
+
+msgid "watched"
+msgstr "vizionat"
+
+msgid "This folder is empty"
+msgstr "Acest dosar este gol"
+
+msgid "Show the contents of folders on the right"
+msgstr "Afișează conținutul dosarelor în dreapta"
+
+msgid "HELP_Show the contents of folders"
+msgstr "Când cursorul este pe un dosar, filmele lui apar în dreapta, cele mai noi primele. O listă lungă se derulează singură. Dosarele sunt citite în fundal, navigarea rămâne rapidă."

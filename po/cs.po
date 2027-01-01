@@ -2706,3 +2706,33 @@ msgstr "Filmy, které jste tolik dní nesledovali dál, se tam už nezobrazují.
 
 msgid "HELP_Trashcan at the end of the list"
 msgstr "Pokud je vypnuto, koš je nad složkami."
+
+msgid "1 movie"
+msgstr "1 film"
+
+msgid "%d movies"
+msgstr "filmy: %d"
+
+msgid "1 folder"
+msgstr "1 složka"
+
+msgid "%d folders"
+msgstr "složky: %d"
+
+msgid "%d started"
+msgstr "rozkoukané: %d"
+
+msgid "%d watched"
+msgstr "zhlédnuté: %d"
+
+msgid "watched"
+msgstr "zhlédnuto"
+
+msgid "This folder is empty"
+msgstr "Tato složka je prázdná"
+
+msgid "Show the contents of folders on the right"
+msgstr "Zobrazit obsah složek vpravo"
+
+msgid "HELP_Show the contents of folders"
+msgstr "Když je kurzor na složce, vpravo se zobrazí její filmy, nejnovější první. Dlouhý seznam se posouvá sám. Složky se čtou na pozadí, pohyb v seznamu zůstává rychlý."

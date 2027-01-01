@@ -2758,3 +2758,33 @@ msgstr "Фильмы, которые вы столько дней не смот�
 
 msgid "HELP_Trashcan at the end of the list"
 msgstr "Если выключено, корзина находится над папками."
+
+msgid "1 movie"
+msgstr "1 фильм"
+
+msgid "%d movies"
+msgstr "фильмы: %d"
+
+msgid "1 folder"
+msgstr "1 папка"
+
+msgid "%d folders"
+msgstr "папки: %d"
+
+msgid "%d started"
+msgstr "начатые: %d"
+
+msgid "%d watched"
+msgstr "просмотренные: %d"
+
+msgid "watched"
+msgstr "просмотрен"
+
+msgid "This folder is empty"
+msgstr "Эта папка пуста"
+
+msgid "Show the contents of folders on the right"
+msgstr "Показывать содержимое папок справа"
+
+msgid "HELP_Show the contents of folders"
+msgstr "Когда курсор стоит на папке, справа показаны её фильмы, сначала новые. Длинный список прокручивается сам. Папки читаются в фоне, перемещение по списку остаётся быстрым."

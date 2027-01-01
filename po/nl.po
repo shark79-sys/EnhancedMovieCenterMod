@@ -2788,3 +2788,33 @@ msgstr "Films die je zoveel dagen niet verder hebt gekeken, worden daar niet mee
 
 msgid "HELP_Trashcan at the end of the list"
 msgstr "Als dit uit staat, staat de prullenbak boven de mappen."
+
+msgid "1 movie"
+msgstr "1 film"
+
+msgid "%d movies"
+msgstr "%d films"
+
+msgid "1 folder"
+msgstr "1 map"
+
+msgid "%d folders"
+msgstr "%d mappen"
+
+msgid "%d started"
+msgstr "%d begonnen"
+
+msgid "%d watched"
+msgstr "%d bekeken"
+
+msgid "watched"
+msgstr "bekeken"
+
+msgid "This folder is empty"
+msgstr "Deze map is leeg"
+
+msgid "Show the contents of folders on the right"
+msgstr "Inhoud van mappen rechts tonen"
+
+msgid "HELP_Show the contents of folders"
+msgstr "Staat de cursor op een map, dan zie je rechts de films, de nieuwste eerst. Een lange lijst schuift vanzelf door. De mappen worden op de achtergrond gelezen, bladeren blijft snel."

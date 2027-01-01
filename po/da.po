@@ -2726,3 +2726,33 @@ msgstr "Film, som du ikke har set videre på i så mange dage, vises ikke længe
 
 msgid "HELP_Trashcan at the end of the list"
 msgstr "Når dette er slået fra, står skraldespanden over mapperne."
+
+msgid "1 movie"
+msgstr "1 film"
+
+msgid "%d movies"
+msgstr "%d film"
+
+msgid "1 folder"
+msgstr "1 mappe"
+
+msgid "%d folders"
+msgstr "%d mapper"
+
+msgid "%d started"
+msgstr "%d påbegyndt"
+
+msgid "%d watched"
+msgstr "%d set"
+
+msgid "watched"
+msgstr "set"
+
+msgid "This folder is empty"
+msgstr "Denne mappe er tom"
+
+msgid "Show the contents of folders on the right"
+msgstr "Vis indholdet af mapper til højre"
+
+msgid "HELP_Show the contents of folders"
+msgstr "Når markøren står på en mappe, vises dens film til højre, de nyeste først. En lang liste ruller af sig selv. Mapperne læses i baggrunden, så listen forbliver hurtig."

@@ -2807,3 +2807,33 @@ msgstr "Azok a filmek, amelyeket ennyi napja nem nézett tovább, már nem jelen
 
 msgid "HELP_Trashcan at the end of the list"
 msgstr "Ha ki van kapcsolva, a kuka a mappák felett van."
+
+msgid "1 movie"
+msgstr "1 film"
+
+msgid "%d movies"
+msgstr "%d film"
+
+msgid "1 folder"
+msgstr "1 mappa"
+
+msgid "%d folders"
+msgstr "%d mappa"
+
+msgid "%d started"
+msgstr "%d elkezdett"
+
+msgid "%d watched"
+msgstr "%d megnézett"
+
+msgid "watched"
+msgstr "megnézve"
+
+msgid "This folder is empty"
+msgstr "Ez a mappa üres"
+
+msgid "Show the contents of folders on the right"
+msgstr "Mappák tartalmának megjelenítése jobb oldalon"
+
+msgid "HELP_Show the contents of folders"
+msgstr "Ha a kurzor egy mappán áll, jobb oldalon a filmjei láthatók, a legújabbak elöl. A hosszú lista magától gördül. A mappákat a háttérben olvassa be, a lapozás gyors marad."

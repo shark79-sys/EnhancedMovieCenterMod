@@ -2733,3 +2733,33 @@ msgstr "超过这个天数没有继续观看的影片不再显示在那里。"
 
 msgid "HELP_Trashcan at the end of the list"
 msgstr "关闭时，垃圾桶位于文件夹上方。"
+
+msgid "1 movie"
+msgstr "1 部影片"
+
+msgid "%d movies"
+msgstr "%d 部影片"
+
+msgid "1 folder"
+msgstr "1 个文件夹"
+
+msgid "%d folders"
+msgstr "%d 个文件夹"
+
+msgid "%d started"
+msgstr "%d 部未看完"
+
+msgid "%d watched"
+msgstr "%d 部已看"
+
+msgid "watched"
+msgstr "已看"
+
+msgid "This folder is empty"
+msgstr "此文件夹为空"
+
+msgid "Show the contents of folders on the right"
+msgstr "在右侧显示文件夹内容"
+
+msgid "HELP_Show the contents of folders"
+msgstr "光标位于文件夹上时，右侧显示其中的影片，最新的在前。列表较长时会自动滚动。文件夹在后台读取，浏览列表仍然很快。"

@@ -397,12 +397,13 @@ def selectionSkin():
 	third = width // 3
 	sb.label("Service", [("ServiceTime", "StartTime"), ("EMCModClockToText", "Format:%a %d.%m.%Y")], x, y + 33, third + 24, 24, 17, SUB)
 	sb.label("Service", [("ServiceTime", "Duration"), ("EMCModClockToText", "Format:%Hh:%Mmin")], x + third + 24, y + 33, third - 24, 24, 17, SUB, 'halign="center"')
-	sb.label("Service", [("MovieInfo", "FileSize")], x + 2 * third, y + 33, width - 2 * third, 24, 17, SUB, 'halign="right"')
+	sb.label("Service", [("EMCModShortInfo", "RowSize")], x, y + 33, third + 24, 24, 17, SUB)
+	sb.label("Service", [("EMCModShortInfo", "FileSize")], x + 2 * third, y + 33, width - 2 * third, 24, 17, SUB, 'halign="right"')
 	sb.label("Service", [("MovieInfo", "RecordServiceName")], x, y + 60, width, 24, 17, HILITE, 'wrap="ellipsis"')
 	sb.label("Service", [("EMCModShortInfo", "ShortDescription")], x, y + 86, width, 24, 17, YELLOW, 'wrap="ellipsis"')
 	textY = y + 114
 	font, line = (19, 26) if sb.glass else (17, 24)		# larger in front of the TV picture
-	sb.label("Service", [("EventName", "ExtendedDescription")], x, textY, width, (BOTTOM - 8 - textY) // line * line - 1, font, TXT, render="EMCModScrollText" if behind else "Label")
+	sb.label("Service", [("EventName", "ExtendedDescription")], x, textY, width, (BOTTOM - 8 - textY) // line * line - 1, font, TXT, render="EMCModScrollText")
 	# Music. EMC fills either these or the ones above.
 	sb.text("name", x, y, width, 60, 22, TXT)
 	for index, name in enumerate(("artistAT", "albumAT", "genreAT", "runtimeAT")):

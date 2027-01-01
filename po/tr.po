@@ -2721,3 +2721,33 @@ msgstr "Bu kadar gündür izlemeye devam etmediğiniz filmler artık orada göst
 
 msgid "HELP_Trashcan at the end of the list"
 msgstr "Kapalıysa çöp kutusu klasörlerin üstündedir."
+
+msgid "1 movie"
+msgstr "1 film"
+
+msgid "%d movies"
+msgstr "%d film"
+
+msgid "1 folder"
+msgstr "1 klasör"
+
+msgid "%d folders"
+msgstr "%d klasör"
+
+msgid "%d started"
+msgstr "%d başlanmış"
+
+msgid "%d watched"
+msgstr "%d izlenmiş"
+
+msgid "watched"
+msgstr "izlendi"
+
+msgid "This folder is empty"
+msgstr "Bu klasör boş"
+
+msgid "Show the contents of folders on the right"
+msgstr "Klasörlerin içeriğini sağda göster"
+
+msgid "HELP_Show the contents of folders"
+msgstr "İmleç bir klasörün üzerindeyken filmleri sağda görünür, en yeniler önce. Uzun liste kendiliğinden kayar. Klasörler arka planda okunur, listede gezinmek hızlı kalır."

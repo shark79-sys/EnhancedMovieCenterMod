@@ -2756,3 +2756,33 @@ msgstr "Les films que vous n'avez pas repris depuis ce nombre de jours n'y sont 
 
 msgid "HELP_Trashcan at the end of the list"
 msgstr "Si désactivé, la corbeille est au-dessus des dossiers."
+
+msgid "1 movie"
+msgstr "1 film"
+
+msgid "%d movies"
+msgstr "%d films"
+
+msgid "1 folder"
+msgstr "1 dossier"
+
+msgid "%d folders"
+msgstr "%d dossiers"
+
+msgid "%d started"
+msgstr "%d commencés"
+
+msgid "%d watched"
+msgstr "%d vus"
+
+msgid "watched"
+msgstr "vu"
+
+msgid "This folder is empty"
+msgstr "Ce dossier est vide"
+
+msgid "Show the contents of folders on the right"
+msgstr "Afficher le contenu des dossiers à droite"
+
+msgid "HELP_Show the contents of folders"
+msgstr "Quand le curseur est sur un dossier, ses films s'affichent à droite, les plus récents en premier. Une longue liste défile toute seule. Les dossiers sont lus en arrière-plan, la navigation reste rapide."

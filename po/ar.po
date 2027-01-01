@@ -2723,3 +2723,33 @@ msgstr "الأفلام التي لم تتابع مشاهدتها طوال هذا
 
 msgid "HELP_Trashcan at the end of the list"
 msgstr "عند الإيقاف تكون سلة المحذوفات فوق المجلدات."
+
+msgid "1 movie"
+msgstr "فيلم واحد"
+
+msgid "%d movies"
+msgstr "الأفلام: %d"
+
+msgid "1 folder"
+msgstr "مجلد واحد"
+
+msgid "%d folders"
+msgstr "المجلدات: %d"
+
+msgid "%d started"
+msgstr "غير مكتملة: %d"
+
+msgid "%d watched"
+msgstr "تمت مشاهدتها: %d"
+
+msgid "watched"
+msgstr "تمت مشاهدته"
+
+msgid "This folder is empty"
+msgstr "هذا المجلد فارغ"
+
+msgid "Show the contents of folders on the right"
+msgstr "إظهار محتوى المجلدات على اليمين"
+
+msgid "HELP_Show the contents of folders"
+msgstr "عندما يكون المؤشر على مجلد تظهر أفلامه على اليمين، الأحدث أولاً. القائمة الطويلة تتحرك تلقائيًا. تُقرأ المجلدات في الخلفية ويبقى التنقل سريعًا."

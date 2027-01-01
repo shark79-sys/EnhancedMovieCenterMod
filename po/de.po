@@ -2841,3 +2841,33 @@ msgstr "Filme, bei denen du so viele Tage nicht weitergeschaut hast, werden dort
 
 msgid "HELP_Trashcan at the end of the list"
 msgstr "Wenn das aus ist, steht der Papierkorb über den Ordnern."
+
+msgid "1 movie"
+msgstr "1 Film"
+
+msgid "%d movies"
+msgstr "%d Filme"
+
+msgid "1 folder"
+msgstr "1 Ordner"
+
+msgid "%d folders"
+msgstr "%d Ordner"
+
+msgid "%d started"
+msgstr "%d angefangen"
+
+msgid "%d watched"
+msgstr "%d gesehen"
+
+msgid "watched"
+msgstr "gesehen"
+
+msgid "This folder is empty"
+msgstr "Dieser Ordner ist leer"
+
+msgid "Show the contents of folders on the right"
+msgstr "Inhalt von Ordnern rechts anzeigen"
+
+msgid "HELP_Show the contents of folders"
+msgstr "Steht der Cursor auf einem Ordner, siehst du rechts seine Filme, die neuesten zuerst. Eine lange Liste läuft von selbst weiter. Die Ordner werden im Hintergrund gelesen, das Blättern bleibt schnell."

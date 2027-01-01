@@ -2834,3 +2834,33 @@ msgstr "Las películas que no ha seguido viendo durante este número de días ya
 
 msgid "HELP_Trashcan at the end of the list"
 msgstr "Si está desactivado, la papelera aparece encima de las carpetas."
+
+msgid "1 movie"
+msgstr "1 película"
+
+msgid "%d movies"
+msgstr "%d películas"
+
+msgid "1 folder"
+msgstr "1 carpeta"
+
+msgid "%d folders"
+msgstr "%d carpetas"
+
+msgid "%d started"
+msgstr "%d empezadas"
+
+msgid "%d watched"
+msgstr "%d vistas"
+
+msgid "watched"
+msgstr "vista"
+
+msgid "This folder is empty"
+msgstr "Esta carpeta está vacía"
+
+msgid "Show the contents of folders on the right"
+msgstr "Mostrar el contenido de las carpetas a la derecha"
+
+msgid "HELP_Show the contents of folders"
+msgstr "Cuando el cursor está en una carpeta, sus películas aparecen a la derecha, las más nuevas primero. Una lista larga se desplaza sola. Las carpetas se leen en segundo plano, moverse por la lista sigue siendo rápido."

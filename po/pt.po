@@ -2751,3 +2751,33 @@ msgstr "Os filmes que não continuou a ver durante este número de dias deixam d
 
 msgid "HELP_Trashcan at the end of the list"
 msgstr "Se estiver desligado, a reciclagem fica acima das pastas."
+
+msgid "1 movie"
+msgstr "1 filme"
+
+msgid "%d movies"
+msgstr "%d filmes"
+
+msgid "1 folder"
+msgstr "1 pasta"
+
+msgid "%d folders"
+msgstr "%d pastas"
+
+msgid "%d started"
+msgstr "%d começados"
+
+msgid "%d watched"
+msgstr "%d vistos"
+
+msgid "watched"
+msgstr "visto"
+
+msgid "This folder is empty"
+msgstr "Esta pasta está vazia"
+
+msgid "Show the contents of folders on the right"
+msgstr "Mostrar o conteúdo das pastas à direita"
+
+msgid "HELP_Show the contents of folders"
+msgstr "Quando o cursor está numa pasta, os seus filmes aparecem à direita, os mais recentes primeiro. Uma lista longa desliza sozinha. As pastas são lidas em segundo plano, a navegação continua rápida."

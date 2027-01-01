@@ -2725,3 +2725,33 @@ msgstr "Movies that you have not watched any further for so many days are no lon
 
 msgid "HELP_Trashcan at the end of the list"
 msgstr "If this is off, the trashcan is above the folders."
+
+msgid "1 movie"
+msgstr "1 movie"
+
+msgid "%d movies"
+msgstr "%d movies"
+
+msgid "1 folder"
+msgstr "1 folder"
+
+msgid "%d folders"
+msgstr "%d folders"
+
+msgid "%d started"
+msgstr "%d started"
+
+msgid "%d watched"
+msgstr "%d watched"
+
+msgid "watched"
+msgstr "watched"
+
+msgid "This folder is empty"
+msgstr "This folder is empty"
+
+msgid "Show the contents of folders on the right"
+msgstr "Show the contents of folders on the right"
+
+msgid "HELP_Show the contents of folders"
+msgstr "When the cursor is on a folder, its movies are shown on the right, the newest first. A long list scrolls by itself. The folders are read in the background, moving in the list stays fast."

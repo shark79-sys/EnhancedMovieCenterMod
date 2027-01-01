@@ -77,7 +77,7 @@ from .MovieCenter import getMovieNameWithoutExt, getMovieNameWithoutPhrases, get
 global extList, extVideo, extDir, plyAll, plyDVD, plyVideo, cmtBME2, cmtBMEMC, cmtDir, plyDVB, extPlaylist, extAudio
 
 from .CommonSupport import getInfoFile, extList, extVideo, extDir, extPlaylist, extAudio, plyAll, plyDVD, plyVideo, plyDVB
-from .MovieCenter import cmtBME2, cmtBMEMC, cmtCont, cmtDir, cmtSearch, cmtUp, durationText, startedMovies
+from .MovieCenter import cmtBME2, cmtBMEMC, cmtCont, cmtDir, cmtSearch, cmtUp, durationText, folderContents, folderSize, startedMovies
 from .EMCLibrary import CONTINUE, SEARCH, isVirtual, library
 from . import LineSkin
 from .DisplayIcon import SelectionIcon
@@ -288,6 +288,11 @@ class SelectionEventInfo:
 			return TextEvent(_("Continue watching?"), startedMovies() if library.ready else "", text)
 		if row == cmtUp:
 			return TextEvent(_("Directory up"))
+		if row in (cmtDir, cmtBME2, cmtBMEMC):
+			service = self.getCurrent()
+			contents = service and folderContents(service.getPath())
+			if contents:
+				return TextEvent(self["list"].getCurrentSelName() or os.path.basename(service.getPath()), *contents, folderSize(service.getPath()))
 		return None
 
 	def updateEventInfoAudio(self, service, ext):
@@ -722,7 +727,7 @@ class EMCSelection(Screen, HelpableScreen, SelectionEventInfo, VlcPluginInterfac
 		return isVirtual(self.currentPath, SEARCH)
 
 	def updateLibrary(self):
-		if not self.browsingVLC() and (config.EMCMod.continue_watching.value or config.EMCMod.latest_recordings.value and config.EMCMod.directories_info.value in ("C", "CS")):
+		if not self.browsingVLC() and (config.EMCMod.continue_watching.value or config.EMCMod.folder_preview.value or config.EMCMod.latest_recordings.value and config.EMCMod.directories_info.value in ("C", "CS")):
 			self["list"].updateLibrary()
 
 	def libraryChanged(self, searched):
@@ -730,6 +735,7 @@ class EMCSelection(Screen, HelpableScreen, SelectionEventInfo, VlcPluginInterfac
 		if searched:
 			self.showHits()
 			return
+		self.updateFolderText()
 		shown = (library.latest, [(entry[0], entry[4], entry[5]) for entry in library.started])
 		if shown == self.shownStarted:
 			return
@@ -742,6 +748,14 @@ class EMCSelection(Screen, HelpableScreen, SelectionEventInfo, VlcPluginInterfac
 			movies.refreshList()
 			if movies.currentSelType() == cmtCont:
 				self.updateInfo()
+
+	def updateFolderText(self):
+		"""The contents of the selected folder were read, or have changed."""
+		if self["list"].currentSelType() not in (cmtDir, cmtBME2, cmtBMEMC) or self.delayTimer.isActive() or not self.shown:
+			return
+		new, old = self.rowText(), self["Service"].textEvent
+		if new and (not old or vars(new) != vars(old)):
+			self.updateEventInfo(self.getCurrent())
 
 	def openSearch(self):
 		if self.browsingVLC():

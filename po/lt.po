@@ -2792,3 +2792,33 @@ msgstr "Filmai, kurių tiek dienų nežiūrėjote toliau, ten neberodomi."
 
 msgid "HELP_Trashcan at the end of the list"
 msgstr "Kai išjungta, šiukšliadėžė yra virš aplankų."
+
+msgid "1 movie"
+msgstr "1 filmas"
+
+msgid "%d movies"
+msgstr "filmai: %d"
+
+msgid "1 folder"
+msgstr "1 aplankas"
+
+msgid "%d folders"
+msgstr "aplankai: %d"
+
+msgid "%d started"
+msgstr "pradėti: %d"
+
+msgid "%d watched"
+msgstr "peržiūrėti: %d"
+
+msgid "watched"
+msgstr "peržiūrėtas"
+
+msgid "This folder is empty"
+msgstr "Šis aplankas tuščias"
+
+msgid "Show the contents of folders on the right"
+msgstr "Rodyti aplankų turinį dešinėje"
+
+msgid "HELP_Show the contents of folders"
+msgstr "Kai žymeklis yra ant aplanko, dešinėje rodomi jo filmai, naujausi pirmi. Ilgas sąrašas slenka pats. Aplankai skaitomi fone, todėl sąrašas lieka greitas."

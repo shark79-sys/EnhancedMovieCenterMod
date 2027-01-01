@@ -2818,3 +2818,33 @@ msgstr "Elokuvia, joiden katselua et ole jatkanut näin moneen päivään, ei en
 
 msgid "HELP_Trashcan at the end of the list"
 msgstr "Jos tämä on pois päältä, roskakori on kansioiden yläpuolella."
+
+msgid "1 movie"
+msgstr "1 elokuva"
+
+msgid "%d movies"
+msgstr "%d elokuvaa"
+
+msgid "1 folder"
+msgstr "1 kansio"
+
+msgid "%d folders"
+msgstr "%d kansiota"
+
+msgid "%d started"
+msgstr "%d aloitettu"
+
+msgid "%d watched"
+msgstr "%d katsottu"
+
+msgid "watched"
+msgstr "katsottu"
+
+msgid "This folder is empty"
+msgstr "Tämä kansio on tyhjä"
+
+msgid "Show the contents of folders on the right"
+msgstr "Näytä kansioiden sisältö oikealla"
+
+msgid "HELP_Show the contents of folders"
+msgstr "Kun kohdistin on kansion päällä, sen elokuvat näkyvät oikealla, uusimmat ensin. Pitkä luettelo vierii itsestään. Kansiot luetaan taustalla, joten selaaminen pysyy nopeana."

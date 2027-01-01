@@ -20,14 +20,14 @@
 import os
 from struct import iter_unpack
 from threading import Lock, Thread
-from time import time
+from time import mktime, strptime, time
 from traceback import print_exc
 from unicodedata import combining, normalize
 
 from Components.config import config
 from enigma import ePythonMessagePump
 
-from .CommonSupport import extBlu, extIfo, extTS, extVideo
+from .CommonSupport import extBlu, extIfo, extMedia, extTS, extVideo
 from .EMCMetaCache import META_LENGTH, META_NAME, nameFromFilename, readMeta
 from .EMCMountPoints import mountPoints
 
@@ -70,6 +70,8 @@ class Folder:
 		self.movies = []		# (path, name, extension), like the lists of the MovieCenter
 		self.names = set()		# the files next to the movies
 		self.titles = {}		# {path: (title, key)}
+		self.dates = {}			# {path: time of the recording or of the file}
+		self.other = False		# there is something else to play, music for example
 
 
 class EMCLibrary:
@@ -77,6 +79,7 @@ class EMCLibrary:
 		self.folders = {}
 		self.cuts = {}			# {path of the movie: (time and size of the cut file, last position, length)}
 		self.started = []		# (path, name, extension, title, seconds left, time), the last played first
+		self.contents = {}		# {path of a folder: ([(title, seconds left, 0 if watched, None if not begun)], folders, other files)}
 		self.latest = None		# number of the latest recordings
 		self.ready = False		# the folders were read at least once
 		self.text, self.hits = "", []
@@ -114,6 +117,9 @@ class EMCLibrary:
 		with self.lock:
 			result, self.result = self.result, None
 		if result is None:
+			# Only the contents of the folders are new
+			for listener in self.listeners[:]:
+				listener(False)
 			return
 		self.started, self.latest, search = result
 		self.ready = True
@@ -164,6 +170,12 @@ class EMCLibrary:
 					search = self.result[2]
 				self.result = (started, latest, search)
 			self.pump.send(0)
+			# Afterwards, because the titles of all movies are needed for it
+			if config.EMCMod.folder_preview.value:
+				contents = self.attempt("contents", lambda: self.listContents(folders), None)
+				if contents is not None:
+					self.contents = contents
+					self.pump.send(0)
 
 	def attempt(self, name, function, otherwise):
 		"""An error in one part must not stop the others."""
@@ -236,6 +248,8 @@ class EMCLibrary:
 						folder.movies.append((entry.path, name, ext))
 					elif ext in (".cuts", ".meta"):
 						folder.names.add(name)
+					if ext in extMedia and not isDir:
+						folder.other = folder.other or ext not in extVideo or ext in extBlu or ext in extIfo
 		except OSError as err:
 			print(f"[EMC] Library: {err}")
 			return None
@@ -244,6 +258,8 @@ class EMCLibrary:
 		if known and known.path == path:
 			# A .meta file that was written again has changed the time of the folder only if it is new
 			folder.titles = {} if known.names != folder.names else known.titles
+			if known.movies == folder.movies:
+				folder.dates = known.dates
 		return folder
 
 	def discFolder(self, path, name):
@@ -334,6 +350,54 @@ class EMCLibrary:
 		self.cuts[path] = (signature, last, length)
 		return st.st_mtime, last, length
 
+	def progressOf(self, folder, movie):
+		"""(time, last position, length, percent), or None if the movie was never played."""
+		path, name, ext = movie
+		cuts = self.readCuts(path) if name + ".cuts" in folder.names else None
+		if not cuts:
+			return None
+		played, last, length = cuts
+		if last and not length and ext in extTS:
+			meta = readMeta(path)
+			length = meta and meta[META_LENGTH] // 90000
+		# The same numbers as for the bar in the list: 98 % is the end, 90 minutes if the length is not known
+		length = length or 5400
+		return played, last, length, last * 100 / (length * 0.98)
+
+	def dateOf(self, folder, movie):
+		path, name, _ext = movie
+		date = folder.dates.get(path)
+		if date is None:
+			try:
+				# The name of a recording begins with its date
+				date = mktime(strptime(name[:13], "%Y%m%d %H%M"))
+			except (ValueError, OverflowError):
+				try:
+					date = os.stat(path).st_mtime
+				except OSError:
+					date = 0
+			folder.dates[path] = date
+		return date
+
+	def listContents(self, folders):
+		"""What is in the folders, for the text on the right. None if something else has to be done first."""
+		begun, done = int(config.EMCMod.movie_watching_percent.value), int(config.EMCMod.movie_finished_percent.value)
+		trash = config.EMCMod.movie_trashcan_path.value and os.path.realpath(config.EMCMod.movie_trashcan_path.value)
+		contents = {}
+		for real, folder in folders.items():
+			movies = []
+			for movie in sorted(folder.movies, key=lambda movie: self.dateOf(folder, movie), reverse=True):
+				if self.wanted:
+					return None
+				progress = self.progressOf(folder, movie)
+				left = None		# not watched yet
+				if progress and progress[3] >= max(begun, 1):
+					left = 0 if progress[3] >= done else max(1, int(progress[2] - progress[1]))
+				movies.append((self.titleOf(folder, movie)[0], left))
+			dirs = sorted((os.path.basename(path) for path, where in folder.dirs if where != trash), key=sortKey)
+			contents[folder.path] = contents[real] = (movies, dirs, folder.other)
+		return contents
+
 	def findStarted(self, folders):
 		if not config.EMCMod.continue_watching.value:
 			return []
@@ -344,18 +408,10 @@ class EMCLibrary:
 		for folder in folders.values():
 			for movie in folder.movies:
 				path, name, ext = movie
-				if name + ".cuts" not in folder.names:
-					continue
-				cuts = self.readCuts(path)
+				cuts = self.progressOf(folder, movie)
 				if not cuts or cuts[1] <= ignore or cuts[0] < oldest:
 					continue
-				played, last, length = cuts
-				if not length and ext in extTS:
-					meta = readMeta(path)
-					length = meta and meta[META_LENGTH] // 90000
-				# The same numbers as for the bar in the list: 98 % is the end, 90 minutes if the length is not known
-				length = length or 5400
-				percent = last * 100 / (length * 0.98)
+				played, last, length, percent = cuts
 				if percent < max(begun, 1) or percent >= done:
 					continue
 				started.append((path, name, ext, self.titleOf(folder, movie)[0], max(0, int(length - last)), played))

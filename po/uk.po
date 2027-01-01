@@ -2739,3 +2739,33 @@ msgstr "Фільми, які ви стільки днів не дивилися 
 
 msgid "HELP_Trashcan at the end of the list"
 msgstr "Якщо вимкнено, смітник розташований над теками."
+
+msgid "1 movie"
+msgstr "1 фільм"
+
+msgid "%d movies"
+msgstr "фільми: %d"
+
+msgid "1 folder"
+msgstr "1 тека"
+
+msgid "%d folders"
+msgstr "теки: %d"
+
+msgid "%d started"
+msgstr "розпочаті: %d"
+
+msgid "%d watched"
+msgstr "переглянуті: %d"
+
+msgid "watched"
+msgstr "переглянуто"
+
+msgid "This folder is empty"
+msgstr "Ця тека порожня"
+
+msgid "Show the contents of folders on the right"
+msgstr "Показувати вміст тек праворуч"
+
+msgid "HELP_Show the contents of folders"
+msgstr "Коли курсор стоїть на теці, праворуч показано її фільми, спочатку нові. Довгий список прокручується сам. Теки читаються у фоні, переміщення списком залишається швидким."

@@ -444,6 +444,7 @@ config.EMCMod.count_size_position = ConfigSelection(default='1', choices=[('0', 
 config.EMCMod.search_field = ConfigYesNo(default=True)
 config.EMCMod.continue_watching = ConfigYesNo(default=True)
 config.EMCMod.continue_days = ConfigSelectionNumber(1, 365, 1, default=30)
+config.EMCMod.folder_preview = ConfigYesNo(default=True)
 config.EMCMod.trashcan_last = ConfigYesNo(default=True)
 config.EMCMod.latest_recordings = ConfigYesNo(default=False)
 config.EMCMod.color_unwatched = ConfigSelection(default="#ffffff", choices=[("#ffffff", _("White")), ("#cccccc", _("Light grey")), ("#bababa", _("Grey")), ("#666666", _("Dark grey")), ("#000000", _("Black"))])

@@ -2836,3 +2836,33 @@ msgstr "Filmy, ktoré ste toľko dní nepozerali ďalej, sa tam už nezobrazujú
 
 msgid "HELP_Trashcan at the end of the list"
 msgstr "Ak je vypnuté, kôš je nad priečinkami."
+
+msgid "1 movie"
+msgstr "1 film"
+
+msgid "%d movies"
+msgstr "filmy: %d"
+
+msgid "1 folder"
+msgstr "1 priečinok"
+
+msgid "%d folders"
+msgstr "priečinky: %d"
+
+msgid "%d started"
+msgstr "rozpozerané: %d"
+
+msgid "%d watched"
+msgstr "pozreté: %d"
+
+msgid "watched"
+msgstr "pozreté"
+
+msgid "This folder is empty"
+msgstr "Tento priečinok je prázdny"
+
+msgid "Show the contents of folders on the right"
+msgstr "Zobraziť obsah priečinkov vpravo"
+
+msgid "HELP_Show the contents of folders"
+msgstr "Keď je kurzor na priečinku, vpravo sa zobrazia jeho filmy, najnovšie prvé. Dlhý zoznam sa posúva sám. Priečinky sa čítajú na pozadí, pohyb v zozname zostáva rýchly."

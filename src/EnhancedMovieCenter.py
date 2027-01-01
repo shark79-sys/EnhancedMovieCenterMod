@@ -301,6 +301,7 @@ class EnhancedMovieCenterMenu(ConfigListScreenExt, Screen):
 			(_("Show the search field"), config.EMCMod.search_field, None, None, 0, [], _("HELP_Show the search field"), None, True),
 			(_("Show \"Continue watching\""), config.EMCMod.continue_watching, None, None, 0, [], _("HELP_Show Continue watching"), None, True),
 			(_("Continue watching: not after (days)"), config.EMCMod.continue_days, None, None, 0, [-1], _("HELP_Continue watching: not after (days)"), None, None),
+			(_("Show the contents of folders on the right"), config.EMCMod.folder_preview, None, None, 0, [], _("HELP_Show the contents of folders"), None, None),
 			(_("Show Latest Recordings directory"), config.EMCMod.latest_recordings, None, None, 0, [], _("HELP_Show Latest Recordings directory"), None, True),
 			(_("Latest Recordings directory limit"), config.EMCMod.latest_recordings_limit, None, None, 0, [-1], _("HELP_Latest Recordings directory limit"), None, True),
 			(_("Latest Recordings directory use emcmod-noscan.cfg"), config.EMCMod.latest_recordings_noscan, None, None, 0, [-2], _("HELP_Latest Recordings directory use emcmod-noscan.cfg"), None, True),

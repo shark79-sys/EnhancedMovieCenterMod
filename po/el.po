@@ -2742,3 +2742,33 @@ msgstr "Οι ταινίες που δεν συνεχίσατε για τόσες
 
 msgid "HELP_Trashcan at the end of the list"
 msgstr "Αν είναι ανενεργό, ο κάδος αχρήστων βρίσκεται πάνω από τους φακέλους."
+
+msgid "1 movie"
+msgstr "1 ταινία"
+
+msgid "%d movies"
+msgstr "%d ταινίες"
+
+msgid "1 folder"
+msgstr "1 φάκελος"
+
+msgid "%d folders"
+msgstr "%d φάκελοι"
+
+msgid "%d started"
+msgstr "%d σε εξέλιξη"
+
+msgid "%d watched"
+msgstr "%d προβλήθηκαν"
+
+msgid "watched"
+msgstr "προβλήθηκε"
+
+msgid "This folder is empty"
+msgstr "Αυτός ο φάκελος είναι κενός"
+
+msgid "Show the contents of folders on the right"
+msgstr "Εμφάνιση περιεχομένων φακέλων δεξιά"
+
+msgid "HELP_Show the contents of folders"
+msgstr "Όταν ο δρομέας είναι σε έναν φάκελο, οι ταινίες του εμφανίζονται δεξιά, οι νεότερες πρώτα. Μια μεγάλη λίστα κυλά μόνη της. Οι φάκελοι διαβάζονται στο παρασκήνιο και η πλοήγηση μένει γρήγορη."

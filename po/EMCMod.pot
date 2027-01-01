@@ -2652,3 +2652,33 @@ msgstr ""
 
 msgid "HELP_Trashcan at the end of the list"
 msgstr ""
+
+msgid "1 movie"
+msgstr ""
+
+msgid "%d movies"
+msgstr ""
+
+msgid "1 folder"
+msgstr ""
+
+msgid "%d folders"
+msgstr ""
+
+msgid "%d started"
+msgstr ""
+
+msgid "%d watched"
+msgstr ""
+
+msgid "watched"
+msgstr ""
+
+msgid "This folder is empty"
+msgstr ""
+
+msgid "Show the contents of folders on the right"
+msgstr ""
+
+msgid "HELP_Show the contents of folders"
+msgstr ""
