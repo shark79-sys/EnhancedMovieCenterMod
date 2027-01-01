@@ -2671,3 +2671,117 @@ msgstr "Крупный легче читать издалека, мелкий п
 
 msgid "Glass"
 msgstr "Стекло"
+
+msgid "Search for a movie ..."
+msgstr "Найти фильм …"
+
+msgid "Search for a movie"
+msgstr "Найти фильм"
+
+msgid "Continue watching"
+msgstr "Продолжить просмотр"
+
+msgid "Continue watching?"
+msgstr "Продолжить просмотр?"
+
+msgid "Key %s"
+msgstr "Кнопка %s"
+
+msgid "Searching ..."
+msgstr "Поиск …"
+
+msgid "%s left"
+msgstr "осталось %s"
+
+msgid "%d h %d min"
+msgstr "%d ч %d мин"
+
+msgid "%d min"
+msgstr "%d мин"
+
+msgid "%d s"
+msgstr "%d с"
+
+msgid "1 movie started"
+msgstr "1 начатый фильм"
+
+msgid "%d movies started"
+msgstr "Начатые фильмы: %d"
+
+msgid "No movies started"
+msgstr "Нет начатых фильмов"
+
+msgid "Finds movies in all folders. Press OK or the key 5 and enter a part of the title."
+msgstr "Находит фильмы во всех папках. Нажмите OK или кнопку 5 и введите часть названия."
+
+msgid "You have not watched these movies to the end:"
+msgstr "Эти фильмы вы ещё не досмотрели:"
+
+msgid "No movie found: %s"
+msgstr "Фильм не найден: %s"
+
+msgid "New search"
+msgstr "Новый поиск"
+
+msgid "Open folder"
+msgstr "Открыть папку"
+
+msgid "Search: \"%s\""
+msgstr "Поиск: «%s»"
+
+msgid "1 hit"
+msgstr "1 результат"
+
+msgid "%d hits"
+msgstr "результаты: %d"
+
+msgid "%s forward"
+msgstr "%s вперёд"
+
+msgid "%s back"
+msgstr "%s назад"
+
+msgid "Jump width"
+msgstr "Длина прыжка"
+
+msgid "Jump forward, the other direction makes the jumps smaller"
+msgstr "Прыжок вперёд, смена направления уменьшает прыжки"
+
+msgid "Jump back, the other direction makes the jumps smaller"
+msgstr "Прыжок назад, смена направления уменьшает прыжки"
+
+msgid "Show the search field"
+msgstr "Показывать поле поиска"
+
+msgid "Show \"Continue watching\""
+msgstr "Показывать «Продолжить просмотр»"
+
+msgid "Continue watching: not after (days)"
+msgstr "Продолжить просмотр: не дольше (дней)"
+
+msgid "Trashcan at the end of the list"
+msgstr "Корзина в конце списка"
+
+msgid "Adapted jump width with CH+ / CH-"
+msgstr "Подстраиваемый прыжок кнопками CH+ / CH-"
+
+msgid "First jump"
+msgstr "Первый прыжок"
+
+msgid "HELP_Show the search field"
+msgstr "Поле поиска это первая строка списка фильмов. Кнопка 5 и меню открывают поиск и без него."
+
+msgid "HELP_Show Continue watching"
+msgstr "Показывает из всех папок фильмы, которые вы начали и не досмотрели. Фильмы остаются в своих папках, это только вид."
+
+msgid "HELP_Continue watching: not after (days)"
+msgstr "Фильмы, которые вы столько дней не смотрели дальше, там больше не показываются."
+
+msgid "HELP_Trashcan at the end of the list"
+msgstr "Если выключено, корзина находится над папками."
+
+msgid "HELP_Adapted jump width"
+msgstr "CH+ прыгает вперёд, CH- назад. При смене направления следующий прыжок короче, так вы быстро найдёте сцену. На DVD кнопки, как и раньше, переключают главы."
+
+msgid "HELP_First jump"
+msgstr "На столько прыгает первое нажатие CH+ или CH-. Через 12 секунд без прыжков всё начинается снова с этой длины."

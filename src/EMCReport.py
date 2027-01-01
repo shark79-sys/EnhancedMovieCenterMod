@@ -30,6 +30,7 @@ from Components.config import config, ConfigSubsection, ConfigText
 from enigma import getDesktop
 
 from .CommonSupport import extMedia
+from .EMCLibrary import library
 from .EMCStartup import EMCVersion
 
 NAME = "emcmod-report.txt"
@@ -140,6 +141,7 @@ def createReport():
 	lines += [f"{name}: {value}" for name, value in systemInfo().items()]
 	lines += ["", "SETTINGS THAT WERE CHANGED"]
 	lines += list(settings(config.EMCMod)) or ["none"]
+	lines += ["", "SEARCH AND CONTINUE WATCHING"] + list(library.report())
 	lines += ["", "LAST CRASH"]
 	try:
 		lines += lastCrash()

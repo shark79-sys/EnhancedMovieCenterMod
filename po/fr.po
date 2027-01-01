@@ -2669,3 +2669,117 @@ msgstr "Grand se lit mieux de loin, petit montre plus de films. Fermez et rouvre
 
 msgid "Glass"
 msgstr "Verre"
+
+msgid "Search for a movie ..."
+msgstr "Rechercher un film …"
+
+msgid "Search for a movie"
+msgstr "Rechercher un film"
+
+msgid "Continue watching"
+msgstr "Reprendre la lecture"
+
+msgid "Continue watching?"
+msgstr "Reprendre la lecture ?"
+
+msgid "Key %s"
+msgstr "Touche %s"
+
+msgid "Searching ..."
+msgstr "Recherche en cours …"
+
+msgid "%s left"
+msgstr "reste %s"
+
+msgid "%d h %d min"
+msgstr "%d h %d min"
+
+msgid "%d min"
+msgstr "%d min"
+
+msgid "%d s"
+msgstr "%d s"
+
+msgid "1 movie started"
+msgstr "1 film commencé"
+
+msgid "%d movies started"
+msgstr "%d films commencés"
+
+msgid "No movies started"
+msgstr "Aucun film commencé"
+
+msgid "Finds movies in all folders. Press OK or the key 5 and enter a part of the title."
+msgstr "Trouve les films dans tous les dossiers. Appuyez sur OK ou sur la touche 5 et saisissez une partie du titre."
+
+msgid "You have not watched these movies to the end:"
+msgstr "Vous n'avez pas encore fini ces films :"
+
+msgid "No movie found: %s"
+msgstr "Aucun film trouvé : %s"
+
+msgid "New search"
+msgstr "Nouvelle recherche"
+
+msgid "Open folder"
+msgstr "Ouvrir le dossier"
+
+msgid "Search: \"%s\""
+msgstr "Recherche : « %s »"
+
+msgid "1 hit"
+msgstr "1 résultat"
+
+msgid "%d hits"
+msgstr "%d résultats"
+
+msgid "%s forward"
+msgstr "%s en avant"
+
+msgid "%s back"
+msgstr "%s en arrière"
+
+msgid "Jump width"
+msgstr "Longueur du saut"
+
+msgid "Jump forward, the other direction makes the jumps smaller"
+msgstr "Saut en avant, changer de sens réduit les sauts"
+
+msgid "Jump back, the other direction makes the jumps smaller"
+msgstr "Saut en arrière, changer de sens réduit les sauts"
+
+msgid "Show the search field"
+msgstr "Afficher le champ de recherche"
+
+msgid "Show \"Continue watching\""
+msgstr "Afficher « Reprendre la lecture »"
+
+msgid "Continue watching: not after (days)"
+msgstr "Reprendre la lecture : plus après (jours)"
+
+msgid "Trashcan at the end of the list"
+msgstr "Corbeille à la fin de la liste"
+
+msgid "Adapted jump width with CH+ / CH-"
+msgstr "Saut adapté avec CH+ / CH-"
+
+msgid "First jump"
+msgstr "Premier saut"
+
+msgid "HELP_Show the search field"
+msgstr "Le champ de recherche est la première ligne de la liste des films. La touche 5 et le menu ouvrent la recherche même sans ce champ."
+
+msgid "HELP_Show Continue watching"
+msgstr "Affiche les films de tous les dossiers que vous avez commencés sans les finir. Les films restent dans leurs dossiers, ce n'est qu'une vue."
+
+msgid "HELP_Continue watching: not after (days)"
+msgstr "Les films que vous n'avez pas repris depuis ce nombre de jours n'y sont plus affichés."
+
+msgid "HELP_Trashcan at the end of the list"
+msgstr "Si désactivé, la corbeille est au-dessus des dossiers."
+
+msgid "HELP_Adapted jump width"
+msgstr "CH+ saute en avant, CH- en arrière. Si vous changez de sens, le saut suivant est plus court, vous trouvez ainsi vite une scène. Sur un DVD, les touches changent de chapitre comme avant."
+
+msgid "HELP_First jump"
+msgstr "Longueur du premier saut avec CH+ ou CH-. Après 12 secondes sans saut, on recommence avec cette longueur."

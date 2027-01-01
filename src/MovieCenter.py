@@ -25,7 +25,7 @@ import re
 from threading import Thread
 from time import localtime, time
 
-from enigma import BT_KEEP_ASPECT_RATIO, BT_SCALE, RT_HALIGN_CENTER, RT_HALIGN_LEFT, RT_HALIGN_RIGHT, eListbox, eListboxPythonMultiContent, ePythonMessagePump, eServiceCenter, eServiceReference, gFont, getDesktop, iServiceInformation, loadPNG
+from enigma import BT_KEEP_ASPECT_RATIO, BT_SCALE, RT_HALIGN_CENTER, RT_HALIGN_LEFT, RT_HALIGN_RIGHT, RT_VALIGN_CENTER, eListbox, eListboxPythonMultiContent, ePythonMessagePump, eServiceCenter, eServiceReference, gFont, getDesktop, iServiceInformation, loadPNG
 
 from skin import parseColor, parseFont, parseSize
 from timer import TimerEntry
@@ -41,7 +41,8 @@ from .CutListSupport import CutList
 from .DelayedFunction import DelayedFunction
 from .E2Bookmarks import E2Bookmarks
 from .EMCBookmarks import EMCBookmarks
-from .EMCFileCache import DIR_FACTS_TTL, movieFileCache, scanDirectory
+from .EMCFileCache import DIR_FACTS_TTL, DirSnapshot, movieFileCache, scanDirectory
+from .EMCLibrary import CONTINUE, LATEST, SEARCH, isVirtual, library, sortKey
 from .EMCMetaCache import META_CREATED, META_DESCRIPTION, META_FILESIZE, META_LENGTH, META_NAME, META_REF, metaCache, nameFromFilename, readMeta
 from .EMCMountPoints import mountPoints
 from .EMCTasker import emcDebugOut
@@ -55,7 +56,7 @@ from .VlcPluginInterface import DEFAULT_AUDIO_PID, DEFAULT_VIDEO_PID, ENIGMA_SER
 sz_w = getDesktop(0).size().width()
 
 global extAudio, extDvd, extVideo, extPlaylist, extList, extMedia, extBlu
-global cmtDir, cmtUp, cmtTrash, cmtLRec, cmtVLC, cmtBME2, cmtBMEMC, virVLC, virAll, virToE, virToD
+global cmtSearch, cmtCont, cmtDir, cmtUp, cmtTrash, cmtLRec, cmtVLC, cmtBME2, cmtBMEMC, virVLC, virAll, virToE, virToD
 global vlcSrv, vlcDir, vlcFil
 global plyDVB, plyM2TS, plyDVD, plyMP3, plyVLC, plyAll
 
@@ -65,7 +66,10 @@ from . import LineSkin
 
 # Custom types: Used by EMC internally for sorting and type identification
 
+# The rows at the top are sorted by these
+cmtSearch = "."
 cmtUp = "0"
+cmtCont = "05"
 cmtTrash = "1"
 cmtLRec = "2"
 cmtBME2 = "BE2"
@@ -80,8 +84,8 @@ metaTitles = {}
 
 # Grouped custom types
 virVLC = frozenset([cmtVLC, vlcSrv, vlcDir])
-virAll = frozenset([cmtBME2, cmtBMEMC, cmtVLC, cmtLRec, cmtTrash, cmtUp, cmtDir, vlcSrv, vlcDir])
-virToE = frozenset([cmtBME2, cmtBMEMC, cmtVLC, cmtLRec, cmtTrash, cmtUp, vlcSrv, vlcDir])
+virAll = frozenset([cmtSearch, cmtCont, cmtBME2, cmtBMEMC, cmtVLC, cmtLRec, cmtTrash, cmtUp, cmtDir, vlcSrv, vlcDir])
+virToE = frozenset([cmtSearch, cmtCont, cmtBME2, cmtBMEMC, cmtVLC, cmtLRec, cmtTrash, cmtUp, vlcSrv, vlcDir])
 
 if config.EMCMod.directories_ontop.value:
 	virToD = virToE
@@ -278,6 +282,23 @@ def getMovieNameWithoutPhrases(moviename=""):
 	for (phrase, sub) in substitutelist:
 		moviename = moviename.replace(phrase, sub)
 	return moviename
+
+
+def folderText(path):
+	"""The folder of a movie, below the movie home without the way to it."""
+	folder = os.path.dirname(path)
+	above = os.path.dirname(config.EMCMod.movie_homepath.value.rstrip("/"))
+	return folder[len(above):] if above != "/" and folder.startswith(above + "/") else folder
+
+
+def durationText(seconds):
+	minutes = max(1, int(seconds + 30) // 60)
+	return _("%d h %d min") % divmod(minutes, 60) if minutes >= 60 else _("%d min") % minutes
+
+
+def startedMovies():
+	count = len(library.started)
+	return _("1 movie started") if count == 1 else _("%d movies started") % count if count else _("No movies started")
 
 
 # The files that belong to a movie, they do not make a row in the list
@@ -807,6 +828,10 @@ class MovieCenterData(VlcPluginInterfaceList, PermanentSort, E2Bookmarks, EMCBoo
 		#	tmplist += sortlist
 		#	return tmplist.reverse()
 		#else:
+		if config.EMCMod.trashcan_last.value:
+			trash = [i for i in tmplist if i[7] == cmtTrash]
+			if trash:
+				return [i for i in tmplist if i[7] != cmtTrash] + sortlist + trash
 		return tmplist + sortlist
 
 	def updateLength(self, service, length):
@@ -1122,6 +1147,63 @@ class MovieCenterData(VlcPluginInterfaceList, PermanentSort, E2Bookmarks, EMCBoo
 		ext = os.path.splitext(p)[1].lower()
 		return [(pathname, p, ext)]
 
+	def noteFiles(self, filelist):
+		"""Movies from several folders: notes their size and time like the listing of a folder does,
+		and leaves out the ones that are gone."""
+		present = []
+		for path, name, ext in filelist:
+			try:
+				st = os.stat(path)
+			except OSError:
+				continue
+			present.append((path, name, ext))
+			folder = os.path.dirname(path)
+			if path != folder + "/" + name:
+				continue		# DVD or Blu-ray
+			snapshot = movieFileCache.getSnapshot(folder)
+			if snapshot is None:
+				snapshot = DirSnapshot(folder)		# it is not complete, so everything else is still looked up
+				movieFileCache.setSnapshot(snapshot)
+			snapshot.names.add(name)
+			snapshot.media[name] = ext
+			snapshot.stats[name] = st
+			if os.path.islink(path):
+				snapshot.links.add(name)
+			try:
+				snapshot.stats[name + ".meta"] = os.stat(path + ".meta")
+				snapshot.names.add(name + ".meta")
+			except OSError:
+				pass
+		return present
+
+	def updateLibrary(self, text=None):
+		"""Looks for started movies, and for the text if there is one. The listeners of the library are told."""
+		roots = [config.EMCMod.movie_homepath.value]
+		if config.EMCMod.bookmarks.value in ("Both", "E2"):
+			roots += self.getE2Bookmarks() or []
+		if config.EMCMod.bookmarks.value in ("Both", "EMC"):
+			roots += self.getEMCBookmarks() or []
+		path = self.currentPath
+		if path and "VLC servers" not in path:
+			roots.append(os.path.dirname(path) if isVirtual(path) else path)
+		def names(path):
+			return path.rstrip("/") + "/", mountPoints.getMountPointDeviceCached(path)
+
+		noscan = []
+		if config.EMCMod.latest_recordings_noscan.value or config.EMCMod.dir_info_usenoscan.value or config.EMCMod.limit_fileops_noscan.value:
+			# A line like "/media/" is also a part of the path of the movie home, it does not tell anything about the folders
+			home = names(config.EMCMod.movie_homepath.value)
+			noscan = [line for line in self.nostructscan if not any(line in name for name in home)]
+		hidden = config.EMCMod.cfghide_enable.value and frozenset(self.hideitemlist)
+
+		def skip(path, searching):
+			if hidden and os.path.basename(path) in hidden:
+				return True
+			# The search was asked for, it looks into all folders
+			return not searching and noscan and any(line in name for name in names(path) for line in noscan)
+
+		library.update([os.path.normpath(root) for root in roots if root], skip, text)
+
 	def createCustomList(self, currentPath, trashcan=True, extend=True):
 		customlist = []
 		path, name = "", ""
@@ -1130,6 +1212,9 @@ class MovieCenterData(VlcPluginInterfaceList, PermanentSort, E2Bookmarks, EMCBoo
 		pathreal = os.path.realpath
 
 		currentPath = pathreal(currentPath)
+
+		if config.EMCMod.search_field.value and not isVirtual(currentPath, SEARCH) and "VLC servers" not in currentPath:
+			append((pathjoin(currentPath, SEARCH), _("Search for a movie ..."), cmtSearch))
 
 		if currentPath != "" and currentPath != pathreal(config.EMCMod.movie_pathlimit.value):
 			append((pathjoin(currentPath, ".."),
@@ -1143,6 +1228,9 @@ class MovieCenterData(VlcPluginInterfaceList, PermanentSort, E2Bookmarks, EMCBoo
 					append((config.EMCMod.movie_trashcan_path.value,
 										_(os.path.basename(config.EMCMod.movie_trashcan_path.value)) or _("trashcan"),
 										cmtTrash))
+
+				if config.EMCMod.continue_watching.value:
+					append((pathjoin(currentPath, CONTINUE), _("Continue watching"), cmtCont))
 
 				if config.EMCMod.latest_recordings.value:
 					append((pathjoin(currentPath, "Latest Recordings"),
@@ -1180,6 +1268,7 @@ class MovieCenterData(VlcPluginInterfaceList, PermanentSort, E2Bookmarks, EMCBoo
 		customlist, subdirlist, filelist, tmplist = [], [], [], []
 		resetlist = True
 		nextSort = None
+		played = {}
 
 		if config.EMCMod.remote_recordings.value:
 			# get a list of current remote recordings
@@ -1234,6 +1323,19 @@ class MovieCenterData(VlcPluginInterfaceList, PermanentSort, E2Bookmarks, EMCBoo
 				# Set date descending as next sort mode
 				nextSort = ("D", False)
 
+			elif isVirtual(currentPath, CONTINUE, SEARCH):
+				movieFileCache.keepSnapshots(())
+				folderStates.clear()
+				if isVirtual(currentPath, CONTINUE):
+					filelist = [entry[:3] for entry in library.started]
+					# Sorted by the time when they were played, the last one first
+					played = {entry[0]: localtime(entry[5])[:5] for entry in library.started}
+					nextSort = ("D", False)
+				else:
+					filelist = library.hits
+				filelist = self.noteFiles(filelist)
+				customlist = self.createCustomList(currentPath, extend=False)
+
 			else:
 				# No changes done
 				return False
@@ -1282,7 +1384,7 @@ class MovieCenterData(VlcPluginInterfaceList, PermanentSort, E2Bookmarks, EMCBoo
 
 				service = getPlayerService(path, title)
 
-				sorttitle = title.lower()
+				sorttitle = sortKey(title)
 
 				if date is None:
 					date = datetime.fromtimestamp(0)
@@ -1524,8 +1626,8 @@ class MovieCenterData(VlcPluginInterfaceList, PermanentSort, E2Bookmarks, EMCBoo
 
 				# Create sortkeys
 				#if not sortdate: sortdate = date and date.strftime( "%Y%m%d %H%M" ) or ""
-				sorttitle = title.lower()
-				sorteventtitle = eventtitle.lower()
+				sorttitle = sortKey(title)
+				sorteventtitle = sortKey(eventtitle)
 				#sortkeyalpha = sorttitle + ("%03d") % int(cutnr or 0) + sortdate
 				#sortkeydate = sortdate + sorttitle + ("%03d") % ( 999 - int(cutnr or 0) )
 
@@ -1553,7 +1655,7 @@ class MovieCenterData(VlcPluginInterfaceList, PermanentSort, E2Bookmarks, EMCBoo
 					or (movie_hide_del and self.serviceDeleting(service)):
 					continue
 				# date is used to sort with other values
-				append((service, sorttitle, date, title, path, 0, length, ext, int(cutnr or 0), sorteventtitle, eventtitle, piconpath, date.year, date.month, date.day, date.hour, date.minute))
+				append((service, sorttitle, date, title, path, 0, length, ext, int(cutnr or 0), sorteventtitle, eventtitle, piconpath, *(played.get(path) or (date.year, date.month, date.day, date.hour, date.minute))))
 			if not recursive and resetlist:
 				metaCache.finish(currentPath, filelist)
 			if resetlist:
@@ -2014,6 +2116,7 @@ class MovieCenter(GUIComponent):
 		self.pic_vlc_dir = loadPix('vlcdir.png')
 		self.pic_link = loadPix('link.png')
 		self.pic_latest = loadPix('virtual.png')
+		self.pic_search = loadPix('search.png')
 		self.pic_col_dir = loadPix('coldir.png')
 
 		self.onSelectionChanged = []
@@ -2156,7 +2259,11 @@ class MovieCenter(GUIComponent):
 			res = [None]
 			append = res.append
 
-			isLink = movieFileCache.isLink(path)
+			if ext in (cmtSearch, cmtCont):
+				isLink = False
+			else:
+				isLink = movieFileCache.isLink(path)
+			below = ""
 			isExtHDDSleeping = config.EMCMod.limit_fileops_noscan.value and mountPoints.isExtHDDSleeping(path, self)
 			#usedFont = int(config.EMCMod.skin_able.value)
 			if int(config.EMCMod.skin_able.value):
@@ -2325,7 +2432,10 @@ class MovieCenter(GUIComponent):
 						offset += 5 + self.CoolSelNumTxtWidth + 4
 
 				movie_metaload = config.EMCMod.movie_metaload.value
+				place = self.placeOfMovie(path)
 				if not config.EMCMod.skin_able.value:
+					if place:
+						title = title + "   " + place
 
 					# TODO: Progress.value for blue structure
 					if ext not in extBlu and not bluiso:
@@ -2474,6 +2584,16 @@ class MovieCenter(GUIComponent):
 						if self.CoolDateBelowTitle and piconpath and config.EMCMod.movie_picons.value and ext in extTS and self.CoolPiconPos != -1 and self.CoolMoviePiconPos != -1:
 							CoolDatePos += self.CoolMoviePiconPos - self.CoolMoviePos		# next to the picon, like the title
 						append(MultiContentEntryText(pos=(CoolDatePos, self.CoolDateHPos), size=(self.CoolDateWidth, globalHeight), font=usedDateFont, text=datetext, color=colordate, color_sel=colorhighlight, flags=halign))
+					else:
+						halign = None
+
+					if place:
+						if self.CoolDateBelowTitle and halign in (None, RT_HALIGN_LEFT):
+							# In the second line, behind the date
+							placePos = self.CoolMoviePos if CoolDatePos == -1 else CoolDatePos + self.dateTextWidth(usedDateFont)
+							append(MultiContentEntryText(pos=(placePos, self.CoolDateHPos), size=(max(1, self.CoolMoviePos + self.CoolMovieSize - placePos), globalHeight), font=usedDateFont, flags=RT_HALIGN_LEFT, text=place, color=LineSkin.colorValue(LineSkin.HILITE), color_sel=self.FrontColorSel))
+						else:
+							title = title + "   " + place
 
 					# A long title moves in the selected row on some images, which clears its box. The date below must not be in it.
 					titleHeight = globalHeight
@@ -2605,6 +2725,18 @@ class MovieCenter(GUIComponent):
 					datepic = None
 					if config.EMCMod.directories_info.value == "D":
 						datetext = _("Latest")
+					elif config.EMCMod.directories_info.value in ("C", "CS") and library.latest is not None:
+						datetext = "( %d )" % library.latest
+
+				elif ext == cmtSearch:
+					return res + self.searchRow(title, usedFont, usedDateFont)
+
+				elif ext == cmtCont:
+					pixmap = self.pic_movie_watching
+					datepic = None
+					if library.ready:
+						datetext = "( %d )" % len(library.started)
+						below = startedMovies()
 
 				elif ext == cmtUp:
 					pixmap = self.pic_back
@@ -2671,6 +2803,11 @@ class MovieCenter(GUIComponent):
 						append(MultiContentEntryPixmapAlphaBlend(pos=(self.CoolIconPos, self.CoolIconHPos), size=(self.CoolIconSize.width(), self.CoolIconSize.height()), png=dirPic, flags=BT_SCALE | BT_KEEP_ASPECT_RATIO, **{}))
 
 				folderHPos = self.CoolMovieHPos if self.CoolFolderHPos is None else self.CoolFolderHPos
+				if below and self.CoolDateBelowTitle and config.EMCMod.skin_able.value:
+					# Two lines, like a movie
+					folderHPos = self.CoolMovieHPos
+				else:
+					below = ""
 				infoHPos = self.CoolDateHPos if self.CoolDirInfoHPos is None or not config.EMCMod.skin_able.value else self.CoolDirInfoHPos
 				# Directory left side
 				if not config.EMCMod.skin_able.value:
@@ -2687,6 +2824,8 @@ class MovieCenter(GUIComponent):
 						dirTitlePos = (5, folderHPos)
 						dirTitleSize = (self.CoolFolderSize + self.CoolIconSize.width(), globalHeight)
 				append(MultiContentEntryText(pos=dirTitlePos, size=dirTitleSize, font=usedFont, flags=RT_HALIGN_LEFT, text=title))
+				if below:
+					append(MultiContentEntryText(pos=(dirTitlePos[0], self.CoolDateHPos), size=dirTitleSize, font=usedDateFont, flags=RT_HALIGN_LEFT, text=below, color=self.DateColor, color_sel=self.FrontColorSel))
 
 				# TODO: Directory left side - skin able
 				#append(MultiContentEntryText(pos=(self.CoolMoviePos, 0), size=(self.CoolFolderSize, globalHeight), font=usedFont, flags=RT_HALIGN_LEFT, text=title))
@@ -2721,7 +2860,7 @@ class MovieCenter(GUIComponent):
 					halign = RT_HALIGN_CENTER
 				val = config.EMCMod.directories_info.value
 				if val == "C" or val == "CS" or val == "S":
-					if datetext != "":
+					if datetext != "" or ext in (cmtCont, cmtLRec):
 						append(MultiContentEntryText(pos=(posH, infoHPos), size=(CoolCSWidth, globalHeight), font=usedDateFont, flags=halign, text=datetext))
 					else:
 						useIcon = config.EMCMod.count_size_default_icon.value
@@ -2749,6 +2888,46 @@ class MovieCenter(GUIComponent):
 			return res
 		except Exception as e:
 			emcDebugOut("[EMCMS] build exception:\n" + str(e))
+
+	def placeOfMovie(self, path):
+		"""In the list with movies from several folders: the folder, or how much is left."""
+		if isVirtual(self.currentPath, SEARCH):
+			return folderText(path)
+		if isVirtual(self.currentPath, CONTINUE):
+			left = library.timeLeft(path)
+			return _("%s left") % durationText(left) if left else ""
+		return ""
+
+	def dateTextWidth(self, font):
+		"""The room for the date in the second line, with a gap behind it."""
+		sample = datetime(2026, 12, 28, 22, 58).strftime(config.EMCMod.movie_date_format.value)
+		width = sum(0.3 if char in " .:/-" else 0.6 for char in sample)
+		return int(self.CoolDateFont.pointSize * (width + 0.7)) if font == 4 else self.CoolDateWidth
+
+	def searchRow(self, title, font, smallFont):
+		"""The search field: a box with a magnifier, a text and the key."""
+		width, height = self.l.getItemSize().width(), self.l.getItemSize().height()
+		own = LineSkin.isActive() and config.EMCMod.skin_able.value
+		row = []
+		if own:
+			border, gap = max(1, LineSkin.S(1)), LineSkin.S(8 if self.CoolDateBelowTitle else 3)
+			row.append(MultiContentEntryText(pos=(LineSkin.S(8), gap), size=(width - 2 * LineSkin.S(8), height - 2 * gap), font=font, text=" ", border_width=border, border_color=LineSkin.colorValue(LineSkin.ACCENT)))
+			iconPos, icon = self.CoolIconPos + LineSkin.S(6), min(self.CoolIconSize.width(), height - 2 * gap - LineSkin.S(8))
+			iconPos += (self.CoolIconSize.width() - LineSkin.S(6) - icon) // 2
+			textPos, right = self.CoolMoviePos, width - LineSkin.S(24)
+			grey = {"color": LineSkin.colorValue(LineSkin.DATE), "color_sel": self.FrontColorSel}
+		else:
+			icon = self.CoolIconSize.width() if config.EMCMod.skin_able.value else 24
+			iconPos = self.CoolIconPos if config.EMCMod.skin_able.value else 5
+			textPos, right, grey = iconPos + icon + 5, width - 10, {}
+		if config.EMCMod.movie_icons.value or own:
+			row.append(MultiContentEntryPixmapAlphaBlend(pos=(iconPos, (height - icon) // 2), size=(icon, icon), png=self.pic_search, flags=BT_SCALE | BT_KEEP_ASPECT_RATIO, **{}))
+		else:
+			textPos = iconPos
+		keyWidth = width // 4
+		row.append(MultiContentEntryText(pos=(textPos, 0), size=(right - keyWidth - textPos, height), font=font, flags=RT_HALIGN_LEFT | RT_VALIGN_CENTER, text=_("Searching ...") if library.searching() else title, **grey))
+		row.append(MultiContentEntryText(pos=(right - keyWidth, 0), size=(keyWidth, height), font=smallFont, flags=RT_HALIGN_RIGHT | RT_VALIGN_CENTER, text=_("Key %s") % "5", **grey))
+		return row
 
 	def getValues_startWorker(self, path, config_EMC_info_value, datetext, datepic, pixmap, isLink, is_trashcan, title):
 		count, size = 0, 0
@@ -2896,7 +3075,7 @@ class MovieCenter(GUIComponent):
 		if self.currentSelectionCount == 0 and currentIfEmpty:
 			# if no selections made, select the current cursor position
 			single = self.l.getCurrentSelection()
-			if single:
+			if single and not self.currentSelIsSpecial():
 				selList.append(single[0])
 		else:
 			# There is no list as long as nothing was marked
@@ -2961,6 +3140,8 @@ class MovieCenter(GUIComponent):
 	def moveTop(self):
 		self.startWorker = False
 		self.instance.moveSelection(self.instance.moveTop)
+		if self.firstIndex():
+			self.instance.moveSelectionTo(self.firstIndex())
 
 	def moveEnd(self):
 		self.startWorker = False
@@ -2972,8 +3153,8 @@ class MovieCenter(GUIComponent):
 	def moveToService(self, service):
 		if service:
 			index = self.getIndexOfService(service)
-			if index:
-				self.instance.moveSelectionTo(index)
+			# Not found: not the search field
+			self.instance.moveSelectionTo(index if index > 0 else self.firstIndex())
 
 	def currentSelIsPlayable(self):
 		try:
@@ -2986,6 +3167,25 @@ class MovieCenter(GUIComponent):
 			return self.getTypeOfIndex(self.getCurrentIndex()) == cmtDir
 		except:
 			return False
+
+	def currentSelType(self):
+		try:
+			return self.getTypeOfIndex(self.getCurrentIndex())
+		except Exception:
+			return None
+
+	def currentSelIsSpecial(self):
+		"""A row that is neither a movie nor a folder on the disk."""
+		return self.currentSelType() in (cmtSearch, cmtCont, cmtLRec)
+
+	def firstIndex(self):
+		"""The first row below the search field, and the first movie if the list is made of movies from several folders."""
+		entries = self.getList()
+		if isVirtual(self.currentPath, CONTINUE, SEARCH):
+			for index, entry in enumerate(entries):
+				if entry[7] in extMedia:
+					return index
+		return 1 if len(entries) > 1 and entries[0][7] == cmtSearch else 0
 
 	def currentSelIsVirtual(self):
 		try:

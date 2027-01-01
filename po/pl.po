@@ -2642,3 +2642,117 @@ msgstr "Duży tekst jest czytelniejszy z daleka, mały pokazuje więcej filmów.
 
 msgid "Glass"
 msgstr "Szkło"
+
+msgid "Search for a movie ..."
+msgstr "Szukaj filmu …"
+
+msgid "Search for a movie"
+msgstr "Szukaj filmu"
+
+msgid "Continue watching"
+msgstr "Oglądaj dalej"
+
+msgid "Continue watching?"
+msgstr "Oglądać dalej?"
+
+msgid "Key %s"
+msgstr "Klawisz %s"
+
+msgid "Searching ..."
+msgstr "Szukanie …"
+
+msgid "%s left"
+msgstr "zostało %s"
+
+msgid "%d h %d min"
+msgstr "%d godz. %d min"
+
+msgid "%d min"
+msgstr "%d min"
+
+msgid "%d s"
+msgstr "%d s"
+
+msgid "1 movie started"
+msgstr "1 rozpoczęty film"
+
+msgid "%d movies started"
+msgstr "Rozpoczęte filmy: %d"
+
+msgid "No movies started"
+msgstr "Brak rozpoczętych filmów"
+
+msgid "Finds movies in all folders. Press OK or the key 5 and enter a part of the title."
+msgstr "Znajduje filmy we wszystkich folderach. Naciśnij OK lub klawisz 5 i wpisz część tytułu."
+
+msgid "You have not watched these movies to the end:"
+msgstr "Tych filmów jeszcze nie obejrzano do końca:"
+
+msgid "No movie found: %s"
+msgstr "Nie znaleziono filmu: %s"
+
+msgid "New search"
+msgstr "Nowe szukanie"
+
+msgid "Open folder"
+msgstr "Otwórz folder"
+
+msgid "Search: \"%s\""
+msgstr "Szukanie: „%s”"
+
+msgid "1 hit"
+msgstr "1 wynik"
+
+msgid "%d hits"
+msgstr "wyniki: %d"
+
+msgid "%s forward"
+msgstr "%s do przodu"
+
+msgid "%s back"
+msgstr "%s do tyłu"
+
+msgid "Jump width"
+msgstr "Długość skoku"
+
+msgid "Jump forward, the other direction makes the jumps smaller"
+msgstr "Skok do przodu, zmiana kierunku skraca skoki"
+
+msgid "Jump back, the other direction makes the jumps smaller"
+msgstr "Skok do tyłu, zmiana kierunku skraca skoki"
+
+msgid "Show the search field"
+msgstr "Pokaż pole wyszukiwania"
+
+msgid "Show \"Continue watching\""
+msgstr "Pokaż „Oglądaj dalej”"
+
+msgid "Continue watching: not after (days)"
+msgstr "Oglądaj dalej: nie dłużej niż (dni)"
+
+msgid "Trashcan at the end of the list"
+msgstr "Kosz na końcu listy"
+
+msgid "Adapted jump width with CH+ / CH-"
+msgstr "Dopasowany skok klawiszami CH+ / CH-"
+
+msgid "First jump"
+msgstr "Pierwszy skok"
+
+msgid "HELP_Show the search field"
+msgstr "Pole wyszukiwania to pierwszy wiersz listy filmów. Klawisz 5 i menu otwierają wyszukiwanie także bez tego pola."
+
+msgid "HELP_Show Continue watching"
+msgstr "Pokazuje filmy ze wszystkich folderów, które zaczęto i nie obejrzano do końca. Filmy zostają w swoich folderach, to tylko widok."
+
+msgid "HELP_Continue watching: not after (days)"
+msgstr "Filmy nieoglądane dalej przez tyle dni nie są tam już pokazywane."
+
+msgid "HELP_Trashcan at the end of the list"
+msgstr "Gdy wyłączone, kosz jest nad folderami."
+
+msgid "HELP_Adapted jump width"
+msgstr "CH+ skacze do przodu, CH- do tyłu. Po zmianie kierunku następny skok jest krótszy, więc szybko znajdziesz scenę. Na DVD klawisze jak dotąd zmieniają rozdział."
+
+msgid "HELP_First jump"
+msgstr "Tak daleko skacze pierwsze naciśnięcie CH+ lub CH-. Po 12 sekundach bez skoku zaczyna się znowu od tej długości."

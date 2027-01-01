@@ -2652,3 +2652,117 @@ msgstr "Великий легше читати здалеку, дрібний п
 
 msgid "Glass"
 msgstr "Скло"
+
+msgid "Search for a movie ..."
+msgstr "Знайти фільм …"
+
+msgid "Search for a movie"
+msgstr "Знайти фільм"
+
+msgid "Continue watching"
+msgstr "Продовжити перегляд"
+
+msgid "Continue watching?"
+msgstr "Продовжити перегляд?"
+
+msgid "Key %s"
+msgstr "Кнопка %s"
+
+msgid "Searching ..."
+msgstr "Пошук …"
+
+msgid "%s left"
+msgstr "залишилося %s"
+
+msgid "%d h %d min"
+msgstr "%d год %d хв"
+
+msgid "%d min"
+msgstr "%d хв"
+
+msgid "%d s"
+msgstr "%d с"
+
+msgid "1 movie started"
+msgstr "1 розпочатий фільм"
+
+msgid "%d movies started"
+msgstr "Розпочаті фільми: %d"
+
+msgid "No movies started"
+msgstr "Немає розпочатих фільмів"
+
+msgid "Finds movies in all folders. Press OK or the key 5 and enter a part of the title."
+msgstr "Знаходить фільми в усіх теках. Натисніть OK або кнопку 5 і введіть частину назви."
+
+msgid "You have not watched these movies to the end:"
+msgstr "Ці фільми ви ще не додивилися:"
+
+msgid "No movie found: %s"
+msgstr "Фільм не знайдено: %s"
+
+msgid "New search"
+msgstr "Новий пошук"
+
+msgid "Open folder"
+msgstr "Відкрити теку"
+
+msgid "Search: \"%s\""
+msgstr "Пошук: «%s»"
+
+msgid "1 hit"
+msgstr "1 результат"
+
+msgid "%d hits"
+msgstr "результати: %d"
+
+msgid "%s forward"
+msgstr "%s вперед"
+
+msgid "%s back"
+msgstr "%s назад"
+
+msgid "Jump width"
+msgstr "Довжина стрибка"
+
+msgid "Jump forward, the other direction makes the jumps smaller"
+msgstr "Стрибок вперед, зміна напрямку зменшує стрибки"
+
+msgid "Jump back, the other direction makes the jumps smaller"
+msgstr "Стрибок назад, зміна напрямку зменшує стрибки"
+
+msgid "Show the search field"
+msgstr "Показувати поле пошуку"
+
+msgid "Show \"Continue watching\""
+msgstr "Показувати «Продовжити перегляд»"
+
+msgid "Continue watching: not after (days)"
+msgstr "Продовжити перегляд: не довше (днів)"
+
+msgid "Trashcan at the end of the list"
+msgstr "Смітник у кінці списку"
+
+msgid "Adapted jump width with CH+ / CH-"
+msgstr "Підлаштований стрибок кнопками CH+ / CH-"
+
+msgid "First jump"
+msgstr "Перший стрибок"
+
+msgid "HELP_Show the search field"
+msgstr "Поле пошуку це перший рядок списку фільмів. Кнопка 5 і меню відкривають пошук і без нього."
+
+msgid "HELP_Show Continue watching"
+msgstr "Показує з усіх тек фільми, які ви почали й не додивилися. Фільми залишаються у своїх теках, це лише вигляд."
+
+msgid "HELP_Continue watching: not after (days)"
+msgstr "Фільми, які ви стільки днів не дивилися далі, там більше не показуються."
+
+msgid "HELP_Trashcan at the end of the list"
+msgstr "Якщо вимкнено, смітник розташований над теками."
+
+msgid "HELP_Adapted jump width"
+msgstr "CH+ стрибає вперед, CH- назад. Після зміни напрямку наступний стрибок коротший, тож ви швидко знайдете сцену. На DVD кнопки, як і раніше, перемикають розділи."
+
+msgid "HELP_First jump"
+msgstr "На стільки стрибає перше натискання CH+ або CH-. Через 12 секунд без стрибків усе починається знову з цієї довжини."

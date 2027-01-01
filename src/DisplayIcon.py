@@ -26,7 +26,7 @@ from .CommonSupport import extAudio, extBlu, extDvd, extPlaylist, extTS, plyAll,
 from .EMCMountPoints import mountPoints
 from . import LineSkin
 from .LineSkin import PLUGIN_DIR
-from .MovieCenter import cmtBME2, cmtBMEMC, cmtDir, cmtLRec, cmtTrash, cmtUp, cmtVLC, findPicon, getProgress, isDirLocked, movieFileCache, vlcDir, vlcSrv
+from .MovieCenter import cmtBME2, cmtBMEMC, cmtCont, cmtDir, cmtLRec, cmtSearch, cmtTrash, cmtUp, cmtVLC, findPicon, getProgress, isDirLocked, movieFileCache, vlcDir, vlcSrv
 
 
 def iconFile(name):
@@ -34,7 +34,7 @@ def iconFile(name):
 
 
 FOLDERS = {
-	cmtVLC: "vlc", vlcSrv: "vlc", vlcDir: "vlcdir", cmtLRec: "virtual", cmtUp: "back",
+	cmtVLC: "vlc", vlcSrv: "vlc", vlcDir: "vlcdir", cmtLRec: "virtual", cmtCont: "movie_watching", cmtSearch: "search", cmtUp: "back",
 	cmtBME2: "e2bookmark", cmtBMEMC: "emcbookmark"}
 
 

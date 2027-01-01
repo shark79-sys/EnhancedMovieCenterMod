@@ -2646,3 +2646,117 @@ msgstr "大字从远处更易阅读，小字可显示更多影片。关闭并重
 
 msgid "Glass"
 msgstr "玻璃"
+
+msgid "Search for a movie ..."
+msgstr "搜索影片 …"
+
+msgid "Search for a movie"
+msgstr "搜索影片"
+
+msgid "Continue watching"
+msgstr "继续观看"
+
+msgid "Continue watching?"
+msgstr "继续观看？"
+
+msgid "Key %s"
+msgstr "按键 %s"
+
+msgid "Searching ..."
+msgstr "正在搜索 …"
+
+msgid "%s left"
+msgstr "剩余 %s"
+
+msgid "%d h %d min"
+msgstr "%d 小时 %d 分钟"
+
+msgid "%d min"
+msgstr "%d 分钟"
+
+msgid "%d s"
+msgstr "%d 秒"
+
+msgid "1 movie started"
+msgstr "1 部未看完的影片"
+
+msgid "%d movies started"
+msgstr "%d 部未看完的影片"
+
+msgid "No movies started"
+msgstr "没有未看完的影片"
+
+msgid "Finds movies in all folders. Press OK or the key 5 and enter a part of the title."
+msgstr "在所有文件夹中查找影片。按 OK 或数字键 5，输入片名的一部分。"
+
+msgid "You have not watched these movies to the end:"
+msgstr "这些影片您还没有看完："
+
+msgid "No movie found: %s"
+msgstr "未找到影片：%s"
+
+msgid "New search"
+msgstr "新搜索"
+
+msgid "Open folder"
+msgstr "打开文件夹"
+
+msgid "Search: \"%s\""
+msgstr "搜索：“%s”"
+
+msgid "1 hit"
+msgstr "1 个结果"
+
+msgid "%d hits"
+msgstr "%d 个结果"
+
+msgid "%s forward"
+msgstr "前进 %s"
+
+msgid "%s back"
+msgstr "后退 %s"
+
+msgid "Jump width"
+msgstr "跳转幅度"
+
+msgid "Jump forward, the other direction makes the jumps smaller"
+msgstr "向前跳转，改变方向会缩小跳转幅度"
+
+msgid "Jump back, the other direction makes the jumps smaller"
+msgstr "向后跳转，改变方向会缩小跳转幅度"
+
+msgid "Show the search field"
+msgstr "显示搜索栏"
+
+msgid "Show \"Continue watching\""
+msgstr "显示“继续观看”"
+
+msgid "Continue watching: not after (days)"
+msgstr "继续观看：最长保留（天）"
+
+msgid "Trashcan at the end of the list"
+msgstr "垃圾桶放在列表末尾"
+
+msgid "Adapted jump width with CH+ / CH-"
+msgstr "用 CH+ / CH- 自适应跳转"
+
+msgid "First jump"
+msgstr "首次跳转"
+
+msgid "HELP_Show the search field"
+msgstr "搜索栏是影片列表的第一行。即使不显示，也可以用数字键 5 和菜单打开搜索。"
+
+msgid "HELP_Show Continue watching"
+msgstr "显示所有文件夹中已开始但没有看完的影片。影片仍保留在原文件夹中，这里只是一个视图。"
+
+msgid "HELP_Continue watching: not after (days)"
+msgstr "超过这个天数没有继续观看的影片不再显示在那里。"
+
+msgid "HELP_Trashcan at the end of the list"
+msgstr "关闭时，垃圾桶位于文件夹上方。"
+
+msgid "HELP_Adapted jump width"
+msgstr "CH+ 向前跳转，CH- 向后跳转。改变方向后，下一次跳转会更短，这样可以很快找到某个场景。播放 DVD 时，这两个按键仍然切换章节。"
+
+msgid "HELP_First jump"
+msgstr "第一次按 CH+ 或 CH- 时的跳转幅度。12 秒内没有跳转时，会重新从这个幅度开始。"

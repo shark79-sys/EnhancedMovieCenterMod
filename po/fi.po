@@ -2731,3 +2731,117 @@ msgstr "Suuri on helpompi lukea kaukaa, pieni näyttää enemmän elokuvia. Näk
 
 msgid "Glass"
 msgstr "Lasi"
+
+msgid "Search for a movie ..."
+msgstr "Etsi elokuvaa …"
+
+msgid "Search for a movie"
+msgstr "Etsi elokuvaa"
+
+msgid "Continue watching"
+msgstr "Jatka katselua"
+
+msgid "Continue watching?"
+msgstr "Jatketaanko katselua?"
+
+msgid "Key %s"
+msgstr "Näppäin %s"
+
+msgid "Searching ..."
+msgstr "Etsitään …"
+
+msgid "%s left"
+msgstr "%s jäljellä"
+
+msgid "%d h %d min"
+msgstr "%d t %d min"
+
+msgid "%d min"
+msgstr "%d min"
+
+msgid "%d s"
+msgstr "%d s"
+
+msgid "1 movie started"
+msgstr "1 aloitettu elokuva"
+
+msgid "%d movies started"
+msgstr "%d aloitettua elokuvaa"
+
+msgid "No movies started"
+msgstr "Ei aloitettuja elokuvia"
+
+msgid "Finds movies in all folders. Press OK or the key 5 and enter a part of the title."
+msgstr "Löytää elokuvat kaikista kansioista. Paina OK tai näppäintä 5 ja kirjoita osa nimestä."
+
+msgid "You have not watched these movies to the end:"
+msgstr "Näitä elokuvia et ole katsonut loppuun:"
+
+msgid "No movie found: %s"
+msgstr "Elokuvaa ei löytynyt: %s"
+
+msgid "New search"
+msgstr "Uusi haku"
+
+msgid "Open folder"
+msgstr "Avaa kansio"
+
+msgid "Search: \"%s\""
+msgstr "Haku: ”%s”"
+
+msgid "1 hit"
+msgstr "1 osuma"
+
+msgid "%d hits"
+msgstr "%d osumaa"
+
+msgid "%s forward"
+msgstr "%s eteenpäin"
+
+msgid "%s back"
+msgstr "%s taaksepäin"
+
+msgid "Jump width"
+msgstr "Hypyn pituus"
+
+msgid "Jump forward, the other direction makes the jumps smaller"
+msgstr "Hyppää eteenpäin, suunnan vaihto lyhentää hyppyjä"
+
+msgid "Jump back, the other direction makes the jumps smaller"
+msgstr "Hyppää taaksepäin, suunnan vaihto lyhentää hyppyjä"
+
+msgid "Show the search field"
+msgstr "Näytä hakukenttä"
+
+msgid "Show \"Continue watching\""
+msgstr "Näytä ”Jatka katselua”"
+
+msgid "Continue watching: not after (days)"
+msgstr "Jatka katselua: ei enää jälkeen (päivää)"
+
+msgid "Trashcan at the end of the list"
+msgstr "Roskakori luettelon loppuun"
+
+msgid "Adapted jump width with CH+ / CH-"
+msgstr "Mukautuva hyppy näppäimillä CH+ / CH-"
+
+msgid "First jump"
+msgstr "Ensimmäinen hyppy"
+
+msgid "HELP_Show the search field"
+msgstr "Hakukenttä on elokuvaluettelon ensimmäinen rivi. Näppäin 5 ja valikko avaavat haun myös ilman kenttää."
+
+msgid "HELP_Show Continue watching"
+msgstr "Näyttää kaikista kansioista elokuvat, jotka olet aloittanut mutta et katsonut loppuun. Elokuvat pysyvät kansioissaan, tämä on vain näkymä."
+
+msgid "HELP_Continue watching: not after (days)"
+msgstr "Elokuvia, joiden katselua et ole jatkanut näin moneen päivään, ei enää näytetä siellä."
+
+msgid "HELP_Trashcan at the end of the list"
+msgstr "Jos tämä on pois päältä, roskakori on kansioiden yläpuolella."
+
+msgid "HELP_Adapted jump width"
+msgstr "CH+ hyppää eteenpäin, CH- taaksepäin. Kun vaihdat suuntaa, seuraava hyppy on lyhyempi, joten löydät kohtauksen nopeasti. DVD:llä näppäimet vaihtavat lukua kuten ennenkin."
+
+msgid "HELP_First jump"
+msgstr "Näin pitkälle CH+ tai CH- hyppää ensimmäisellä painalluksella. Kun 12 sekuntiin ei ole hypätty, aloitetaan taas tästä pituudesta."

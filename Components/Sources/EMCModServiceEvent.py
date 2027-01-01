@@ -30,3 +30,33 @@ class EMCModServiceEvent(ServiceEvent):
 		return self.service and self.servicecenter and self.servicecenter.info(self.service)
 
 	info = property(getInfo)
+
+	# For rows of the list that are no movie
+	textEvent = None
+
+	@cached
+	def getShownEvent(self):
+		return self.textEvent or ServiceEvent.event.fget(self)
+
+	event = property(getShownEvent)
+
+
+class TextEvent:
+	"""Texts of our own in the place of the texts of a movie."""
+
+	def __init__(self, name, short="", text=""):
+		self.name, self.short, self.text = name, short, text
+
+	def getEventName(self):
+		return self.name
+
+	def getShortDescription(self):
+		return self.short
+
+	def getExtendedDescription(self):
+		return self.text
+
+	def __getattr__(self, name):
+		if name.startswith("get"):
+			return lambda *args: None
+		raise AttributeError(name)

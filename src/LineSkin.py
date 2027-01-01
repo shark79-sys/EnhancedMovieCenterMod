@@ -168,6 +168,11 @@ def themeColor(element, color):
 	return color if element.value == element.default else element.value
 
 
+def colorValue(color):
+	"""The colour as a number, for the rows of a list."""
+	return int(color[1:], 16)
+
+
 def scrollbar():
 	# Unknown attributes are only logged, the names differ between the images
 	return f'scrollbarSliderForegroundColor="{ACCENT}" scrollbarSliderBorderColor="{LINE}" scrollbarBackgroundColor="{CARD}"'
@@ -390,7 +395,7 @@ def selectionSkin():
 	# Recordings and video files
 	sb.label("Service", [("EventName", "Name")], x, y, width, 30, 22, TXT, 'wrap="ellipsis"')
 	third = width // 3
-	sb.label("Service", [("ServiceTime", "StartTime"), ("ClockToText", "Format:%a %d.%m.%Y")], x, y + 33, third + 24, 24, 17, SUB)
+	sb.label("Service", [("ServiceTime", "StartTime"), ("EMCModClockToText", "Format:%a %d.%m.%Y")], x, y + 33, third + 24, 24, 17, SUB)
 	sb.label("Service", [("ServiceTime", "Duration"), ("EMCModClockToText", "Format:%Hh:%Mmin")], x + third + 24, y + 33, third - 24, 24, 17, SUB, 'halign="center"')
 	sb.label("Service", [("MovieInfo", "FileSize")], x + 2 * third, y + 33, width - 2 * third, 24, 17, SUB, 'halign="right"')
 	sb.label("Service", [("MovieInfo", "RecordServiceName")], x, y + 60, width, 24, 17, HILITE, 'wrap="ellipsis"')
@@ -479,6 +484,18 @@ def playerSkin():
 		'<convert type="ServiceInfo">VideoWidth</convert><convert type="ValueRange">1,99999</convert><convert type="ConditionalShowHide" /></widget>')
 	sb.label("Service", [("ServiceInfo", "VideoHeight")], right - 62, lineY, 62, 26, 18, SUB)
 	return sb.xml("EMCMediaCenterLines", f"0,{S(720 - height)}", "#ffffffff")
+
+
+def jumpSkin():
+	"""The box with the jump width, just above the info bar."""
+	sb = SkinBuilder(420, 88, glass=False)
+	sb.border()
+	sb.text("text", 14, 8, 240, 36, 24, TXT, 'valign="center" wrap="ellipsis"')
+	sb.text("caption", 226, 8, 180, 36, 17, SUB, 'halign="right" valign="center" wrap="ellipsis"')
+	for index in range(5):
+		sb.add(f'<widget name="width{index}" position="{S(14 + index * 80)},{S(50)}" size="{S(72)},{S(26)}" font="Regular;{S(16)}" '
+			f'foregroundColor="{SUB}" backgroundColor="{CARD}" halign="center" valign="center" zPosition="1" />')
+	return sb.xml("EMCJumpLines", f"center,{S(430)}")
 
 
 def configFrame():

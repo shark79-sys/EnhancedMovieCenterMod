@@ -2636,3 +2636,117 @@ msgstr "الكبير أسهل قراءة من بعيد، والصغير يعرض
 
 msgid "Glass"
 msgstr "زجاج"
+
+msgid "Search for a movie ..."
+msgstr "ابحث عن فيلم …"
+
+msgid "Search for a movie"
+msgstr "ابحث عن فيلم"
+
+msgid "Continue watching"
+msgstr "متابعة المشاهدة"
+
+msgid "Continue watching?"
+msgstr "متابعة المشاهدة؟"
+
+msgid "Key %s"
+msgstr "الزر %s"
+
+msgid "Searching ..."
+msgstr "جارٍ البحث …"
+
+msgid "%s left"
+msgstr "متبقٍ %s"
+
+msgid "%d h %d min"
+msgstr "%d س %d د"
+
+msgid "%d min"
+msgstr "%d د"
+
+msgid "%d s"
+msgstr "%d ث"
+
+msgid "1 movie started"
+msgstr "فيلم واحد غير مكتمل"
+
+msgid "%d movies started"
+msgstr "أفلام غير مكتملة: %d"
+
+msgid "No movies started"
+msgstr "لا توجد أفلام غير مكتملة"
+
+msgid "Finds movies in all folders. Press OK or the key 5 and enter a part of the title."
+msgstr "يجد الأفلام في جميع المجلدات. اضغط OK أو الزر 5 وأدخل جزءًا من العنوان."
+
+msgid "You have not watched these movies to the end:"
+msgstr "لم تكمل مشاهدة هذه الأفلام:"
+
+msgid "No movie found: %s"
+msgstr "لم يتم العثور على فيلم: %s"
+
+msgid "New search"
+msgstr "بحث جديد"
+
+msgid "Open folder"
+msgstr "فتح المجلد"
+
+msgid "Search: \"%s\""
+msgstr "بحث: \"%s\""
+
+msgid "1 hit"
+msgstr "نتيجة واحدة"
+
+msgid "%d hits"
+msgstr "النتائج: %d"
+
+msgid "%s forward"
+msgstr "%s إلى الأمام"
+
+msgid "%s back"
+msgstr "%s إلى الخلف"
+
+msgid "Jump width"
+msgstr "مسافة القفز"
+
+msgid "Jump forward, the other direction makes the jumps smaller"
+msgstr "قفز إلى الأمام، تغيير الاتجاه يقصّر القفزات"
+
+msgid "Jump back, the other direction makes the jumps smaller"
+msgstr "قفز إلى الخلف، تغيير الاتجاه يقصّر القفزات"
+
+msgid "Show the search field"
+msgstr "إظهار حقل البحث"
+
+msgid "Show \"Continue watching\""
+msgstr "إظهار \"متابعة المشاهدة\""
+
+msgid "Continue watching: not after (days)"
+msgstr "متابعة المشاهدة: ليس بعد (أيام)"
+
+msgid "Trashcan at the end of the list"
+msgstr "سلة المحذوفات في نهاية القائمة"
+
+msgid "Adapted jump width with CH+ / CH-"
+msgstr "قفز متكيّف باستخدام CH+ / CH-"
+
+msgid "First jump"
+msgstr "القفزة الأولى"
+
+msgid "HELP_Show the search field"
+msgstr "حقل البحث هو السطر الأول في قائمة الأفلام. يفتح الزر 5 والقائمة البحث أيضًا بدون هذا الحقل."
+
+msgid "HELP_Show Continue watching"
+msgstr "يعرض من جميع المجلدات الأفلام التي بدأتها ولم تكملها. تبقى الأفلام في مجلداتها، فهذا مجرد عرض."
+
+msgid "HELP_Continue watching: not after (days)"
+msgstr "الأفلام التي لم تتابع مشاهدتها طوال هذا العدد من الأيام لا تظهر هناك بعد ذلك."
+
+msgid "HELP_Trashcan at the end of the list"
+msgstr "عند الإيقاف تكون سلة المحذوفات فوق المجلدات."
+
+msgid "HELP_Adapted jump width"
+msgstr "يقفز CH+ إلى الأمام و CH- إلى الخلف. عند تغيير الاتجاه تصبح القفزة التالية أقصر، فتجد المشهد بسرعة. في أقراص DVD يغيّر الزران الفصل كما في السابق."
+
+msgid "HELP_First jump"
+msgstr "هذه مسافة أول ضغطة على CH+ أو CH-. بعد 12 ثانية بدون قفز يبدأ من جديد بهذه المسافة."

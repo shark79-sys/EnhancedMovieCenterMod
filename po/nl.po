@@ -2701,3 +2701,117 @@ msgstr "Groot is van ver beter leesbaar, klein toont meer films. Sluit en open E
 
 msgid "Glass"
 msgstr "Glas"
+
+msgid "Search for a movie ..."
+msgstr "Film zoeken …"
+
+msgid "Search for a movie"
+msgstr "Film zoeken"
+
+msgid "Continue watching"
+msgstr "Verder kijken"
+
+msgid "Continue watching?"
+msgstr "Verder kijken?"
+
+msgid "Key %s"
+msgstr "Toets %s"
+
+msgid "Searching ..."
+msgstr "Zoeken …"
+
+msgid "%s left"
+msgstr "nog %s"
+
+msgid "%d h %d min"
+msgstr "%d u %d min"
+
+msgid "%d min"
+msgstr "%d min"
+
+msgid "%d s"
+msgstr "%d s"
+
+msgid "1 movie started"
+msgstr "1 begonnen film"
+
+msgid "%d movies started"
+msgstr "%d begonnen films"
+
+msgid "No movies started"
+msgstr "Geen begonnen films"
+
+msgid "Finds movies in all folders. Press OK or the key 5 and enter a part of the title."
+msgstr "Vindt films in alle mappen. Druk op OK of op toets 5 en voer een deel van de titel in."
+
+msgid "You have not watched these movies to the end:"
+msgstr "Deze films heb je nog niet uitgekeken:"
+
+msgid "No movie found: %s"
+msgstr "Geen film gevonden: %s"
+
+msgid "New search"
+msgstr "Nieuwe zoekopdracht"
+
+msgid "Open folder"
+msgstr "Map openen"
+
+msgid "Search: \"%s\""
+msgstr "Zoeken: \"%s\""
+
+msgid "1 hit"
+msgstr "1 resultaat"
+
+msgid "%d hits"
+msgstr "%d resultaten"
+
+msgid "%s forward"
+msgstr "%s vooruit"
+
+msgid "%s back"
+msgstr "%s terug"
+
+msgid "Jump width"
+msgstr "Sprongafstand"
+
+msgid "Jump forward, the other direction makes the jumps smaller"
+msgstr "Vooruit springen, de andere richting maakt de sprongen kleiner"
+
+msgid "Jump back, the other direction makes the jumps smaller"
+msgstr "Terug springen, de andere richting maakt de sprongen kleiner"
+
+msgid "Show the search field"
+msgstr "Zoekveld tonen"
+
+msgid "Show \"Continue watching\""
+msgstr "\"Verder kijken\" tonen"
+
+msgid "Continue watching: not after (days)"
+msgstr "Verder kijken: niet meer na (dagen)"
+
+msgid "Trashcan at the end of the list"
+msgstr "Prullenbak aan het einde van de lijst"
+
+msgid "Adapted jump width with CH+ / CH-"
+msgstr "Aangepaste sprong met CH+ / CH-"
+
+msgid "First jump"
+msgstr "Eerste sprong"
+
+msgid "HELP_Show the search field"
+msgstr "Het zoekveld is de eerste regel van de filmlijst. Toets 5 en het menu openen het zoeken ook zonder het veld."
+
+msgid "HELP_Show Continue watching"
+msgstr "Toont uit alle mappen de films die je bent begonnen en nog niet hebt uitgekeken. De films blijven in hun mappen, dit is alleen een weergave."
+
+msgid "HELP_Continue watching: not after (days)"
+msgstr "Films die je zoveel dagen niet verder hebt gekeken, worden daar niet meer getoond."
+
+msgid "HELP_Trashcan at the end of the list"
+msgstr "Als dit uit staat, staat de prullenbak boven de mappen."
+
+msgid "HELP_Adapted jump width"
+msgstr "CH+ springt vooruit, CH- springt terug. Als je van richting wisselt, wordt de volgende sprong kleiner. Zo vind je snel een scène. Bij een dvd wisselen de toetsen zoals voorheen van hoofdstuk."
+
+msgid "HELP_First jump"
+msgstr "Zo ver springt de eerste druk op CH+ of CH-. Na 12 seconden zonder sprong begint het weer met deze afstand."

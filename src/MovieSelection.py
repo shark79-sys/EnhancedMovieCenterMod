@@ -38,6 +38,7 @@ from Screens.MessageBox import MessageBox
 from Screens.ChoiceBox import ChoiceBox
 from Screens.LocationBox import LocationBox
 from Screens.EventView import EventViewSimple
+from Screens.VirtualKeyBoard import VirtualKeyBoard
 from Tools.BoundFunction import boundFunction
 from Tools.Directories import fileExists
 from enigma import getDesktop, eTimer, eServiceCenter, ePicLoad, gPixmapPtr, ePoint, eSize, eDVBVolumecontrol
@@ -68,7 +69,7 @@ from .ServiceSupport import ServiceCenter
 from .EMCCoverSearch import EMCImdbScan, coverPath, getCover
 from .MovieRetitle import MovieRetitle
 from Components.Renderer.EMCModScrollText import EMCModScrollText
-from Components.Sources.EMCModServiceEvent import EMCModServiceEvent
+from Components.Sources.EMCModServiceEvent import EMCModServiceEvent, TextEvent
 from .MovieInfo import MovieInfoTMDb
 from .EMCPlayList import emcplaylist, EMCPlaylistScreen, EMCPlaylistSetup
 from .MovieCenter import getMovieNameWithoutExt, getMovieNameWithoutPhrases, getNoPosterPath, getPosterPath
@@ -76,7 +77,8 @@ from .MovieCenter import getMovieNameWithoutExt, getMovieNameWithoutPhrases, get
 global extList, extVideo, extDir, plyAll, plyDVD, plyVideo, cmtBME2, cmtBMEMC, cmtDir, plyDVB, extPlaylist, extAudio
 
 from .CommonSupport import getInfoFile, extList, extVideo, extDir, extPlaylist, extAudio, plyAll, plyDVD, plyVideo, plyDVB
-from .MovieCenter import cmtBME2, cmtBMEMC, cmtDir
+from .MovieCenter import cmtBME2, cmtBMEMC, cmtCont, cmtDir, cmtSearch, cmtUp, durationText, startedMovies
+from .EMCLibrary import CONTINUE, SEARCH, isVirtual, library
 from . import LineSkin
 from .DisplayIcon import SelectionIcon
 from .EMCHelp import EMCHelp
@@ -251,6 +253,7 @@ class SelectionEventInfo:
 	def updateEventInfo(self, service):
 		isExtHDDSleeping = config.EMCMod.limit_fileops_noscan.value and service and mountPoints.isExtHDDSleeping(service.getPath(), self["list"])
 		if not isExtHDDSleeping:
+			self["Service"].textEvent = self.rowText() if service else None
 			self["Service"].newService(service)
 			if config.EMCMod.mutagen_show.value:
 				if service:
@@ -273,6 +276,19 @@ class SelectionEventInfo:
 #				else:
 #					self["BackDrop"].instance.setPixmapFromFile("/usr/lib/enigma2/python/Plugins/Extensions/EMCMod/img/none.png")
 			#=== end BackDrop ===============
+
+	def rowText(self):
+		"""The texts on the right for the rows that are no movie."""
+		row = self["list"].currentSelType()
+		if row == cmtSearch:
+			return TextEvent(_("Search for a movie"), "", _("Finds movies in all folders. Press OK or the key 5 and enter a part of the title."))
+		if row == cmtCont:
+			movies = [f"{title}, " + _("%s left") % durationText(left) for path, name, ext, title, left, played in library.started]
+			text = _("You have not watched these movies to the end:") + "\n\n" + "\n".join(movies) if movies else ""
+			return TextEvent(_("Continue watching?"), startedMovies() if library.ready else "", text)
+		if row == cmtUp:
+			return TextEvent(_("Directory up"))
+		return None
 
 	def updateEventInfoAudio(self, service, ext):
 		from .MutagenSupport import getAudioMetaData, getAudioFileSize, getAudioFileDate
@@ -318,6 +334,8 @@ class SelectionEventInfo:
 
 	def posterPath(self, service):
 		path = service.getPath()
+		if library.started and self["list"].currentSelType() == cmtCont:
+			path = library.started[0][0]
 		jpgpath = getPosterPath(path)
 
 		# lets try if audio-file selected and tags contains cover and we using mutagen for embedded covers
@@ -616,6 +634,7 @@ class EMCSelection(Screen, HelpableScreen, SelectionEventInfo, VlcPluginInterfac
 				"EMCTEXT": (self.multiSelect, _("Start / end multiselection")),
 #				"EMCTEXTL":		(self.unUsed,			"-"),
 				"0": (self.CoolKey0, _("Movie home")),
+				"5": (self.openSearch, _("Search for a movie")),
 #				"4":			(self.CoolAVSwitch,		"-"),
 #				"7":			(self.CoolTVGuide,		"-"),
 #				"8":			(self.CoolSingleGuide,		"-"),
@@ -657,6 +676,10 @@ class EMCSelection(Screen, HelpableScreen, SelectionEventInfo, VlcPluginInterfac
 		countsizeworker.MessagePump.recv_msg.get().append(self.gotThreadMsg)
 
 		self.onClose.append(self.cancelThreadMsg)
+		self.shownStarted = None
+		library.listeners.append(self.libraryChanged)
+		self.onClose.append(self.leaveLibrary)
+
 		self.coverFolder = None
 		self.onClose.append(autoCover.stop)
 
@@ -687,6 +710,74 @@ class EMCSelection(Screen, HelpableScreen, SelectionEventInfo, VlcPluginInterfac
 			countsizeworker.MessagePump.recv_msg.get().remove(self.gotThreadMsg)
 		except:
 			pass
+
+	# --- continue watching and search
+
+	def leaveLibrary(self):
+		library.cancelSearch()
+		if self.libraryChanged in library.listeners:
+			library.listeners.remove(self.libraryChanged)
+
+	def inSearch(self):
+		return isVirtual(self.currentPath, SEARCH)
+
+	def updateLibrary(self):
+		if not self.browsingVLC() and (config.EMCMod.continue_watching.value or config.EMCMod.latest_recordings.value and config.EMCMod.directories_info.value in ("C", "CS")):
+			self["list"].updateLibrary()
+
+	def libraryChanged(self, searched):
+		movies = self["list"]
+		if searched:
+			self.showHits()
+			return
+		shown = (library.latest, [(entry[0], entry[4], entry[5]) for entry in library.started])
+		if shown == self.shownStarted:
+			return
+		self.shownStarted = shown
+		if isVirtual(self.currentPath, CONTINUE) and not self.multiSelectIdx and not movies.makeSelectionList(False) and not any(movies.serviceBusy(entry[0]) for entry in movies.getList()):
+			current = self.getCurrent() if movies.currentSelIsPlayable() else None
+			self.returnService = self.returnService or current
+			self.reloadList()
+		else:
+			movies.refreshList()
+			if movies.currentSelType() == cmtCont:
+				self.updateInfo()
+
+	def openSearch(self):
+		if self.browsingVLC():
+			return
+		self.checkHideMiniTV_beforeFullscreen()
+		self.session.openWithCallback(self.searchEntered, VirtualKeyBoard, title=_("Search for a movie"), text="")
+
+	def searchEntered(self, text=None):
+		text = (text or "").strip()
+		if text:
+			self["list"].updateLibrary(text)
+			self["list"].refreshList()
+			self.updateTitle()
+
+	def showHits(self):
+		if not library.found:
+			self["list"].refreshList()
+			self.updateTitle()
+			if self.session.current_dialog is self:
+				self.checkHideMiniTV_beforeFullscreen()
+				self.session.open(MessageBox, _("No movie found: %s") % library.lastText, MessageBox.TYPE_INFO, 5)
+			return
+		if not self.inSearch():
+			self.setStackNextDirectory(self.currentPath, self["list"].getCurrent())
+		folder = os.path.dirname(self.currentPath) if isVirtual(self.currentPath) else self.currentPath
+		self.changeDir(os.path.join(folder, SEARCH))
+
+	def openFolderOfMovie(self):
+		service = self.getCurrent()
+		if not service or not self["list"].currentSelIsPlayable():
+			return
+		folder = service.getPath()
+		while os.path.basename(folder) in ("VIDEO_TS", "BDMV", "DVD", "BRD"):
+			folder = os.path.dirname(folder)
+		self.setStackNextDirectory(self.currentPath, service)
+		self.changeDir(os.path.dirname(folder), service)
 
 	def isProtected(self):
 		try:
@@ -797,6 +888,9 @@ class EMCSelection(Screen, HelpableScreen, SelectionEventInfo, VlcPluginInterfac
 			self.execblueyellowbutton(config.EMCMod.movie_redfunc.value)
 
 	def greenFuncShort(self):
+		if self.inSearch():
+			self.openSearch()
+			return
 		if config.EMCMod.movie_greenfunc.value != "ST":
 			self.execblueyellowbutton(config.EMCMod.movie_greenfunc.value)
 		else:
@@ -806,12 +900,17 @@ class EMCSelection(Screen, HelpableScreen, SelectionEventInfo, VlcPluginInterfac
 			self.execblueyellowbutton(config.EMCMod.movie_yellowfunc.value)
 
 	def blueFunc(self):
+		if self.inSearch():
+			self.openFolderOfMovie()
+			return
 			self.execblueyellowbutton(config.EMCMod.movie_bluefunc.value)
 
 	def redFuncLong(self):
 		self.execblueyellowbutton(config.EMCMod.movie_longredfunc.value)
 
 	def greenFuncLong(self):
+		if self.inSearch():
+			return
 		if config.EMCMod.movie_greenfunc.value != "ST":
 			self.execblueyellowbutton(config.EMCMod.movie_greenfunc.value)
 		else:
@@ -821,6 +920,8 @@ class EMCSelection(Screen, HelpableScreen, SelectionEventInfo, VlcPluginInterfac
 		self.execblueyellowbutton(config.EMCMod.movie_longyellowfunc.value)
 
 	def blueFuncLong(self):
+		if self.inSearch():
+			return
 		self.execblueyellowbutton(config.EMCMod.movie_longbluefunc.value)
 
 	def execblueyellowbutton(self, value):
@@ -1149,6 +1250,8 @@ class EMCSelection(Screen, HelpableScreen, SelectionEventInfo, VlcPluginInterfac
 					self.moveMovie()
 			elif parameter == "Movie Information":
 				self.EMCTMDBInfo()
+			elif parameter == "search":
+				self.openSearch()
 			elif parameter == "reload":
 				self.initList()
 			elif parameter == "plugin":
@@ -1221,7 +1324,7 @@ class EMCSelection(Screen, HelpableScreen, SelectionEventInfo, VlcPluginInterfac
 		playlist = False
 		if not emcplaylist.isCurrentPlaylistEmpty():
 			playlist = True
-		current = self.getCurrent()
+		current = self.getCurrent() if not self["list"].currentSelIsSpecial() else None
 		self.savedIndex = self.getCurrentIndex()
 		#if not self["list"].currentSelIsPlayable(): current = None
 		self.checkHideMiniTV_beforeFullscreen()
@@ -1301,7 +1404,7 @@ class EMCSelection(Screen, HelpableScreen, SelectionEventInfo, VlcPluginInterfac
 			self.checkHideMiniTV_beforeFullscreen()
 			self.session.open(EMCImdbScan, filelist)
 			self.reloadList(self.currentPath)
-			self.moveToIndex(0)
+			self.moveTop()
 		else:
 			self.checkHideMiniTV_beforeFullscreen()
 			self.session.openWithCallback(self.imdbCallback, MessageBox, _("Cover search with all Files in Subdirectories?\n\nThis may take a while on huge Disks, or Directories!"), MessageBox.TYPE_YESNO, timeout=10, default=False)
@@ -1321,7 +1424,7 @@ class EMCSelection(Screen, HelpableScreen, SelectionEventInfo, VlcPluginInterfac
 		self.checkHideMiniTV_beforeFullscreen()
 		self.session.open(EMCImdbScan, filelist)
 		self.reloadList(self.currentPath)
-		self.moveToIndex(0)
+		self.moveTop()
 
 	def imdbDirectory(self):
 		self.moveToIndex(self.savedIndex)  # workaround for wrong index when play a movie (index is from the movie, not from the folder)
@@ -1459,10 +1562,21 @@ class EMCSelection(Screen, HelpableScreen, SelectionEventInfo, VlcPluginInterfac
 			self.setTitle(_("*** Multiselection active ***"))
 			return
 
+		if library.searching() or self.inSearch():
+			if library.searching():
+				title = _("Searching ...")
+			else:
+				hits = sum(entry[7] in plyAll for entry in self["list"].getList())
+				title = _("Search: \"%s\"") % library.text + "  [" + (_("1 hit") if hits == 1 else _("%d hits") % hits) + "]"
+			StaticText.setText(self["spacefree"], "")
+			self.setTitle(title)
+			return
+
 		title = ""
 
 		# Display the current path
 		path = self.currentPath
+		path = path.replace(config.EMCMod.movie_homepath.value + "/" + CONTINUE, _("Continue watching"))
 		path = path.replace(config.EMCMod.movie_homepath.value + "/Latest Recordings", _("Latest Recordings"))
 		path = path.replace(config.EMCMod.movie_homepath.value + "/trashcan", _("trashcan"))
 		path = path.replace(config.EMCMod.movie_homepath.value, _("Movie home"))
@@ -1601,6 +1715,7 @@ class EMCSelection(Screen, HelpableScreen, SelectionEventInfo, VlcPluginInterfac
 			self.updateTitle()
 
 		self["list"].toggleProgress(service)
+		self.updateLibrary()
 
 	def IMDbSearch(self):
 		name = ''
@@ -1625,7 +1740,7 @@ class EMCSelection(Screen, HelpableScreen, SelectionEventInfo, VlcPluginInterfac
 		if service:
 			path = service.getPath()
 			if path and path != config.EMCMod.movie_trashcan_path.value:
-				if not path.endswith("/..") and not path.endswith("/Latest Recordings"):
+				if not path.endswith("/..") and not self["list"].currentSelIsSpecial():
 					name = service.getName()
 					spath = getInfoFile(path)[0]
 					self.checkHideMiniTV_beforeFullscreen()
@@ -1671,6 +1786,8 @@ class EMCSelection(Screen, HelpableScreen, SelectionEventInfo, VlcPluginInterfac
 			self.session.open(CSFD, name, False)
 
 	def rename(self):
+		if not self["list"].makeSelectionList():
+			return
 		self.checkHideMiniTV_beforeFullscreen()
 		self.session.openWithCallback(
 							self.renamed,
@@ -1679,6 +1796,7 @@ class EMCSelection(Screen, HelpableScreen, SelectionEventInfo, VlcPluginInterfac
 
 	def renamed(self, path=None):
 		self.returnService = self.getCurrent()
+		library.forget([service.getPath() for service in self["list"].makeSelectionList()] + [path or ""])
 		self.reloadListWithoutCache()
 		# Stay on the movie, also when its file has a new name
 		for index, entry in enumerate(self["list"].getList()):
@@ -1845,6 +1963,7 @@ class EMCSelection(Screen, HelpableScreen, SelectionEventInfo, VlcPluginInterfac
 					self.initCursor(False)   # we need it only if "config.EMCMod.needsreload.value" is False ! But False from begin !
 					self.updateInfo()
 
+		self.updateLibrary()
 		emcUpdate.listOpened(self)
 
 	def folderHasChanged(self):
@@ -1987,6 +2106,9 @@ class EMCSelection(Screen, HelpableScreen, SelectionEventInfo, VlcPluginInterfac
 		else:
 			bluetext = bluehelptext
 		self["key_blue"].text = bluetext
+		if self.inSearch():
+			self["key_green"].text = _("New search")
+			self["key_blue"].text = _("Open folder")
 
 		helptext = [redhelptext, redlonghelptext, greenhelptext, greenlonghelptext, yellowhelptext, yellowlonghelptext, bluehelptext, bluelonghelptext]
 		return helptext
@@ -2038,6 +2160,8 @@ class EMCSelection(Screen, HelpableScreen, SelectionEventInfo, VlcPluginInterfac
 			self.currentPath = path
 			self.initButtons()
 			self.initCursor()
+			if isVirtual(path, CONTINUE) or path == config.EMCMod.movie_homepath.value:
+				self.updateLibrary()
 
 		#except Exception as e:
 		#	#MAYBE: Display MessageBox
@@ -2095,7 +2219,9 @@ class EMCSelection(Screen, HelpableScreen, SelectionEventInfo, VlcPluginInterfac
 
 	def entrySelected(self, playall=False):
 		current = self.getCurrent()
-		if current is not None:
+		if self["list"].currentSelType() == cmtSearch:
+			self.openSearch()
+		elif current is not None:
 			# Save service
 			#self.returnService = self.getCurrent() #self.getNextSelectedService(self.getCurrent(), self.tmpSelList)
 
@@ -2261,6 +2387,8 @@ class EMCSelection(Screen, HelpableScreen, SelectionEventInfo, VlcPluginInterfac
 			DelayedFunction(1000, self.openPlayer, self.lastPlayed)
 
 	def playAll(self):
+		if self["list"].currentSelIsSpecial():
+			return
 		# Avoid starting several times in different modes
 		if self.busy:
 			self.busy = False
@@ -2280,6 +2408,8 @@ class EMCSelection(Screen, HelpableScreen, SelectionEventInfo, VlcPluginInterfac
 		DelayedFunction(1000, self.openPlayer, playlist, playall)
 
 	def shuffleAll(self):
+		if self["list"].currentSelIsSpecial():
+			return
 		# Avoid starting several times in different modes
 		if self.busy:
 			self.busy = False
@@ -2358,7 +2488,7 @@ class EMCSelection(Screen, HelpableScreen, SelectionEventInfo, VlcPluginInterfac
 		try:
 			path = service.getPath()
 			if self["list"].recControl.isRecording(path):
-				self["list"].recControl.fixTimerPath(path, path.replace(self.currentPath, targetPath))
+				self["list"].recControl.fixTimerPath(path, path.replace(os.path.dirname(path), targetPath))
 		except Exception as e:
 			emcDebugOut("[EMCMS] moveRecCheck exception:\n" + str(e))
 
@@ -2390,7 +2520,13 @@ class EMCSelection(Screen, HelpableScreen, SelectionEventInfo, VlcPluginInterfac
 		movieFileCache.delPathFromCache(self.currentPath)
 		self.permanentDel = permanently or not config.EMCMod.movie_trashcan_enable.value
 		self.permanentDel |= self.currentPath == config.EMCMod.movie_trashcan_path.value
-		self.permanentDel |= mountPoints.mountpoint(self.currentPath) != mountPoints.mountpoint(config.EMCMod.movie_trashcan_path.value)
+		selected = selection if selection is not None else self["list"].makeSelectionList()
+		if not selected:
+			return
+		# The movies can be on other disks than the folder that only exists in the list
+		folders = [service.getPath() for service in selected] if isVirtual(self.currentPath) else [self.currentPath]
+		trashMount = mountPoints.mountpoint(config.EMCMod.movie_trashcan_path.value)
+		self.permanentDel |= any(mountPoints.mountpoint(folder) != trashMount for folder in folders)
 		current = self.getCurrent()  # make sure there is atleast one entry in the list
 		if current is not None:
 			# delete way over menu and selected files
@@ -2681,7 +2817,7 @@ class EMCSelection(Screen, HelpableScreen, SelectionEventInfo, VlcPluginInterfac
 			if os.path.exists(config.EMCMod.movie_trashcan_path.value) or delete:
 				movieFileCache.delPathFromCache(config.EMCMod.movie_trashcan_path.value)
 				# if the user doesn't want to keep the movies in the trash, purge immediately
-				if not self.isPathLocked(pathname):
+				if not any(self.isPathLocked(folder) for folder in {pathname} | {os.path.dirname(service.getPath()) for service in self.tmpSelList}):
 					self.execFileOp(config.EMCMod.movie_trashcan_path.value, current, self.tmpSelList, op="delete", purgeTrash=delete)
 				else:
 					self.checkHideMiniTV_beforeFullscreen()
@@ -2834,7 +2970,7 @@ class EMCSelection(Screen, HelpableScreen, SelectionEventInfo, VlcPluginInterfac
 				if path is not None:
 					if op == "delete":  # target == trashcan
 						c = []
-						if purgeTrash or self.currentPath == targetPath or mountPoints.mountpoint(self.currentPath) != mountPoints.mountpoint(targetPath) or mountPoints.mountpoint(x.getPath()) != mountPoints.mountpoint(config.EMCMod.movie_trashcan_path.value):
+						if purgeTrash or self.currentPath == targetPath or not isVirtual(self.currentPath) and mountPoints.mountpoint(self.currentPath) != mountPoints.mountpoint(targetPath) or mountPoints.mountpoint(x.getPath()) != mountPoints.mountpoint(config.EMCMod.movie_trashcan_path.value):
 							# direct delete from the trashcan or network mount (no copy to trashcan from different mountpoint)
 							#c.append( 'rm -f "'+ path +'."*' )
 
@@ -2916,7 +3052,7 @@ class EMCSelection(Screen, HelpableScreen, SelectionEventInfo, VlcPluginInterfac
 			if path is not None:
 				if op == "delete":  # target == trashcan
 					c = []
-					if purgeTrash or self.currentPath == targetPath or mountPoints.mountpoint(self.currentPath) != mountPoints.mountpoint(targetPath) or mountPoints.mountpoint(service.getPath()) != mountPoints.mountpoint(config.EMCMod.movie_trashcan_path.value):
+					if purgeTrash or self.currentPath == targetPath or not isVirtual(self.currentPath) and mountPoints.mountpoint(self.currentPath) != mountPoints.mountpoint(targetPath) or mountPoints.mountpoint(service.getPath()) != mountPoints.mountpoint(config.EMCMod.movie_trashcan_path.value):
 						# direct delete from the trashcan or network mount (no copy to trashcan from different mountpoint)
 						#c.append( 'rm -f "'+ path +'."*' )
 
@@ -3069,6 +3205,7 @@ class EMCSelection(Screen, HelpableScreen, SelectionEventInfo, VlcPluginInterfac
 			# this we need to get the new position values,
 			# otherwise no select for other files in the same directory after that
 			self["list"].reload(self.currentPath)
+			self.updateLibrary()
 		except Exception as e:
 			print(('[EMC] postFileOp exception: ', str(e)))
 
@@ -3083,7 +3220,7 @@ class EMCSelection(Screen, HelpableScreen, SelectionEventInfo, VlcPluginInterfac
 			LocationBox,
 			windowTitle=title,
 			text=_("Choose directory"),
-			currDir=join(str(self.currentPath), ""),
+			currDir=join(os.path.dirname(self.currentPath) if isVirtual(self.currentPath) else str(self.currentPath), ""),
 			bookmarks=config.movielist.videodirs,
 			autoAdd=False,
 			editDir=True,
@@ -3263,7 +3400,8 @@ class EMCSelection(Screen, HelpableScreen, SelectionEventInfo, VlcPluginInterfac
 	def postDirectoryOp(self):
 		self.tmpSelPath = None
 		try:
-				self["list"].reload(self.currentPath)
+			self["list"].reload(self.currentPath)
+			self.updateLibrary()
 		except Exception as e:
 				print(('[EMC] postDirectoryOp - refreshList get failed!!!', str(e)))
 

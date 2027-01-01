@@ -2638,3 +2638,117 @@ msgstr "Large is easier to read from far away, small shows more movies. Close EM
 
 msgid "Glass"
 msgstr "Glass"
+
+msgid "Search for a movie ..."
+msgstr "Search for a movie ..."
+
+msgid "Search for a movie"
+msgstr "Search for a movie"
+
+msgid "Continue watching"
+msgstr "Continue watching"
+
+msgid "Continue watching?"
+msgstr "Continue watching?"
+
+msgid "Key %s"
+msgstr "Key %s"
+
+msgid "Searching ..."
+msgstr "Searching ..."
+
+msgid "%s left"
+msgstr "%s left"
+
+msgid "%d h %d min"
+msgstr "%d h %d min"
+
+msgid "%d min"
+msgstr "%d min"
+
+msgid "%d s"
+msgstr "%d s"
+
+msgid "1 movie started"
+msgstr "1 movie started"
+
+msgid "%d movies started"
+msgstr "%d movies started"
+
+msgid "No movies started"
+msgstr "No movies started"
+
+msgid "Finds movies in all folders. Press OK or the key 5 and enter a part of the title."
+msgstr "Finds movies in all folders. Press OK or the key 5 and enter a part of the title."
+
+msgid "You have not watched these movies to the end:"
+msgstr "You have not watched these movies to the end:"
+
+msgid "No movie found: %s"
+msgstr "No movie found: %s"
+
+msgid "New search"
+msgstr "New search"
+
+msgid "Open folder"
+msgstr "Open folder"
+
+msgid "Search: \"%s\""
+msgstr "Search: \"%s\""
+
+msgid "1 hit"
+msgstr "1 hit"
+
+msgid "%d hits"
+msgstr "%d hits"
+
+msgid "%s forward"
+msgstr "%s forward"
+
+msgid "%s back"
+msgstr "%s back"
+
+msgid "Jump width"
+msgstr "Jump width"
+
+msgid "Jump forward, the other direction makes the jumps smaller"
+msgstr "Jump forward, the other direction makes the jumps smaller"
+
+msgid "Jump back, the other direction makes the jumps smaller"
+msgstr "Jump back, the other direction makes the jumps smaller"
+
+msgid "Show the search field"
+msgstr "Show the search field"
+
+msgid "Show \"Continue watching\""
+msgstr "Show \"Continue watching\""
+
+msgid "Continue watching: not after (days)"
+msgstr "Continue watching: not after (days)"
+
+msgid "Trashcan at the end of the list"
+msgstr "Trashcan at the end of the list"
+
+msgid "Adapted jump width with CH+ / CH-"
+msgstr "Adapted jump width with CH+ / CH-"
+
+msgid "First jump"
+msgstr "First jump"
+
+msgid "HELP_Show the search field"
+msgstr "The search field is the first row of the movie list. The key 5 and the menu open the search also without it."
+
+msgid "HELP_Show Continue watching"
+msgstr "Shows all movies from all folders that you have started and not watched to the end. The movies stay in their folders, this is only a view."
+
+msgid "HELP_Continue watching: not after (days)"
+msgstr "Movies that you have not watched any further for so many days are no longer shown there."
+
+msgid "HELP_Trashcan at the end of the list"
+msgstr "If this is off, the trashcan is above the folders."
+
+msgid "HELP_Adapted jump width"
+msgstr "CH+ jumps forward, CH- jumps back. If you change the direction, the next jump is smaller, so you find a scene quickly. On a DVD the keys change the chapter as before."
+
+msgid "HELP_First jump"
+msgstr "So far the first press of CH+ or CH- jumps. After 12 seconds without a jump it starts with this width again."

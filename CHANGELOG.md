@@ -3,6 +3,21 @@
 Changes compared to the original
 [Enhanced Movie Center](https://github.com/oe-mirrors/EnhancedMovieCenter). Mod by shark79.
 
+## 5.3.1 (test version)
+
+* **Search field** as the first row of the movie list: finds movies in all folders by a part of the title,
+  also without accents. The key 5 and the menu open the search too. From a hit the blue key opens its folder.
+* **Continue watching:** a row with all movies from all folders that were started and not watched to the
+  end, with the time left. The movies stay in their folders. After 30 days they are no longer shown there
+  (setting).
+* **Adapted jump width** in the player: CH+ and CH- jump 2 minutes, and each change of the direction makes
+  the next jump smaller (1 min, 30 s, 15 s, 8 s). On a DVD the keys change the chapter as before.
+* **The trashcan is at the end of the list.** A setting puts it back above the folders.
+* **"Latest Recordings" is off by default.** It disappears for everyone who never changed this setting,
+  and can be switched on again in the settings.
+* Titles with accents and umlauts are sorted in the right place.
+* Folders no longer show the date 01.01.1970.
+
 ## 5.2.1 (2027-01-01)
 
 For the glass style and the transparent windows, which have no small TV window:

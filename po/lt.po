@@ -2705,3 +2705,117 @@ msgstr "Didelis geriau įskaitomas iš toli, mažas rodo daugiau filmų. Matoma 
 
 msgid "Glass"
 msgstr "Stiklas"
+
+msgid "Search for a movie ..."
+msgstr "Ieškoti filmo …"
+
+msgid "Search for a movie"
+msgstr "Ieškoti filmo"
+
+msgid "Continue watching"
+msgstr "Žiūrėti toliau"
+
+msgid "Continue watching?"
+msgstr "Žiūrėti toliau?"
+
+msgid "Key %s"
+msgstr "Mygtukas %s"
+
+msgid "Searching ..."
+msgstr "Ieškoma …"
+
+msgid "%s left"
+msgstr "liko %s"
+
+msgid "%d h %d min"
+msgstr "%d val. %d min"
+
+msgid "%d min"
+msgstr "%d min"
+
+msgid "%d s"
+msgstr "%d s"
+
+msgid "1 movie started"
+msgstr "1 pradėtas filmas"
+
+msgid "%d movies started"
+msgstr "Pradėti filmai: %d"
+
+msgid "No movies started"
+msgstr "Nėra pradėtų filmų"
+
+msgid "Finds movies in all folders. Press OK or the key 5 and enter a part of the title."
+msgstr "Randa filmus visuose aplankuose. Paspauskite OK arba mygtuką 5 ir įveskite pavadinimo dalį."
+
+msgid "You have not watched these movies to the end:"
+msgstr "Šių filmų dar nebaigėte žiūrėti:"
+
+msgid "No movie found: %s"
+msgstr "Filmas nerastas: %s"
+
+msgid "New search"
+msgstr "Nauja paieška"
+
+msgid "Open folder"
+msgstr "Atidaryti aplanką"
+
+msgid "Search: \"%s\""
+msgstr "Paieška: „%s“"
+
+msgid "1 hit"
+msgstr "1 rezultatas"
+
+msgid "%d hits"
+msgstr "rezultatai: %d"
+
+msgid "%s forward"
+msgstr "%s pirmyn"
+
+msgid "%s back"
+msgstr "%s atgal"
+
+msgid "Jump width"
+msgstr "Šuolio ilgis"
+
+msgid "Jump forward, the other direction makes the jumps smaller"
+msgstr "Šuolis pirmyn, pakeitus kryptį šuoliai trumpėja"
+
+msgid "Jump back, the other direction makes the jumps smaller"
+msgstr "Šuolis atgal, pakeitus kryptį šuoliai trumpėja"
+
+msgid "Show the search field"
+msgstr "Rodyti paieškos lauką"
+
+msgid "Show \"Continue watching\""
+msgstr "Rodyti „Žiūrėti toliau“"
+
+msgid "Continue watching: not after (days)"
+msgstr "Žiūrėti toliau: ne ilgiau kaip (dienos)"
+
+msgid "Trashcan at the end of the list"
+msgstr "Šiukšliadėžė sąrašo pabaigoje"
+
+msgid "Adapted jump width with CH+ / CH-"
+msgstr "Pritaikytas šuolis su CH+ / CH-"
+
+msgid "First jump"
+msgstr "Pirmas šuolis"
+
+msgid "HELP_Show the search field"
+msgstr "Paieškos laukas yra pirmoji filmų sąrašo eilutė. Mygtukas 5 ir meniu atveria paiešką ir be jo."
+
+msgid "HELP_Show Continue watching"
+msgstr "Rodo visų aplankų filmus, kuriuos pradėjote, bet nebaigėte žiūrėti. Filmai lieka savo aplankuose, tai tik rodinys."
+
+msgid "HELP_Continue watching: not after (days)"
+msgstr "Filmai, kurių tiek dienų nežiūrėjote toliau, ten neberodomi."
+
+msgid "HELP_Trashcan at the end of the list"
+msgstr "Kai išjungta, šiukšliadėžė yra virš aplankų."
+
+msgid "HELP_Adapted jump width"
+msgstr "CH+ šoka pirmyn, CH- atgal. Pakeitus kryptį kitas šuolis trumpesnis, todėl greitai rasite sceną. DVD atveju mygtukai kaip ir anksčiau keičia skyrių."
+
+msgid "HELP_First jump"
+msgstr "Tiek nušoka pirmas CH+ arba CH- paspaudimas. Po 12 sekundžių be šuolio vėl pradedama nuo šio ilgio."

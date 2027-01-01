@@ -2747,3 +2747,117 @@ msgstr "Grande se lee mejor desde lejos, pequeño muestra más películas. Cierr
 
 msgid "Glass"
 msgstr "Cristal"
+
+msgid "Search for a movie ..."
+msgstr "Buscar una película …"
+
+msgid "Search for a movie"
+msgstr "Buscar una película"
+
+msgid "Continue watching"
+msgstr "Seguir viendo"
+
+msgid "Continue watching?"
+msgstr "¿Seguir viendo?"
+
+msgid "Key %s"
+msgstr "Tecla %s"
+
+msgid "Searching ..."
+msgstr "Buscando …"
+
+msgid "%s left"
+msgstr "quedan %s"
+
+msgid "%d h %d min"
+msgstr "%d h %d min"
+
+msgid "%d min"
+msgstr "%d min"
+
+msgid "%d s"
+msgstr "%d s"
+
+msgid "1 movie started"
+msgstr "1 película empezada"
+
+msgid "%d movies started"
+msgstr "%d películas empezadas"
+
+msgid "No movies started"
+msgstr "Ninguna película empezada"
+
+msgid "Finds movies in all folders. Press OK or the key 5 and enter a part of the title."
+msgstr "Encuentra películas en todas las carpetas. Pulse OK o la tecla 5 e introduzca una parte del título."
+
+msgid "You have not watched these movies to the end:"
+msgstr "Aún no ha terminado de ver estas películas:"
+
+msgid "No movie found: %s"
+msgstr "No se encontró ninguna película: %s"
+
+msgid "New search"
+msgstr "Nueva búsqueda"
+
+msgid "Open folder"
+msgstr "Abrir carpeta"
+
+msgid "Search: \"%s\""
+msgstr "Búsqueda: «%s»"
+
+msgid "1 hit"
+msgstr "1 resultado"
+
+msgid "%d hits"
+msgstr "%d resultados"
+
+msgid "%s forward"
+msgstr "%s adelante"
+
+msgid "%s back"
+msgstr "%s atrás"
+
+msgid "Jump width"
+msgstr "Longitud del salto"
+
+msgid "Jump forward, the other direction makes the jumps smaller"
+msgstr "Saltar adelante, cambiar de dirección acorta los saltos"
+
+msgid "Jump back, the other direction makes the jumps smaller"
+msgstr "Saltar atrás, cambiar de dirección acorta los saltos"
+
+msgid "Show the search field"
+msgstr "Mostrar el campo de búsqueda"
+
+msgid "Show \"Continue watching\""
+msgstr "Mostrar «Seguir viendo»"
+
+msgid "Continue watching: not after (days)"
+msgstr "Seguir viendo: no después de (días)"
+
+msgid "Trashcan at the end of the list"
+msgstr "Papelera al final de la lista"
+
+msgid "Adapted jump width with CH+ / CH-"
+msgstr "Salto adaptado con CH+ / CH-"
+
+msgid "First jump"
+msgstr "Primer salto"
+
+msgid "HELP_Show the search field"
+msgstr "El campo de búsqueda es la primera fila de la lista de películas. La tecla 5 y el menú abren la búsqueda también sin él."
+
+msgid "HELP_Show Continue watching"
+msgstr "Muestra las películas de todas las carpetas que ha empezado y no ha terminado de ver. Las películas siguen en sus carpetas, esto es solo una vista."
+
+msgid "HELP_Continue watching: not after (days)"
+msgstr "Las películas que no ha seguido viendo durante este número de días ya no se muestran allí."
+
+msgid "HELP_Trashcan at the end of the list"
+msgstr "Si está desactivado, la papelera aparece encima de las carpetas."
+
+msgid "HELP_Adapted jump width"
+msgstr "CH+ salta adelante, CH- salta atrás. Si cambia de dirección, el siguiente salto es más corto y así encuentra rápido una escena. En un DVD las teclas cambian de capítulo como antes."
+
+msgid "HELP_First jump"
+msgstr "Longitud del primer salto con CH+ o CH-. Tras 12 segundos sin saltar se empieza de nuevo con esta longitud."

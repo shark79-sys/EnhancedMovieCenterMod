@@ -2597,3 +2597,117 @@ msgstr "Mare se citește mai ușor de departe, mic arată mai multe filme. Înch
 
 msgid "Glass"
 msgstr "Sticlă"
+
+msgid "Search for a movie ..."
+msgstr "Caută un film …"
+
+msgid "Search for a movie"
+msgstr "Caută un film"
+
+msgid "Continue watching"
+msgstr "Continuă vizionarea"
+
+msgid "Continue watching?"
+msgstr "Continui vizionarea?"
+
+msgid "Key %s"
+msgstr "Tasta %s"
+
+msgid "Searching ..."
+msgstr "Se caută …"
+
+msgid "%s left"
+msgstr "au rămas %s"
+
+msgid "%d h %d min"
+msgstr "%d h %d min"
+
+msgid "%d min"
+msgstr "%d min"
+
+msgid "%d s"
+msgstr "%d s"
+
+msgid "1 movie started"
+msgstr "1 film început"
+
+msgid "%d movies started"
+msgstr "Filme începute: %d"
+
+msgid "No movies started"
+msgstr "Niciun film început"
+
+msgid "Finds movies in all folders. Press OK or the key 5 and enter a part of the title."
+msgstr "Găsește filme în toate dosarele. Apasă OK sau tasta 5 și introdu o parte din titlu."
+
+msgid "You have not watched these movies to the end:"
+msgstr "Nu ai vizionat aceste filme până la capăt:"
+
+msgid "No movie found: %s"
+msgstr "Niciun film găsit: %s"
+
+msgid "New search"
+msgstr "Căutare nouă"
+
+msgid "Open folder"
+msgstr "Deschide dosarul"
+
+msgid "Search: \"%s\""
+msgstr "Căutare: „%s”"
+
+msgid "1 hit"
+msgstr "1 rezultat"
+
+msgid "%d hits"
+msgstr "rezultate: %d"
+
+msgid "%s forward"
+msgstr "%s înainte"
+
+msgid "%s back"
+msgstr "%s înapoi"
+
+msgid "Jump width"
+msgstr "Lungimea saltului"
+
+msgid "Jump forward, the other direction makes the jumps smaller"
+msgstr "Salt înainte, schimbarea direcției scurtează salturile"
+
+msgid "Jump back, the other direction makes the jumps smaller"
+msgstr "Salt înapoi, schimbarea direcției scurtează salturile"
+
+msgid "Show the search field"
+msgstr "Afișează câmpul de căutare"
+
+msgid "Show \"Continue watching\""
+msgstr "Afișează „Continuă vizionarea”"
+
+msgid "Continue watching: not after (days)"
+msgstr "Continuă vizionarea: nu după (zile)"
+
+msgid "Trashcan at the end of the list"
+msgstr "Coșul de gunoi la sfârșitul listei"
+
+msgid "Adapted jump width with CH+ / CH-"
+msgstr "Salt adaptat cu CH+ / CH-"
+
+msgid "First jump"
+msgstr "Primul salt"
+
+msgid "HELP_Show the search field"
+msgstr "Câmpul de căutare este primul rând din lista de filme. Tasta 5 și meniul deschid căutarea și fără el."
+
+msgid "HELP_Show Continue watching"
+msgstr "Arată din toate dosarele filmele începute și nevizionate până la capăt. Filmele rămân în dosarele lor, aceasta este doar o vedere."
+
+msgid "HELP_Continue watching: not after (days)"
+msgstr "Filmele pe care nu le-ai mai continuat de atâtea zile nu mai sunt afișate acolo."
+
+msgid "HELP_Trashcan at the end of the list"
+msgstr "Dacă este oprit, coșul de gunoi se află deasupra dosarelor."
+
+msgid "HELP_Adapted jump width"
+msgstr "CH+ sare înainte, CH- sare înapoi. Dacă schimbi direcția, următorul salt este mai scurt, astfel găsești repede o scenă. La un DVD tastele schimbă capitolul ca înainte."
+
+msgid "HELP_First jump"
+msgstr "Atât sare prima apăsare pe CH+ sau CH-. După 12 secunde fără salt se începe din nou cu această lungime."

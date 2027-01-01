@@ -2619,3 +2619,117 @@ msgstr "Velké se lépe čte z dálky, malé ukáže více filmů. Projeví se p
 
 msgid "Glass"
 msgstr "Sklo"
+
+msgid "Search for a movie ..."
+msgstr "Hledat film …"
+
+msgid "Search for a movie"
+msgstr "Hledat film"
+
+msgid "Continue watching"
+msgstr "Pokračovat ve sledování"
+
+msgid "Continue watching?"
+msgstr "Pokračovat ve sledování?"
+
+msgid "Key %s"
+msgstr "Tlačítko %s"
+
+msgid "Searching ..."
+msgstr "Hledání …"
+
+msgid "%s left"
+msgstr "zbývá %s"
+
+msgid "%d h %d min"
+msgstr "%d h %d min"
+
+msgid "%d min"
+msgstr "%d min"
+
+msgid "%d s"
+msgstr "%d s"
+
+msgid "1 movie started"
+msgstr "1 rozkoukaný film"
+
+msgid "%d movies started"
+msgstr "Rozkoukané filmy: %d"
+
+msgid "No movies started"
+msgstr "Žádné rozkoukané filmy"
+
+msgid "Finds movies in all folders. Press OK or the key 5 and enter a part of the title."
+msgstr "Najde filmy ve všech složkách. Stiskněte OK nebo tlačítko 5 a zadejte část názvu."
+
+msgid "You have not watched these movies to the end:"
+msgstr "Tyto filmy jste ještě nedokoukali:"
+
+msgid "No movie found: %s"
+msgstr "Film nenalezen: %s"
+
+msgid "New search"
+msgstr "Nové hledání"
+
+msgid "Open folder"
+msgstr "Otevřít složku"
+
+msgid "Search: \"%s\""
+msgstr "Hledání: „%s“"
+
+msgid "1 hit"
+msgstr "1 výsledek"
+
+msgid "%d hits"
+msgstr "výsledky: %d"
+
+msgid "%s forward"
+msgstr "%s vpřed"
+
+msgid "%s back"
+msgstr "%s zpět"
+
+msgid "Jump width"
+msgstr "Délka skoku"
+
+msgid "Jump forward, the other direction makes the jumps smaller"
+msgstr "Skok vpřed, změna směru skoky zkracuje"
+
+msgid "Jump back, the other direction makes the jumps smaller"
+msgstr "Skok zpět, změna směru skoky zkracuje"
+
+msgid "Show the search field"
+msgstr "Zobrazit vyhledávací pole"
+
+msgid "Show \"Continue watching\""
+msgstr "Zobrazit „Pokračovat ve sledování“"
+
+msgid "Continue watching: not after (days)"
+msgstr "Pokračovat ve sledování: ne déle než (dny)"
+
+msgid "Trashcan at the end of the list"
+msgstr "Koš na konci seznamu"
+
+msgid "Adapted jump width with CH+ / CH-"
+msgstr "Přizpůsobený skok s CH+ / CH-"
+
+msgid "First jump"
+msgstr "První skok"
+
+msgid "HELP_Show the search field"
+msgstr "Vyhledávací pole je první řádek seznamu filmů. Tlačítko 5 a menu otevřou hledání i bez něj."
+
+msgid "HELP_Show Continue watching"
+msgstr "Zobrazí filmy ze všech složek, které jste začali sledovat a nedokoukali. Filmy zůstávají ve svých složkách, je to jen pohled."
+
+msgid "HELP_Continue watching: not after (days)"
+msgstr "Filmy, které jste tolik dní nesledovali dál, se tam už nezobrazují."
+
+msgid "HELP_Trashcan at the end of the list"
+msgstr "Pokud je vypnuto, koš je nad složkami."
+
+msgid "HELP_Adapted jump width"
+msgstr "CH+ skočí vpřed, CH- zpět. Když změníte směr, další skok je kratší, a tak scénu rychle najdete. U DVD tlačítka jako dosud mění kapitolu."
+
+msgid "HELP_First jump"
+msgstr "Tak daleko skočí první stisk CH+ nebo CH-. Po 12 sekundách bez skoku se začíná znovu touto délkou."

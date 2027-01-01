@@ -2720,3 +2720,117 @@ msgstr "A nagy távolról jobban olvasható, a kicsi több filmet mutat. Az EMC 
 
 msgid "Glass"
 msgstr "Üveg"
+
+msgid "Search for a movie ..."
+msgstr "Film keresése …"
+
+msgid "Search for a movie"
+msgstr "Film keresése"
+
+msgid "Continue watching"
+msgstr "Megtekintés folytatása"
+
+msgid "Continue watching?"
+msgstr "Folytatja a megtekintést?"
+
+msgid "Key %s"
+msgstr "%s gomb"
+
+msgid "Searching ..."
+msgstr "Keresés …"
+
+msgid "%s left"
+msgstr "még %s"
+
+msgid "%d h %d min"
+msgstr "%d ó %d perc"
+
+msgid "%d min"
+msgstr "%d perc"
+
+msgid "%d s"
+msgstr "%d mp"
+
+msgid "1 movie started"
+msgstr "1 elkezdett film"
+
+msgid "%d movies started"
+msgstr "%d elkezdett film"
+
+msgid "No movies started"
+msgstr "Nincs elkezdett film"
+
+msgid "Finds movies in all folders. Press OK or the key 5 and enter a part of the title."
+msgstr "Minden mappában keres filmeket. Nyomja meg az OK vagy az 5 gombot, és írja be a cím egy részét."
+
+msgid "You have not watched these movies to the end:"
+msgstr "Ezeket a filmeket még nem nézte végig:"
+
+msgid "No movie found: %s"
+msgstr "Nem található film: %s"
+
+msgid "New search"
+msgstr "Új keresés"
+
+msgid "Open folder"
+msgstr "Mappa megnyitása"
+
+msgid "Search: \"%s\""
+msgstr "Keresés: „%s”"
+
+msgid "1 hit"
+msgstr "1 találat"
+
+msgid "%d hits"
+msgstr "%d találat"
+
+msgid "%s forward"
+msgstr "%s előre"
+
+msgid "%s back"
+msgstr "%s vissza"
+
+msgid "Jump width"
+msgstr "Ugrás hossza"
+
+msgid "Jump forward, the other direction makes the jumps smaller"
+msgstr "Ugrás előre, az irányváltás rövidíti az ugrásokat"
+
+msgid "Jump back, the other direction makes the jumps smaller"
+msgstr "Ugrás vissza, az irányváltás rövidíti az ugrásokat"
+
+msgid "Show the search field"
+msgstr "Keresőmező megjelenítése"
+
+msgid "Show \"Continue watching\""
+msgstr "„Megtekintés folytatása” megjelenítése"
+
+msgid "Continue watching: not after (days)"
+msgstr "Megtekintés folytatása: legfeljebb (nap)"
+
+msgid "Trashcan at the end of the list"
+msgstr "Kuka a lista végén"
+
+msgid "Adapted jump width with CH+ / CH-"
+msgstr "Igazodó ugrás a CH+ / CH- gombbal"
+
+msgid "First jump"
+msgstr "Első ugrás"
+
+msgid "HELP_Show the search field"
+msgstr "A keresőmező a filmlista első sora. Az 5 gomb és a menü a mező nélkül is megnyitja a keresést."
+
+msgid "HELP_Show Continue watching"
+msgstr "Minden mappából megmutatja az elkezdett, de végig nem nézett filmeket. A filmek a mappáikban maradnak, ez csak egy nézet."
+
+msgid "HELP_Continue watching: not after (days)"
+msgstr "Azok a filmek, amelyeket ennyi napja nem nézett tovább, már nem jelennek meg itt."
+
+msgid "HELP_Trashcan at the end of the list"
+msgstr "Ha ki van kapcsolva, a kuka a mappák felett van."
+
+msgid "HELP_Adapted jump width"
+msgstr "A CH+ előre, a CH- vissza ugrik. Irányváltáskor a következő ugrás rövidebb, így gyorsan megtalál egy jelenetet. DVD esetén a gombok a korábbi módon fejezetet váltanak."
+
+msgid "HELP_First jump"
+msgstr "Ekkorát ugrik a CH+ vagy CH- első megnyomása. 12 másodperc ugrás nélküli idő után újra ezzel a hosszal kezdődik."

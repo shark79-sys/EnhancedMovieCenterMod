@@ -2565,3 +2565,117 @@ msgstr ""
 
 msgid "Glass"
 msgstr ""
+
+msgid "Search for a movie ..."
+msgstr ""
+
+msgid "Search for a movie"
+msgstr ""
+
+msgid "Continue watching"
+msgstr ""
+
+msgid "Continue watching?"
+msgstr ""
+
+msgid "Key %s"
+msgstr ""
+
+msgid "Searching ..."
+msgstr ""
+
+msgid "%s left"
+msgstr ""
+
+msgid "%d h %d min"
+msgstr ""
+
+msgid "%d min"
+msgstr ""
+
+msgid "%d s"
+msgstr ""
+
+msgid "1 movie started"
+msgstr ""
+
+msgid "%d movies started"
+msgstr ""
+
+msgid "No movies started"
+msgstr ""
+
+msgid "Finds movies in all folders. Press OK or the key 5 and enter a part of the title."
+msgstr ""
+
+msgid "You have not watched these movies to the end:"
+msgstr ""
+
+msgid "No movie found: %s"
+msgstr ""
+
+msgid "New search"
+msgstr ""
+
+msgid "Open folder"
+msgstr ""
+
+msgid "Search: \"%s\""
+msgstr ""
+
+msgid "1 hit"
+msgstr ""
+
+msgid "%d hits"
+msgstr ""
+
+msgid "%s forward"
+msgstr ""
+
+msgid "%s back"
+msgstr ""
+
+msgid "Jump width"
+msgstr ""
+
+msgid "Jump forward, the other direction makes the jumps smaller"
+msgstr ""
+
+msgid "Jump back, the other direction makes the jumps smaller"
+msgstr ""
+
+msgid "Show the search field"
+msgstr ""
+
+msgid "Show \"Continue watching\""
+msgstr ""
+
+msgid "Continue watching: not after (days)"
+msgstr ""
+
+msgid "Trashcan at the end of the list"
+msgstr ""
+
+msgid "Adapted jump width with CH+ / CH-"
+msgstr ""
+
+msgid "First jump"
+msgstr ""
+
+msgid "HELP_Show the search field"
+msgstr ""
+
+msgid "HELP_Show Continue watching"
+msgstr ""
+
+msgid "HELP_Continue watching: not after (days)"
+msgstr ""
+
+msgid "HELP_Trashcan at the end of the list"
+msgstr ""
+
+msgid "HELP_Adapted jump width"
+msgstr ""
+
+msgid "HELP_First jump"
+msgstr ""
