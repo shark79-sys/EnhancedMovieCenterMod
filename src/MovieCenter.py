@@ -323,14 +323,23 @@ def folderContents(path):
 			counts.append(_("%d started") % started)
 		if watched:
 			counts.append(_("%d watched") % watched)
+	return ", ".join(counts), [("folder", name, "") for name in folders[:CONTENTS]] + movieRows(movies)
+
+
+def movieRows(movies):
+	"""[(title, seconds left, date)] as rows for EMCModFolderList."""
 	dateFormat = (config.EMCMod.movie_date_format.value or "%d.%m.%Y").replace(" %H:%M", "")
-	rows = [("folder", name, "") for name in folders[:CONTENTS]]
+	rows = []
 	for title, left, date in movies[:CONTENTS]:
 		below = [datetime.fromtimestamp(date).strftime(dateFormat)] if date else []
 		if left is not None:
 			below.append(_("%s left") % durationText(left) if left else _("watched"))
 		rows.append(("new" if left is None else "started" if left else "watched", title, " \u00b7 ".join(below)))
-	return ", ".join(counts), rows
+	return rows
+
+
+def rowsText(rows):
+	return "\n".join(f"{title}, {below}" if below else title for _kind, title, below in rows)
 
 
 def folderSize(path):

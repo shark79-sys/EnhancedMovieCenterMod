@@ -29,7 +29,7 @@ import NavigationInstance
 from .DelayedFunction import DelayedFunction
 from .EMCTasker import emcDebugOut, emcTasker
 
-EMCVersion = "5.3.4"
+EMCVersion = "5.3.5"
 
 
 def setupKeyResponseValues(dummyself=None, dummy=None):

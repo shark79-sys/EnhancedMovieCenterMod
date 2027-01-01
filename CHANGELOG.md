@@ -3,7 +3,7 @@
 Changes compared to the original
 [Enhanced Movie Center](https://github.com/oe-mirrors/EnhancedMovieCenter). Mod by shark79.
 
-## 5.3.4 (test version)
+## 5.3.5 (test version)
 
 * **Search field** as the first row of the movie list: finds movies in all folders by a part of the title,
   also without accents. The key 5 and the menu open the search too. From a hit the blue key opens its folder.
@@ -11,8 +11,8 @@ Changes compared to the original
   end, with the time left. The movies stay in their folders. After 30 days they are no longer shown there
   (setting).
 * **Folder preview:** when the cursor is on a folder, its movies are shown on the right as in the movie list,
-  the newest first, with the date and the time left or "watched" (setting). A long list scrolls by itself, and now long descriptions do so in all
-  windows.
+  the newest first, with the date and the time left or "watched" (setting). "Continue watching" shows its
+  movies in the same way. A long list scrolls by itself, and now long descriptions do so in all windows.
 * **Quick jumps in the info bar:** the keys 7, 4, 1, 3, 6, 9 and how far they jump, with the widths set in the
   image. The pressed key is marked.
 * **The trashcan is at the end of the list.** A setting puts it back above the folders.

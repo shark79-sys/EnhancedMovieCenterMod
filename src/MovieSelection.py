@@ -78,7 +78,7 @@ from .MovieCenter import getMovieNameWithoutExt, getMovieNameWithoutPhrases, get
 global extList, extVideo, extDir, plyAll, plyDVD, plyVideo, cmtBME2, cmtBMEMC, cmtDir, plyDVB, extPlaylist, extAudio
 
 from .CommonSupport import getInfoFile, extList, extVideo, extDir, extPlaylist, extAudio, plyAll, plyDVD, plyVideo, plyDVB
-from .MovieCenter import cmtBME2, cmtBMEMC, cmtCont, cmtDir, cmtSearch, cmtUp, durationText, folderContents, folderSize, startedMovies
+from .MovieCenter import cmtBME2, cmtBMEMC, cmtCont, cmtDir, cmtSearch, cmtUp, folderContents, folderSize, movieRows, rowsText, startedMovies
 from .EMCLibrary import CONTINUE, SEARCH, isVirtual, library
 from . import LineSkin
 from .DisplayIcon import SelectionIcon
@@ -284,9 +284,10 @@ class SelectionEventInfo:
 		if row == cmtSearch:
 			return TextEvent(_("Search for a movie"), "", _("Finds movies in all folders. Press OK or the key 5 and enter a part of the title."))
 		if row == cmtCont:
-			movies = [f"{title}, " + _("%s left") % durationText(left) for path, name, ext, title, left, played in library.started]
-			text = _("You have not watched these movies to the end:") + "\n\n" + "\n".join(movies) if movies else ""
-			return TextEvent(_("Continue watching?"), startedMovies() if library.ready else "", text)
+			rows, text = movieRows([(title, max(1, left), date) for _path, _name, _ext, title, left, _played, date in library.started]), ""
+			if rows and not LineSkin.isActive():
+				text = _("You have not watched these movies to the end:") + "\n\n" + rowsText(rows)
+			return TextEvent(_("Continue watching?"), startedMovies() if library.ready else "", text, "", rows)
 		if row == cmtUp:
 			return TextEvent(_("Directory up"))
 		if row in (cmtDir, cmtBME2, cmtBMEMC):
@@ -295,7 +296,7 @@ class SelectionEventInfo:
 			if contents:
 				counts, rows = contents
 				# The other styles have no place for the rows, only for a text
-				text = "" if LineSkin.isActive() else "\n".join(f"{title}, {below}" if below else title for _kind, title, below in rows)
+				text = "" if LineSkin.isActive() else rowsText(rows)
 				return TextEvent(self["list"].getCurrentSelName() or os.path.basename(service.getPath()), counts, text, folderSize(service.getPath()), rows)
 		return None
 

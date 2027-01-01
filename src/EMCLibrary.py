@@ -79,7 +79,7 @@ class EMCLibrary:
 	def __init__(self):
 		self.folders = {}
 		self.cuts = {}			# {path of the movie: (time and size of the cut file, last position, length)}
-		self.started = []		# (path, name, extension, title, seconds left, time), the last played first
+		self.started = []		# (path, name, extension, title, seconds left, time when it was played, date), the last played first
 		self.contents = {}		# {path of a folder: ([(title, seconds left: 0 if watched, None if not begun, date)], folders, other files)}
 		self.latest = None		# number of the latest recordings
 		self.ready = False		# the folders were read at least once
@@ -415,7 +415,7 @@ class EMCLibrary:
 				played, last, length, percent = cuts
 				if percent < max(begun, 1) or percent >= done:
 					continue
-				started.append((path, name, ext, self.titleOf(folder, movie)[0], max(0, int(length - last)), played))
+				started.append((path, name, ext, self.titleOf(folder, movie)[0], max(0, int(length - last)), played, self.dateOf(folder, movie)))
 		return sorted(started, key=lambda entry: entry[5], reverse=True)
 
 
