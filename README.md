@@ -52,6 +52,8 @@ receiver.
 * **Automatic cover download** (off by default): for the selected movie or for all movies in the
   folder. Only covers with a fitting title are taken, existing covers are never overwritten.
 * **Five colours**, a **glass style**, transparency and three text sizes.
+  With glass or transparency the TV picture is behind the list, covers take the place of the small TV window,
+  and a long description scrolls by itself.
 * **Menu** with groups, favourites and number keys. The settings are split into pages.
 * **Cover search** on themoviedb.org for movies and series, opens directly with the covers.
 * **Movie list** that is always up to date, new recordings appear by themselves.

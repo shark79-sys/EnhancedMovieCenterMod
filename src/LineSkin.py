@@ -85,6 +85,27 @@ def showsTv():
 	return windowStyle() == "glasstv" or windowStyle() == "flat" and opacity() < 1
 
 
+def tvBehind():
+	return isActive() and showsTv()
+
+
+def switchCovers():
+	"""There is no small TV window when the TV picture is behind the list, so its place is used for covers.
+	This happens once, they can be switched off again. The small TV window gets its place back."""
+	cover, state = config.EMCMod.movie_cover, config.EMCMod.cover_tv
+	if tvBehind() == (state.value != "no"):
+		return
+	if tvBehind():
+		state.value = "kept" if cover.value else "switched"
+		cover.value = True
+	else:
+		if state.value == "switched":
+			cover.value = False
+		state.value = "no"
+	cover.save()
+	state.save()
+
+
 def useTheme(window=False):
 	"""Sets the colours for the screen that is built next."""
 	global BG, CARD, LINE, ACCENT, SEL, TXT, SUB, HILITE, DATE, KEYTXT
@@ -202,9 +223,9 @@ class SkinBuilder:
 	def text(self, name, x, y, w, h, font, color=None, extra=""):
 		self.add(f'<widget name="{name}" {self.attributes(x, y, w, h, font, color or TXT, extra)} />')
 
-	def label(self, source, converters, x, y, w, h, font, color=None, extra=""):
+	def label(self, source, converters, x, y, w, h, font, color=None, extra="", render="Label"):
 		convert = "".join(f'<convert type="{kind}">{args}</convert>' for kind, args in converters)
-		self.add(f'<widget source="{source}" render="Label" {self.attributes(x, y, w, h, font, color or TXT, extra)}>{convert}</widget>')
+		self.add(f'<widget source="{source}" render="{render}" {self.attributes(x, y, w, h, font, color or TXT, extra)}>{convert}</widget>')
 
 	def listbox(self, what, x, y, w, h, extra="", convert=""):
 		"""what: name="..." or source="..." render="Listbox" """
@@ -355,7 +376,7 @@ def selectionSkin():
 	width -= 28
 	# Mini TV, and the cover on top of it
 	behind = showsTv()
-	pigHeight = width * 9 // 16 if not behind or config.EMCMod.movie_cover.value or config.EMCMod.movie_preview.value else 0
+	pigHeight = width * 9 // 16 if not behind or config.EMCMod.movie_cover.value else 0
 	y = TOP + 14
 	if not behind:
 		sb.add(f'<widget source="session.VideoPicture" render="Pig" position="{S(x)},{S(y)}" size="{S(width)},{S(pigHeight)}" backgroundColor="#ff000000" zPosition="1" />')
@@ -376,7 +397,7 @@ def selectionSkin():
 	sb.label("Service", [("EMCModShortInfo", "ShortDescription")], x, y + 86, width, 24, 17, YELLOW, 'wrap="ellipsis"')
 	textY = y + 114
 	font, line = (19, 26) if sb.glass else (17, 24)		# larger in front of the TV picture
-	sb.label("Service", [("EventName", "ExtendedDescription")], x, textY, width, (BOTTOM - 8 - textY) // line * line - 1, font, TXT)
+	sb.label("Service", [("EventName", "ExtendedDescription")], x, textY, width, (BOTTOM - 8 - textY) // line * line - 1, font, TXT, render="EMCModScrollText" if behind else "Label")
 	# Music. EMC fills either these or the ones above.
 	sb.text("name", x, y, width, 60, 22, TXT)
 	for index, name in enumerate(("artistAT", "albumAT", "genreAT", "runtimeAT")):

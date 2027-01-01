@@ -40,7 +40,7 @@ from Screens.LocationBox import LocationBox
 from Screens.EventView import EventViewSimple
 from Tools.BoundFunction import boundFunction
 from Tools.Directories import fileExists
-from enigma import getDesktop, eTimer, eServiceCenter, ePicLoad, gPixmapPtr, eSize, eDVBVolumecontrol
+from enigma import getDesktop, eTimer, eServiceCenter, ePicLoad, gPixmapPtr, ePoint, eSize, eDVBVolumecontrol
 
 # Movie preview
 from Components.VideoWindow import VideoWindow
@@ -67,6 +67,7 @@ from .EMCBookmarks import EMCBookmarks
 from .ServiceSupport import ServiceCenter
 from .EMCCoverSearch import EMCImdbScan, coverPath, getCover
 from .MovieRetitle import MovieRetitle
+from Components.Renderer.EMCModScrollText import EMCModScrollText
 from Components.Sources.EMCModServiceEvent import EMCModServiceEvent
 from .MovieInfo import MovieInfoTMDb
 from .EMCPlayList import emcplaylist, EMCPlaylistScreen, EMCPlaylistSetup
@@ -85,6 +86,9 @@ from .EMCAutoCover import autoCover
 
 class SelectionEventInfo:
 	def __init__(self):
+		self.tvBehind = LineSkin.tvBehind()
+		self.infoWidgets, self.infoText, self.infoHeight, self.infoShift, self.infoMoved = [], None, 0, 0, 0
+		self.onLayoutFinish.append(self.initInfo)
 		self["Service"] = EMCModServiceEvent(ServiceCenter.getInstance())
 		# Movie preview
 		desktopSize = getDesktop(0).size()
@@ -122,8 +126,45 @@ class SelectionEventInfo:
 			self.volctrl = None
 		self.preMute_muteState = None
 
+	# The movie preview and hiding the TV need the small TV window. They are off when the TV picture is behind the list.
+	def previewOn(self):
+		return config.EMCMod.movie_preview.value and not self.tvBehind
+
+	def coverHidesTv(self):
+		return config.EMCMod.hide_miniTV_cover.value and not config.EMCMod.movie_preview.value and not self.tvBehind
+
+	def initInfo(self):
+		"""Remembers the texts below the cover. They move up when there is no cover."""
+		place = self["CoverBgLbl"].instance
+		if not self.tvBehind or not place or place.size().height() < 2:
+			return
+		texts = [text for text in self.renderer if isinstance(text, EMCModScrollText) and text.instance]
+		if not texts:
+			return
+		self.infoText = texts[0]
+		box = self.infoText.instance
+		left, top, end = place.position().x(), place.position().y(), box.position().y() + box.size().height()
+		self.infoHeight = box.size().height()
+		for widget in list(self.values()) + list(self.renderer):
+			instance = getattr(widget, "instance", None)
+			if instance and left <= instance.position().x() and top + place.size().height() <= instance.position().y() < end:
+				self.infoWidgets.append((instance, instance.position().x(), instance.position().y()))
+		self.infoShift = min(y for instance, x, y in self.infoWidgets) - top
+
+	def placeInfo(self, service):
+		if not self.infoWidgets or not service:
+			return
+		shift = 0
+		if not (config.EMCMod.movie_cover.value and self.cover and os.path.exists(self.posterPath(service) or "")):
+			shift = self.infoShift
+		if shift != self.infoMoved:
+			self.infoMoved = shift
+			for instance, x, y in self.infoWidgets:
+				instance.move(ePoint(x, y - shift))
+			self.infoText.setHeight(self.infoHeight + shift)
+
 	def initPig(self):
-		if not (config.EMCMod.movie_cover.value or config.EMCMod.movie_preview.value):
+		if not (config.EMCMod.movie_cover.value or self.previewOn()):
 			#print "EMC: InitPig"
 			self["Cover"].hide()
 			self["CoverBg"].hide()
@@ -138,7 +179,7 @@ class SelectionEventInfo:
 				self["Cover"].hide()
 				self["CoverBg"].hide()
 				self["CoverBgLbl"].hide()
-			if config.EMCMod.movie_preview.value:
+			if self.previewOn():
 				#print "EMC: InitPig P"
 				self["Video"].hide()
 				self["Cover"].hide()
@@ -161,13 +202,13 @@ class SelectionEventInfo:
 
 	def checkHideMiniTV_beforeFullscreen(self):
 		if self.hide_miniTV and (config.EMCMod.hide_miniTV_method.value == "singlePixelMuted"):
-			if not (config.EMCMod.movie_cover.value or config.EMCMod.movie_preview.value):
+			if not (config.EMCMod.movie_cover.value or self.previewOn()):
 				self.session.nav.stopService()  # even if EMC.hide_miniTV_method is singlePixelMuted
 				self["Video"].hide()
 
 	def miniTV_off(self):
 		if (config.EMCMod.hide_miniTV_method.value == "singlePixelMuted"):
-			if not (config.EMCMod.movie_cover.value or config.EMCMod.movie_preview.value):
+			if not (config.EMCMod.movie_cover.value or self.previewOn()):
 				if self.lastservice:
 					#workaround (strictly this sequence) for problems with movie aspect ratio on Gigablue Quad:
 					#minimize miniTV to a single pixel instead of stopping the service
@@ -181,7 +222,7 @@ class SelectionEventInfo:
 					self.volumeMute()
 		else:
 			self.session.nav.stopService()
-			if config.EMCMod.hide_miniTV_cover.value and not config.EMCMod.movie_preview.value:
+			if self.coverHidesTv():
 				self.session.nav.playService(self.lastservice)  # we repeat this to make framebuffer black
 				self.session.nav.stopService()
 
@@ -275,28 +316,32 @@ class SelectionEventInfo:
 		self["size"].setText("")
 		StaticText.setText(self["size_disp"], "")
 
+	def posterPath(self, service):
+		path = service.getPath()
+		jpgpath = getPosterPath(path)
+
+		# lets try if audio-file selected and tags contains cover and we using mutagen for embedded covers
+		ext = os.path.splitext(service.getPath())[1].lower()
+		exts = [".mp3", ".flac", ".m4a", ".mp4", ".aac", ".ogg"]
+		if ext.lower() in exts:
+			if config.EMCMod.mutagen_show.value and not os.path.exists(jpgpath):
+				if fileExists("/tmp/.emcAudioTag.jpg"):
+					jpgpath = "/tmp/.emcAudioTag.jpg"
+				elif fileExists("/tmp/.emcAudioTag.jpeg"):
+					jpgpath = "/tmp/.emcAudioTag.jpeg"
+				elif fileExists("/tmp/.emcAudioTag.png"):
+					jpgpath = "/tmp/.emcAudioTag.png"
+				elif fileExists("/tmp/.emcAudioTag.gif"):
+					jpgpath = "/tmp/.emcAudioTag.gif"
+
+		if config.EMCMod.movie_cover_fallback.value and not os.path.exists(jpgpath):
+			jpgpath = getNoPosterPath()
+		return jpgpath
+
 	def showCover(self, service=None):
 		if service:
-			path = service.getPath()
-			jpgpath = getPosterPath(path)
-
-			# lets try if audio-file selected and tags contains cover and we using mutagen for embedded covers
-			ext = os.path.splitext(service.getPath())[1].lower()
-			exts = [".mp3", ".flac", ".m4a", ".mp4", ".aac", ".ogg"]
-			if ext.lower() in exts:
-				if config.EMCMod.mutagen_show.value and not os.path.exists(jpgpath):
-					if fileExists("/tmp/.emcAudioTag.jpg"):
-						jpgpath = "/tmp/.emcAudioTag.jpg"
-					elif fileExists("/tmp/.emcAudioTag.jpeg"):
-						jpgpath = "/tmp/.emcAudioTag.jpeg"
-					elif fileExists("/tmp/.emcAudioTag.png"):
-						jpgpath = "/tmp/.emcAudioTag.png"
-					elif fileExists("/tmp/.emcAudioTag.gif"):
-						jpgpath = "/tmp/.emcAudioTag.gif"
-
-			if config.EMCMod.movie_cover_fallback.value and not os.path.exists(jpgpath):
-				jpgpath = getNoPosterPath()
-
+			jpgpath = self.posterPath(service)
+			self.placeInfo(service)
 			print("EMC jpgpath", jpgpath)
 
 			#TODO avoid os.path.exists double check
@@ -315,13 +360,13 @@ class SelectionEventInfo:
 								self["Cover"].show()
 								self["CoverBg"].show()
 								self["CoverBgLbl"].show()
-								if config.EMCMod.hide_miniTV_cover.value and not config.EMCMod.movie_preview.value:
+								if self.coverHidesTv():
 									self.miniTV_off()
 			else:
 				self["Cover"].hide()
 				self["CoverBg"].hide()
 				self["CoverBgLbl"].hide()
-				if config.EMCMod.hide_miniTV_cover.value and not config.EMCMod.movie_preview.value:
+				if self.coverHidesTv():
 					self.miniTV_resume(False)
 		else:
 			self["Cover"].hide()
@@ -481,7 +526,9 @@ class EMCSelection(Screen, HelpableScreen, SelectionEventInfo, VlcPluginInterfac
 			Cool = open(skin)
 			self.skin = Cool.read()
 			Cool.close()
+		LineSkin.switchCovers()
 		LineSkin.applyTo(self, LineSkin.selectionSkin)
+		self.tvBehind = LineSkin.tvBehind()
 
 		self.playerInstance = playerInstance
 		self.multiSelectIdx = None
@@ -803,7 +850,7 @@ class EMCSelection(Screen, HelpableScreen, SelectionEventInfo, VlcPluginInterfac
 
 	def coverAfterPreview(self):
 		#test: show cover on cursormove if cover and preview is on
-		if config.EMCMod.movie_preview.value:
+		if self.previewOn():
 			if config.EMCMod.movie_cover.value:
 				self.cover = False
 				self.toggleCover()
@@ -1327,7 +1374,7 @@ class EMCSelection(Screen, HelpableScreen, SelectionEventInfo, VlcPluginInterfac
 				else:
 					self.coverTimer.start(int(config.EMCMod.movie_cover_delay.value), True)
 			# Movie preview
-			if config.EMCMod.movie_preview.value:
+			if self.previewOn():
 				# Play preview only if it is a video file
 				#if self["list"].currentSelIsPlayable():
 				if self.playerInstance is None:
@@ -1341,6 +1388,7 @@ class EMCSelection(Screen, HelpableScreen, SelectionEventInfo, VlcPluginInterfac
 		self.updateTitle()
 		current = self.getCurrent()
 		if current and not self["list"].serviceMoving(current) and not self["list"].serviceDeleting(current):
+			self.placeInfo(current)
 			self.updateEventInfo(current)
 			#OE2.0 Bug start_new_thread
 			#t = Thread(target=self.updateEventInfo, args=(current,))
@@ -1361,7 +1409,7 @@ class EMCSelection(Screen, HelpableScreen, SelectionEventInfo, VlcPluginInterfac
 		if preview and self.already_shown and self.shown:
 			if config.EMCMod.movie_cover.value:
 				self.showCover(None)
-			if config.EMCMod.movie_preview.value:
+			if self.previewOn():
 				# Avoid movie preview if player is running
 				if self.playerInstance is None:
 					print("EMC: reset preview")
@@ -1481,12 +1529,16 @@ class EMCSelection(Screen, HelpableScreen, SelectionEventInfo, VlcPluginInterfac
 				self["Cover"].hide()
 				self["CoverBg"].hide()
 				self["CoverBgLbl"].hide()
-				if config.EMCMod.hide_miniTV_cover.value and not config.EMCMod.movie_preview.value:
+				if self.coverHidesTv():
 					self.miniTV_resume(False)
 			else:
 				self.cover = True
-				self["Cover"].show()
-				self["CoverBg"].show()
+				if self.tvBehind:
+					self.showCover(self.getCurrent())
+				else:
+					self["Cover"].show()
+					self["CoverBg"].show()
+		self.placeInfo(self.getCurrent())
 		self.initButtons()
 
 	def toggleSortMode(self):
@@ -2027,7 +2079,7 @@ class EMCSelection(Screen, HelpableScreen, SelectionEventInfo, VlcPluginInterfac
 				pass
 
 		# Workaround for MoviePreview with play problem, events will not be attached to the correct nav, eof recognition won't work
-		if config.EMCMod.movie_preview.value:
+		if self.previewOn():
 			self.session.nav.stopService()
 
 		# Start Player

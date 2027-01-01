@@ -364,6 +364,8 @@ config.EMCMod.movie_longbluefunc = ConfigSelection(default="MH", choices=longblu
 config.EMCMod.CoolStartHome = ConfigSelection(default="false", choices=[("true", _("Yes")), ("false", _("No")), ("after_standby", _("after standby"))])
 config.EMCMod.movie_descdelay = ConfigSelectionNumber(50, 60000, 50, default=200)
 config.EMCMod.movie_cover = ConfigYesNo(default=False)
+# Whether the covers were switched on for the TV picture behind the list: not yet, by EMC, or they were on already
+config.EMCMod.cover_tv = ConfigSelection(default="no", choices=["no", "switched", "kept"])
 config.EMCMod.movie_cover_delay = ConfigSelectionNumber(50, 60000, 50, default=500)
 config.EMCMod.movie_cover_background = ConfigSelection(default="#00000000", choices=cover_background_choices)
 config.EMCMod.movie_cover_fallback = ConfigYesNo(default=False)

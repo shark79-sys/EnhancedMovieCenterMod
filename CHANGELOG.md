@@ -3,6 +3,16 @@
 Changes compared to the original
 [Enhanced Movie Center](https://github.com/oe-mirrors/EnhancedMovieCenter). Mod by shark79.
 
+## 5.2.1 (2027-01-01)
+
+For the glass style and the transparent windows, which have no small TV window:
+
+* Covers are switched on by themselves, in the place of the small TV window. They can be switched off
+  again. Back in the normal windows the setting is as before.
+* A movie without a cover has no empty place: title and description move up and use it.
+* A long description scrolls by itself.
+* The movie preview is off, and its settings are not shown, because it needs the small TV window.
+
 ## 5.2.0 (2026-12-31)
 
 ### New look

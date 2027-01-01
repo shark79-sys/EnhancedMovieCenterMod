@@ -491,6 +491,7 @@ class EnhancedMovieCenterMenu(ConfigListScreenExt, Screen):
 
 	def createConfig(self):
 		list = []
+		previewSettings = (config.EMCMod.movie_preview, config.EMCMod.movie_preview_delay, config.EMCMod.movie_preview_offset, config.EMCMod.hide_miniTV_cover)
 		pds = get_predefined_columns()
 		pdname = ""
 		for i, conf in self.shownConfig():
@@ -504,6 +505,8 @@ class EnhancedMovieCenterMenu(ConfigListScreenExt, Screen):
 			# Config item must be valid for current usage setup level
 			if conf[1] is config.EMCMod.transparency and LineSkin.windowStyle() != "flat":
 				continue		# the glass has a fixed transparency
+			if any(conf[1] is setting for setting in previewSettings) and LineSkin.tvBehind():
+				continue		# these need the small TV window
 			if config.usage.setup_level.index >= conf[4]:
 				# Parent entries must be true
 				for parent in conf[5]:
@@ -646,6 +649,7 @@ class EnhancedMovieCenterMenu(ConfigListScreenExt, Screen):
 						except:
 							continue
 					entry[1].save()
+		LineSkin.switchCovers()
 		configfile.save()
 		if self.needsRestartFlag:
 			self.session.open(MessageBox, _("Some settings changes require GUI restart to take effect."), MessageBox.TYPE_INFO, 10)
