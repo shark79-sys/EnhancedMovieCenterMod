@@ -11,16 +11,24 @@ from Components.Sources.EMCModServiceEvent import TextEvent
 
 class EMCModShortInfo(MovieInfo):
 	def __init__(self, type):
-		self.what = type		# ShortDescription, FileSize, or RowSize: the size of a folder
-		MovieInfo.__init__(self, "FileSize" if type == "RowSize" else type)
+		# ShortDescription, FileSize and Name for movies and the other rows, FolderName, FolderInfo and FolderSize for folders
+		self.what = type
+		MovieInfo.__init__(self, type if type == "ShortDescription" else "FileSize")
+		# The skin uses one converter for all places with the same argument
+		self.converter_arguments = type
 
 	def getText(self):
 		event = self.source.event
+		folder = isinstance(event, TextEvent) and event.rows is not None
+		if self.what.startswith("Folder"):
+			return {"FolderName": event.name, "FolderInfo": event.short, "FolderSize": event.size}[self.what] if folder else ""
+		if folder:
+			return ""
+		if self.what == "Name":
+			return event and event.getEventName() or ""
 		if isinstance(event, TextEvent):
 			# A row that is no movie. What MovieInfo tells about a folder differs between the images.
-			return {"ShortDescription": event.short, "RowSize": event.size}.get(self.what, "")
-		if self.what == "RowSize":
-			return ""
+			return event.short if self.what == "ShortDescription" else ""
 		text = MovieInfo.getText(self) or ""
 		if self.what != "ShortDescription":
 			return text

@@ -69,6 +69,7 @@ from .ServiceSupport import ServiceCenter
 from .EMCCoverSearch import EMCImdbScan, coverPath, getCover
 from .MovieRetitle import MovieRetitle
 from Components.Renderer.EMCModScrollText import EMCModScrollText
+from Components.Renderer.EMCModFolderList import EMCModFolderList
 from Components.Sources.EMCModServiceEvent import EMCModServiceEvent, TextEvent
 from .MovieInfo import MovieInfoTMDb
 from .EMCPlayList import emcplaylist, EMCPlaylistScreen, EMCPlaylistSetup
@@ -89,7 +90,7 @@ from .EMCAutoCover import autoCover
 class SelectionEventInfo:
 	def __init__(self):
 		self.tvBehind = LineSkin.tvBehind()
-		self.infoWidgets, self.infoText, self.infoHeight, self.infoShift, self.infoMoved = [], None, 0, 0, 0
+		self.infoWidgets, self.infoTexts, self.infoShift, self.infoMoved = [], [], 0, 0
 		self.onLayoutFinish.append(self.initInfo)
 		self["Service"] = EMCModServiceEvent(ServiceCenter.getInstance())
 		# Movie preview
@@ -140,13 +141,12 @@ class SelectionEventInfo:
 		place = self["CoverBgLbl"].instance
 		if not self.tvBehind or not place or place.size().height() < 2:
 			return
-		texts = [text for text in self.renderer if isinstance(text, EMCModScrollText) and text.instance]
+		texts = [text for text in self.renderer if isinstance(text, (EMCModScrollText, EMCModFolderList)) and text.instance]
 		if not texts:
 			return
-		self.infoText = texts[0]
-		box = self.infoText.instance
+		self.infoTexts = [(text, text.instance.size().height()) for text in texts]
+		box = texts[0].instance
 		left, top, end = place.position().x(), place.position().y(), box.position().y() + box.size().height()
-		self.infoHeight = box.size().height()
 		for widget in list(self.values()) + list(self.renderer):
 			instance = getattr(widget, "instance", None)
 			if instance and left <= instance.position().x() and top + place.size().height() <= instance.position().y() < end:
@@ -163,7 +163,8 @@ class SelectionEventInfo:
 			self.infoMoved = shift
 			for instance, x, y in self.infoWidgets:
 				instance.move(ePoint(x, y - shift))
-			self.infoText.setHeight(self.infoHeight + shift)
+			for text, height in self.infoTexts:
+				text.setHeight(height + shift)
 
 	def initPig(self):
 		if not (config.EMCMod.movie_cover.value or self.previewOn()):
@@ -292,7 +293,10 @@ class SelectionEventInfo:
 			service = self.getCurrent()
 			contents = service and folderContents(service.getPath())
 			if contents:
-				return TextEvent(self["list"].getCurrentSelName() or os.path.basename(service.getPath()), *contents, folderSize(service.getPath()))
+				counts, rows = contents
+				# The other styles have no place for the rows, only for a text
+				text = "" if LineSkin.isActive() else "\n".join(f"{title}, {below}" if below else title for _kind, title, below in rows)
+				return TextEvent(self["list"].getCurrentSelName() or os.path.basename(service.getPath()), counts, text, folderSize(service.getPath()), rows)
 		return None
 
 	def updateEventInfoAudio(self, service, ext):

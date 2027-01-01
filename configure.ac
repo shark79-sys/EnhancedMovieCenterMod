@@ -1,4 +1,4 @@
-AC_INIT([EMCMod],[5.3.3],[https://github.com/shark79-sys/EnhancedMovieCenterMod/issues])
+AC_INIT([EMCMod],[5.3.4],[https://github.com/shark79-sys/EnhancedMovieCenterMod/issues])
 AM_INIT_AUTOMAKE([foreign])
 
 AC_PATH_PROG(MSGFMT, msgfmt, AC_MSG_ERROR(Could not find msgfmt))

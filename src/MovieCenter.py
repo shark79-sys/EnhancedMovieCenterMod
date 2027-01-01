@@ -284,7 +284,7 @@ def getMovieNameWithoutPhrases(moviename=""):
 	return moviename
 
 
-CONTENTS = 100		# so many titles of a folder are shown on the right
+CONTENTS = 100		# so many folders and movies of a folder are shown on the right
 
 
 def folderText(path):
@@ -305,31 +305,32 @@ def startedMovies():
 
 
 def folderContents(path):
-	"""(how many movies, their titles) for a folder, None if it was not read yet."""
+	"""(how many movies, rows for EMCModFolderList) for a folder, None if it was not read yet."""
 	contents = library.contents.get(path.rstrip("/")) if config.EMCMod.folder_preview.value else None
 	if contents is None:
 		return None
 	movies, folders, other = contents
 	if not movies and not folders:
-		return ("", "") if other else (_("This folder is empty"), "")
-	counts, lines = [], []
+		return ("" if other else _("This folder is empty")), []
+	counts = []
 	if folders:
 		counts.append(_("1 folder") if len(folders) == 1 else _("%d folders") % len(folders))
 	if movies:
 		counts.append(_("1 movie") if len(movies) == 1 else _("%d movies") % len(movies))
-		started = sum(1 for _title, left in movies if left)
-		watched = sum(1 for _title, left in movies if left == 0)
+		started = sum(1 for _title, left, _date in movies if left)
+		watched = sum(1 for _title, left, _date in movies if left == 0)
 		if started:
 			counts.append(_("%d started") % started)
 		if watched:
 			counts.append(_("%d watched") % watched)
-	for title, left in movies[:CONTENTS]:
-		lines.append(title if left is None else f"{title}, " + (_("%s left") % durationText(left) if left else _("watched")))
-	if len(movies) > CONTENTS:
-		lines.append("...")
-	if folders:
-		lines += ([""] if movies else []) + folders[:CONTENTS]
-	return ", ".join(counts), "\n".join(lines)
+	dateFormat = (config.EMCMod.movie_date_format.value or "%d.%m.%Y").replace(" %H:%M", "")
+	rows = [("folder", name, "") for name in folders[:CONTENTS]]
+	for title, left, date in movies[:CONTENTS]:
+		below = [datetime.fromtimestamp(date).strftime(dateFormat)] if date else []
+		if left is not None:
+			below.append(_("%s left") % durationText(left) if left else _("watched"))
+		rows.append(("new" if left is None else "started" if left else "watched", title, " \u00b7 ".join(below)))
+	return ", ".join(counts), rows
 
 
 def folderSize(path):

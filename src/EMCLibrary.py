@@ -18,6 +18,7 @@
 # first time only folders whose time has changed are read again.
 
 import os
+from math import ceil
 from struct import iter_unpack
 from threading import Lock, Thread
 from time import mktime, strptime, time
@@ -79,7 +80,7 @@ class EMCLibrary:
 		self.folders = {}
 		self.cuts = {}			# {path of the movie: (time and size of the cut file, last position, length)}
 		self.started = []		# (path, name, extension, title, seconds left, time), the last played first
-		self.contents = {}		# {path of a folder: ([(title, seconds left, 0 if watched, None if not begun)], folders, other files)}
+		self.contents = {}		# {path of a folder: ([(title, seconds left: 0 if watched, None if not begun, date)], folders, other files)}
 		self.latest = None		# number of the latest recordings
 		self.ready = False		# the folders were read at least once
 		self.text, self.hits = "", []
@@ -360,9 +361,9 @@ class EMCLibrary:
 		if last and not length and ext in extTS:
 			meta = readMeta(path)
 			length = meta and meta[META_LENGTH] // 90000
-		# The same numbers as for the bar in the list: 98 % is the end, 90 minutes if the length is not known
+		# The same numbers as for the bar in the list: 98 % is the end, 90 minutes if the length is not known, rounded up
 		length = length or 5400
-		return played, last, length, last * 100 / (length * 0.98)
+		return played, last, length, min(100, ceil(last * 100 / (length * 0.98)))
 
 	def dateOf(self, folder, movie):
 		path, name, _ext = movie
@@ -393,7 +394,7 @@ class EMCLibrary:
 				left = None		# not watched yet
 				if progress and progress[3] >= max(begun, 1):
 					left = 0 if progress[3] >= done else max(1, int(progress[2] - progress[1]))
-				movies.append((self.titleOf(folder, movie)[0], left))
+				movies.append((self.titleOf(folder, movie)[0], left, self.dateOf(folder, movie)))
 			dirs = sorted((os.path.basename(path) for path, where in folder.dirs if where != trash), key=sortKey)
 			contents[folder.path] = contents[real] = (movies, dirs, folder.other)
 		return contents

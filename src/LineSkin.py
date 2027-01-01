@@ -21,6 +21,7 @@ from re import sub
 from xml.etree.ElementTree import fromstring, parse, tostring
 
 from enigma import addFont, getDesktop
+from skin import parseColor
 from Components.config import config
 
 from . import _
@@ -166,6 +167,18 @@ def findImage(name):
 def themeColor(element, color):
 	"""The colour of the theme, unless the user has chosen another one in the setup."""
 	return color if element.value == element.default else element.value
+
+
+ROW_ICONS = {"folder": "dir", "new": "movie_unwatched", "started": "movie_watching", "watched": "movie_finished"}
+
+
+def movieColors():
+	"""The colours of the titles as in the movie list."""
+	return {kind: parseColor(color) for kind, color in (
+		("folder", TXT),
+		("new", themeColor(config.EMCMod.color_unwatched, TXT)),
+		("started", themeColor(config.EMCMod.color_watching, YELLOW)),
+		("watched", themeColor(config.EMCMod.color_finished, GREEN)))}
 
 
 def colorValue(color):
@@ -393,11 +406,15 @@ def selectionSkin():
 	sb.pixmap("Cover", x + (width - coverWidth) // 2, y + 4, coverWidth, coverHeight, 'zPosition="3"')
 	y += pigHeight + 10 if pigHeight else 0
 	# Recordings and video files
-	sb.label("Service", [("EventName", "Name")], x, y, width, 30, 22, TXT, 'wrap="ellipsis"')
+	sb.label("Service", [("EMCModShortInfo", "Name")], x, y, width, 30, 22, TXT, 'wrap="ellipsis"')
 	third = width // 3
+	# A folder has the same place for its name, its size and what is in it
+	sb.label("Service", [("EMCModShortInfo", "FolderName")], x, y, width - 100, 30, 22, TXT, 'wrap="ellipsis"')
+	sb.label("Service", [("EMCModShortInfo", "FolderSize")], x + width - 94, y + 5, 94, 24, 17, SUB, 'halign="right"')
+	sb.label("Service", [("EMCModShortInfo", "FolderInfo")], x, y + 34, width, 24, 17, YELLOW, 'wrap="ellipsis"')
+	sb.add(f'<widget source="Service" render="EMCModFolderList" position="{S(x)},{S(y + 66)}" size="{S(width)},{S(BOTTOM - 8 - y - 66)}" transparent="1" zPosition="1" />')
 	sb.label("Service", [("ServiceTime", "StartTime"), ("EMCModClockToText", "Format:%a %d.%m.%Y")], x, y + 33, third + 24, 24, 17, SUB)
 	sb.label("Service", [("ServiceTime", "Duration"), ("EMCModClockToText", "Format:%Hh:%Mmin")], x + third + 24, y + 33, third - 24, 24, 17, SUB, 'halign="center"')
-	sb.label("Service", [("EMCModShortInfo", "RowSize")], x, y + 33, third + 24, 24, 17, SUB)
 	sb.label("Service", [("EMCModShortInfo", "FileSize")], x + 2 * third, y + 33, width - 2 * third, 24, 17, SUB, 'halign="right"')
 	sb.label("Service", [("MovieInfo", "RecordServiceName")], x, y + 60, width, 24, 17, HILITE, 'wrap="ellipsis"')
 	sb.label("Service", [("EMCModShortInfo", "ShortDescription")], x, y + 86, width, 24, 17, YELLOW, 'wrap="ellipsis"')

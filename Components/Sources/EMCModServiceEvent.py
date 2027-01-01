@@ -44,8 +44,9 @@ class EMCModServiceEvent(ServiceEvent):
 class TextEvent:
 	"""Texts of our own in the place of the texts of a movie."""
 
-	def __init__(self, name, short="", text="", size=""):
-		self.name, self.short, self.text, self.size = name, short, text, size
+	def __init__(self, name, short="", text="", size="", rows=None):
+		"""rows: for a folder, what is in it: [(kind, title, text below)], see EMCModFolderList"""
+		self.name, self.short, self.text, self.size, self.rows = name, short, text, size, rows
 
 	def getEventName(self):
 		return self.name
