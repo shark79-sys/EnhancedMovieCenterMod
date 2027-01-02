@@ -22,6 +22,16 @@
 		<key id="KEY_STOP" mapto="leavePlayer" flags="m" />
 		<key id="KEY_HOME" mapto="leavePlayer" flags="m" />
 	</map>
+	<map context="EMCModNextEpisodeActions">
+		<key id="KEY_OK" mapto="hold" flags="mrl" />
+		<key id="KEY_OK" mapto="ok" flags="b" />
+		<key id="KEY_ENTER" mapto="hold" flags="mrl" />
+		<key id="KEY_ENTER" mapto="ok" flags="b" />
+		<key id="KEY_EXIT" mapto="hold" flags="mrl" />
+		<key id="KEY_EXIT" mapto="cancel" flags="b" />
+		<key id="KEY_ESC" mapto="hold" flags="mrl" />
+		<key id="KEY_ESC" mapto="cancel" flags="b" />
+	</map>
 	<map context="EMCModGeneralPlayerActions">
 		<key id="KEY_RADIO" mapto="showExtensions" flags="b" />
 		<key id="KEY_GREEN" mapto="EMCGreen" flags="m" />
@@ -97,6 +107,7 @@
 		<key id="KEY_CHANNELUP" mapto="EMCBqtPlus" flags="m" />
 		<key id="KEY_CHANNELDOWN" mapto="EMCBqtMnus" flags="m" />
 		<key id="KEY_0" mapto="0" flags="m" />
+		<key id="KEY_5" mapto="5" flags="m" />
 		<key id="KEY_4" mapto="4" flags="m" />
 		<key id="KEY_7" mapto="7" flags="m" />
 		<key id="KEY_8" mapto="8" flags="m" />

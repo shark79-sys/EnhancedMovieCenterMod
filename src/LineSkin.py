@@ -21,6 +21,7 @@ from re import sub
 from xml.etree.ElementTree import fromstring, parse, tostring
 
 from enigma import addFont, getDesktop
+from skin import parseColor
 from Components.config import config
 
 from . import _
@@ -166,6 +167,23 @@ def findImage(name):
 def themeColor(element, color):
 	"""The colour of the theme, unless the user has chosen another one in the setup."""
 	return color if element.value == element.default else element.value
+
+
+ROW_ICONS = {"folder": "dir", "new": "movie_unwatched", "started": "movie_watching", "watched": "movie_finished"}
+
+
+def movieColors():
+	"""The colours of the titles as in the movie list."""
+	return {kind: parseColor(color) for kind, color in (
+		("folder", TXT),
+		("new", themeColor(config.EMCMod.color_unwatched, TXT)),
+		("started", themeColor(config.EMCMod.color_watching, YELLOW)),
+		("watched", themeColor(config.EMCMod.color_finished, GREEN)))}
+
+
+def colorValue(color):
+	"""The colour as a number, for the rows of a list."""
+	return int(color[1:], 16)
 
 
 def scrollbar():
@@ -388,16 +406,21 @@ def selectionSkin():
 	sb.pixmap("Cover", x + (width - coverWidth) // 2, y + 4, coverWidth, coverHeight, 'zPosition="3"')
 	y += pigHeight + 10 if pigHeight else 0
 	# Recordings and video files
-	sb.label("Service", [("EventName", "Name")], x, y, width, 30, 22, TXT, 'wrap="ellipsis"')
+	sb.label("Service", [("EMCModShortInfo", "Name")], x, y, width, 30, 22, TXT, 'wrap="ellipsis"')
 	third = width // 3
-	sb.label("Service", [("ServiceTime", "StartTime"), ("ClockToText", "Format:%a %d.%m.%Y")], x, y + 33, third + 24, 24, 17, SUB)
+	# A folder has the same place for its name, its size and what is in it
+	sb.label("Service", [("EMCModShortInfo", "FolderName")], x, y, width - 100, 30, 22, TXT, 'wrap="ellipsis"')
+	sb.label("Service", [("EMCModShortInfo", "FolderSize")], x + width - 94, y + 5, 94, 24, 17, SUB, 'halign="right"')
+	sb.label("Service", [("EMCModShortInfo", "FolderInfo")], x, y + 34, width, 24, 17, YELLOW, 'wrap="ellipsis"')
+	sb.add(f'<widget source="Service" render="EMCModFolderList" position="{S(x)},{S(y + 66)}" size="{S(width)},{S(BOTTOM - 8 - y - 66)}" transparent="1" zPosition="1" />')
+	sb.label("Service", [("ServiceTime", "StartTime"), ("EMCModClockToText", "Format:%a %d.%m.%Y")], x, y + 33, third + 24, 24, 17, SUB)
 	sb.label("Service", [("ServiceTime", "Duration"), ("EMCModClockToText", "Format:%Hh:%Mmin")], x + third + 24, y + 33, third - 24, 24, 17, SUB, 'halign="center"')
-	sb.label("Service", [("MovieInfo", "FileSize")], x + 2 * third, y + 33, width - 2 * third, 24, 17, SUB, 'halign="right"')
+	sb.label("Service", [("EMCModShortInfo", "FileSize")], x + 2 * third, y + 33, width - 2 * third, 24, 17, SUB, 'halign="right"')
 	sb.label("Service", [("MovieInfo", "RecordServiceName")], x, y + 60, width, 24, 17, HILITE, 'wrap="ellipsis"')
 	sb.label("Service", [("EMCModShortInfo", "ShortDescription")], x, y + 86, width, 24, 17, YELLOW, 'wrap="ellipsis"')
 	textY = y + 114
 	font, line = (19, 26) if sb.glass else (17, 24)		# larger in front of the TV picture
-	sb.label("Service", [("EventName", "ExtendedDescription")], x, textY, width, (BOTTOM - 8 - textY) // line * line - 1, font, TXT, render="EMCModScrollText" if behind else "Label")
+	sb.label("Service", [("EventName", "ExtendedDescription")], x, textY, width, (BOTTOM - 8 - textY) // line * line - 1, font, TXT, render="EMCModScrollText")
 	# Music. EMC fills either these or the ones above.
 	sb.text("name", x, y, width, 60, 22, TXT)
 	for index, name in enumerate(("artistAT", "albumAT", "genreAT", "runtimeAT")):
@@ -413,6 +436,9 @@ def selectionSkin():
 	for text, y in ((first, H - 48), (second, H - 33), ("v" + EMCVersion, H - 18)):
 		sb.add(f'<eLabel text="{text}" position="{S(W - 90)},{S(y)}" size="{S(70)},{S(16)}" font="Regular;{S(12)}" foregroundColor="{SUB}" halign="right" valign="center" transparent="1" zPosition="2" />')
 	return sb.xml("EMCSelectionLines")
+
+
+JUMP_KEYS = (7, 4, 1, 3, 6, 9)
 
 
 def playerSkin():
@@ -435,6 +461,16 @@ def playerSkin():
 	sb.bar(left, y + 54, right - left, 1, LINE)
 
 	sb.text("chapterLabel", left + 110, y + 58, right - left - 220, 22, 16, SUB, 'halign="center"')
+	# The quick jumps, above the middle of the bar
+	cell, gap, middleGap = 100, 4, 16
+	jumpX = (left + right) // 2 - (len(JUMP_KEYS) * cell + 4 * gap + middleGap) // 2
+	for index, key in enumerate(JUMP_KEYS):
+		if index == len(JUMP_KEYS) // 2:
+			jumpX += middleGap - gap
+		sb.add(f'<widget name="jumpMark{key}" position="{S(jumpX)},{S(y + 60)}" size="{S(cell)},{S(22)}" backgroundColor="{ACCENT}" zPosition="0" />')
+		sb.text(f"jumpKey{key}", jumpX + 4, y + 60, 20, 22, 13, HILITE, 'halign="center" valign="center"')
+		sb.text(f"jumpText{key}", jumpX + 24, y + 60, cell - 26, 22, 15, SUB, 'halign="center" valign="center"')
+		jumpX += cell + gap
 	timeY = y + 80
 	sb.label("Service", [("EMCModServicePosition", "Position,ShowHours")], left, timeY, 100, 30, 20, TXT, 'valign="center"')
 	sb.label("Service", [("EMCModServicePosition", "Remaining,Negate,ShowHours")], right - 100, timeY, 100, 30, 20, TXT, 'halign="right" valign="center"')
@@ -548,6 +584,39 @@ def menuSkin():
 	sb.rows(M + 6, TOP + 6, 740 - 2 * M - 12, 480, S(40), 'source="menu" render="Listbox"', "", templated(S(40), columns, (21, 18)))
 	sb.label("hint", [], 22, 572, 696, 34, 17, SUB, 'valign="center" wrap="ellipsis"')
 	return sb.xml("EMCMenuLines")
+
+
+def nextEpisodePosition(aboveInfoBar):
+	return S(850), S(396 if aboveInfoBar else 578)
+
+
+def nextEpisodeSkin():
+	"""A small box over the running movie."""
+	w, h = 400, 112
+	sb = SkinBuilder(w, h, glass=False)
+	sb.border()
+	sb.text("question", 16, 10, 300, 26, 17, SUB, 'valign="center" wrap="ellipsis"')
+	sb.text("seconds", w - 86, 10, 70, 26, 17, HILITE, 'halign="right" valign="center"')
+	sb.text("episode", 16, 38, w - 32, 30, 20, TXT, 'valign="center" wrap="ellipsis"')
+	for key, answer, x, color in (("ok", "yes", 16, ACCENT), ("exit", "no", 190, LINE)):
+		sb.bar(x, 76, 64, 24, color)
+		sb.text(key, x, 76, 64, 24, 15, "#ffffff", 'halign="center" valign="center"')
+		sb.text(answer, x + 74, 76, 94, 24, 16, TXT, 'valign="center" wrap="ellipsis"')
+	x, y = nextEpisodePosition(False)
+	return sb.xml("EMCNextEpisodeLines", f"{x},{y}").replace("<screen ", '<screen zPosition="20" ', 1)
+
+
+def sortSeriesSkin():
+	"""The question whether a series gets a folder."""
+	w, h = 620, 276
+	sb = SkinBuilder(w, h)
+	sb.border()
+	sb.text("question", 28, 16, w - 56, 34, 22, TXT, 'valign="center" wrap="ellipsis"')
+	sb.text("series", 28, 52, w - 56, 30, 20, HILITE, 'valign="center" wrap="ellipsis"')
+	sb.text("text", 28, 82, w - 56, 26, 17, DATE, 'valign="center" wrap="ellipsis"')
+	sb.bar(28, 118, w - 56, 1, LINE)
+	sb.rows(20, 130, w - 40, 126, S(42), 'source="menu" render="Listbox"', "", templated(S(42), [(0, 14, w - 68, 0, TXT, False)], (20,)))
+	return sb.xml("EMCSortSeriesLines")
 
 
 def helpSkin():

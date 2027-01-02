@@ -2664,3 +2664,168 @@ msgstr "Grande lê-se melhor ao longe, pequeno mostra mais filmes. Feche e volte
 
 msgid "Glass"
 msgstr "Vidro"
+
+msgid "Search for a movie ..."
+msgstr "Procurar um filme …"
+
+msgid "Search for a movie"
+msgstr "Procurar um filme"
+
+msgid "Continue watching"
+msgstr "Continuar a ver"
+
+msgid "Continue watching?"
+msgstr "Continuar a ver?"
+
+msgid "Key %s"
+msgstr "Tecla %s"
+
+msgid "Searching ..."
+msgstr "A procurar …"
+
+msgid "%s left"
+msgstr "faltam %s"
+
+msgid "%d h %d min"
+msgstr "%d h %d min"
+
+msgid "%d min"
+msgstr "%d min"
+
+msgid "%d s"
+msgstr "%d s"
+
+msgid "1 movie started"
+msgstr "1 filme começado"
+
+msgid "%d movies started"
+msgstr "%d filmes começados"
+
+msgid "No movies started"
+msgstr "Nenhum filme começado"
+
+msgid "Finds movies in all folders. Press OK or the key 5 and enter a part of the title."
+msgstr "Encontra filmes em todas as pastas. Prima OK ou a tecla 5 e introduza uma parte do título."
+
+msgid "You have not watched these movies to the end:"
+msgstr "Ainda não acabou de ver estes filmes:"
+
+msgid "No movie found: %s"
+msgstr "Nenhum filme encontrado: %s"
+
+msgid "New search"
+msgstr "Nova procura"
+
+msgid "Open folder"
+msgstr "Abrir pasta"
+
+msgid "Search: \"%s\""
+msgstr "Procura: \"%s\""
+
+msgid "1 hit"
+msgstr "1 resultado"
+
+msgid "%d hits"
+msgstr "%d resultados"
+
+msgid "Show the search field"
+msgstr "Mostrar o campo de procura"
+
+msgid "Show \"Continue watching\""
+msgstr "Mostrar \"Continuar a ver\""
+
+msgid "Continue watching: not after (days)"
+msgstr "Continuar a ver: não depois de (dias)"
+
+msgid "Trashcan at the end of the list"
+msgstr "Reciclagem no fim da lista"
+
+msgid "HELP_Show the search field"
+msgstr "O campo de procura é a primeira linha da lista de filmes. A tecla 5 e o menu abrem a procura também sem ele."
+
+msgid "HELP_Show Continue watching"
+msgstr "Mostra os filmes de todas as pastas que começou e não acabou de ver. Os filmes ficam nas suas pastas, isto é apenas uma vista."
+
+msgid "HELP_Continue watching: not after (days)"
+msgstr "Os filmes que não continuou a ver durante este número de dias deixam de aparecer ali."
+
+msgid "HELP_Trashcan at the end of the list"
+msgstr "Se estiver desligado, a reciclagem fica acima das pastas."
+
+msgid "1 movie"
+msgstr "1 filme"
+
+msgid "%d movies"
+msgstr "%d filmes"
+
+msgid "1 folder"
+msgstr "1 pasta"
+
+msgid "%d folders"
+msgstr "%d pastas"
+
+msgid "%d started"
+msgstr "%d começados"
+
+msgid "%d watched"
+msgstr "%d vistos"
+
+msgid "watched"
+msgstr "visto"
+
+msgid "This folder is empty"
+msgstr "Esta pasta está vazia"
+
+msgid "Show the contents of folders on the right"
+msgstr "Mostrar o conteúdo das pastas à direita"
+
+msgid "HELP_Show the contents of folders"
+msgstr "Quando o cursor está numa pasta, os seus filmes aparecem à direita, os mais recentes primeiro. Uma lista longa desliza sozinha. As pastas são lidas em segundo plano, a navegação continua rápida."
+
+msgid "%d episodes"
+msgstr "%d episódios"
+
+msgid "Play the next episode?"
+msgstr "Reproduzir o próximo episódio?"
+
+msgid "Ask"
+msgstr "Perguntar"
+
+msgid "Play after 15 seconds"
+msgstr "Reproduzir após 15 segundos"
+
+msgid "Group the episodes of a series"
+msgstr "Agrupar os episódios de uma série"
+
+msgid "Offer the next episode"
+msgstr "Oferecer o próximo episódio"
+
+msgid "HELP_Group the episodes of a series"
+msgstr "Os episódios de uma série numa pasta passam a ser uma só linha. OK abre-a, ordenada por temporada e episódio, com o cursor no primeiro que ainda não viu. Os ficheiros ficam onde estão. Nada é agrupado numa pasta feita para uma só série."
+
+msgid "HELP_Offer the next episode"
+msgstr "No fim de um episódio, o EMC oferece o seguinte, também de outras pastas. A pergunta aparece durante 15 segundos quando o programa termina, na marca que o recetor coloca ao gravar. A partir daí o episódio conta como visto. Funciona se o título ou a descrição contiver o número do episódio."
+
+msgid "Automatic"
+msgstr "Automático"
+
+msgid "Move series into folders of their own"
+msgstr "Mover as séries para pastas próprias"
+
+msgid "Not all episodes could be moved."
+msgstr "Não foi possível mover todos os episódios."
+
+msgid "Move the series into a folder of its own?"
+msgstr "Mover a série para uma pasta própria?"
+
+msgid "%d episodes. New ones are then moved there by themselves."
+msgstr "%d episódios. Os novos vão depois para lá sozinhos."
+
+msgid "Yes, move them"
+msgstr "Sim, mover"
+
+msgid "No, do not ask again for this series"
+msgstr "Não, não voltar a perguntar por esta série"
+
+msgid "HELP_Move series into folders of their own"
+msgstr "Coloca os episódios de uma série numa pasta com o seu nome: uma já existente no mesmo disco ou uma nova junto às gravações. \"Perguntar\" pergunta uma vez por série, os novos episódios vão depois para lá sozinhos. \"Automático\" nunca pergunta, nem por uma série que tenha recusado."

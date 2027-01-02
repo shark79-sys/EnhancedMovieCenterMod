@@ -2669,3 +2669,168 @@ msgstr "Grand se lit mieux de loin, petit montre plus de films. Fermez et rouvre
 
 msgid "Glass"
 msgstr "Verre"
+
+msgid "Search for a movie ..."
+msgstr "Rechercher un film …"
+
+msgid "Search for a movie"
+msgstr "Rechercher un film"
+
+msgid "Continue watching"
+msgstr "Reprendre la lecture"
+
+msgid "Continue watching?"
+msgstr "Reprendre la lecture ?"
+
+msgid "Key %s"
+msgstr "Touche %s"
+
+msgid "Searching ..."
+msgstr "Recherche en cours …"
+
+msgid "%s left"
+msgstr "reste %s"
+
+msgid "%d h %d min"
+msgstr "%d h %d min"
+
+msgid "%d min"
+msgstr "%d min"
+
+msgid "%d s"
+msgstr "%d s"
+
+msgid "1 movie started"
+msgstr "1 film commencé"
+
+msgid "%d movies started"
+msgstr "%d films commencés"
+
+msgid "No movies started"
+msgstr "Aucun film commencé"
+
+msgid "Finds movies in all folders. Press OK or the key 5 and enter a part of the title."
+msgstr "Trouve les films dans tous les dossiers. Appuyez sur OK ou sur la touche 5 et saisissez une partie du titre."
+
+msgid "You have not watched these movies to the end:"
+msgstr "Vous n'avez pas encore fini ces films :"
+
+msgid "No movie found: %s"
+msgstr "Aucun film trouvé : %s"
+
+msgid "New search"
+msgstr "Nouvelle recherche"
+
+msgid "Open folder"
+msgstr "Ouvrir le dossier"
+
+msgid "Search: \"%s\""
+msgstr "Recherche : « %s »"
+
+msgid "1 hit"
+msgstr "1 résultat"
+
+msgid "%d hits"
+msgstr "%d résultats"
+
+msgid "Show the search field"
+msgstr "Afficher le champ de recherche"
+
+msgid "Show \"Continue watching\""
+msgstr "Afficher « Reprendre la lecture »"
+
+msgid "Continue watching: not after (days)"
+msgstr "Reprendre la lecture : plus après (jours)"
+
+msgid "Trashcan at the end of the list"
+msgstr "Corbeille à la fin de la liste"
+
+msgid "HELP_Show the search field"
+msgstr "Le champ de recherche est la première ligne de la liste des films. La touche 5 et le menu ouvrent la recherche même sans ce champ."
+
+msgid "HELP_Show Continue watching"
+msgstr "Affiche les films de tous les dossiers que vous avez commencés sans les finir. Les films restent dans leurs dossiers, ce n'est qu'une vue."
+
+msgid "HELP_Continue watching: not after (days)"
+msgstr "Les films que vous n'avez pas repris depuis ce nombre de jours n'y sont plus affichés."
+
+msgid "HELP_Trashcan at the end of the list"
+msgstr "Si désactivé, la corbeille est au-dessus des dossiers."
+
+msgid "1 movie"
+msgstr "1 film"
+
+msgid "%d movies"
+msgstr "%d films"
+
+msgid "1 folder"
+msgstr "1 dossier"
+
+msgid "%d folders"
+msgstr "%d dossiers"
+
+msgid "%d started"
+msgstr "%d commencés"
+
+msgid "%d watched"
+msgstr "%d vus"
+
+msgid "watched"
+msgstr "vu"
+
+msgid "This folder is empty"
+msgstr "Ce dossier est vide"
+
+msgid "Show the contents of folders on the right"
+msgstr "Afficher le contenu des dossiers à droite"
+
+msgid "HELP_Show the contents of folders"
+msgstr "Quand le curseur est sur un dossier, ses films s'affichent à droite, les plus récents en premier. Une longue liste défile toute seule. Les dossiers sont lus en arrière-plan, la navigation reste rapide."
+
+msgid "%d episodes"
+msgstr "%d épisodes"
+
+msgid "Play the next episode?"
+msgstr "Lire l'épisode suivant ?"
+
+msgid "Ask"
+msgstr "Demander"
+
+msgid "Play after 15 seconds"
+msgstr "Lire après 15 secondes"
+
+msgid "Group the episodes of a series"
+msgstr "Regrouper les épisodes d'une série"
+
+msgid "Offer the next episode"
+msgstr "Proposer l'épisode suivant"
+
+msgid "HELP_Group the episodes of a series"
+msgstr "Les épisodes d'une série dans un dossier deviennent une seule ligne. OK l'ouvre, triée par saison et épisode, avec le curseur sur le premier que vous n'avez pas vu. Les fichiers restent à leur place. Rien n'est regroupé dans un dossier réservé à une seule série."
+
+msgid "HELP_Offer the next episode"
+msgstr "À la fin d'un épisode, EMC propose le suivant, même s'il est dans un autre dossier. La question s'affiche pendant 15 secondes à la fin de l'émission, au repère que le récepteur pose pendant l'enregistrement. À partir de là, l'épisode est considéré comme vu. Cela fonctionne si le titre ou la description contient le numéro de l'épisode."
+
+msgid "Automatic"
+msgstr "Automatique"
+
+msgid "Move series into folders of their own"
+msgstr "Ranger les séries dans leurs propres dossiers"
+
+msgid "Not all episodes could be moved."
+msgstr "Certains épisodes n'ont pas pu être déplacés."
+
+msgid "Move the series into a folder of its own?"
+msgstr "Déplacer la série dans son propre dossier ?"
+
+msgid "%d episodes. New ones are then moved there by themselves."
+msgstr "%d épisodes. Les nouveaux y seront ensuite rangés automatiquement."
+
+msgid "Yes, move them"
+msgstr "Oui, déplacer"
+
+msgid "No, do not ask again for this series"
+msgstr "Non, ne plus demander pour cette série"
+
+msgid "HELP_Move series into folders of their own"
+msgstr "Range les épisodes d'une série dans un dossier portant son nom : un dossier existant sur le même disque ou un nouveau à côté des enregistrements. \"Demander\" pose la question une fois par série, les nouveaux épisodes suivent ensuite automatiquement. \"Automatique\" ne demande jamais, même pour une série que vous aviez refusée."

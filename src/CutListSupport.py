@@ -323,6 +323,12 @@ class CutList:
 		else:
 			self.uploadCuesheet()
 
+	def finishRecording(self, length):
+		# The programme was watched and the service has stopped, only the run-out was left
+		self.__removeSavedLast(self.__getCutListSavedLast())
+		self.__replaceLast(length)
+		self.__writeCutFile(True)
+
 	def removeMarksCutList(self):
 		# All Marks will be removed
 		# All others items will stay

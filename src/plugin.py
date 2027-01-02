@@ -441,7 +441,15 @@ config.EMCMod.count_size_default_text = ConfigTextWOHelp(default="( 0 / 0 GB )",
 config.EMCMod.size_default_text = ConfigTextWOHelp(default="( 0 GB )", fixed_size=False, visible_width=22)
 config.EMCMod.count_size_default_icon = ConfigYesNo(default=False)
 config.EMCMod.count_size_position = ConfigSelection(default='1', choices=[('0', _("center")), ('1', _("right")), ('2', _("left"))])
-config.EMCMod.latest_recordings = ConfigYesNo(default=True)
+config.EMCMod.search_field = ConfigYesNo(default=True)
+config.EMCMod.continue_watching = ConfigYesNo(default=True)
+config.EMCMod.continue_days = ConfigSelectionNumber(1, 365, 1, default=30)
+config.EMCMod.folder_preview = ConfigYesNo(default=True)
+config.EMCMod.series_group = ConfigYesNo(default=True)
+config.EMCMod.next_episode = ConfigSelection(default="ask", choices=[("off", _("Off")), ("ask", _("Ask")), ("play", _("Play after 15 seconds"))])
+config.EMCMod.series_sort = ConfigSelection(default="ask", choices=[("ask", _("Ask")), ("auto", _("Automatic")), ("off", _("Off"))])
+config.EMCMod.trashcan_last = ConfigYesNo(default=True)
+config.EMCMod.latest_recordings = ConfigYesNo(default=False)
 config.EMCMod.color_unwatched = ConfigSelection(default="#ffffff", choices=[("#ffffff", _("White")), ("#cccccc", _("Light grey")), ("#bababa", _("Grey")), ("#666666", _("Dark grey")), ("#000000", _("Black"))])
 config.EMCMod.color_watching = ConfigSelection(default="#ffad33", choices=[("#ffad33", _("Orange")), ("#ffd699", _("Light orange")), ("#cc7a00", _("Dark orange"))])
 config.EMCMod.color_finished = ConfigSelection(default="#38ff48", choices=[("#38ff48", _("Green")), ("#b3ffb9", _("Light green")), ("#00990d", _("Dark green"))])
@@ -560,6 +568,8 @@ def showMoviesCallback(*args):
 
 def playerCallback(reopen=False, *args):
 	if reopen:
+		from .EMCSorter import sorter
+		sorter.afterMovie = True
 		showMoviesNew(*args)
 
 
@@ -571,6 +581,11 @@ def autostart(reason, **kwargs):
 			gSession = kwargs["session"]
 			EMCStartup(gSession)
 			emcTasker.Initialize(gSession)
+			try:
+				from .EMCSorter import sorter
+				sorter.start()
+			except Exception as e:
+				emcDebugOut("[autostart] sorter exception:\n" + str(e))
 
 			if not config.EMCMod.ml_disable.value:
 				# After the original EMC, so that the choice in the setup of this plugin counts

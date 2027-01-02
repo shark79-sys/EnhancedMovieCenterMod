@@ -2701,3 +2701,168 @@ msgstr "Groot is van ver beter leesbaar, klein toont meer films. Sluit en open E
 
 msgid "Glass"
 msgstr "Glas"
+
+msgid "Search for a movie ..."
+msgstr "Film zoeken …"
+
+msgid "Search for a movie"
+msgstr "Film zoeken"
+
+msgid "Continue watching"
+msgstr "Verder kijken"
+
+msgid "Continue watching?"
+msgstr "Verder kijken?"
+
+msgid "Key %s"
+msgstr "Toets %s"
+
+msgid "Searching ..."
+msgstr "Zoeken …"
+
+msgid "%s left"
+msgstr "nog %s"
+
+msgid "%d h %d min"
+msgstr "%d u %d min"
+
+msgid "%d min"
+msgstr "%d min"
+
+msgid "%d s"
+msgstr "%d s"
+
+msgid "1 movie started"
+msgstr "1 begonnen film"
+
+msgid "%d movies started"
+msgstr "%d begonnen films"
+
+msgid "No movies started"
+msgstr "Geen begonnen films"
+
+msgid "Finds movies in all folders. Press OK or the key 5 and enter a part of the title."
+msgstr "Vindt films in alle mappen. Druk op OK of op toets 5 en voer een deel van de titel in."
+
+msgid "You have not watched these movies to the end:"
+msgstr "Deze films heb je nog niet uitgekeken:"
+
+msgid "No movie found: %s"
+msgstr "Geen film gevonden: %s"
+
+msgid "New search"
+msgstr "Nieuwe zoekopdracht"
+
+msgid "Open folder"
+msgstr "Map openen"
+
+msgid "Search: \"%s\""
+msgstr "Zoeken: \"%s\""
+
+msgid "1 hit"
+msgstr "1 resultaat"
+
+msgid "%d hits"
+msgstr "%d resultaten"
+
+msgid "Show the search field"
+msgstr "Zoekveld tonen"
+
+msgid "Show \"Continue watching\""
+msgstr "\"Verder kijken\" tonen"
+
+msgid "Continue watching: not after (days)"
+msgstr "Verder kijken: niet meer na (dagen)"
+
+msgid "Trashcan at the end of the list"
+msgstr "Prullenbak aan het einde van de lijst"
+
+msgid "HELP_Show the search field"
+msgstr "Het zoekveld is de eerste regel van de filmlijst. Toets 5 en het menu openen het zoeken ook zonder het veld."
+
+msgid "HELP_Show Continue watching"
+msgstr "Toont uit alle mappen de films die je bent begonnen en nog niet hebt uitgekeken. De films blijven in hun mappen, dit is alleen een weergave."
+
+msgid "HELP_Continue watching: not after (days)"
+msgstr "Films die je zoveel dagen niet verder hebt gekeken, worden daar niet meer getoond."
+
+msgid "HELP_Trashcan at the end of the list"
+msgstr "Als dit uit staat, staat de prullenbak boven de mappen."
+
+msgid "1 movie"
+msgstr "1 film"
+
+msgid "%d movies"
+msgstr "%d films"
+
+msgid "1 folder"
+msgstr "1 map"
+
+msgid "%d folders"
+msgstr "%d mappen"
+
+msgid "%d started"
+msgstr "%d begonnen"
+
+msgid "%d watched"
+msgstr "%d bekeken"
+
+msgid "watched"
+msgstr "bekeken"
+
+msgid "This folder is empty"
+msgstr "Deze map is leeg"
+
+msgid "Show the contents of folders on the right"
+msgstr "Inhoud van mappen rechts tonen"
+
+msgid "HELP_Show the contents of folders"
+msgstr "Staat de cursor op een map, dan zie je rechts de films, de nieuwste eerst. Een lange lijst schuift vanzelf door. De mappen worden op de achtergrond gelezen, bladeren blijft snel."
+
+msgid "%d episodes"
+msgstr "%d afleveringen"
+
+msgid "Play the next episode?"
+msgstr "Volgende aflevering afspelen?"
+
+msgid "Ask"
+msgstr "Vragen"
+
+msgid "Play after 15 seconds"
+msgstr "Na 15 seconden afspelen"
+
+msgid "Group the episodes of a series"
+msgstr "Afleveringen van een serie groeperen"
+
+msgid "Offer the next episode"
+msgstr "Volgende aflevering aanbieden"
+
+msgid "HELP_Group the episodes of a series"
+msgstr "De afleveringen van een serie in een map worden één regel. OK opent die, gesorteerd op seizoen en aflevering, met de cursor op de eerste die je nog niet hebt gezien. De bestanden blijven waar ze zijn. In een map die voor één serie is gemaakt wordt niets gegroepeerd."
+
+msgid "HELP_Offer the next episode"
+msgstr "Na het einde van een aflevering biedt EMC de volgende aan, ook uit andere mappen. De vraag verschijnt 15 seconden lang als het programma eindigt, bij de markering die de ontvanger tijdens het opnemen zet. Vanaf daar telt de aflevering als bekeken. Dit werkt als het nummer van de aflevering in de titel of de beschrijving staat."
+
+msgid "Automatic"
+msgstr "Automatisch"
+
+msgid "Move series into folders of their own"
+msgstr "Series naar eigen mappen verplaatsen"
+
+msgid "Not all episodes could be moved."
+msgstr "Niet alle afleveringen konden worden verplaatst."
+
+msgid "Move the series into a folder of its own?"
+msgstr "Serie naar een eigen map verplaatsen?"
+
+msgid "%d episodes. New ones are then moved there by themselves."
+msgstr "%d afleveringen. Nieuwe komen daarna vanzelf in die map."
+
+msgid "Yes, move them"
+msgstr "Ja, verplaatsen"
+
+msgid "No, do not ask again for this series"
+msgstr "Nee, niet meer vragen voor deze serie"
+
+msgid "HELP_Move series into folders of their own"
+msgstr "Zet de afleveringen van een serie in een map met de naam van de serie: een bestaande op dezelfde schijf of een nieuwe naast de opnamen. \"Vragen\" vraagt het één keer per serie, nieuwe afleveringen komen daarna vanzelf in de map. \"Automatisch\" vraagt nooit, ook niet voor een serie waarbij je nee hebt gezegd."

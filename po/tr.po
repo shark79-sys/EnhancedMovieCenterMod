@@ -2634,3 +2634,168 @@ msgstr "Büyük uzaktan daha kolay okunur, küçük daha çok film gösterir. EM
 
 msgid "Glass"
 msgstr "Cam"
+
+msgid "Search for a movie ..."
+msgstr "Film ara …"
+
+msgid "Search for a movie"
+msgstr "Film ara"
+
+msgid "Continue watching"
+msgstr "İzlemeye devam et"
+
+msgid "Continue watching?"
+msgstr "İzlemeye devam edilsin mi?"
+
+msgid "Key %s"
+msgstr "%s tuşu"
+
+msgid "Searching ..."
+msgstr "Aranıyor …"
+
+msgid "%s left"
+msgstr "%s kaldı"
+
+msgid "%d h %d min"
+msgstr "%d sa %d dk"
+
+msgid "%d min"
+msgstr "%d dk"
+
+msgid "%d s"
+msgstr "%d sn"
+
+msgid "1 movie started"
+msgstr "1 başlanmış film"
+
+msgid "%d movies started"
+msgstr "%d başlanmış film"
+
+msgid "No movies started"
+msgstr "Başlanmış film yok"
+
+msgid "Finds movies in all folders. Press OK or the key 5 and enter a part of the title."
+msgstr "Tüm klasörlerdeki filmleri bulur. OK veya 5 tuşuna basın ve adın bir bölümünü girin."
+
+msgid "You have not watched these movies to the end:"
+msgstr "Bu filmleri sonuna kadar izlemediniz:"
+
+msgid "No movie found: %s"
+msgstr "Film bulunamadı: %s"
+
+msgid "New search"
+msgstr "Yeni arama"
+
+msgid "Open folder"
+msgstr "Klasörü aç"
+
+msgid "Search: \"%s\""
+msgstr "Arama: \"%s\""
+
+msgid "1 hit"
+msgstr "1 sonuç"
+
+msgid "%d hits"
+msgstr "%d sonuç"
+
+msgid "Show the search field"
+msgstr "Arama alanını göster"
+
+msgid "Show \"Continue watching\""
+msgstr "\"İzlemeye devam et\" göster"
+
+msgid "Continue watching: not after (days)"
+msgstr "İzlemeye devam et: en fazla (gün)"
+
+msgid "Trashcan at the end of the list"
+msgstr "Çöp kutusu listenin sonunda"
+
+msgid "HELP_Show the search field"
+msgstr "Arama alanı film listesinin ilk satırıdır. 5 tuşu ve menü aramayı bu alan olmadan da açar."
+
+msgid "HELP_Show Continue watching"
+msgstr "Tüm klasörlerden başlayıp sonuna kadar izlemediğiniz filmleri gösterir. Filmler klasörlerinde kalır, bu yalnızca bir görünümdür."
+
+msgid "HELP_Continue watching: not after (days)"
+msgstr "Bu kadar gündür izlemeye devam etmediğiniz filmler artık orada gösterilmez."
+
+msgid "HELP_Trashcan at the end of the list"
+msgstr "Kapalıysa çöp kutusu klasörlerin üstündedir."
+
+msgid "1 movie"
+msgstr "1 film"
+
+msgid "%d movies"
+msgstr "%d film"
+
+msgid "1 folder"
+msgstr "1 klasör"
+
+msgid "%d folders"
+msgstr "%d klasör"
+
+msgid "%d started"
+msgstr "%d başlanmış"
+
+msgid "%d watched"
+msgstr "%d izlenmiş"
+
+msgid "watched"
+msgstr "izlendi"
+
+msgid "This folder is empty"
+msgstr "Bu klasör boş"
+
+msgid "Show the contents of folders on the right"
+msgstr "Klasörlerin içeriğini sağda göster"
+
+msgid "HELP_Show the contents of folders"
+msgstr "İmleç bir klasörün üzerindeyken filmleri sağda görünür, en yeniler önce. Uzun liste kendiliğinden kayar. Klasörler arka planda okunur, listede gezinmek hızlı kalır."
+
+msgid "%d episodes"
+msgstr "%d bölüm"
+
+msgid "Play the next episode?"
+msgstr "Sonraki bölüm oynatılsın mı?"
+
+msgid "Ask"
+msgstr "Sor"
+
+msgid "Play after 15 seconds"
+msgstr "15 saniye sonra oynat"
+
+msgid "Group the episodes of a series"
+msgstr "Dizi bölümlerini grupla"
+
+msgid "Offer the next episode"
+msgstr "Sonraki bölümü öner"
+
+msgid "HELP_Group the episodes of a series"
+msgstr "Bir klasördeki dizi bölümleri tek satır olur. OK bu satırı sezona ve bölüme göre sıralı açar, imleç izlemediğiniz ilk bölümde durur. Dosyalar yerinde kalır. Tek bir dizi için yapılmış klasörde gruplama yapılmaz."
+
+msgid "HELP_Offer the next episode"
+msgstr "Bir bölüm bitince EMC sonrakini önerir, başka klasörlerden de. Soru, program bittiğinde, alıcının kayıt sırasında koyduğu işarette 15 saniye görünür. Oradan sonra bölüm izlenmiş sayılır. Başlıkta veya açıklamada bölüm numarası varsa çalışır."
+
+msgid "Automatic"
+msgstr "Otomatik"
+
+msgid "Move series into folders of their own"
+msgstr "Dizileri kendi klasörlerine taşı"
+
+msgid "Not all episodes could be moved."
+msgstr "Bazı bölümler taşınamadı."
+
+msgid "Move the series into a folder of its own?"
+msgstr "Dizi kendi klasörüne taşınsın mı?"
+
+msgid "%d episodes. New ones are then moved there by themselves."
+msgstr "%d bölüm. Yenileri sonra kendiliğinden oraya taşınır."
+
+msgid "Yes, move them"
+msgstr "Evet, taşı"
+
+msgid "No, do not ask again for this series"
+msgstr "Hayır, bu dizi için bir daha sorma"
+
+msgid "HELP_Move series into folders of their own"
+msgstr "Bir dizinin bölümlerini dizinin adını taşıyan klasöre koyar: aynı diskteki mevcut klasöre veya kayıtların yanında yeni bir klasöre. \"Sor\" her dizi için bir kez sorar, yeni bölümler sonra kendiliğinden oraya taşınır. \"Otomatik\" hiç sormaz, hayır dediğiniz diziler için de."

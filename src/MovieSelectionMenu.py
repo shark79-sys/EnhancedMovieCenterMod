@@ -48,6 +48,7 @@ from .EMCAutoCover import cleanTitle, searchTitles
 from .EMCHelp import EMCHelp, EMCText, tips
 from .EMCReport import createReport, lastReport
 from .EMCStartup import EMCVersion
+from .EMCLibrary import isVirtual
 from .EMCUpdate import emcUpdate
 
 cutsParser = struct.Struct('>QI')  # big-endian, 64-bit PTS and 32-bit type
@@ -145,6 +146,8 @@ class MovieMenu(Screen, E2Bookmarks, EMCBookmarks):
 
 		def add(group, name, text, function):
 			self.functions[group].append((name, text, function))
+
+		add("movie", "search", _("Search for a movie"), boundFunction(self.close, "search"))
 
 		if os.path.realpath(self.currentPath) != os.path.realpath(config.EMCMod.movie_homepath.value):
 			add("folder", "home", _("Movie home"), boundFunction(self.close, "Movie home"))
@@ -260,6 +263,12 @@ class MovieMenu(Screen, E2Bookmarks, EMCBookmarks):
 			path = mlist.hasParentPermanentSort(currentPath)
 			if path:
 				add("folder", "sortremoveparent", _("Remove permanent sort from parent"), boundFunction(self.removePermanentSort, path))
+
+		if isVirtual(currentPath):
+			# There is no such folder on the disk
+			names = ("rogue", "createlink", "createdir", "lock", "e2add", "emcadd", "sort")
+			for group in self.functions:
+				self.functions[group] = [entry for entry in self.functions[group] if entry[0] not in names]
 
 	def favourites(self):
 		return [name for name in config.EMCMod.menu_favourites.value.split(",") if name]

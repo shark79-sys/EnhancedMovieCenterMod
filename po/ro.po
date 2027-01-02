@@ -2597,3 +2597,168 @@ msgstr "Mare se citește mai ușor de departe, mic arată mai multe filme. Înch
 
 msgid "Glass"
 msgstr "Sticlă"
+
+msgid "Search for a movie ..."
+msgstr "Caută un film …"
+
+msgid "Search for a movie"
+msgstr "Caută un film"
+
+msgid "Continue watching"
+msgstr "Continuă vizionarea"
+
+msgid "Continue watching?"
+msgstr "Continui vizionarea?"
+
+msgid "Key %s"
+msgstr "Tasta %s"
+
+msgid "Searching ..."
+msgstr "Se caută …"
+
+msgid "%s left"
+msgstr "au rămas %s"
+
+msgid "%d h %d min"
+msgstr "%d h %d min"
+
+msgid "%d min"
+msgstr "%d min"
+
+msgid "%d s"
+msgstr "%d s"
+
+msgid "1 movie started"
+msgstr "1 film început"
+
+msgid "%d movies started"
+msgstr "Filme începute: %d"
+
+msgid "No movies started"
+msgstr "Niciun film început"
+
+msgid "Finds movies in all folders. Press OK or the key 5 and enter a part of the title."
+msgstr "Găsește filme în toate dosarele. Apasă OK sau tasta 5 și introdu o parte din titlu."
+
+msgid "You have not watched these movies to the end:"
+msgstr "Nu ai vizionat aceste filme până la capăt:"
+
+msgid "No movie found: %s"
+msgstr "Niciun film găsit: %s"
+
+msgid "New search"
+msgstr "Căutare nouă"
+
+msgid "Open folder"
+msgstr "Deschide dosarul"
+
+msgid "Search: \"%s\""
+msgstr "Căutare: „%s”"
+
+msgid "1 hit"
+msgstr "1 rezultat"
+
+msgid "%d hits"
+msgstr "rezultate: %d"
+
+msgid "Show the search field"
+msgstr "Afișează câmpul de căutare"
+
+msgid "Show \"Continue watching\""
+msgstr "Afișează „Continuă vizionarea”"
+
+msgid "Continue watching: not after (days)"
+msgstr "Continuă vizionarea: nu după (zile)"
+
+msgid "Trashcan at the end of the list"
+msgstr "Coșul de gunoi la sfârșitul listei"
+
+msgid "HELP_Show the search field"
+msgstr "Câmpul de căutare este primul rând din lista de filme. Tasta 5 și meniul deschid căutarea și fără el."
+
+msgid "HELP_Show Continue watching"
+msgstr "Arată din toate dosarele filmele începute și nevizionate până la capăt. Filmele rămân în dosarele lor, aceasta este doar o vedere."
+
+msgid "HELP_Continue watching: not after (days)"
+msgstr "Filmele pe care nu le-ai mai continuat de atâtea zile nu mai sunt afișate acolo."
+
+msgid "HELP_Trashcan at the end of the list"
+msgstr "Dacă este oprit, coșul de gunoi se află deasupra dosarelor."
+
+msgid "1 movie"
+msgstr "1 film"
+
+msgid "%d movies"
+msgstr "filme: %d"
+
+msgid "1 folder"
+msgstr "1 dosar"
+
+msgid "%d folders"
+msgstr "dosare: %d"
+
+msgid "%d started"
+msgstr "începute: %d"
+
+msgid "%d watched"
+msgstr "vizionate: %d"
+
+msgid "watched"
+msgstr "vizionat"
+
+msgid "This folder is empty"
+msgstr "Acest dosar este gol"
+
+msgid "Show the contents of folders on the right"
+msgstr "Afișează conținutul dosarelor în dreapta"
+
+msgid "HELP_Show the contents of folders"
+msgstr "Când cursorul este pe un dosar, filmele lui apar în dreapta, cele mai noi primele. O listă lungă se derulează singură. Dosarele sunt citite în fundal, navigarea rămâne rapidă."
+
+msgid "%d episodes"
+msgstr "episoade: %d"
+
+msgid "Play the next episode?"
+msgstr "Redați episodul următor?"
+
+msgid "Ask"
+msgstr "Întreabă"
+
+msgid "Play after 15 seconds"
+msgstr "Redă după 15 secunde"
+
+msgid "Group the episodes of a series"
+msgstr "Grupează episoadele unui serial"
+
+msgid "Offer the next episode"
+msgstr "Oferă episodul următor"
+
+msgid "HELP_Group the episodes of a series"
+msgstr "Episoadele unui serial dintr-un dosar devin un singur rând. OK îl deschide, sortat după sezon și episod, cu cursorul pe primul nevizionat. Fișierele rămân unde sunt. Într-un dosar făcut pentru un singur serial nu se grupează nimic."
+
+msgid "HELP_Offer the next episode"
+msgstr "La sfârșitul unui episod, EMC îl oferă pe următorul, și din alte dosare. Întrebarea apare timp de 15 secunde când se termină emisiunea, la marcajul pus de receptor în timpul înregistrării. De acolo episodul este considerat vizionat. Funcționează dacă titlul sau descrierea conține numărul episodului."
+
+msgid "Automatic"
+msgstr "Automat"
+
+msgid "Move series into folders of their own"
+msgstr "Mută serialele în dosare proprii"
+
+msgid "Not all episodes could be moved."
+msgstr "Nu toate episoadele au putut fi mutate."
+
+msgid "Move the series into a folder of its own?"
+msgstr "Muți serialul într-un dosar propriu?"
+
+msgid "%d episodes. New ones are then moved there by themselves."
+msgstr "Episoade: %d. Cele noi vor fi mutate apoi acolo singure."
+
+msgid "Yes, move them"
+msgstr "Da, mută"
+
+msgid "No, do not ask again for this series"
+msgstr "Nu, nu mai întreba pentru acest serial"
+
+msgid "HELP_Move series into folders of their own"
+msgstr "Pune episoadele unui serial într-un dosar cu numele lui: unul existent pe același disc sau unul nou lângă înregistrări. \"Întreabă\" întreabă o dată pentru fiecare serial, episoadele noi sunt mutate apoi singure. \"Automat\" nu întreabă niciodată, nici pentru un serial refuzat."

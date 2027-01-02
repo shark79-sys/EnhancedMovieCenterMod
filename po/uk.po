@@ -2652,3 +2652,168 @@ msgstr "Великий легше читати здалеку, дрібний п
 
 msgid "Glass"
 msgstr "Скло"
+
+msgid "Search for a movie ..."
+msgstr "Знайти фільм …"
+
+msgid "Search for a movie"
+msgstr "Знайти фільм"
+
+msgid "Continue watching"
+msgstr "Продовжити перегляд"
+
+msgid "Continue watching?"
+msgstr "Продовжити перегляд?"
+
+msgid "Key %s"
+msgstr "Кнопка %s"
+
+msgid "Searching ..."
+msgstr "Пошук …"
+
+msgid "%s left"
+msgstr "залишилося %s"
+
+msgid "%d h %d min"
+msgstr "%d год %d хв"
+
+msgid "%d min"
+msgstr "%d хв"
+
+msgid "%d s"
+msgstr "%d с"
+
+msgid "1 movie started"
+msgstr "1 розпочатий фільм"
+
+msgid "%d movies started"
+msgstr "Розпочаті фільми: %d"
+
+msgid "No movies started"
+msgstr "Немає розпочатих фільмів"
+
+msgid "Finds movies in all folders. Press OK or the key 5 and enter a part of the title."
+msgstr "Знаходить фільми в усіх теках. Натисніть OK або кнопку 5 і введіть частину назви."
+
+msgid "You have not watched these movies to the end:"
+msgstr "Ці фільми ви ще не додивилися:"
+
+msgid "No movie found: %s"
+msgstr "Фільм не знайдено: %s"
+
+msgid "New search"
+msgstr "Новий пошук"
+
+msgid "Open folder"
+msgstr "Відкрити теку"
+
+msgid "Search: \"%s\""
+msgstr "Пошук: «%s»"
+
+msgid "1 hit"
+msgstr "1 результат"
+
+msgid "%d hits"
+msgstr "результати: %d"
+
+msgid "Show the search field"
+msgstr "Показувати поле пошуку"
+
+msgid "Show \"Continue watching\""
+msgstr "Показувати «Продовжити перегляд»"
+
+msgid "Continue watching: not after (days)"
+msgstr "Продовжити перегляд: не довше (днів)"
+
+msgid "Trashcan at the end of the list"
+msgstr "Смітник у кінці списку"
+
+msgid "HELP_Show the search field"
+msgstr "Поле пошуку це перший рядок списку фільмів. Кнопка 5 і меню відкривають пошук і без нього."
+
+msgid "HELP_Show Continue watching"
+msgstr "Показує з усіх тек фільми, які ви почали й не додивилися. Фільми залишаються у своїх теках, це лише вигляд."
+
+msgid "HELP_Continue watching: not after (days)"
+msgstr "Фільми, які ви стільки днів не дивилися далі, там більше не показуються."
+
+msgid "HELP_Trashcan at the end of the list"
+msgstr "Якщо вимкнено, смітник розташований над теками."
+
+msgid "1 movie"
+msgstr "1 фільм"
+
+msgid "%d movies"
+msgstr "фільми: %d"
+
+msgid "1 folder"
+msgstr "1 тека"
+
+msgid "%d folders"
+msgstr "теки: %d"
+
+msgid "%d started"
+msgstr "розпочаті: %d"
+
+msgid "%d watched"
+msgstr "переглянуті: %d"
+
+msgid "watched"
+msgstr "переглянуто"
+
+msgid "This folder is empty"
+msgstr "Ця тека порожня"
+
+msgid "Show the contents of folders on the right"
+msgstr "Показувати вміст тек праворуч"
+
+msgid "HELP_Show the contents of folders"
+msgstr "Коли курсор стоїть на теці, праворуч показано її фільми, спочатку нові. Довгий список прокручується сам. Теки читаються у фоні, переміщення списком залишається швидким."
+
+msgid "%d episodes"
+msgstr "серії: %d"
+
+msgid "Play the next episode?"
+msgstr "Відтворити наступну серію?"
+
+msgid "Ask"
+msgstr "Запитувати"
+
+msgid "Play after 15 seconds"
+msgstr "Відтворити через 15 секунд"
+
+msgid "Group the episodes of a series"
+msgstr "Групувати серії серіалу"
+
+msgid "Offer the next episode"
+msgstr "Пропонувати наступну серію"
+
+msgid "HELP_Group the episodes of a series"
+msgstr "Серії одного серіалу в папці стають одним рядком. OK відкриває його з сортуванням за сезоном і серією, курсор стоїть на першій непереглянутій. Файли залишаються на своїх місцях. У папці, створеній для одного серіалу, нічого не групується."
+
+msgid "HELP_Offer the next episode"
+msgstr "Коли серія закінчується, EMC пропонує наступну, також з інших папок. Запитання показується 15 секунд, коли передача закінчується, біля позначки, яку ресивер ставить під час запису. Від цього місця серія вважається переглянутою. Це працює, якщо в назві або описі є номер серії."
+
+msgid "Automatic"
+msgstr "Автоматично"
+
+msgid "Move series into folders of their own"
+msgstr "Переміщувати серіали в окремі папки"
+
+msgid "Not all episodes could be moved."
+msgstr "Не всі серії вдалося перемістити."
+
+msgid "Move the series into a folder of its own?"
+msgstr "Перемістити серіал в окрему папку?"
+
+msgid "%d episodes. New ones are then moved there by themselves."
+msgstr "Серії: %d. Нові потім потраплятимуть туди самі."
+
+msgid "Yes, move them"
+msgstr "Так, перемістити"
+
+msgid "No, do not ask again for this series"
+msgstr "Ні, більше не питати про цей серіал"
+
+msgid "HELP_Move series into folders of their own"
+msgstr "Розміщує серії серіалу в папці з його назвою: в наявній на тому самому диску або в новій поруч із записами. \"Запитувати\" питає один раз для кожного серіалу, нові серії потім потрапляють туди самі. \"Автоматично\" ніколи не питає, навіть про серіал, від якого ви відмовилися."

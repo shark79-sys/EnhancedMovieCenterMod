@@ -2705,3 +2705,168 @@ msgstr "Didelis geriau įskaitomas iš toli, mažas rodo daugiau filmų. Matoma 
 
 msgid "Glass"
 msgstr "Stiklas"
+
+msgid "Search for a movie ..."
+msgstr "Ieškoti filmo …"
+
+msgid "Search for a movie"
+msgstr "Ieškoti filmo"
+
+msgid "Continue watching"
+msgstr "Žiūrėti toliau"
+
+msgid "Continue watching?"
+msgstr "Žiūrėti toliau?"
+
+msgid "Key %s"
+msgstr "Mygtukas %s"
+
+msgid "Searching ..."
+msgstr "Ieškoma …"
+
+msgid "%s left"
+msgstr "liko %s"
+
+msgid "%d h %d min"
+msgstr "%d val. %d min"
+
+msgid "%d min"
+msgstr "%d min"
+
+msgid "%d s"
+msgstr "%d s"
+
+msgid "1 movie started"
+msgstr "1 pradėtas filmas"
+
+msgid "%d movies started"
+msgstr "Pradėti filmai: %d"
+
+msgid "No movies started"
+msgstr "Nėra pradėtų filmų"
+
+msgid "Finds movies in all folders. Press OK or the key 5 and enter a part of the title."
+msgstr "Randa filmus visuose aplankuose. Paspauskite OK arba mygtuką 5 ir įveskite pavadinimo dalį."
+
+msgid "You have not watched these movies to the end:"
+msgstr "Šių filmų dar nebaigėte žiūrėti:"
+
+msgid "No movie found: %s"
+msgstr "Filmas nerastas: %s"
+
+msgid "New search"
+msgstr "Nauja paieška"
+
+msgid "Open folder"
+msgstr "Atidaryti aplanką"
+
+msgid "Search: \"%s\""
+msgstr "Paieška: „%s“"
+
+msgid "1 hit"
+msgstr "1 rezultatas"
+
+msgid "%d hits"
+msgstr "rezultatai: %d"
+
+msgid "Show the search field"
+msgstr "Rodyti paieškos lauką"
+
+msgid "Show \"Continue watching\""
+msgstr "Rodyti „Žiūrėti toliau“"
+
+msgid "Continue watching: not after (days)"
+msgstr "Žiūrėti toliau: ne ilgiau kaip (dienos)"
+
+msgid "Trashcan at the end of the list"
+msgstr "Šiukšliadėžė sąrašo pabaigoje"
+
+msgid "HELP_Show the search field"
+msgstr "Paieškos laukas yra pirmoji filmų sąrašo eilutė. Mygtukas 5 ir meniu atveria paiešką ir be jo."
+
+msgid "HELP_Show Continue watching"
+msgstr "Rodo visų aplankų filmus, kuriuos pradėjote, bet nebaigėte žiūrėti. Filmai lieka savo aplankuose, tai tik rodinys."
+
+msgid "HELP_Continue watching: not after (days)"
+msgstr "Filmai, kurių tiek dienų nežiūrėjote toliau, ten neberodomi."
+
+msgid "HELP_Trashcan at the end of the list"
+msgstr "Kai išjungta, šiukšliadėžė yra virš aplankų."
+
+msgid "1 movie"
+msgstr "1 filmas"
+
+msgid "%d movies"
+msgstr "filmai: %d"
+
+msgid "1 folder"
+msgstr "1 aplankas"
+
+msgid "%d folders"
+msgstr "aplankai: %d"
+
+msgid "%d started"
+msgstr "pradėti: %d"
+
+msgid "%d watched"
+msgstr "peržiūrėti: %d"
+
+msgid "watched"
+msgstr "peržiūrėtas"
+
+msgid "This folder is empty"
+msgstr "Šis aplankas tuščias"
+
+msgid "Show the contents of folders on the right"
+msgstr "Rodyti aplankų turinį dešinėje"
+
+msgid "HELP_Show the contents of folders"
+msgstr "Kai žymeklis yra ant aplanko, dešinėje rodomi jo filmai, naujausi pirmi. Ilgas sąrašas slenka pats. Aplankai skaitomi fone, todėl sąrašas lieka greitas."
+
+msgid "%d episodes"
+msgstr "serijos: %d"
+
+msgid "Play the next episode?"
+msgstr "Leisti kitą seriją?"
+
+msgid "Ask"
+msgstr "Klausti"
+
+msgid "Play after 15 seconds"
+msgstr "Leisti po 15 sekundžių"
+
+msgid "Group the episodes of a series"
+msgstr "Grupuoti serialo serijas"
+
+msgid "Offer the next episode"
+msgstr "Siūlyti kitą seriją"
+
+msgid "HELP_Group the episodes of a series"
+msgstr "Vieno aplanko serialo serijos tampa viena eilute. OK ją atidaro, surūšiuotą pagal sezoną ir seriją, o žymeklis stovi ties pirma nežiūrėta. Failai lieka savo vietoje. Vienam serialui skirtame aplanke niekas negrupuojama."
+
+msgid "HELP_Offer the next episode"
+msgstr "Serijai pasibaigus EMC pasiūlo kitą, taip pat iš kitų aplankų. Klausimas rodomas 15 sekundžių, kai laida baigiasi, ties žyma, kurią imtuvas deda įrašinėdamas. Nuo tos vietos serija laikoma peržiūrėta. Tai veikia, jei pavadinime arba aprašyme yra serijos numeris."
+
+msgid "Automatic"
+msgstr "Automatiškai"
+
+msgid "Move series into folders of their own"
+msgstr "Perkelti serialus į atskirus aplankus"
+
+msgid "Not all episodes could be moved."
+msgstr "Ne visas serijas pavyko perkelti."
+
+msgid "Move the series into a folder of its own?"
+msgstr "Perkelti serialą į atskirą aplanką?"
+
+msgid "%d episodes. New ones are then moved there by themselves."
+msgstr "Serijos: %d. Naujos vėliau ten pateks pačios."
+
+msgid "Yes, move them"
+msgstr "Taip, perkelti"
+
+msgid "No, do not ask again for this series"
+msgstr "Ne, daugiau neklausti dėl šio serialo"
+
+msgid "HELP_Move series into folders of their own"
+msgstr "Sudeda serialo serijas į aplanką su jo pavadinimu: į esamą tame pačiame diske arba į naują šalia įrašų. \"Klausti\" klausia vieną kartą dėl kiekvieno serialo, naujos serijos vėliau ten patenka pačios. \"Automatiškai\" niekada neklausia, net ir dėl serialo, kurio atsisakėte."

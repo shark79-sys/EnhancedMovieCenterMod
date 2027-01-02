@@ -2646,3 +2646,168 @@ msgstr "大字从远处更易阅读，小字可显示更多影片。关闭并重
 
 msgid "Glass"
 msgstr "玻璃"
+
+msgid "Search for a movie ..."
+msgstr "搜索影片 …"
+
+msgid "Search for a movie"
+msgstr "搜索影片"
+
+msgid "Continue watching"
+msgstr "继续观看"
+
+msgid "Continue watching?"
+msgstr "继续观看？"
+
+msgid "Key %s"
+msgstr "按键 %s"
+
+msgid "Searching ..."
+msgstr "正在搜索 …"
+
+msgid "%s left"
+msgstr "剩余 %s"
+
+msgid "%d h %d min"
+msgstr "%d 小时 %d 分钟"
+
+msgid "%d min"
+msgstr "%d 分钟"
+
+msgid "%d s"
+msgstr "%d 秒"
+
+msgid "1 movie started"
+msgstr "1 部未看完的影片"
+
+msgid "%d movies started"
+msgstr "%d 部未看完的影片"
+
+msgid "No movies started"
+msgstr "没有未看完的影片"
+
+msgid "Finds movies in all folders. Press OK or the key 5 and enter a part of the title."
+msgstr "在所有文件夹中查找影片。按 OK 或数字键 5，输入片名的一部分。"
+
+msgid "You have not watched these movies to the end:"
+msgstr "这些影片您还没有看完："
+
+msgid "No movie found: %s"
+msgstr "未找到影片：%s"
+
+msgid "New search"
+msgstr "新搜索"
+
+msgid "Open folder"
+msgstr "打开文件夹"
+
+msgid "Search: \"%s\""
+msgstr "搜索：“%s”"
+
+msgid "1 hit"
+msgstr "1 个结果"
+
+msgid "%d hits"
+msgstr "%d 个结果"
+
+msgid "Show the search field"
+msgstr "显示搜索栏"
+
+msgid "Show \"Continue watching\""
+msgstr "显示“继续观看”"
+
+msgid "Continue watching: not after (days)"
+msgstr "继续观看：最长保留（天）"
+
+msgid "Trashcan at the end of the list"
+msgstr "垃圾桶放在列表末尾"
+
+msgid "HELP_Show the search field"
+msgstr "搜索栏是影片列表的第一行。即使不显示，也可以用数字键 5 和菜单打开搜索。"
+
+msgid "HELP_Show Continue watching"
+msgstr "显示所有文件夹中已开始但没有看完的影片。影片仍保留在原文件夹中，这里只是一个视图。"
+
+msgid "HELP_Continue watching: not after (days)"
+msgstr "超过这个天数没有继续观看的影片不再显示在那里。"
+
+msgid "HELP_Trashcan at the end of the list"
+msgstr "关闭时，垃圾桶位于文件夹上方。"
+
+msgid "1 movie"
+msgstr "1 部影片"
+
+msgid "%d movies"
+msgstr "%d 部影片"
+
+msgid "1 folder"
+msgstr "1 个文件夹"
+
+msgid "%d folders"
+msgstr "%d 个文件夹"
+
+msgid "%d started"
+msgstr "%d 部未看完"
+
+msgid "%d watched"
+msgstr "%d 部已看"
+
+msgid "watched"
+msgstr "已看"
+
+msgid "This folder is empty"
+msgstr "此文件夹为空"
+
+msgid "Show the contents of folders on the right"
+msgstr "在右侧显示文件夹内容"
+
+msgid "HELP_Show the contents of folders"
+msgstr "光标位于文件夹上时，右侧显示其中的影片，最新的在前。列表较长时会自动滚动。文件夹在后台读取，浏览列表仍然很快。"
+
+msgid "%d episodes"
+msgstr "%d 集"
+
+msgid "Play the next episode?"
+msgstr "播放下一集？"
+
+msgid "Ask"
+msgstr "询问"
+
+msgid "Play after 15 seconds"
+msgstr "15 秒后播放"
+
+msgid "Group the episodes of a series"
+msgstr "合并剧集的各集"
+
+msgid "Offer the next episode"
+msgstr "提供下一集"
+
+msgid "HELP_Group the episodes of a series"
+msgstr "同一文件夹中一部剧的各集合并为一行。按 OK 打开，按季和集排序，光标停在第一个未观看的剧集上。文件保持原位。专为一部剧建立的文件夹中不会合并。"
+
+msgid "HELP_Offer the next episode"
+msgstr "一集结束后，EMC 提供下一集，也包括其他文件夹中的。节目结束时，在接收机录制时设置的标记处，询问会显示 15 秒。从该处起，该集视为已观看。标题或描述中有集数时才有效。"
+
+msgid "Automatic"
+msgstr "自动"
+
+msgid "Move series into folders of their own"
+msgstr "将剧集移到各自的文件夹"
+
+msgid "Not all episodes could be moved."
+msgstr "部分剧集无法移动。"
+
+msgid "Move the series into a folder of its own?"
+msgstr "将该剧移到单独的文件夹？"
+
+msgid "%d episodes. New ones are then moved there by themselves."
+msgstr "%d 集。之后新的剧集会自动移到那里。"
+
+msgid "Yes, move them"
+msgstr "是，移动"
+
+msgid "No, do not ask again for this series"
+msgstr "否，不再询问此剧"
+
+msgid "HELP_Move series into folders of their own"
+msgstr "将一部剧的各集放入以剧名命名的文件夹：同一磁盘上已有的，或在录像旁新建的。“询问”对每部剧只问一次，之后新剧集会自动移入。“自动”从不询问，包括您曾拒绝的剧。"

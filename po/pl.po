@@ -2642,3 +2642,168 @@ msgstr "Duży tekst jest czytelniejszy z daleka, mały pokazuje więcej filmów.
 
 msgid "Glass"
 msgstr "Szkło"
+
+msgid "Search for a movie ..."
+msgstr "Szukaj filmu …"
+
+msgid "Search for a movie"
+msgstr "Szukaj filmu"
+
+msgid "Continue watching"
+msgstr "Oglądaj dalej"
+
+msgid "Continue watching?"
+msgstr "Oglądać dalej?"
+
+msgid "Key %s"
+msgstr "Klawisz %s"
+
+msgid "Searching ..."
+msgstr "Szukanie …"
+
+msgid "%s left"
+msgstr "zostało %s"
+
+msgid "%d h %d min"
+msgstr "%d godz. %d min"
+
+msgid "%d min"
+msgstr "%d min"
+
+msgid "%d s"
+msgstr "%d s"
+
+msgid "1 movie started"
+msgstr "1 rozpoczęty film"
+
+msgid "%d movies started"
+msgstr "Rozpoczęte filmy: %d"
+
+msgid "No movies started"
+msgstr "Brak rozpoczętych filmów"
+
+msgid "Finds movies in all folders. Press OK or the key 5 and enter a part of the title."
+msgstr "Znajduje filmy we wszystkich folderach. Naciśnij OK lub klawisz 5 i wpisz część tytułu."
+
+msgid "You have not watched these movies to the end:"
+msgstr "Tych filmów jeszcze nie obejrzano do końca:"
+
+msgid "No movie found: %s"
+msgstr "Nie znaleziono filmu: %s"
+
+msgid "New search"
+msgstr "Nowe szukanie"
+
+msgid "Open folder"
+msgstr "Otwórz folder"
+
+msgid "Search: \"%s\""
+msgstr "Szukanie: „%s”"
+
+msgid "1 hit"
+msgstr "1 wynik"
+
+msgid "%d hits"
+msgstr "wyniki: %d"
+
+msgid "Show the search field"
+msgstr "Pokaż pole wyszukiwania"
+
+msgid "Show \"Continue watching\""
+msgstr "Pokaż „Oglądaj dalej”"
+
+msgid "Continue watching: not after (days)"
+msgstr "Oglądaj dalej: nie dłużej niż (dni)"
+
+msgid "Trashcan at the end of the list"
+msgstr "Kosz na końcu listy"
+
+msgid "HELP_Show the search field"
+msgstr "Pole wyszukiwania to pierwszy wiersz listy filmów. Klawisz 5 i menu otwierają wyszukiwanie także bez tego pola."
+
+msgid "HELP_Show Continue watching"
+msgstr "Pokazuje filmy ze wszystkich folderów, które zaczęto i nie obejrzano do końca. Filmy zostają w swoich folderach, to tylko widok."
+
+msgid "HELP_Continue watching: not after (days)"
+msgstr "Filmy nieoglądane dalej przez tyle dni nie są tam już pokazywane."
+
+msgid "HELP_Trashcan at the end of the list"
+msgstr "Gdy wyłączone, kosz jest nad folderami."
+
+msgid "1 movie"
+msgstr "1 film"
+
+msgid "%d movies"
+msgstr "filmy: %d"
+
+msgid "1 folder"
+msgstr "1 folder"
+
+msgid "%d folders"
+msgstr "foldery: %d"
+
+msgid "%d started"
+msgstr "rozpoczęte: %d"
+
+msgid "%d watched"
+msgstr "obejrzane: %d"
+
+msgid "watched"
+msgstr "obejrzany"
+
+msgid "This folder is empty"
+msgstr "Ten folder jest pusty"
+
+msgid "Show the contents of folders on the right"
+msgstr "Pokaż zawartość folderów po prawej"
+
+msgid "HELP_Show the contents of folders"
+msgstr "Gdy kursor jest na folderze, po prawej widać jego filmy, najnowsze na początku. Długa lista przewija się sama. Foldery są czytane w tle, przewijanie listy pozostaje szybkie."
+
+msgid "%d episodes"
+msgstr "odcinki: %d"
+
+msgid "Play the next episode?"
+msgstr "Odtworzyć następny odcinek?"
+
+msgid "Ask"
+msgstr "Pytaj"
+
+msgid "Play after 15 seconds"
+msgstr "Odtwórz po 15 sekundach"
+
+msgid "Group the episodes of a series"
+msgstr "Grupuj odcinki serialu"
+
+msgid "Offer the next episode"
+msgstr "Proponuj następny odcinek"
+
+msgid "HELP_Group the episodes of a series"
+msgstr "Odcinki serialu w jednym folderze stają się jednym wierszem. OK otwiera go, z sortowaniem według sezonu i odcinka, a kursor stoi na pierwszym nieobejrzanym. Pliki pozostają na swoim miejscu. W folderze przeznaczonym dla jednego serialu nic nie jest grupowane."
+
+msgid "HELP_Offer the next episode"
+msgstr "Po zakończeniu odcinka EMC proponuje następny, także z innych folderów. Pytanie pojawia się na 15 sekund, gdy program się kończy, przy znaczniku ustawianym przez odbiornik podczas nagrywania. Od tego miejsca odcinek liczy się jako obejrzany. Działa to, gdy tytuł lub opis zawiera numer odcinka."
+
+msgid "Automatic"
+msgstr "Automatycznie"
+
+msgid "Move series into folders of their own"
+msgstr "Przenoś seriale do własnych folderów"
+
+msgid "Not all episodes could be moved."
+msgstr "Nie udało się przenieść wszystkich odcinków."
+
+msgid "Move the series into a folder of its own?"
+msgstr "Przenieść serial do własnego folderu?"
+
+msgid "%d episodes. New ones are then moved there by themselves."
+msgstr "Odcinki: %d. Nowe będą potem trafiać tam same."
+
+msgid "Yes, move them"
+msgstr "Tak, przenieś"
+
+msgid "No, do not ask again for this series"
+msgstr "Nie, nie pytaj więcej o ten serial"
+
+msgid "HELP_Move series into folders of their own"
+msgstr "Umieszcza odcinki serialu w folderze z jego nazwą: w istniejącym na tym samym dysku albo w nowym obok nagrań. \"Pytaj\" pyta raz dla każdego serialu, nowe odcinki trafiają potem do folderu same. \"Automatycznie\" nigdy nie pyta, także o serial, dla którego wybrano nie."

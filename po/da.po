@@ -2639,3 +2639,168 @@ msgstr "Stor er lettere at læse på afstand, lille viser flere film. Luk EMC og
 
 msgid "Glass"
 msgstr "Glas"
+
+msgid "Search for a movie ..."
+msgstr "Søg efter film …"
+
+msgid "Search for a movie"
+msgstr "Søg efter film"
+
+msgid "Continue watching"
+msgstr "Se videre"
+
+msgid "Continue watching?"
+msgstr "Se videre?"
+
+msgid "Key %s"
+msgstr "Tast %s"
+
+msgid "Searching ..."
+msgstr "Søger …"
+
+msgid "%s left"
+msgstr "%s tilbage"
+
+msgid "%d h %d min"
+msgstr "%d t %d min"
+
+msgid "%d min"
+msgstr "%d min"
+
+msgid "%d s"
+msgstr "%d s"
+
+msgid "1 movie started"
+msgstr "1 påbegyndt film"
+
+msgid "%d movies started"
+msgstr "%d påbegyndte film"
+
+msgid "No movies started"
+msgstr "Ingen påbegyndte film"
+
+msgid "Finds movies in all folders. Press OK or the key 5 and enter a part of the title."
+msgstr "Finder film i alle mapper. Tryk på OK eller tast 5, og indtast en del af titlen."
+
+msgid "You have not watched these movies to the end:"
+msgstr "Disse film har du ikke set færdig:"
+
+msgid "No movie found: %s"
+msgstr "Ingen film fundet: %s"
+
+msgid "New search"
+msgstr "Ny søgning"
+
+msgid "Open folder"
+msgstr "Åbn mappe"
+
+msgid "Search: \"%s\""
+msgstr "Søgning: \"%s\""
+
+msgid "1 hit"
+msgstr "1 resultat"
+
+msgid "%d hits"
+msgstr "%d resultater"
+
+msgid "Show the search field"
+msgstr "Vis søgefeltet"
+
+msgid "Show \"Continue watching\""
+msgstr "Vis \"Se videre\""
+
+msgid "Continue watching: not after (days)"
+msgstr "Se videre: ikke efter (dage)"
+
+msgid "Trashcan at the end of the list"
+msgstr "Skraldespand sidst på listen"
+
+msgid "HELP_Show the search field"
+msgstr "Søgefeltet er den første række i filmlisten. Tast 5 og menuen åbner også søgningen uden feltet."
+
+msgid "HELP_Show Continue watching"
+msgstr "Viser film fra alle mapper, som du er begyndt på og ikke har set færdig. Filmene bliver i deres mapper, dette er kun en visning."
+
+msgid "HELP_Continue watching: not after (days)"
+msgstr "Film, som du ikke har set videre på i så mange dage, vises ikke længere der."
+
+msgid "HELP_Trashcan at the end of the list"
+msgstr "Når dette er slået fra, står skraldespanden over mapperne."
+
+msgid "1 movie"
+msgstr "1 film"
+
+msgid "%d movies"
+msgstr "%d film"
+
+msgid "1 folder"
+msgstr "1 mappe"
+
+msgid "%d folders"
+msgstr "%d mapper"
+
+msgid "%d started"
+msgstr "%d påbegyndt"
+
+msgid "%d watched"
+msgstr "%d set"
+
+msgid "watched"
+msgstr "set"
+
+msgid "This folder is empty"
+msgstr "Denne mappe er tom"
+
+msgid "Show the contents of folders on the right"
+msgstr "Vis indholdet af mapper til højre"
+
+msgid "HELP_Show the contents of folders"
+msgstr "Når markøren står på en mappe, vises dens film til højre, de nyeste først. En lang liste ruller af sig selv. Mapperne læses i baggrunden, så listen forbliver hurtig."
+
+msgid "%d episodes"
+msgstr "%d afsnit"
+
+msgid "Play the next episode?"
+msgstr "Afspil næste afsnit?"
+
+msgid "Ask"
+msgstr "Spørg"
+
+msgid "Play after 15 seconds"
+msgstr "Afspil efter 15 sekunder"
+
+msgid "Group the episodes of a series"
+msgstr "Saml afsnit af en serie"
+
+msgid "Offer the next episode"
+msgstr "Tilbyd næste afsnit"
+
+msgid "HELP_Group the episodes of a series"
+msgstr "Afsnit af en serie i en mappe bliver til én linje. OK åbner den, sorteret efter sæson og afsnit, med markøren på det første, du ikke har set. Filerne bliver, hvor de er. I en mappe, der er lavet til én serie, samles intet."
+
+msgid "HELP_Offer the next episode"
+msgstr "Når et afsnit er slut, tilbyder EMC det næste, også fra andre mapper. Spørgsmålet vises i 15 sekunder, når udsendelsen slutter, ved det mærke modtageren sætter under optagelsen. Derfra tæller afsnittet som set. Det virker, hvis titlen eller beskrivelsen indeholder afsnittets nummer."
+
+msgid "Automatic"
+msgstr "Automatisk"
+
+msgid "Move series into folders of their own"
+msgstr "Flyt serier til deres egne mapper"
+
+msgid "Not all episodes could be moved."
+msgstr "Ikke alle afsnit kunne flyttes."
+
+msgid "Move the series into a folder of its own?"
+msgstr "Flyt serien til sin egen mappe?"
+
+msgid "%d episodes. New ones are then moved there by themselves."
+msgstr "%d afsnit. Nye flyttes derefter dertil af sig selv."
+
+msgid "Yes, move them"
+msgstr "Ja, flyt"
+
+msgid "No, do not ask again for this series"
+msgstr "Nej, spørg ikke igen om denne serie"
+
+msgid "HELP_Move series into folders of their own"
+msgstr "Lægger afsnittene af en serie i en mappe med dens navn: en eksisterende på samme disk eller en ny ved siden af optagelserne. \"Spørg\" spørger én gang for hver serie, nye afsnit flyttes derefter af sig selv. \"Automatisk\" spørger aldrig, heller ikke om en serie, du har sagt nej til."

@@ -2720,3 +2720,168 @@ msgstr "A nagy távolról jobban olvasható, a kicsi több filmet mutat. Az EMC 
 
 msgid "Glass"
 msgstr "Üveg"
+
+msgid "Search for a movie ..."
+msgstr "Film keresése …"
+
+msgid "Search for a movie"
+msgstr "Film keresése"
+
+msgid "Continue watching"
+msgstr "Megtekintés folytatása"
+
+msgid "Continue watching?"
+msgstr "Folytatja a megtekintést?"
+
+msgid "Key %s"
+msgstr "%s gomb"
+
+msgid "Searching ..."
+msgstr "Keresés …"
+
+msgid "%s left"
+msgstr "még %s"
+
+msgid "%d h %d min"
+msgstr "%d ó %d perc"
+
+msgid "%d min"
+msgstr "%d perc"
+
+msgid "%d s"
+msgstr "%d mp"
+
+msgid "1 movie started"
+msgstr "1 elkezdett film"
+
+msgid "%d movies started"
+msgstr "%d elkezdett film"
+
+msgid "No movies started"
+msgstr "Nincs elkezdett film"
+
+msgid "Finds movies in all folders. Press OK or the key 5 and enter a part of the title."
+msgstr "Minden mappában keres filmeket. Nyomja meg az OK vagy az 5 gombot, és írja be a cím egy részét."
+
+msgid "You have not watched these movies to the end:"
+msgstr "Ezeket a filmeket még nem nézte végig:"
+
+msgid "No movie found: %s"
+msgstr "Nem található film: %s"
+
+msgid "New search"
+msgstr "Új keresés"
+
+msgid "Open folder"
+msgstr "Mappa megnyitása"
+
+msgid "Search: \"%s\""
+msgstr "Keresés: „%s”"
+
+msgid "1 hit"
+msgstr "1 találat"
+
+msgid "%d hits"
+msgstr "%d találat"
+
+msgid "Show the search field"
+msgstr "Keresőmező megjelenítése"
+
+msgid "Show \"Continue watching\""
+msgstr "„Megtekintés folytatása” megjelenítése"
+
+msgid "Continue watching: not after (days)"
+msgstr "Megtekintés folytatása: legfeljebb (nap)"
+
+msgid "Trashcan at the end of the list"
+msgstr "Kuka a lista végén"
+
+msgid "HELP_Show the search field"
+msgstr "A keresőmező a filmlista első sora. Az 5 gomb és a menü a mező nélkül is megnyitja a keresést."
+
+msgid "HELP_Show Continue watching"
+msgstr "Minden mappából megmutatja az elkezdett, de végig nem nézett filmeket. A filmek a mappáikban maradnak, ez csak egy nézet."
+
+msgid "HELP_Continue watching: not after (days)"
+msgstr "Azok a filmek, amelyeket ennyi napja nem nézett tovább, már nem jelennek meg itt."
+
+msgid "HELP_Trashcan at the end of the list"
+msgstr "Ha ki van kapcsolva, a kuka a mappák felett van."
+
+msgid "1 movie"
+msgstr "1 film"
+
+msgid "%d movies"
+msgstr "%d film"
+
+msgid "1 folder"
+msgstr "1 mappa"
+
+msgid "%d folders"
+msgstr "%d mappa"
+
+msgid "%d started"
+msgstr "%d elkezdett"
+
+msgid "%d watched"
+msgstr "%d megnézett"
+
+msgid "watched"
+msgstr "megnézve"
+
+msgid "This folder is empty"
+msgstr "Ez a mappa üres"
+
+msgid "Show the contents of folders on the right"
+msgstr "Mappák tartalmának megjelenítése jobb oldalon"
+
+msgid "HELP_Show the contents of folders"
+msgstr "Ha a kurzor egy mappán áll, jobb oldalon a filmjei láthatók, a legújabbak elöl. A hosszú lista magától gördül. A mappákat a háttérben olvassa be, a lapozás gyors marad."
+
+msgid "%d episodes"
+msgstr "%d epizód"
+
+msgid "Play the next episode?"
+msgstr "Lejátsszam a következő epizódot?"
+
+msgid "Ask"
+msgstr "Kérdezzen rá"
+
+msgid "Play after 15 seconds"
+msgstr "Lejátszás 15 másodperc után"
+
+msgid "Group the episodes of a series"
+msgstr "Sorozatok epizódjainak csoportosítása"
+
+msgid "Offer the next episode"
+msgstr "Következő epizód felajánlása"
+
+msgid "HELP_Group the episodes of a series"
+msgstr "Egy sorozat egy mappában lévő epizódjai egyetlen sorba kerülnek. Az OK megnyitja, évad és epizód szerint rendezve, a kurzor az első meg nem nézett epizódon áll. A fájlok a helyükön maradnak. Az egyetlen sorozatnak szánt mappában nincs csoportosítás."
+
+msgid "HELP_Offer the next episode"
+msgstr "Egy epizód végén az EMC felajánlja a következőt, más mappákból is. A kérdés 15 másodpercig látható, amikor a műsor véget ér, annál a jelölésnél, amelyet a vevő felvétel közben helyez el. Onnantól az epizód megnézettnek számít. Akkor működik, ha a cím vagy a leírás tartalmazza az epizód számát."
+
+msgid "Automatic"
+msgstr "Automatikus"
+
+msgid "Move series into folders of their own"
+msgstr "Sorozatok áthelyezése saját mappába"
+
+msgid "Not all episodes could be moved."
+msgstr "Nem minden epizódot sikerült áthelyezni."
+
+msgid "Move the series into a folder of its own?"
+msgstr "Áthelyezi a sorozatot saját mappába?"
+
+msgid "%d episodes. New ones are then moved there by themselves."
+msgstr "%d epizód. Az újak ezután maguktól oda kerülnek."
+
+msgid "Yes, move them"
+msgstr "Igen, áthelyezés"
+
+msgid "No, do not ask again for this series"
+msgstr "Nem, ennél a sorozatnál ne kérdezze többet"
+
+msgid "HELP_Move series into folders of their own"
+msgstr "A sorozat epizódjait a nevét viselő mappába teszi: egy meglévőbe ugyanazon a lemezen, vagy egy újba a felvételek mellett. A \"Kérdezzen rá\" sorozatonként egyszer kérdez, az új epizódok ezután maguktól oda kerülnek. Az \"Automatikus\" soha nem kérdez, olyan sorozatnál sem, amelyre nemet mondott."

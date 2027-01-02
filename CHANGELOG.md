@@ -3,6 +3,50 @@
 Changes compared to the original
 [Enhanced Movie Center](https://github.com/oe-mirrors/EnhancedMovieCenter). Mod by shark79.
 
+## 5.4.1 (2027-01-02)
+
+### Series and recordings
+
+* **Series:** the episodes of a series in one folder are one row, with the number of episodes and how many
+  were watched. OK opens it, sorted by season and episode, with the cursor on the first one that was not
+  watched. The files stay where they are. The numbers are read from the title or the description, like
+  "S02E05", "2x05" or "Season 2, Episode 5", in many languages.
+* **Recordings begin with the programme:** a recording that was not begun yet starts at the mark for the
+  beginning of the programme, also if the lead time is longer than the one in the settings of the image.
+* **Next episode:** when the programme ends, a small box asks for the next episode for 15 seconds, also from
+  other folders. The movie goes on meanwhile. The end is the mark that the receiver sets while recording, without
+  such a mark it is the end of the file. It can also start by itself after 15 seconds (setting).
+  From the end of the programme on an episode counts as watched, also when it is stopped in the run-out.
+* **Series into folders of their own:** for a new series EMC asks once whether the episodes are moved into a
+  folder with its name. New recordings then follow by themselves. It can also be automatic or off (setting).
+  Nothing is overwritten, and a movie that is being recorded or played is moved later.
+
+![Series in the movie list](docs/5.4/2-serien.png)
+![Question for the next episode](docs/5.4/4-naechste.png)
+![Question for the folder of a series](docs/5.4/5-frage.png)
+
+### Movie list and player
+
+* **Search field** as the first row of the movie list: finds movies in all folders by a part of the title,
+  also without accents. The key 5 and the menu open the search too. From a hit the blue key opens its folder.
+* **Continue watching:** a row with all movies from all folders that were started and not watched to the
+  end, with the time left. The movies stay in their folders. After 30 days they are no longer shown there
+  (setting).
+* **Folder preview:** when the cursor is on a folder, its movies are shown on the right as in the movie list,
+  the newest first, with the date and the time left or "watched" (setting). "Continue watching" shows its
+  movies in the same way. A long list scrolls by itself, and now long descriptions do so in all windows.
+* **Quick jumps in the info bar:** the keys 7, 4, 1, 3, 6, 9 and how far they jump, with the widths set in the
+  image. The pressed key is marked.
+* **The trashcan is at the end of the list.** A setting puts it back above the folders.
+* **"Latest Recordings" is off by default.** It disappears for everyone who never changed this setting,
+  and can be switched on again in the settings.
+* Titles with accents and umlauts are sorted in the right place.
+* Folders no longer show the date 01.01.1970.
+
+![Search](docs/5.4/1-suche.png)
+![Folder preview](docs/5.4/6-ordner.png)
+![Quick jumps](docs/5.4/7-sprungtasten.png)
+
 ## 5.2.1 (2027-01-01)
 
 For the glass style and the transparent windows, which have no small TV window:

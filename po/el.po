@@ -2655,3 +2655,168 @@ msgstr "Το μεγάλο διαβάζεται ευκολότερα από μα�
 
 msgid "Glass"
 msgstr "Γυαλί"
+
+msgid "Search for a movie ..."
+msgstr "Αναζήτηση ταινίας …"
+
+msgid "Search for a movie"
+msgstr "Αναζήτηση ταινίας"
+
+msgid "Continue watching"
+msgstr "Συνέχεια προβολής"
+
+msgid "Continue watching?"
+msgstr "Συνέχεια προβολής;"
+
+msgid "Key %s"
+msgstr "Πλήκτρο %s"
+
+msgid "Searching ..."
+msgstr "Αναζήτηση σε εξέλιξη …"
+
+msgid "%s left"
+msgstr "απομένουν %s"
+
+msgid "%d h %d min"
+msgstr "%d ώ. %d λεπ."
+
+msgid "%d min"
+msgstr "%d λεπ."
+
+msgid "%d s"
+msgstr "%d δευτ."
+
+msgid "1 movie started"
+msgstr "1 ταινία σε εξέλιξη"
+
+msgid "%d movies started"
+msgstr "%d ταινίες σε εξέλιξη"
+
+msgid "No movies started"
+msgstr "Καμία ταινία σε εξέλιξη"
+
+msgid "Finds movies in all folders. Press OK or the key 5 and enter a part of the title."
+msgstr "Βρίσκει ταινίες σε όλους τους φακέλους. Πατήστε OK ή το πλήκτρο 5 και γράψτε ένα μέρος του τίτλου."
+
+msgid "You have not watched these movies to the end:"
+msgstr "Δεν έχετε δει αυτές τις ταινίες μέχρι το τέλος:"
+
+msgid "No movie found: %s"
+msgstr "Δεν βρέθηκε ταινία: %s"
+
+msgid "New search"
+msgstr "Νέα αναζήτηση"
+
+msgid "Open folder"
+msgstr "Άνοιγμα φακέλου"
+
+msgid "Search: \"%s\""
+msgstr "Αναζήτηση: «%s»"
+
+msgid "1 hit"
+msgstr "1 αποτέλεσμα"
+
+msgid "%d hits"
+msgstr "%d αποτελέσματα"
+
+msgid "Show the search field"
+msgstr "Εμφάνιση πεδίου αναζήτησης"
+
+msgid "Show \"Continue watching\""
+msgstr "Εμφάνιση «Συνέχεια προβολής»"
+
+msgid "Continue watching: not after (days)"
+msgstr "Συνέχεια προβολής: όχι μετά από (ημέρες)"
+
+msgid "Trashcan at the end of the list"
+msgstr "Κάδος αχρήστων στο τέλος της λίστας"
+
+msgid "HELP_Show the search field"
+msgstr "Το πεδίο αναζήτησης είναι η πρώτη γραμμή της λίστας ταινιών. Το πλήκτρο 5 και το μενού ανοίγουν την αναζήτηση και χωρίς αυτό."
+
+msgid "HELP_Show Continue watching"
+msgstr "Δείχνει από όλους τους φακέλους τις ταινίες που αρχίσατε και δεν είδατε μέχρι το τέλος. Οι ταινίες μένουν στους φακέλους τους, αυτό είναι μόνο μια προβολή."
+
+msgid "HELP_Continue watching: not after (days)"
+msgstr "Οι ταινίες που δεν συνεχίσατε για τόσες ημέρες δεν εμφανίζονται πλέον εκεί."
+
+msgid "HELP_Trashcan at the end of the list"
+msgstr "Αν είναι ανενεργό, ο κάδος αχρήστων βρίσκεται πάνω από τους φακέλους."
+
+msgid "1 movie"
+msgstr "1 ταινία"
+
+msgid "%d movies"
+msgstr "%d ταινίες"
+
+msgid "1 folder"
+msgstr "1 φάκελος"
+
+msgid "%d folders"
+msgstr "%d φάκελοι"
+
+msgid "%d started"
+msgstr "%d σε εξέλιξη"
+
+msgid "%d watched"
+msgstr "%d προβλήθηκαν"
+
+msgid "watched"
+msgstr "προβλήθηκε"
+
+msgid "This folder is empty"
+msgstr "Αυτός ο φάκελος είναι κενός"
+
+msgid "Show the contents of folders on the right"
+msgstr "Εμφάνιση περιεχομένων φακέλων δεξιά"
+
+msgid "HELP_Show the contents of folders"
+msgstr "Όταν ο δρομέας είναι σε έναν φάκελο, οι ταινίες του εμφανίζονται δεξιά, οι νεότερες πρώτα. Μια μεγάλη λίστα κυλά μόνη της. Οι φάκελοι διαβάζονται στο παρασκήνιο και η πλοήγηση μένει γρήγορη."
+
+msgid "%d episodes"
+msgstr "%d επεισόδια"
+
+msgid "Play the next episode?"
+msgstr "Αναπαραγωγή του επόμενου επεισοδίου;"
+
+msgid "Ask"
+msgstr "Ερώτηση"
+
+msgid "Play after 15 seconds"
+msgstr "Αναπαραγωγή μετά από 15 δευτερόλεπτα"
+
+msgid "Group the episodes of a series"
+msgstr "Ομαδοποίηση των επεισοδίων μιας σειράς"
+
+msgid "Offer the next episode"
+msgstr "Πρόταση του επόμενου επεισοδίου"
+
+msgid "HELP_Group the episodes of a series"
+msgstr "Τα επεισόδια μιας σειράς σε έναν φάκελο γίνονται μία γραμμή. Το OK την ανοίγει, ταξινομημένη ανά κύκλο και επεισόδιο, με τον δρομέα στο πρώτο που δεν έχετε δει. Τα αρχεία μένουν στη θέση τους. Σε φάκελο που είναι για μία μόνο σειρά δεν ομαδοποιείται τίποτα."
+
+msgid "HELP_Offer the next episode"
+msgstr "Στο τέλος ενός επεισοδίου το EMC προτείνει το επόμενο, και από άλλους φακέλους. Η ερώτηση εμφανίζεται για 15 δευτερόλεπτα όταν τελειώνει το πρόγραμμα, στο σημάδι που βάζει ο δέκτης κατά την εγγραφή. Από εκεί και πέρα το επεισόδιο θεωρείται ότι προβλήθηκε. Λειτουργεί αν ο τίτλος ή η περιγραφή περιέχει τον αριθμό του επεισοδίου."
+
+msgid "Automatic"
+msgstr "Αυτόματα"
+
+msgid "Move series into folders of their own"
+msgstr "Μεταφορά σειρών σε δικούς τους φακέλους"
+
+msgid "Not all episodes could be moved."
+msgstr "Δεν ήταν δυνατή η μεταφορά όλων των επεισοδίων."
+
+msgid "Move the series into a folder of its own?"
+msgstr "Μεταφορά της σειράς σε δικό της φάκελο;"
+
+msgid "%d episodes. New ones are then moved there by themselves."
+msgstr "%d επεισόδια. Τα νέα θα πηγαίνουν μετά εκεί μόνα τους."
+
+msgid "Yes, move them"
+msgstr "Ναι, μεταφορά"
+
+msgid "No, do not ask again for this series"
+msgstr "Όχι, να μην ξαναγίνει ερώτηση για αυτή τη σειρά"
+
+msgid "HELP_Move series into folders of their own"
+msgstr "Βάζει τα επεισόδια μιας σειράς σε φάκελο με το όνομά της: σε υπάρχοντα στον ίδιο δίσκο ή σε νέο δίπλα στις εγγραφές. Η \"Ερώτηση\" ρωτά μία φορά για κάθε σειρά, τα νέα επεισόδια πηγαίνουν μετά εκεί μόνα τους. Το \"Αυτόματα\" δεν ρωτά ποτέ, ούτε για σειρά που έχετε αρνηθεί."

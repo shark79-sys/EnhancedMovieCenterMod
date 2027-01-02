@@ -2754,3 +2754,168 @@ msgstr "Groß ist von weitem besser lesbar, klein zeigt mehr Filme. Sichtbar, we
 
 msgid "Glass"
 msgstr "Glas"
+
+msgid "Search for a movie ..."
+msgstr "Film suchen …"
+
+msgid "Search for a movie"
+msgstr "Film suchen"
+
+msgid "Continue watching"
+msgstr "Weiterschauen"
+
+msgid "Continue watching?"
+msgstr "Weiterschauen?"
+
+msgid "Key %s"
+msgstr "Taste %s"
+
+msgid "Searching ..."
+msgstr "Suche läuft …"
+
+msgid "%s left"
+msgstr "noch %s"
+
+msgid "%d h %d min"
+msgstr "%d Std. %d min"
+
+msgid "%d min"
+msgstr "%d min"
+
+msgid "%d s"
+msgstr "%d s"
+
+msgid "1 movie started"
+msgstr "1 angefangener Film"
+
+msgid "%d movies started"
+msgstr "%d angefangene Filme"
+
+msgid "No movies started"
+msgstr "Keine angefangenen Filme"
+
+msgid "Finds movies in all folders. Press OK or the key 5 and enter a part of the title."
+msgstr "Findet Filme in allen Ordnern. Drücke OK oder die Taste 5 und gib einen Teil des Titels ein."
+
+msgid "You have not watched these movies to the end:"
+msgstr "Diese Filme hast du noch nicht zu Ende geschaut:"
+
+msgid "No movie found: %s"
+msgstr "Kein Film gefunden: %s"
+
+msgid "New search"
+msgstr "Neue Suche"
+
+msgid "Open folder"
+msgstr "Ordner öffnen"
+
+msgid "Search: \"%s\""
+msgstr "Suche: „%s“"
+
+msgid "1 hit"
+msgstr "1 Treffer"
+
+msgid "%d hits"
+msgstr "%d Treffer"
+
+msgid "Show the search field"
+msgstr "Suchfeld anzeigen"
+
+msgid "Show \"Continue watching\""
+msgstr "„Weiterschauen“ anzeigen"
+
+msgid "Continue watching: not after (days)"
+msgstr "Weiterschauen: nicht mehr nach (Tagen)"
+
+msgid "Trashcan at the end of the list"
+msgstr "Papierkorb ans Ende der Liste"
+
+msgid "HELP_Show the search field"
+msgstr "Das Suchfeld ist die erste Zeile der Filmliste. Mit der Taste 5 und im Menü geht die Suche auch ohne das Feld."
+
+msgid "HELP_Show Continue watching"
+msgstr "Zeigt aus allen Ordnern die Filme, die du angefangen und noch nicht zu Ende geschaut hast. Die Filme bleiben in ihren Ordnern, das ist nur eine Ansicht."
+
+msgid "HELP_Continue watching: not after (days)"
+msgstr "Filme, bei denen du so viele Tage nicht weitergeschaut hast, werden dort nicht mehr gezeigt."
+
+msgid "HELP_Trashcan at the end of the list"
+msgstr "Wenn das aus ist, steht der Papierkorb über den Ordnern."
+
+msgid "1 movie"
+msgstr "1 Film"
+
+msgid "%d movies"
+msgstr "%d Filme"
+
+msgid "1 folder"
+msgstr "1 Ordner"
+
+msgid "%d folders"
+msgstr "%d Ordner"
+
+msgid "%d started"
+msgstr "%d angefangen"
+
+msgid "%d watched"
+msgstr "%d gesehen"
+
+msgid "watched"
+msgstr "gesehen"
+
+msgid "This folder is empty"
+msgstr "Dieser Ordner ist leer"
+
+msgid "Show the contents of folders on the right"
+msgstr "Inhalt von Ordnern rechts anzeigen"
+
+msgid "HELP_Show the contents of folders"
+msgstr "Steht der Cursor auf einem Ordner, siehst du rechts seine Filme, die neuesten zuerst. Eine lange Liste läuft von selbst weiter. Die Ordner werden im Hintergrund gelesen, das Blättern bleibt schnell."
+
+msgid "%d episodes"
+msgstr "%d Folgen"
+
+msgid "Play the next episode?"
+msgstr "Nächste Folge abspielen?"
+
+msgid "Ask"
+msgstr "Nachfragen"
+
+msgid "Play after 15 seconds"
+msgstr "Nach 15 Sekunden abspielen"
+
+msgid "Group the episodes of a series"
+msgstr "Folgen einer Serie zusammenfassen"
+
+msgid "Offer the next episode"
+msgstr "Nächste Folge anbieten"
+
+msgid "HELP_Group the episodes of a series"
+msgstr "Die Folgen einer Serie in einem Ordner werden zu einer Zeile. OK öffnet sie, sortiert nach Staffel und Folge, der Cursor steht auf der ersten, die du noch nicht gesehen hast. Die Dateien bleiben, wo sie sind. In einem Ordner, der nur für eine Serie da ist, wird nichts zusammengefasst."
+
+msgid "HELP_Offer the next episode"
+msgstr "Ist eine Folge zu Ende, bietet EMC die nächste an, auch aus anderen Ordnern. Die Frage erscheint 15 Sekunden lang, wenn die Sendung endet, an dem Marker, den der Receiver beim Aufnehmen setzt. Ab dort zählt die Folge als gesehen. Das geht, wenn im Titel oder in der Beschreibung die Nummer der Folge steht."
+
+msgid "Automatic"
+msgstr "Automatisch"
+
+msgid "Move series into folders of their own"
+msgstr "Serien in eigene Ordner verschieben"
+
+msgid "Not all episodes could be moved."
+msgstr "Nicht alle Folgen konnten verschoben werden."
+
+msgid "Move the series into a folder of its own?"
+msgstr "Serie in einen eigenen Ordner verschieben?"
+
+msgid "%d episodes. New ones are then moved there by themselves."
+msgstr "%d Folgen. Neue Folgen kommen dann von selbst dorthin."
+
+msgid "Yes, move them"
+msgstr "Ja, verschieben"
+
+msgid "No, do not ask again for this series"
+msgstr "Nein, bei dieser Serie nicht mehr fragen"
+
+msgid "HELP_Move series into folders of their own"
+msgstr "Legt die Folgen einer Serie in einen Ordner mit ihrem Namen: in einen vorhandenen auf derselben Festplatte oder in einen neuen neben den Aufnahmen. \"Nachfragen\" fragt einmal pro Serie, neue Folgen kommen danach von selbst dorthin. \"Automatisch\" fragt nie, auch nicht bei einer Serie, zu der du Nein gesagt hast."

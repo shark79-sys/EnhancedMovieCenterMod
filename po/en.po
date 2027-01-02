@@ -2638,3 +2638,168 @@ msgstr "Large is easier to read from far away, small shows more movies. Close EM
 
 msgid "Glass"
 msgstr "Glass"
+
+msgid "Search for a movie ..."
+msgstr "Search for a movie ..."
+
+msgid "Search for a movie"
+msgstr "Search for a movie"
+
+msgid "Continue watching"
+msgstr "Continue watching"
+
+msgid "Continue watching?"
+msgstr "Continue watching?"
+
+msgid "Key %s"
+msgstr "Key %s"
+
+msgid "Searching ..."
+msgstr "Searching ..."
+
+msgid "%s left"
+msgstr "%s left"
+
+msgid "%d h %d min"
+msgstr "%d h %d min"
+
+msgid "%d min"
+msgstr "%d min"
+
+msgid "%d s"
+msgstr "%d s"
+
+msgid "1 movie started"
+msgstr "1 movie started"
+
+msgid "%d movies started"
+msgstr "%d movies started"
+
+msgid "No movies started"
+msgstr "No movies started"
+
+msgid "Finds movies in all folders. Press OK or the key 5 and enter a part of the title."
+msgstr "Finds movies in all folders. Press OK or the key 5 and enter a part of the title."
+
+msgid "You have not watched these movies to the end:"
+msgstr "You have not watched these movies to the end:"
+
+msgid "No movie found: %s"
+msgstr "No movie found: %s"
+
+msgid "New search"
+msgstr "New search"
+
+msgid "Open folder"
+msgstr "Open folder"
+
+msgid "Search: \"%s\""
+msgstr "Search: \"%s\""
+
+msgid "1 hit"
+msgstr "1 hit"
+
+msgid "%d hits"
+msgstr "%d hits"
+
+msgid "Show the search field"
+msgstr "Show the search field"
+
+msgid "Show \"Continue watching\""
+msgstr "Show \"Continue watching\""
+
+msgid "Continue watching: not after (days)"
+msgstr "Continue watching: not after (days)"
+
+msgid "Trashcan at the end of the list"
+msgstr "Trashcan at the end of the list"
+
+msgid "HELP_Show the search field"
+msgstr "The search field is the first row of the movie list. The key 5 and the menu open the search also without it."
+
+msgid "HELP_Show Continue watching"
+msgstr "Shows all movies from all folders that you have started and not watched to the end. The movies stay in their folders, this is only a view."
+
+msgid "HELP_Continue watching: not after (days)"
+msgstr "Movies that you have not watched any further for so many days are no longer shown there."
+
+msgid "HELP_Trashcan at the end of the list"
+msgstr "If this is off, the trashcan is above the folders."
+
+msgid "1 movie"
+msgstr "1 movie"
+
+msgid "%d movies"
+msgstr "%d movies"
+
+msgid "1 folder"
+msgstr "1 folder"
+
+msgid "%d folders"
+msgstr "%d folders"
+
+msgid "%d started"
+msgstr "%d started"
+
+msgid "%d watched"
+msgstr "%d watched"
+
+msgid "watched"
+msgstr "watched"
+
+msgid "This folder is empty"
+msgstr "This folder is empty"
+
+msgid "Show the contents of folders on the right"
+msgstr "Show the contents of folders on the right"
+
+msgid "HELP_Show the contents of folders"
+msgstr "When the cursor is on a folder, its movies are shown on the right, the newest first. A long list scrolls by itself. The folders are read in the background, moving in the list stays fast."
+
+msgid "%d episodes"
+msgstr "%d episodes"
+
+msgid "Play the next episode?"
+msgstr "Play the next episode?"
+
+msgid "Ask"
+msgstr "Ask"
+
+msgid "Play after 15 seconds"
+msgstr "Play after 15 seconds"
+
+msgid "Group the episodes of a series"
+msgstr "Group the episodes of a series"
+
+msgid "Offer the next episode"
+msgstr "Offer the next episode"
+
+msgid "HELP_Group the episodes of a series"
+msgstr "The episodes of a series in one folder become one row. OK opens it, sorted by season and episode, with the cursor on the first one you have not watched. The files stay where they are. Nothing is grouped in a folder that is made for one series."
+
+msgid "HELP_Offer the next episode"
+msgstr "When an episode is over, EMC offers the next one, also from other folders. The question is shown for 15 seconds when the programme ends, at the mark the receiver sets while recording. From there on the episode counts as watched. This works if the title or the description contains the number of the episode."
+
+msgid "Automatic"
+msgstr "Automatic"
+
+msgid "Move series into folders of their own"
+msgstr "Move series into folders of their own"
+
+msgid "Not all episodes could be moved."
+msgstr "Not all episodes could be moved."
+
+msgid "Move the series into a folder of its own?"
+msgstr "Move the series into a folder of its own?"
+
+msgid "%d episodes. New ones are then moved there by themselves."
+msgstr "%d episodes. New ones are then moved there by themselves."
+
+msgid "Yes, move them"
+msgstr "Yes, move them"
+
+msgid "No, do not ask again for this series"
+msgstr "No, do not ask again for this series"
+
+msgid "HELP_Move series into folders of their own"
+msgstr "Puts the episodes of a series into a folder with its name: an existing one on the same disk, or a new one next to the recordings. \"Ask\" asks once for every series, new episodes are then moved by themselves. \"Automatic\" never asks, also not for a series you said no to."

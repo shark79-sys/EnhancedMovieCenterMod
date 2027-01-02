@@ -2731,3 +2731,168 @@ msgstr "Suuri on helpompi lukea kaukaa, pieni näyttää enemmän elokuvia. Näk
 
 msgid "Glass"
 msgstr "Lasi"
+
+msgid "Search for a movie ..."
+msgstr "Etsi elokuvaa …"
+
+msgid "Search for a movie"
+msgstr "Etsi elokuvaa"
+
+msgid "Continue watching"
+msgstr "Jatka katselua"
+
+msgid "Continue watching?"
+msgstr "Jatketaanko katselua?"
+
+msgid "Key %s"
+msgstr "Näppäin %s"
+
+msgid "Searching ..."
+msgstr "Etsitään …"
+
+msgid "%s left"
+msgstr "%s jäljellä"
+
+msgid "%d h %d min"
+msgstr "%d t %d min"
+
+msgid "%d min"
+msgstr "%d min"
+
+msgid "%d s"
+msgstr "%d s"
+
+msgid "1 movie started"
+msgstr "1 aloitettu elokuva"
+
+msgid "%d movies started"
+msgstr "%d aloitettua elokuvaa"
+
+msgid "No movies started"
+msgstr "Ei aloitettuja elokuvia"
+
+msgid "Finds movies in all folders. Press OK or the key 5 and enter a part of the title."
+msgstr "Löytää elokuvat kaikista kansioista. Paina OK tai näppäintä 5 ja kirjoita osa nimestä."
+
+msgid "You have not watched these movies to the end:"
+msgstr "Näitä elokuvia et ole katsonut loppuun:"
+
+msgid "No movie found: %s"
+msgstr "Elokuvaa ei löytynyt: %s"
+
+msgid "New search"
+msgstr "Uusi haku"
+
+msgid "Open folder"
+msgstr "Avaa kansio"
+
+msgid "Search: \"%s\""
+msgstr "Haku: ”%s”"
+
+msgid "1 hit"
+msgstr "1 osuma"
+
+msgid "%d hits"
+msgstr "%d osumaa"
+
+msgid "Show the search field"
+msgstr "Näytä hakukenttä"
+
+msgid "Show \"Continue watching\""
+msgstr "Näytä ”Jatka katselua”"
+
+msgid "Continue watching: not after (days)"
+msgstr "Jatka katselua: ei enää jälkeen (päivää)"
+
+msgid "Trashcan at the end of the list"
+msgstr "Roskakori luettelon loppuun"
+
+msgid "HELP_Show the search field"
+msgstr "Hakukenttä on elokuvaluettelon ensimmäinen rivi. Näppäin 5 ja valikko avaavat haun myös ilman kenttää."
+
+msgid "HELP_Show Continue watching"
+msgstr "Näyttää kaikista kansioista elokuvat, jotka olet aloittanut mutta et katsonut loppuun. Elokuvat pysyvät kansioissaan, tämä on vain näkymä."
+
+msgid "HELP_Continue watching: not after (days)"
+msgstr "Elokuvia, joiden katselua et ole jatkanut näin moneen päivään, ei enää näytetä siellä."
+
+msgid "HELP_Trashcan at the end of the list"
+msgstr "Jos tämä on pois päältä, roskakori on kansioiden yläpuolella."
+
+msgid "1 movie"
+msgstr "1 elokuva"
+
+msgid "%d movies"
+msgstr "%d elokuvaa"
+
+msgid "1 folder"
+msgstr "1 kansio"
+
+msgid "%d folders"
+msgstr "%d kansiota"
+
+msgid "%d started"
+msgstr "%d aloitettu"
+
+msgid "%d watched"
+msgstr "%d katsottu"
+
+msgid "watched"
+msgstr "katsottu"
+
+msgid "This folder is empty"
+msgstr "Tämä kansio on tyhjä"
+
+msgid "Show the contents of folders on the right"
+msgstr "Näytä kansioiden sisältö oikealla"
+
+msgid "HELP_Show the contents of folders"
+msgstr "Kun kohdistin on kansion päällä, sen elokuvat näkyvät oikealla, uusimmat ensin. Pitkä luettelo vierii itsestään. Kansiot luetaan taustalla, joten selaaminen pysyy nopeana."
+
+msgid "%d episodes"
+msgstr "%d jaksoa"
+
+msgid "Play the next episode?"
+msgstr "Toistetaanko seuraava jakso?"
+
+msgid "Ask"
+msgstr "Kysy"
+
+msgid "Play after 15 seconds"
+msgstr "Toista 15 sekunnin kuluttua"
+
+msgid "Group the episodes of a series"
+msgstr "Ryhmitä sarjan jaksot"
+
+msgid "Offer the next episode"
+msgstr "Tarjoa seuraavaa jaksoa"
+
+msgid "HELP_Group the episodes of a series"
+msgstr "Sarjan samassa kansiossa olevat jaksot näytetään yhtenä rivinä. OK avaa sen kauden ja jakson mukaan järjestettynä, ja kohdistin on ensimmäisessä katsomattomassa. Tiedostot pysyvät paikoillaan. Yhdelle sarjalle tehdyssä kansiossa ei ryhmitellä mitään."
+
+msgid "HELP_Offer the next episode"
+msgstr "Kun jakso päättyy, EMC tarjoaa seuraavaa, myös muista kansioista. Kysymys näkyy 15 sekuntia ohjelman päättyessä, merkissä, jonka vastaanotin asettaa tallennuksen aikana. Siitä eteenpäin jakso lasketaan katsotuksi. Tämä toimii, jos nimessä tai kuvauksessa on jakson numero."
+
+msgid "Automatic"
+msgstr "Automaattinen"
+
+msgid "Move series into folders of their own"
+msgstr "Siirrä sarjat omiin kansioihin"
+
+msgid "Not all episodes could be moved."
+msgstr "Kaikkia jaksoja ei voitu siirtää."
+
+msgid "Move the series into a folder of its own?"
+msgstr "Siirretäänkö sarja omaan kansioon?"
+
+msgid "%d episodes. New ones are then moved there by themselves."
+msgstr "%d jaksoa. Uudet siirtyvät sitten sinne itsestään."
+
+msgid "Yes, move them"
+msgstr "Kyllä, siirrä"
+
+msgid "No, do not ask again for this series"
+msgstr "Ei, älä kysy enää tästä sarjasta"
+
+msgid "HELP_Move series into folders of their own"
+msgstr "Siirtää sarjan jaksot sen nimiseen kansioon: samalla levyllä jo olevaan tai uuteen tallenteiden vieressä. \"Kysy\" kysyy kerran jokaisesta sarjasta, uudet jaksot siirtyvät sen jälkeen itsestään. \"Automaattinen\" ei kysy koskaan, ei myöskään sarjasta, jonka kohdalla vastasit ei."

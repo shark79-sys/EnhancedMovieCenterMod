@@ -27,6 +27,12 @@ Player:
 
 ![Info bar of the player](docs/player.png)
 
+Series in the movie list, and the question for the next episode:
+
+![Series in the movie list](docs/5.4/2-serien.png)
+
+![Question for the next episode](docs/5.4/4-naechste.png)
+
 <details>
 <summary>Colours</summary>
 
@@ -57,6 +63,9 @@ receiver.
 * **Menu** with groups, favourites and number keys. The settings are split into pages.
 * **Cover search** on themoviedb.org for movies and series, opens directly with the covers.
 * **Movie list** that is always up to date, new recordings appear by themselves.
+* **Search field** and **Continue watching**, and the keys for the quick jumps in the info bar of the player.
+* **Series**: the episodes in a folder are one row, sorted by season and episode inside. When an
+  episode ends the next one is offered, and a series can be moved into a folder of its own.
 * **Updates** from GitHub: a message tells when there is a new version, and installs it if you want.
   Once a day EMC asks api.github.com for it, this can be switched off.
 * **Help** page with all keys, and an **error report** without personal data for the forum.

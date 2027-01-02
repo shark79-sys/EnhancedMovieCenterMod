@@ -2706,3 +2706,168 @@ msgstr "Grande si legge meglio da lontano, piccolo mostra più film. Chiudere e 
 
 msgid "Glass"
 msgstr "Vetro"
+
+msgid "Search for a movie ..."
+msgstr "Cerca un film …"
+
+msgid "Search for a movie"
+msgstr "Cerca un film"
+
+msgid "Continue watching"
+msgstr "Continua a guardare"
+
+msgid "Continue watching?"
+msgstr "Continuare a guardare?"
+
+msgid "Key %s"
+msgstr "Tasto %s"
+
+msgid "Searching ..."
+msgstr "Ricerca in corso …"
+
+msgid "%s left"
+msgstr "restano %s"
+
+msgid "%d h %d min"
+msgstr "%d h %d min"
+
+msgid "%d min"
+msgstr "%d min"
+
+msgid "%d s"
+msgstr "%d s"
+
+msgid "1 movie started"
+msgstr "1 film iniziato"
+
+msgid "%d movies started"
+msgstr "%d film iniziati"
+
+msgid "No movies started"
+msgstr "Nessun film iniziato"
+
+msgid "Finds movies in all folders. Press OK or the key 5 and enter a part of the title."
+msgstr "Trova i film in tutte le cartelle. Premi OK o il tasto 5 e inserisci una parte del titolo."
+
+msgid "You have not watched these movies to the end:"
+msgstr "Non hai ancora finito di guardare questi film:"
+
+msgid "No movie found: %s"
+msgstr "Nessun film trovato: %s"
+
+msgid "New search"
+msgstr "Nuova ricerca"
+
+msgid "Open folder"
+msgstr "Apri cartella"
+
+msgid "Search: \"%s\""
+msgstr "Ricerca: «%s»"
+
+msgid "1 hit"
+msgstr "1 risultato"
+
+msgid "%d hits"
+msgstr "%d risultati"
+
+msgid "Show the search field"
+msgstr "Mostra il campo di ricerca"
+
+msgid "Show \"Continue watching\""
+msgstr "Mostra «Continua a guardare»"
+
+msgid "Continue watching: not after (days)"
+msgstr "Continua a guardare: non oltre (giorni)"
+
+msgid "Trashcan at the end of the list"
+msgstr "Cestino alla fine della lista"
+
+msgid "HELP_Show the search field"
+msgstr "Il campo di ricerca è la prima riga della lista dei film. Il tasto 5 e il menu aprono la ricerca anche senza il campo."
+
+msgid "HELP_Show Continue watching"
+msgstr "Mostra i film di tutte le cartelle che hai iniziato e non finito di guardare. I film restano nelle loro cartelle, questa è solo una vista."
+
+msgid "HELP_Continue watching: not after (days)"
+msgstr "I film che non hai continuato a guardare da così tanti giorni non vengono più mostrati lì."
+
+msgid "HELP_Trashcan at the end of the list"
+msgstr "Se disattivato, il cestino è sopra le cartelle."
+
+msgid "1 movie"
+msgstr "1 film"
+
+msgid "%d movies"
+msgstr "%d film"
+
+msgid "1 folder"
+msgstr "1 cartella"
+
+msgid "%d folders"
+msgstr "%d cartelle"
+
+msgid "%d started"
+msgstr "%d iniziati"
+
+msgid "%d watched"
+msgstr "%d visti"
+
+msgid "watched"
+msgstr "visto"
+
+msgid "This folder is empty"
+msgstr "Questa cartella è vuota"
+
+msgid "Show the contents of folders on the right"
+msgstr "Mostra il contenuto delle cartelle a destra"
+
+msgid "HELP_Show the contents of folders"
+msgstr "Quando il cursore è su una cartella, i suoi film appaiono a destra, prima i più recenti. Una lista lunga scorre da sola. Le cartelle vengono lette in background, lo scorrimento resta veloce."
+
+msgid "%d episodes"
+msgstr "%d episodi"
+
+msgid "Play the next episode?"
+msgstr "Riprodurre l'episodio successivo?"
+
+msgid "Ask"
+msgstr "Chiedi"
+
+msgid "Play after 15 seconds"
+msgstr "Riproduci dopo 15 secondi"
+
+msgid "Group the episodes of a series"
+msgstr "Raggruppa gli episodi di una serie"
+
+msgid "Offer the next episode"
+msgstr "Proponi l'episodio successivo"
+
+msgid "HELP_Group the episodes of a series"
+msgstr "Gli episodi di una serie in una cartella diventano una sola riga. OK la apre, ordinata per stagione ed episodio, con il cursore sul primo che non hai visto. I file restano dove sono. In una cartella fatta per una sola serie non viene raggruppato nulla."
+
+msgid "HELP_Offer the next episode"
+msgstr "Alla fine di un episodio EMC propone il successivo, anche da altre cartelle. La domanda appare per 15 secondi alla fine del programma, al segno che il ricevitore mette durante la registrazione. Da lì in poi l'episodio conta come visto. Funziona se il titolo o la descrizione contiene il numero dell'episodio."
+
+msgid "Automatic"
+msgstr "Automatico"
+
+msgid "Move series into folders of their own"
+msgstr "Sposta le serie in cartelle proprie"
+
+msgid "Not all episodes could be moved."
+msgstr "Non è stato possibile spostare tutti gli episodi."
+
+msgid "Move the series into a folder of its own?"
+msgstr "Spostare la serie in una cartella propria?"
+
+msgid "%d episodes. New ones are then moved there by themselves."
+msgstr "%d episodi. I nuovi verranno poi spostati lì da soli."
+
+msgid "Yes, move them"
+msgstr "Sì, sposta"
+
+msgid "No, do not ask again for this series"
+msgstr "No, non chiedere più per questa serie"
+
+msgid "HELP_Move series into folders of their own"
+msgstr "Mette gli episodi di una serie in una cartella con il suo nome: una esistente sullo stesso disco o una nuova accanto alle registrazioni. \"Chiedi\" chiede una volta per ogni serie, i nuovi episodi vengono poi spostati da soli. \"Automatico\" non chiede mai, nemmeno per una serie che avevi rifiutato."
