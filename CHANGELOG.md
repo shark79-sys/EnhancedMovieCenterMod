@@ -3,7 +3,9 @@
 Changes compared to the original
 [Enhanced Movie Center](https://github.com/oe-mirrors/EnhancedMovieCenter). Mod by shark79.
 
-## 5.4.1 (test version)
+## 5.4.1 (2027-01-02)
+
+### Series and recordings
 
 * **Series:** the episodes of a series in one folder are one row, with the number of episodes and how many
   were watched. OK opens it, sorted by season and episode, with the cursor on the first one that was not
@@ -19,7 +21,11 @@ Changes compared to the original
   folder with its name. New recordings then follow by themselves. It can also be automatic or off (setting).
   Nothing is overwritten, and a movie that is being recorded or played is moved later.
 
-## 5.3.5 (test version)
+![Series in the movie list](docs/5.4/2-serien.png)
+![Question for the next episode](docs/5.4/4-naechste.png)
+![Question for the folder of a series](docs/5.4/5-frage.png)
+
+### Movie list and player
 
 * **Search field** as the first row of the movie list: finds movies in all folders by a part of the title,
   also without accents. The key 5 and the menu open the search too. From a hit the blue key opens its folder.
@@ -36,6 +42,10 @@ Changes compared to the original
   and can be switched on again in the settings.
 * Titles with accents and umlauts are sorted in the right place.
 * Folders no longer show the date 01.01.1970.
+
+![Search](docs/5.4/1-suche.png)
+![Folder preview](docs/5.4/6-ordner.png)
+![Quick jumps](docs/5.4/7-sprungtasten.png)
 
 ## 5.2.1 (2027-01-01)
 

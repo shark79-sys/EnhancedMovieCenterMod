@@ -27,6 +27,12 @@ Player:
 
 ![Info bar of the player](docs/player.png)
 
+Series in the movie list, and the question for the next episode:
+
+![Series in the movie list](docs/5.4/2-serien.png)
+
+![Question for the next episode](docs/5.4/4-naechste.png)
+
 <details>
 <summary>Colours</summary>
 
