@@ -80,6 +80,7 @@ global extList, extVideo, extDir, plyAll, plyDVD, plyVideo, cmtBME2, cmtBMEMC, c
 from .CommonSupport import getInfoFile, extList, extVideo, extDir, extPlaylist, extAudio, plyAll, plyDVD, plyVideo, plyDVB
 from .MovieCenter import cmtBME2, cmtBMEMC, cmtCont, cmtDir, cmtSearch, cmtSeries, cmtUp, folderContents, folderSize, movieRows, rowsText, seriesRows, seriesText, startedMovies
 from .EMCSorter import sorter
+from .EMCSortSeries import EMCSortSeries
 from .EMCLibrary import CONTINUE, SEARCH, SERIES, folderOnDisk, isVirtual, library
 from . import LineSkin
 from .DisplayIcon import SelectionIcon
@@ -700,6 +701,10 @@ class EMCSelection(Screen, HelpableScreen, SelectionEventInfo, VlcPluginInterfac
 		library.listeners.append(self.libraryChanged)
 		self.onClose.append(self.leaveLibrary)
 		sorter.listeners.append(self.recordingsSorted)
+		# Once for every time the list is opened
+		self.looseRead = library.looseRead
+		self.seriesChecked = playerInstance is not None or sorter.afterMovie
+		sorter.afterMovie = False
 
 		self.coverFolder = None
 		self.onClose.append(autoCover.stop)
@@ -741,16 +746,43 @@ class EMCSelection(Screen, HelpableScreen, SelectionEventInfo, VlcPluginInterfac
 		if self.recordingsSorted in sorter.listeners:
 			sorter.listeners.remove(self.recordingsSorted)
 
-	def recordingsSorted(self, _moved):
+	def checkSeries(self):
+		"""Asks whether a new series gets a folder, and moves the episodes of the others."""
+		movies = self["list"]
+		if self.seriesChecked or library.looseRead == self.looseRead or sorter.busy or not self.shown or self.session.current_dialog is not self:
+			return
+		if self.multiSelectIdx or self.browsingVLC() or library.searching() or movies.makeSelectionList(False) or any(movies.serviceBusy(entry[0]) for entry in movies.getList()):
+			return
+		self.seriesChecked = True
+		here = folderOnDisk(self.currentPath)
+		loose = sorted(library.loose, key=lambda entry: entry[1] != here)
+		question = sorter.question(loose)
+		if question:
+			self.checkHideMiniTV_beforeFullscreen()
+			self.session.openWithCallback(lambda answer=None: self.seriesAnswered(question, answer), EMCSortSeries, question[2], len(question[3]))
+		else:
+			sorter.sortSeries(loose, library.seriesFolders)
+
+	def seriesAnswered(self, question, answer):
+		if answer is not None:
+			sorter.answer(question[0], answer)
+		sorter.sortSeries(library.loose, library.seriesFolders, answer)
+
+	def recordingsSorted(self, moved, failed):
+		if failed and self.session.current_dialog is self:
+			self.session.open(MessageBox, _("Not all episodes could be moved."), MessageBox.TYPE_INFO, 10)
+		if not moved:
+			return
 		if self.shown and self.folderHasChanged() and not any(self["list"].serviceBusy(entry[0]) for entry in self["list"].getList()):
 			self.returnService = self.returnService or self.getCurrent()
 			self.reloadList()
+			self.updateLibrary()
 
 	def inSearch(self):
 		return isVirtual(self.currentPath, SEARCH)
 
 	def updateLibrary(self):
-		if not self.browsingVLC() and (config.EMCMod.continue_watching.value or config.EMCMod.folder_preview.value or config.EMCMod.series_group.value or config.EMCMod.next_episode.value != "off" or config.EMCMod.latest_recordings.value and config.EMCMod.directories_info.value in ("C", "CS")):
+		if not self.browsingVLC() and (config.EMCMod.continue_watching.value or config.EMCMod.folder_preview.value or config.EMCMod.series_group.value or config.EMCMod.next_episode.value != "off" or config.EMCMod.series_sort.value != "off" or config.EMCMod.latest_recordings.value and config.EMCMod.directories_info.value in ("C", "CS")):
 			self["list"].updateLibrary()
 
 	def libraryChanged(self, searched):
@@ -759,6 +791,7 @@ class EMCSelection(Screen, HelpableScreen, SelectionEventInfo, VlcPluginInterfac
 			self.showHits()
 			return
 		self.updateFolderText()
+		self.checkSeries()
 		shown = (library.latest, [(entry[0], entry[4], entry[5]) for entry in library.started], library.left)
 		if shown == self.shownStarted:
 			return

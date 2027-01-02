@@ -2701,14 +2701,32 @@ msgstr ""
 msgid "Offer the next episode"
 msgstr ""
 
-msgid "Sort new episodes into the folder of the series"
-msgstr ""
-
 msgid "HELP_Group the episodes of a series"
 msgstr ""
 
 msgid "HELP_Offer the next episode"
 msgstr ""
 
-msgid "HELP_Sort new episodes into the folder of the series"
+msgid "Automatic"
+msgstr ""
+
+msgid "Move series into folders of their own"
+msgstr ""
+
+msgid "Not all episodes could be moved."
+msgstr ""
+
+msgid "Move the series into a folder of its own?"
+msgstr ""
+
+msgid "%d episodes. New ones are then moved there by themselves."
+msgstr ""
+
+msgid "Yes, move them"
+msgstr ""
+
+msgid "No, do not ask again for this series"
+msgstr ""
+
+msgid "HELP_Move series into folders of their own"
 msgstr ""

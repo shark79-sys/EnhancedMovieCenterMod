@@ -31,7 +31,7 @@ from enigma import ePythonMessagePump
 from .CommonSupport import extBlu, extIfo, extMedia, extTS, extVideo
 from .EMCMetaCache import META_DESCRIPTION, META_LENGTH, META_NAME, nameFromFilename, readMeta
 from .EMCMountPoints import mountPoints
-from .EMCSeries import episodeOf
+from .EMCSeries import episodeOf, episodeOrder, episodeTitle, isSeries, seriesKey
 
 # The last part of the path of the folders that do not exist on the disk
 CONTINUE = "Continue Watching"
@@ -95,6 +95,9 @@ class EMCLibrary:
 		self.left = {}			# {path of a movie: seconds left, 0 if watched, None if not begun}
 		self.episodes = {}		# {path of a movie: Episode}, only with a known number
 		self.series = {}		# {key of the series: [(season, number, path, name, extension)]}
+		self.loose = []			# [(key, folder, name, paths, enough for a folder)] of the series without a folder of their own
+		self.looseRead = 0		# how often this was looked up
+		self.seriesFolders = set()		# the keys of all folder names
 		self.latest = None		# number of the latest recordings
 		self.ready = False		# the folders were read at least once
 		self.text, self.hits = "", []
@@ -193,6 +196,10 @@ class EMCLibrary:
 					self.pump.send(0)
 			if config.EMCMod.next_episode.value != "off":
 				self.episodes, self.series = self.attempt("episodes", lambda: self.findEpisodes(folders), (self.episodes, self.series))
+			if config.EMCMod.series_sort.value != "off":
+				self.loose = self.attempt("loose", lambda: self.findLoose(folders), [])
+				self.looseRead += 1
+				self.pump.send(0)
 
 	def attempt(self, name, function, otherwise):
 		"""An error in one part must not stop the others."""
@@ -427,6 +434,27 @@ class EMCLibrary:
 					series.setdefault(episode.key, []).append((episode.season, episode.number, path, name, ext))
 		return episodes, series
 
+	def findLoose(self, folders):
+		"""Series with episodes that are not in a folder of their own, the same as the rows of the list."""
+		loose = []
+		home = os.path.realpath(config.EMCMod.movie_homepath.value)
+		self.seriesFolders = {seriesKey(os.path.basename(real)) for real in folders}
+		for real, folder in folders.items():
+			names = [seriesKey(name) for name in real.split("/")[-2:]]
+			series = {}
+			for movie in folder.movies:
+				if movie[2] in (".ifo", ".bdmv") or os.path.islink(movie[0]):
+					continue
+				episode = self.titleOf(folder, movie)[2]
+				if episode and episode.key not in names:
+					series.setdefault(episode.key, []).append((episodeOrder(episode, 0), movie[0], episode))
+			for key, found in series.items():
+				if len(found) == len(folder.movies) and real != home:
+					continue		# a folder for this series with another name
+				found.sort(key=lambda entry: entry[:2])
+				loose.append((key, folder.path, found[0][2].name, [path for _order, path, _episode in found], isSeries([episode for _order, _path, episode in found])))
+		return loose
+
 	def nextEpisode(self, path):
 		"""(path, name, extension, Episode) of the episode after this one, in all folders, or None."""
 		episode = self.episodes.get(path)
@@ -439,6 +467,12 @@ class EMCLibrary:
 			if os.path.exists(path):
 				return path, name, ext, self.episodes[path]
 		return None
+
+	def episodeName(self, path, episode):
+		"""The title of the episode as the list shows it."""
+		folder = self.folders.get(os.path.realpath(os.path.dirname(path)))
+		known = folder and folder.titles.get(path)
+		return episodeTitle(known[0], episode) if known else episode.title
 
 	def findStarted(self, folders):
 		if not config.EMCMod.continue_watching.value:

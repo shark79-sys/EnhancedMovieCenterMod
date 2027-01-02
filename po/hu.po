@@ -2856,14 +2856,32 @@ msgstr "Sorozatok epizódjainak csoportosítása"
 msgid "Offer the next episode"
 msgstr "Következő epizód felajánlása"
 
-msgid "Sort new episodes into the folder of the series"
-msgstr "Új epizódok áthelyezése a sorozat mappájába"
-
 msgid "HELP_Group the episodes of a series"
 msgstr "Egy sorozat egy mappában lévő epizódjai egyetlen sorba kerülnek. Az OK megnyitja, évad és epizód szerint rendezve, a kurzor az első meg nem nézett epizódon áll. A fájlok a helyükön maradnak. Az egyetlen sorozatnak szánt mappában nincs csoportosítás."
 
 msgid "HELP_Offer the next episode"
-msgstr "Egy epizód végén az EMC felajánlja a következőt, más mappákból is. A \"Kérdezzen rá\" egy percig vár a válaszra, utána a film a szokásos módon ér véget. Akkor működik, ha a cím vagy a leírás tartalmazza az epizód számát."
+msgstr "Egy epizód végén az EMC felajánlja a következőt, más mappákból is. A kérdés 15 másodpercig látható, amikor a műsor véget ér, annál a jelölésnél, amelyet a vevő felvétel közben helyez el. Onnantól az epizód megnézettnek számít. Akkor működik, ha a cím vagy a leírás tartalmazza az epizód számát."
 
-msgid "HELP_Sort new episodes into the folder of the series"
-msgstr "Az új felvétel a befejezése után átkerül, ha ugyanazon a lemezen van a sorozat nevét viselő mappa. Ha abban van mappa az évadnak, oda kerül. Az EMC nem hoz létre mappákat, a régebbi felvételek a helyükön maradnak."
+msgid "Automatic"
+msgstr "Automatikus"
+
+msgid "Move series into folders of their own"
+msgstr "Sorozatok áthelyezése saját mappába"
+
+msgid "Not all episodes could be moved."
+msgstr "Nem minden epizódot sikerült áthelyezni."
+
+msgid "Move the series into a folder of its own?"
+msgstr "Áthelyezi a sorozatot saját mappába?"
+
+msgid "%d episodes. New ones are then moved there by themselves."
+msgstr "%d epizód. Az újak ezután maguktól oda kerülnek."
+
+msgid "Yes, move them"
+msgstr "Igen, áthelyezés"
+
+msgid "No, do not ask again for this series"
+msgstr "Nem, ennél a sorozatnál ne kérdezze többet"
+
+msgid "HELP_Move series into folders of their own"
+msgstr "A sorozat epizódjait a nevét viselő mappába teszi: egy meglévőbe ugyanazon a lemezen, vagy egy újba a felvételek mellett. A \"Kérdezzen rá\" sorozatonként egyszer kérdez, az új epizódok ezután maguktól oda kerülnek. Az \"Automatikus\" soha nem kérdez, olyan sorozatnál sem, amelyre nemet mondott."

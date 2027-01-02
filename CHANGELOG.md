@@ -3,16 +3,21 @@
 Changes compared to the original
 [Enhanced Movie Center](https://github.com/oe-mirrors/EnhancedMovieCenter). Mod by shark79.
 
-## 5.4.0 (test version)
+## 5.4.1 (test version)
 
 * **Series:** the episodes of a series in one folder are one row, with the number of episodes and how many
   were watched. OK opens it, sorted by season and episode, with the cursor on the first one that was not
   watched. The files stay where they are. The numbers are read from the title or the description, like
   "S02E05", "2x05" or "Season 2, Episode 5", in many languages.
-* **Next episode:** at the end of an episode EMC offers the next one, also from other folders. It can also
-  start by itself after 15 seconds (setting).
-* **New episodes into the folder of their series** (off by default): when a recording is finished, it is
-  moved into the folder with the name of the series, if there is one on the same disk.
+* **Recordings begin with the programme:** a recording that was not begun yet starts at the mark for the
+  beginning of the programme, also if the lead time is longer than the one in the settings of the image.
+* **Next episode:** when the programme ends, a small box asks for the next episode for 15 seconds, also from
+  other folders. The movie goes on meanwhile. The end is the mark that the receiver sets while recording, without
+  such a mark it is the end of the file. It can also start by itself after 15 seconds (setting).
+  From the end of the programme on an episode counts as watched, also when it is stopped in the run-out.
+* **Series into folders of their own:** for a new series EMC asks once whether the episodes are moved into a
+  folder with its name. New recordings then follow by themselves. It can also be automatic or off (setting).
+  Nothing is overwritten, and a movie that is being recorded or played is moved later.
 
 ## 5.3.5 (test version)
 

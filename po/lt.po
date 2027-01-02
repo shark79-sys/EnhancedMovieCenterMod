@@ -2841,14 +2841,32 @@ msgstr "Grupuoti serialo serijas"
 msgid "Offer the next episode"
 msgstr "Siūlyti kitą seriją"
 
-msgid "Sort new episodes into the folder of the series"
-msgstr "Perkelti naujas serijas į serialo aplanką"
-
 msgid "HELP_Group the episodes of a series"
 msgstr "Vieno aplanko serialo serijos tampa viena eilute. OK ją atidaro, surūšiuotą pagal sezoną ir seriją, o žymeklis stovi ties pirma nežiūrėta. Failai lieka savo vietoje. Vienam serialui skirtame aplanke niekas negrupuojama."
 
 msgid "HELP_Offer the next episode"
-msgstr "Serijai pasibaigus EMC pasiūlo kitą, taip pat iš kitų aplankų. \"Klausti\" minutę laukia atsakymo, po to filmas baigiasi kaip įprasta. Tai veikia, jei pavadinime arba aprašyme yra serijos numeris."
+msgstr "Serijai pasibaigus EMC pasiūlo kitą, taip pat iš kitų aplankų. Klausimas rodomas 15 sekundžių, kai laida baigiasi, ties žyma, kurią imtuvas deda įrašinėdamas. Nuo tos vietos serija laikoma peržiūrėta. Tai veikia, jei pavadinime arba aprašyme yra serijos numeris."
 
-msgid "HELP_Sort new episodes into the folder of the series"
-msgstr "Naujas įrašas pasibaigęs perkeliamas, jei tame pačiame diske yra aplankas serialo pavadinimu. Jei jame yra sezono aplankas, įrašas patenka ten. EMC aplankų nekuria, o senesni įrašai lieka savo vietoje."
+msgid "Automatic"
+msgstr "Automatiškai"
+
+msgid "Move series into folders of their own"
+msgstr "Perkelti serialus į atskirus aplankus"
+
+msgid "Not all episodes could be moved."
+msgstr "Ne visas serijas pavyko perkelti."
+
+msgid "Move the series into a folder of its own?"
+msgstr "Perkelti serialą į atskirą aplanką?"
+
+msgid "%d episodes. New ones are then moved there by themselves."
+msgstr "Serijos: %d. Naujos vėliau ten pateks pačios."
+
+msgid "Yes, move them"
+msgstr "Taip, perkelti"
+
+msgid "No, do not ask again for this series"
+msgstr "Ne, daugiau neklausti dėl šio serialo"
+
+msgid "HELP_Move series into folders of their own"
+msgstr "Sudeda serialo serijas į aplanką su jo pavadinimu: į esamą tame pačiame diske arba į naują šalia įrašų. \"Klausti\" klausia vieną kartą dėl kiekvieno serialo, naujos serijos vėliau ten patenka pačios. \"Automatiškai\" niekada neklausia, net ir dėl serialo, kurio atsisakėte."

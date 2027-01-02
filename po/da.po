@@ -2775,14 +2775,32 @@ msgstr "Saml afsnit af en serie"
 msgid "Offer the next episode"
 msgstr "Tilbyd næste afsnit"
 
-msgid "Sort new episodes into the folder of the series"
-msgstr "Flyt nye afsnit til seriens mappe"
-
 msgid "HELP_Group the episodes of a series"
 msgstr "Afsnit af en serie i en mappe bliver til én linje. OK åbner den, sorteret efter sæson og afsnit, med markøren på det første, du ikke har set. Filerne bliver, hvor de er. I en mappe, der er lavet til én serie, samles intet."
 
 msgid "HELP_Offer the next episode"
-msgstr "Når et afsnit er slut, tilbyder EMC det næste, også fra andre mapper. \"Spørg\" venter et minut på dit svar, derefter slutter filmen som normalt. Det virker, hvis titlen eller beskrivelsen indeholder afsnittets nummer."
+msgstr "Når et afsnit er slut, tilbyder EMC det næste, også fra andre mapper. Spørgsmålet vises i 15 sekunder, når udsendelsen slutter, ved det mærke modtageren sætter under optagelsen. Derfra tæller afsnittet som set. Det virker, hvis titlen eller beskrivelsen indeholder afsnittets nummer."
 
-msgid "HELP_Sort new episodes into the folder of the series"
-msgstr "En ny optagelse flyttes, når den er færdig, hvis der på samme disk er en mappe med seriens navn. Har den en mappe til sæsonen, kommer optagelsen derhen. EMC opretter ingen mapper, og ældre optagelser bliver, hvor de er."
+msgid "Automatic"
+msgstr "Automatisk"
+
+msgid "Move series into folders of their own"
+msgstr "Flyt serier til deres egne mapper"
+
+msgid "Not all episodes could be moved."
+msgstr "Ikke alle afsnit kunne flyttes."
+
+msgid "Move the series into a folder of its own?"
+msgstr "Flyt serien til sin egen mappe?"
+
+msgid "%d episodes. New ones are then moved there by themselves."
+msgstr "%d afsnit. Nye flyttes derefter dertil af sig selv."
+
+msgid "Yes, move them"
+msgstr "Ja, flyt"
+
+msgid "No, do not ask again for this series"
+msgstr "Nej, spørg ikke igen om denne serie"
+
+msgid "HELP_Move series into folders of their own"
+msgstr "Lægger afsnittene af en serie i en mappe med dens navn: en eksisterende på samme disk eller en ny ved siden af optagelserne. \"Spørg\" spørger én gang for hver serie, nye afsnit flyttes derefter af sig selv. \"Automatisk\" spørger aldrig, heller ikke om en serie, du har sagt nej til."

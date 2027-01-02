@@ -2772,14 +2772,32 @@ msgstr "تجميع حلقات المسلسل"
 msgid "Offer the next episode"
 msgstr "عرض الحلقة التالية"
 
-msgid "Sort new episodes into the folder of the series"
-msgstr "نقل الحلقات الجديدة إلى مجلد المسلسل"
-
 msgid "HELP_Group the episodes of a series"
 msgstr "تصبح حلقات المسلسل في المجلد سطرا واحدا. يفتحه OK مرتبا حسب الموسم والحلقة، ويقف المؤشر على أول حلقة لم تشاهدها. تبقى الملفات في مكانها. لا يتم التجميع في مجلد مخصص لمسلسل واحد."
 
 msgid "HELP_Offer the next episode"
-msgstr "عند انتهاء الحلقة يعرض EMC الحلقة التالية، من مجلدات أخرى أيضا. خيار \"السؤال\" ينتظر إجابتك دقيقة واحدة، ثم ينتهي الفيلم كالمعتاد. يعمل ذلك إذا كان العنوان أو الوصف يحتوي على رقم الحلقة."
+msgstr "عند انتهاء الحلقة يعرض EMC الحلقة التالية، من مجلدات أخرى أيضا. يظهر السؤال لمدة 15 ثانية عند انتهاء البرنامج، عند العلامة التي يضعها جهاز الاستقبال أثناء التسجيل. ومن هناك تعتبر الحلقة مشاهدة. يعمل ذلك إذا كان العنوان أو الوصف يحتوي على رقم الحلقة."
 
-msgid "HELP_Sort new episodes into the folder of the series"
-msgstr "يتم نقل التسجيل الجديد بعد انتهائه إذا وجد على القرص نفسه مجلد باسم المسلسل. وإذا كان فيه مجلد للموسم ينقل إليه. لا ينشئ EMC مجلدات، وتبقى التسجيلات القديمة في مكانها."
+msgid "Automatic"
+msgstr "تلقائي"
+
+msgid "Move series into folders of their own"
+msgstr "نقل المسلسلات إلى مجلدات خاصة بها"
+
+msgid "Not all episodes could be moved."
+msgstr "تعذر نقل بعض الحلقات."
+
+msgid "Move the series into a folder of its own?"
+msgstr "هل تريد نقل المسلسل إلى مجلد خاص به؟"
+
+msgid "%d episodes. New ones are then moved there by themselves."
+msgstr "عدد الحلقات: %d. ستنقل الحلقات الجديدة إليه تلقائيا."
+
+msgid "Yes, move them"
+msgstr "نعم، انقلها"
+
+msgid "No, do not ask again for this series"
+msgstr "لا، لا تسأل مجددا عن هذا المسلسل"
+
+msgid "HELP_Move series into folders of their own"
+msgstr "يضع حلقات المسلسل في مجلد يحمل اسمه: مجلد موجود على القرص نفسه أو مجلد جديد بجانب التسجيلات. خيار \"السؤال\" يسأل مرة واحدة لكل مسلسل، ثم تنقل الحلقات الجديدة تلقائيا. خيار \"تلقائي\" لا يسأل أبدا، حتى عن مسلسل رفضت نقله."

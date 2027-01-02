@@ -2770,14 +2770,32 @@ msgstr "Dizi bölümlerini grupla"
 msgid "Offer the next episode"
 msgstr "Sonraki bölümü öner"
 
-msgid "Sort new episodes into the folder of the series"
-msgstr "Yeni bölümleri dizinin klasörüne taşı"
-
 msgid "HELP_Group the episodes of a series"
 msgstr "Bir klasördeki dizi bölümleri tek satır olur. OK bu satırı sezona ve bölüme göre sıralı açar, imleç izlemediğiniz ilk bölümde durur. Dosyalar yerinde kalır. Tek bir dizi için yapılmış klasörde gruplama yapılmaz."
 
 msgid "HELP_Offer the next episode"
-msgstr "Bir bölüm bitince EMC sonrakini önerir, başka klasörlerden de. \"Sor\" yanıtınızı bir dakika bekler, sonra film her zamanki gibi biter. Başlıkta veya açıklamada bölüm numarası varsa çalışır."
+msgstr "Bir bölüm bitince EMC sonrakini önerir, başka klasörlerden de. Soru, program bittiğinde, alıcının kayıt sırasında koyduğu işarette 15 saniye görünür. Oradan sonra bölüm izlenmiş sayılır. Başlıkta veya açıklamada bölüm numarası varsa çalışır."
 
-msgid "HELP_Sort new episodes into the folder of the series"
-msgstr "Yeni kayıt bitince, aynı diskte dizinin adını taşıyan bir klasör varsa oraya taşınır. Klasörde sezon için bir klasör varsa kayıt oraya gider. EMC klasör oluşturmaz, eski kayıtlar yerinde kalır."
+msgid "Automatic"
+msgstr "Otomatik"
+
+msgid "Move series into folders of their own"
+msgstr "Dizileri kendi klasörlerine taşı"
+
+msgid "Not all episodes could be moved."
+msgstr "Bazı bölümler taşınamadı."
+
+msgid "Move the series into a folder of its own?"
+msgstr "Dizi kendi klasörüne taşınsın mı?"
+
+msgid "%d episodes. New ones are then moved there by themselves."
+msgstr "%d bölüm. Yenileri sonra kendiliğinden oraya taşınır."
+
+msgid "Yes, move them"
+msgstr "Evet, taşı"
+
+msgid "No, do not ask again for this series"
+msgstr "Hayır, bu dizi için bir daha sorma"
+
+msgid "HELP_Move series into folders of their own"
+msgstr "Bir dizinin bölümlerini dizinin adını taşıyan klasöre koyar: aynı diskteki mevcut klasöre veya kayıtların yanında yeni bir klasöre. \"Sor\" her dizi için bir kez sorar, yeni bölümler sonra kendiliğinden oraya taşınır. \"Otomatik\" hiç sormaz, hayır dediğiniz diziler için de."

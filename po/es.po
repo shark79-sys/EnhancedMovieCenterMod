@@ -2883,14 +2883,32 @@ msgstr "Agrupar los episodios de una serie"
 msgid "Offer the next episode"
 msgstr "Ofrecer el siguiente episodio"
 
-msgid "Sort new episodes into the folder of the series"
-msgstr "Mover los episodios nuevos a la carpeta de la serie"
-
 msgid "HELP_Group the episodes of a series"
 msgstr "Los episodios de una serie en una carpeta se convierten en una sola línea. OK la abre, ordenada por temporada y episodio, con el cursor en el primero que no has visto. Los archivos se quedan donde están. No se agrupa nada en una carpeta hecha para una sola serie."
 
 msgid "HELP_Offer the next episode"
-msgstr "Al terminar un episodio, EMC ofrece el siguiente, también de otras carpetas. \"Preguntar\" espera tu respuesta un minuto y después la película termina como siempre. Funciona si el título o la descripción contiene el número del episodio."
+msgstr "Al terminar un episodio, EMC ofrece el siguiente, también de otras carpetas. La pregunta aparece durante 15 segundos cuando termina el programa, en la marca que pone el receptor al grabar. Desde ahí el episodio cuenta como visto. Funciona si el título o la descripción contiene el número del episodio."
 
-msgid "HELP_Sort new episodes into the folder of the series"
-msgstr "Una grabación nueva se mueve al terminar si en el mismo disco hay una carpeta con el nombre de la serie. Si esta tiene una carpeta para la temporada, va allí. EMC no crea carpetas y las grabaciones antiguas se quedan donde están."
+msgid "Automatic"
+msgstr "Automático"
+
+msgid "Move series into folders of their own"
+msgstr "Mover las series a carpetas propias"
+
+msgid "Not all episodes could be moved."
+msgstr "No se pudieron mover todos los episodios."
+
+msgid "Move the series into a folder of its own?"
+msgstr "¿Mover la serie a una carpeta propia?"
+
+msgid "%d episodes. New ones are then moved there by themselves."
+msgstr "%d episodios. Los nuevos irán después allí por sí solos."
+
+msgid "Yes, move them"
+msgstr "Sí, mover"
+
+msgid "No, do not ask again for this series"
+msgstr "No, no volver a preguntar por esta serie"
+
+msgid "HELP_Move series into folders of their own"
+msgstr "Pone los episodios de una serie en una carpeta con su nombre: una existente en el mismo disco o una nueva junto a las grabaciones. \"Preguntar\" pregunta una vez por serie, los episodios nuevos van después allí por sí solos. \"Automático\" nunca pregunta, tampoco por una serie que habías rechazado."

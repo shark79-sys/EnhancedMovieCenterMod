@@ -181,7 +181,11 @@ class InfoBarSupport(InfoBarBase,
 		# the chapters of a video file as marks, there it would be the second chapter.
 		if not self.service or self.service.type != eServiceReference.idDVB:
 			return
-		firstMark = None
+		firstMark = self.programme()[0]
+		if firstMark is not None:
+			if (self.cueGetCurrentPosition() or 0) < firstMark:
+				self.startAt(firstMark)
+			return
 		current_pos = self.cueGetCurrentPosition() or 0
 		# Increase current_pos by 2 seconds to make sure we get the correct mark
 		current_pos = current_pos + 180000
@@ -197,7 +201,7 @@ class InfoBarSupport(InfoBarBase,
 		if firstMark is not None:
 			self.start_point = firstMark
 			#== wait to seek - in OE2.5 not seek without wait
-			self.doSeek(self.start_point)
+			self.startAt(self.start_point)
 
 	def jumpNextMark(self):
 		if not self.jumpPreviousNextMark(lambda x: x - 90000):
@@ -238,6 +242,7 @@ class InfoBarSupport(InfoBarBase,
 		if length is None or length <= 0:
 			return
 		self.endReached = False
+		self.startWanted = None
 		if length < self.getSeekPlayPosition() + pts:
 			# Relative jump is behind the movie length
 			self.doSeekEOF()
@@ -247,6 +252,7 @@ class InfoBarSupport(InfoBarBase,
 
 	def doSeek(self, pts):
 		self.endReached = False
+		self.startWanted = None
 		len = self.getSeekLength()
 		if len and len < pts:
 			# PTS is behind the movie length

@@ -447,7 +447,7 @@ config.EMCMod.continue_days = ConfigSelectionNumber(1, 365, 1, default=30)
 config.EMCMod.folder_preview = ConfigYesNo(default=True)
 config.EMCMod.series_group = ConfigYesNo(default=True)
 config.EMCMod.next_episode = ConfigSelection(default="ask", choices=[("off", _("Off")), ("ask", _("Ask")), ("play", _("Play after 15 seconds"))])
-config.EMCMod.series_sort = ConfigYesNo(default=False)
+config.EMCMod.series_sort = ConfigSelection(default="ask", choices=[("ask", _("Ask")), ("auto", _("Automatic")), ("off", _("Off"))])
 config.EMCMod.trashcan_last = ConfigYesNo(default=True)
 config.EMCMod.latest_recordings = ConfigYesNo(default=False)
 config.EMCMod.color_unwatched = ConfigSelection(default="#ffffff", choices=[("#ffffff", _("White")), ("#cccccc", _("Light grey")), ("#bababa", _("Grey")), ("#666666", _("Dark grey")), ("#000000", _("Black"))])
@@ -568,6 +568,8 @@ def showMoviesCallback(*args):
 
 def playerCallback(reopen=False, *args):
 	if reopen:
+		from .EMCSorter import sorter
+		sorter.afterMovie = True
 		showMoviesNew(*args)
 
 

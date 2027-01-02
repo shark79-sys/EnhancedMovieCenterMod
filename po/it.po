@@ -2842,14 +2842,32 @@ msgstr "Raggruppa gli episodi di una serie"
 msgid "Offer the next episode"
 msgstr "Proponi l'episodio successivo"
 
-msgid "Sort new episodes into the folder of the series"
-msgstr "Sposta i nuovi episodi nella cartella della serie"
-
 msgid "HELP_Group the episodes of a series"
 msgstr "Gli episodi di una serie in una cartella diventano una sola riga. OK la apre, ordinata per stagione ed episodio, con il cursore sul primo che non hai visto. I file restano dove sono. In una cartella fatta per una sola serie non viene raggruppato nulla."
 
 msgid "HELP_Offer the next episode"
-msgstr "Alla fine di un episodio EMC propone il successivo, anche da altre cartelle. \"Chiedi\" aspetta la risposta per un minuto, poi il film termina come al solito. Funziona se il titolo o la descrizione contiene il numero dell'episodio."
+msgstr "Alla fine di un episodio EMC propone il successivo, anche da altre cartelle. La domanda appare per 15 secondi alla fine del programma, al segno che il ricevitore mette durante la registrazione. Da lì in poi l'episodio conta come visto. Funziona se il titolo o la descrizione contiene il numero dell'episodio."
 
-msgid "HELP_Sort new episodes into the folder of the series"
-msgstr "Una nuova registrazione viene spostata quando è finita, se sullo stesso disco c'è una cartella con il nome della serie. Se questa ha una cartella per la stagione, va lì. EMC non crea cartelle e le registrazioni più vecchie restano dove sono."
+msgid "Automatic"
+msgstr "Automatico"
+
+msgid "Move series into folders of their own"
+msgstr "Sposta le serie in cartelle proprie"
+
+msgid "Not all episodes could be moved."
+msgstr "Non è stato possibile spostare tutti gli episodi."
+
+msgid "Move the series into a folder of its own?"
+msgstr "Spostare la serie in una cartella propria?"
+
+msgid "%d episodes. New ones are then moved there by themselves."
+msgstr "%d episodi. I nuovi verranno poi spostati lì da soli."
+
+msgid "Yes, move them"
+msgstr "Sì, sposta"
+
+msgid "No, do not ask again for this series"
+msgstr "No, non chiedere più per questa serie"
+
+msgid "HELP_Move series into folders of their own"
+msgstr "Mette gli episodi di una serie in una cartella con il suo nome: una esistente sullo stesso disco o una nuova accanto alle registrazioni. \"Chiedi\" chiede una volta per ogni serie, i nuovi episodi vengono poi spostati da soli. \"Automatico\" non chiede mai, nemmeno per una serie che avevi rifiutato."

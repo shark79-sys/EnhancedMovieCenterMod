@@ -2733,14 +2733,32 @@ msgstr "Grupează episoadele unui serial"
 msgid "Offer the next episode"
 msgstr "Oferă episodul următor"
 
-msgid "Sort new episodes into the folder of the series"
-msgstr "Mută episoadele noi în dosarul serialului"
-
 msgid "HELP_Group the episodes of a series"
 msgstr "Episoadele unui serial dintr-un dosar devin un singur rând. OK îl deschide, sortat după sezon și episod, cu cursorul pe primul nevizionat. Fișierele rămân unde sunt. Într-un dosar făcut pentru un singur serial nu se grupează nimic."
 
 msgid "HELP_Offer the next episode"
-msgstr "La sfârșitul unui episod, EMC îl oferă pe următorul, și din alte dosare. \"Întreabă\" așteaptă răspunsul un minut, apoi filmul se termină ca de obicei. Funcționează dacă titlul sau descrierea conține numărul episodului."
+msgstr "La sfârșitul unui episod, EMC îl oferă pe următorul, și din alte dosare. Întrebarea apare timp de 15 secunde când se termină emisiunea, la marcajul pus de receptor în timpul înregistrării. De acolo episodul este considerat vizionat. Funcționează dacă titlul sau descrierea conține numărul episodului."
 
-msgid "HELP_Sort new episodes into the folder of the series"
-msgstr "O înregistrare nouă este mutată după ce se termină, dacă pe același disc există un dosar cu numele serialului. Dacă acesta are un dosar pentru sezon, ajunge acolo. EMC nu creează dosare, iar înregistrările mai vechi rămân unde sunt."
+msgid "Automatic"
+msgstr "Automat"
+
+msgid "Move series into folders of their own"
+msgstr "Mută serialele în dosare proprii"
+
+msgid "Not all episodes could be moved."
+msgstr "Nu toate episoadele au putut fi mutate."
+
+msgid "Move the series into a folder of its own?"
+msgstr "Muți serialul într-un dosar propriu?"
+
+msgid "%d episodes. New ones are then moved there by themselves."
+msgstr "Episoade: %d. Cele noi vor fi mutate apoi acolo singure."
+
+msgid "Yes, move them"
+msgstr "Da, mută"
+
+msgid "No, do not ask again for this series"
+msgstr "Nu, nu mai întreba pentru acest serial"
+
+msgid "HELP_Move series into folders of their own"
+msgstr "Pune episoadele unui serial într-un dosar cu numele lui: unul existent pe același disc sau unul nou lângă înregistrări. \"Întreabă\" întreabă o dată pentru fiecare serial, episoadele noi sunt mutate apoi singure. \"Automat\" nu întreabă niciodată, nici pentru un serial refuzat."

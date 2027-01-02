@@ -586,6 +586,39 @@ def menuSkin():
 	return sb.xml("EMCMenuLines")
 
 
+def nextEpisodePosition(aboveInfoBar):
+	return S(850), S(396 if aboveInfoBar else 578)
+
+
+def nextEpisodeSkin():
+	"""A small box over the running movie."""
+	w, h = 400, 112
+	sb = SkinBuilder(w, h, glass=False)
+	sb.border()
+	sb.text("question", 16, 10, 300, 26, 17, SUB, 'valign="center" wrap="ellipsis"')
+	sb.text("seconds", w - 86, 10, 70, 26, 17, HILITE, 'halign="right" valign="center"')
+	sb.text("episode", 16, 38, w - 32, 30, 20, TXT, 'valign="center" wrap="ellipsis"')
+	for key, answer, x, color in (("ok", "yes", 16, ACCENT), ("exit", "no", 190, LINE)):
+		sb.bar(x, 76, 64, 24, color)
+		sb.text(key, x, 76, 64, 24, 15, "#ffffff", 'halign="center" valign="center"')
+		sb.text(answer, x + 74, 76, 94, 24, 16, TXT, 'valign="center" wrap="ellipsis"')
+	x, y = nextEpisodePosition(False)
+	return sb.xml("EMCNextEpisodeLines", f"{x},{y}").replace("<screen ", '<screen zPosition="20" ', 1)
+
+
+def sortSeriesSkin():
+	"""The question whether a series gets a folder."""
+	w, h = 620, 276
+	sb = SkinBuilder(w, h)
+	sb.border()
+	sb.text("question", 28, 16, w - 56, 34, 22, TXT, 'valign="center" wrap="ellipsis"')
+	sb.text("series", 28, 52, w - 56, 30, 20, HILITE, 'valign="center" wrap="ellipsis"')
+	sb.text("text", 28, 82, w - 56, 26, 17, DATE, 'valign="center" wrap="ellipsis"')
+	sb.bar(28, 118, w - 56, 1, LINE)
+	sb.rows(20, 130, w - 40, 126, S(42), 'source="menu" render="Listbox"', "", templated(S(42), [(0, 14, w - 68, 0, TXT, False)], (20,)))
+	return sb.xml("EMCSortSeriesLines")
+
+
 def helpSkin():
 	sb = SkinBuilder()
 	sb.frame()

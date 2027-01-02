@@ -2778,14 +2778,32 @@ msgstr "Grupuj odcinki serialu"
 msgid "Offer the next episode"
 msgstr "Proponuj następny odcinek"
 
-msgid "Sort new episodes into the folder of the series"
-msgstr "Przenoś nowe odcinki do folderu serialu"
-
 msgid "HELP_Group the episodes of a series"
 msgstr "Odcinki serialu w jednym folderze stają się jednym wierszem. OK otwiera go, z sortowaniem według sezonu i odcinka, a kursor stoi na pierwszym nieobejrzanym. Pliki pozostają na swoim miejscu. W folderze przeznaczonym dla jednego serialu nic nie jest grupowane."
 
 msgid "HELP_Offer the next episode"
-msgstr "Po zakończeniu odcinka EMC proponuje następny, także z innych folderów. \"Pytaj\" czeka minutę na odpowiedź, potem film kończy się jak zwykle. Działa to, gdy tytuł lub opis zawiera numer odcinka."
+msgstr "Po zakończeniu odcinka EMC proponuje następny, także z innych folderów. Pytanie pojawia się na 15 sekund, gdy program się kończy, przy znaczniku ustawianym przez odbiornik podczas nagrywania. Od tego miejsca odcinek liczy się jako obejrzany. Działa to, gdy tytuł lub opis zawiera numer odcinka."
 
-msgid "HELP_Sort new episodes into the folder of the series"
-msgstr "Nowe nagranie jest przenoszone po zakończeniu, jeśli na tym samym dysku jest folder z nazwą serialu. Jeśli zawiera on folder dla sezonu, nagranie trafia tam. EMC nie tworzy folderów, a starsze nagrania pozostają na swoim miejscu."
+msgid "Automatic"
+msgstr "Automatycznie"
+
+msgid "Move series into folders of their own"
+msgstr "Przenoś seriale do własnych folderów"
+
+msgid "Not all episodes could be moved."
+msgstr "Nie udało się przenieść wszystkich odcinków."
+
+msgid "Move the series into a folder of its own?"
+msgstr "Przenieść serial do własnego folderu?"
+
+msgid "%d episodes. New ones are then moved there by themselves."
+msgstr "Odcinki: %d. Nowe będą potem trafiać tam same."
+
+msgid "Yes, move them"
+msgstr "Tak, przenieś"
+
+msgid "No, do not ask again for this series"
+msgstr "Nie, nie pytaj więcej o ten serial"
+
+msgid "HELP_Move series into folders of their own"
+msgstr "Umieszcza odcinki serialu w folderze z jego nazwą: w istniejącym na tym samym dysku albo w nowym obok nagrań. \"Pytaj\" pyta raz dla każdego serialu, nowe odcinki trafiają potem do folderu same. \"Automatycznie\" nigdy nie pyta, także o serial, dla którego wybrano nie."

@@ -48,6 +48,7 @@ from .DelayedFunction import DelayedFunction
 from .CutListSupport import CUTS_EXT, CutList, E2_NATIVE_CUTFILE
 from .InfoBarSupport import InfoBarSupport
 from .EMCJump import JumpKeys
+from .EMCNextEpisode import NextEpisode
 from Components.Sources.EMCModCurrentService import EMCModCurrentService
 from .ServiceSupport import ServiceCenter
 
@@ -55,8 +56,7 @@ from .ServiceSupport import ServiceCenter
 from Components.AVSwitch import AVSwitch
 from enigma import ePicLoad
 
-from .EMCLibrary import library
-from .MovieCenter import getPlayerService, getPosterPath, movieFileCache, toggleProgressService
+from .MovieCenter import getPosterPath, movieFileCache, toggleProgressService
 
 from .RecordingsControl import getRecording
 from . import LineSkin
@@ -130,7 +130,7 @@ class InfoBarTimeshift:
 		pass
 
 
-class EMCMediaCenter(CutList, Screen, HelpableScreen, InfoBarTimeshift, JumpKeys, InfoBarSupport, PositionRefresh):
+class EMCMediaCenter(CutList, Screen, HelpableScreen, InfoBarTimeshift, JumpKeys, InfoBarSupport, NextEpisode, PositionRefresh):
 
 	ENABLE_RESUME_SUPPORT = True
 	ALLOW_SUSPEND = True
@@ -254,6 +254,7 @@ class EMCMediaCenter(CutList, Screen, HelpableScreen, InfoBarTimeshift, JumpKeys
 
 		self.service = None
 		JumpKeys.__init__(self)
+		NextEpisode.__init__(self)
 
 		# Cover Anzeige
 		self["Cover"] = Pixmap()
@@ -437,8 +438,10 @@ class EMCMediaCenter(CutList, Screen, HelpableScreen, InfoBarTimeshift, JumpKeys
 						#	pass
 				# Further cutlist handling
 				toggleProgressService(service, True)
-				finished = self.service if self.endReached else None
+				finished = self.service if self.endReached or self.programmeEnded else None
+				length = self.getSeekLength() if self.programmeEnded else 0
 				self.endReached = False
+				self.resetNextEpisode()
 				self.service = service
 
 				if service and service.type == eServiceReference.idServiceDVD:
@@ -475,7 +478,7 @@ class EMCMediaCenter(CutList, Screen, HelpableScreen, InfoBarTimeshift, JumpKeys
 
 				# Start playing movie
 				self.session.nav.playService(service)
-				self.finishCutFile(finished)
+				self.finishCutFile(finished, length)
 
 				if self.service and self.service.type != eServiceReference.idDVB:
 					self.realSeekLength = self.getSeekLength()
@@ -501,42 +504,25 @@ class EMCMediaCenter(CutList, Screen, HelpableScreen, InfoBarTimeshift, JumpKeys
 				self.session.open(MessageBox, _("Skipping movie, the file does not exist.\n\n") + service.getPath(), MessageBox.TYPE_ERROR, 10)
 				self.evEOF(needToClose)
 
-		elif not (self.endReached and not needToClose and not prevTitle and self.offerNextEpisode()):
+		elif not (self.endReached and not needToClose and not prevTitle and self.askNextEpisode(True)):
 			if needToClose or config.usage.on_movie_eof.value != "pause":
 				self.closedByDelete = needToClose
 				self.leavePlayer(False)
 
-	def offerNextEpisode(self):
-		"""After the end of an episode. Returns whether there is a next one."""
-		mode = config.EMCMod.next_episode.value
-		found = self.service and mode != "off" and library.nextEpisode(self.service.getPath())
-		if not found:
-			return False
-		path, _name, ext, episode = found
-		options = {"timeout": 15, "default": True}
-		if mode == "ask":
-			# Without an answer the movie ends as usual, somebody may have fallen asleep
-			options["timeout"] = 60
-			if "timeout_default" in MessageBox.__init__.__code__.co_varnames:
-				options["timeout_default"] = False
-			else:
-				options["default"] = False
-		self.session.openWithCallback(boundFunction(self.nextEpisodeAnswered, getPlayerService(path, episode.title, ext)), MessageBox, _("Play the next episode?") + "\n\n" + episode.title, MessageBox.TYPE_YESNO, **options)
-		return True
-
-	def nextEpisodeAnswered(self, service, answer=False):
+	def nextEpisodeAnswered(self, service, answer, atEnd):
 		if answer:
 			played = self.playlist[:self.playcount + 1]
 			self.playlist, self.playcount = played + [service], len(played) - 1
 			movieFileCache.noteFile(service.getPath() + ".cuts")
 			self.evEOF()
-		elif config.usage.on_movie_eof.value != "pause":
+		elif atEnd and config.usage.on_movie_eof.value != "pause":
 			self.leavePlayer(False)
 
 	def leavePlayer(self, stopped=True):
 		#TEST is stopped really necessary
 		self.stopped = stopped
 
+		self.hideNextEpisode()
 		self.setSubtitleState(False)
 		if self.dvdScreen:
 			self.dvdScreen.close()
@@ -578,9 +564,10 @@ class EMCMediaCenter(CutList, Screen, HelpableScreen, InfoBarTimeshift, JumpKeys
 		except Exception as e:
 			emcDebugOut("[EMCPlayer] leave exception:\n" + str(e))
 
+		length = self.getSeekLength() if self.programmeEnded else 0
 		self.session.nav.stopService()
-		if self.endReached:
-			self.finishCutFile(self.service)
+		if self.endReached or self.programmeEnded:
+			self.finishCutFile(self.service, length)
 		# [Cutlist.Workaround] - part 2
 		# Always make a backup-copy when recording is running and we stopped the playback
 		if self.stopped and not E2_NATIVE_CUTFILE:
@@ -1154,7 +1141,12 @@ class EMCMediaCenter(CutList, Screen, HelpableScreen, InfoBarTimeshift, JumpKeys
 		else:
 			self.updateCutList(self.getSeekPlayPosition(), self.getSeekLength())
 
-	def finishCutFile(self, service):
+	def finishCutFile(self, service, length=0):
+		if service and service.type == eServiceReference.idDVB:
+			# Stopped in the run-out: Enigma2 has written that position
+			if length and exists(service.getPath() + CUTS_EXT):
+				CutList(service.getPath(), True).finishRecording(length)
+			return
 		# With the extended cut file support Enigma2 writes the position it knows when the service stops.
 		# After the end of the movie that can be 0, so correct the file when the service has stopped.
 		if E2_NATIVE_CUTFILE and service and service.type not in (eServiceReference.idDVB, eServiceReference.idServiceDVD):

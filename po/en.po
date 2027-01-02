@@ -2774,14 +2774,32 @@ msgstr "Group the episodes of a series"
 msgid "Offer the next episode"
 msgstr "Offer the next episode"
 
-msgid "Sort new episodes into the folder of the series"
-msgstr "Sort new episodes into the folder of the series"
-
 msgid "HELP_Group the episodes of a series"
 msgstr "The episodes of a series in one folder become one row. OK opens it, sorted by season and episode, with the cursor on the first one you have not watched. The files stay where they are. Nothing is grouped in a folder that is made for one series."
 
 msgid "HELP_Offer the next episode"
-msgstr "When an episode is over, EMC offers the next one, also from other folders. \"Ask\" waits for your answer for one minute, then the movie ends as usual. This works if the title or the description contains the number of the episode."
+msgstr "When an episode is over, EMC offers the next one, also from other folders. The question is shown for 15 seconds when the programme ends, at the mark the receiver sets while recording. From there on the episode counts as watched. This works if the title or the description contains the number of the episode."
 
-msgid "HELP_Sort new episodes into the folder of the series"
-msgstr "A new recording is moved when it is finished, if there is a folder with the name of the series on the same disk. If that folder has one for the season, it goes there. EMC does not create folders, and older recordings stay where they are."
+msgid "Automatic"
+msgstr "Automatic"
+
+msgid "Move series into folders of their own"
+msgstr "Move series into folders of their own"
+
+msgid "Not all episodes could be moved."
+msgstr "Not all episodes could be moved."
+
+msgid "Move the series into a folder of its own?"
+msgstr "Move the series into a folder of its own?"
+
+msgid "%d episodes. New ones are then moved there by themselves."
+msgstr "%d episodes. New ones are then moved there by themselves."
+
+msgid "Yes, move them"
+msgstr "Yes, move them"
+
+msgid "No, do not ask again for this series"
+msgstr "No, do not ask again for this series"
+
+msgid "HELP_Move series into folders of their own"
+msgstr "Puts the episodes of a series into a folder with its name: an existing one on the same disk, or a new one next to the recordings. \"Ask\" asks once for every series, new episodes are then moved by themselves. \"Automatic\" never asks, also not for a series you said no to."

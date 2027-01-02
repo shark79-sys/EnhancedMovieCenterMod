@@ -304,7 +304,7 @@ class EnhancedMovieCenterMenu(ConfigListScreenExt, Screen):
 			(_("Show the contents of folders on the right"), config.EMCMod.folder_preview, None, None, 0, [], _("HELP_Show the contents of folders"), None, None),
 			(_("Group the episodes of a series"), config.EMCMod.series_group, None, None, 0, [], _("HELP_Group the episodes of a series"), None, True),
 			(_("Offer the next episode"), config.EMCMod.next_episode, None, None, 0, [], _("HELP_Offer the next episode"), None, None),
-			(_("Sort new episodes into the folder of the series"), config.EMCMod.series_sort, None, None, 0, [], _("HELP_Sort new episodes into the folder of the series"), None, None),
+			(_("Move series into folders of their own"), config.EMCMod.series_sort, None, None, 0, [], _("HELP_Move series into folders of their own"), None, None),
 			(_("Show Latest Recordings directory"), config.EMCMod.latest_recordings, None, None, 0, [], _("HELP_Show Latest Recordings directory"), None, True),
 			(_("Latest Recordings directory limit"), config.EMCMod.latest_recordings_limit, None, None, 0, [-1], _("HELP_Latest Recordings directory limit"), None, True),
 			(_("Latest Recordings directory use emcmod-noscan.cfg"), config.EMCMod.latest_recordings_noscan, None, None, 0, [-2], _("HELP_Latest Recordings directory use emcmod-noscan.cfg"), None, True),

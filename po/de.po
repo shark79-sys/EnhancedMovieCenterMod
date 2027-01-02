@@ -2890,14 +2890,32 @@ msgstr "Folgen einer Serie zusammenfassen"
 msgid "Offer the next episode"
 msgstr "Nächste Folge anbieten"
 
-msgid "Sort new episodes into the folder of the series"
-msgstr "Neue Folgen in den Ordner der Serie verschieben"
-
 msgid "HELP_Group the episodes of a series"
 msgstr "Die Folgen einer Serie in einem Ordner werden zu einer Zeile. OK öffnet sie, sortiert nach Staffel und Folge, der Cursor steht auf der ersten, die du noch nicht gesehen hast. Die Dateien bleiben, wo sie sind. In einem Ordner, der nur für eine Serie da ist, wird nichts zusammengefasst."
 
 msgid "HELP_Offer the next episode"
-msgstr "Ist eine Folge zu Ende, bietet EMC die nächste an, auch aus anderen Ordnern. \"Nachfragen\" wartet eine Minute auf deine Antwort, danach endet der Film wie gewohnt. Das geht, wenn im Titel oder in der Beschreibung die Nummer der Folge steht."
+msgstr "Ist eine Folge zu Ende, bietet EMC die nächste an, auch aus anderen Ordnern. Die Frage erscheint 15 Sekunden lang, wenn die Sendung endet, an dem Marker, den der Receiver beim Aufnehmen setzt. Ab dort zählt die Folge als gesehen. Das geht, wenn im Titel oder in der Beschreibung die Nummer der Folge steht."
 
-msgid "HELP_Sort new episodes into the folder of the series"
-msgstr "Eine neue Aufnahme wird nach ihrem Ende verschoben, wenn es auf derselben Festplatte einen Ordner mit dem Namen der Serie gibt. Hat dieser einen Ordner für die Staffel, kommt sie dorthin. EMC legt keine Ordner an, und ältere Aufnahmen bleiben, wo sie sind."
+msgid "Automatic"
+msgstr "Automatisch"
+
+msgid "Move series into folders of their own"
+msgstr "Serien in eigene Ordner verschieben"
+
+msgid "Not all episodes could be moved."
+msgstr "Nicht alle Folgen konnten verschoben werden."
+
+msgid "Move the series into a folder of its own?"
+msgstr "Serie in einen eigenen Ordner verschieben?"
+
+msgid "%d episodes. New ones are then moved there by themselves."
+msgstr "%d Folgen. Neue Folgen kommen dann von selbst dorthin."
+
+msgid "Yes, move them"
+msgstr "Ja, verschieben"
+
+msgid "No, do not ask again for this series"
+msgstr "Nein, bei dieser Serie nicht mehr fragen"
+
+msgid "HELP_Move series into folders of their own"
+msgstr "Legt die Folgen einer Serie in einen Ordner mit ihrem Namen: in einen vorhandenen auf derselben Festplatte oder in einen neuen neben den Aufnahmen. \"Nachfragen\" fragt einmal pro Serie, neue Folgen kommen danach von selbst dorthin. \"Automatisch\" fragt nie, auch nicht bei einer Serie, zu der du Nein gesagt hast."

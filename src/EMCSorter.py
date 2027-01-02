@@ -14,9 +14,9 @@
 #	For more information on the GNU General Public License see:
 #	<http://www.gnu.org/licenses/>.
 #
-# Only if the user has switched it on. A recording is moved when it has ended, and only into a
-# folder that already exists, has the name of the series and is on the same disk. So nothing is
-# copied. Recordings that were there before are never touched.
+# Only if the user has said yes to the series, or has chosen "Automatic". A new recording is moved
+# when it has ended, the others when the movie list is opened. The folder has the name of the series
+# and is on the same disk, so nothing is copied. It is made next to the recordings if there is none.
 
 import json
 import os
@@ -27,7 +27,7 @@ import NavigationInstance
 from Components.config import config
 from enigma import ePythonMessagePump
 
-from .CommonSupport import extTS
+from .CommonSupport import extTS, extVideo
 from .DelayedFunction import DelayedFunction
 from .EMCMetaCache import META_DESCRIPTION, META_NAME, nameFromFilename, readMeta
 from .EMCMountPoints import mountPoints
@@ -35,6 +35,7 @@ from .EMCSeries import episodeOf, seriesKey
 from .EMCTasker import emcDebugOut
 from .RecordingsControl import RecordEventObserver, getRecording
 
+SERIES_FILE = "/etc/enigma2/emcmod-series.json"		# the answers: {"move": [keys], "leave": [keys]}
 WAITING_FILE = "/etc/enigma2/emcmod-newepisodes.json"		# the box may be switched off right after a recording
 AFTER_RECORDING = 60		# seconds, the image still writes the files next to the recording
 AFTER_START = 120
@@ -43,7 +44,8 @@ DEPTH = 4
 
 
 def findFolder(path, home, trash, episode):
-	"""The one folder with the name of the series, or its folder for the season. None if there is none or more than one."""
+	"""The folder with the name of the series, or its folder for the season. None if there is none.
+	If there is more than one it has to be next to the recording, otherwise nobody knows which one is meant."""
 	folder = os.path.dirname(path)
 	device = os.stat(folder).st_dev
 	found = {}
@@ -64,7 +66,11 @@ def findFolder(path, home, trash, episode):
 			found[where] = dirs
 		elif depth < DEPTH:
 			todo.extend((name, depth + 1) for name in dirs)
-	if len(found) != 1:
+	if len(found) > 1:
+		found = {where: dirs for where, dirs in found.items() if os.path.dirname(where) == os.path.realpath(folder)}
+		if len(found) != 1:
+			raise FileExistsError("more than one folder for the series")
+	if not found:
 		return None
 	target, dirs = next(iter(found.items()))
 	if episode.season:
@@ -74,11 +80,24 @@ def findFolder(path, home, trash, episode):
 	return target
 
 
+def makeFolder(path, name):
+	"""The folder for a series, next to its recordings."""
+	name = " ".join(re.sub(r'[\\/:*?"<>|\x00-\x1f]', " ", name).split()).strip(" .")
+	if not name or len(name.encode()) > 200:
+		return None
+	target = os.path.join(os.path.dirname(path), name)
+	os.mkdir(target)
+	return target
+
+
 def moveRecording(path, target):
 	"""All files of the recording or none."""
 	folder, name = os.path.split(path)
 	stem = os.path.splitext(name)[0] + "."
-	names = [other for other in os.listdir(folder) if other.startswith(stem) and (other == name or os.path.splitext(other)[1].lower() not in extTS)]
+	names = [other for other in os.listdir(folder) if other.startswith(stem)]
+	# "Movie.2.mkv" and its files do not belong to "Movie.mkv"
+	others = tuple(os.path.splitext(other)[0] + "." for other in names if other != name and os.path.splitext(other)[1].lower() in extVideo and os.path.splitext(other)[0] + "." != stem)
+	names = [other for other in names if other == name or os.path.splitext(other)[1].lower() not in extVideo and not (others and other.startswith(others))]
 	if name not in names or any(os.path.lexists(os.path.join(target, other)) for other in names):
 		return False
 	done = []
@@ -98,7 +117,11 @@ class EpisodeSorter:
 	def __init__(self):
 		self.waiting = []
 		self.moved = []
-		self.listeners = []		# called with [(old path, new path)]
+		self.failed = 0
+		self.asked = False		# the user has just asked for it, so an error is told
+		self.afterMovie = False		# the list is opened again after a movie, no questions then
+		self.move, self.leave = set(), set()
+		self.listeners = []		# called with [(old path, new path)] and the number of the recordings that could not be moved
 		self.observer = self.timer = None
 		self.busy = False
 		self.pump = ePythonMessagePump()
@@ -111,8 +134,43 @@ class EpisodeSorter:
 				self.waiting = [path for path in json.load(source) if isinstance(path, str)]
 		except (OSError, ValueError, TypeError):
 			pass
+		try:
+			with open(SERIES_FILE, encoding="utf-8") as source:
+				answers = json.load(source)
+			self.move, self.leave = set(answers["move"]), set(answers["leave"])
+		except (OSError, ValueError, TypeError, KeyError):
+			pass
 		if self.waiting:
 			self.later(AFTER_START)
+
+	def answer(self, key, move):
+		"""The user has decided what to do with this series."""
+		(self.move if move else self.leave).add(key)
+		(self.leave if move else self.move).discard(key)
+		try:
+			with open(SERIES_FILE, "w", encoding="utf-8") as target:
+				json.dump({"move": sorted(self.move), "leave": sorted(self.leave)}, target)
+		except OSError as err:
+			emcDebugOut(f"[EMC] Sorter: {err}")
+
+	def question(self, loose):
+		"""The first series nobody has decided about: (key, folder, name, paths, enough), or None."""
+		if config.EMCMod.series_sort.value != "ask":
+			return None
+		return next((entry for entry in loose if entry[4] and entry[0] not in self.move and entry[0] not in self.leave), None)
+
+	def sortSeries(self, loose, folders, asked=False):
+		"""Moves the episodes that are already there, if the user wants that."""
+		mode = config.EMCMod.series_sort.value
+		if self.busy or mode == "off":
+			return
+		jobs = []
+		for key, _folder, _name, paths, enough in loose:
+			if (key in self.move or mode == "auto" and enough) and (enough or key in folders):
+				if key not in self.move:
+					self.answer(key, True)
+				jobs += [(path, key, enough) for path in paths if not self.inUse(path)]
+		self.startJobs(jobs, asked)
 
 	def save(self):
 		try:
@@ -130,7 +188,7 @@ class EpisodeSorter:
 		self.timer = DelayedFunction(seconds * 1000, self.sort)
 
 	def recordingChanged(self, timer):
-		if not config.EMCMod.series_sort.value or timer.justplay or timer.state != timer.StateEnded:
+		if config.EMCMod.series_sort.value == "off" or timer.justplay or timer.state != timer.StateEnded:
 			return
 		path = getattr(timer, "Filename", None)
 		if path and path + ".ts" not in self.waiting:
@@ -145,7 +203,7 @@ class EpisodeSorter:
 		return bool(playing) and playing.getPath() == path
 
 	def sort(self):
-		if not config.EMCMod.series_sort.value:
+		if config.EMCMod.series_sort.value == "off":
 			self.waiting = []
 			self.save()
 			return
@@ -157,36 +215,60 @@ class EpisodeSorter:
 		if self.waiting:
 			self.later(TRY_AGAIN)
 		self.save()
-		if ready:
-			self.busy = True
-			home = config.EMCMod.movie_homepath.value
-			trash = config.EMCMod.movie_trashcan_path.value
-			Thread(target=self.run, args=(ready, home, trash and os.path.realpath(trash)), name="EMCSorter", daemon=True).start()
+		self.startJobs([(path, None, False) for path in ready])
 
-	def run(self, paths, home, trash):
-		for path in paths:
+	def startJobs(self, jobs, asked=False):
+		"""jobs: [(path, key of the series if it is known, whether a folder may be made)]"""
+		if not jobs:
+			return
+		self.busy, self.asked, self.failed = True, asked, 0
+		home = config.EMCMod.movie_homepath.value
+		trash = config.EMCMod.movie_trashcan_path.value
+		Thread(target=self.run, args=(jobs, home, trash and os.path.realpath(trash), config.EMCMod.series_sort.value), name="EMCSorter", daemon=True).start()
+
+	def run(self, jobs, home, trash, mode):
+		for path, key, create in jobs:
 			try:
-				self.sortRecording(path, home, trash)
+				done = self.sortRecording(path, key, create, home, trash, mode)
 			except Exception as err:
 				print(f"[EMC] Sorter: {type(err).__name__}: {err}")
+				done = False
+			if not done:
+				self.failed += 1
 		self.pump.send(0)
 
-	def sortRecording(self, path, home, trash):
+	def sortRecording(self, path, key, create, home, trash, mode):
+		"""False if it should have been moved and was not."""
 		if not os.path.isfile(path):
-			return
-		meta = readMeta(path)
+			return True
+		ext = os.path.splitext(path)[1].lower()
+		meta = readMeta(path) if ext in extTS else readMeta(path + ".ts")
 		title = meta and meta[META_NAME] or nameFromFilename(os.path.basename(path))
+		if title.lower().endswith(ext):
+			title = title[:-len(ext)]
 		episode = episodeOf(title, meta and meta[META_DESCRIPTION] or "")
-		if not episode or episode.key in [seriesKey(name) for name in os.path.dirname(path).split("/")[-2:]]:
-			return
+		if not episode or key and episode.key != key or episode.key in [seriesKey(name) for name in os.path.dirname(path).split("/")[-2:]]:
+			return True
+		if not key and episode.key not in self.move and (mode != "auto" or episode.number is None):
+			return True		# a new recording, and nobody has asked for it
 		target = findFolder(path, home, trash, episode)
-		if target and moveRecording(path, target):
+		made = not target and create
+		if made:
+			target = makeFolder(path, episode.name)
+		if not target:
+			return not create
+		if moveRecording(path, target):
 			self.moved.append((path, os.path.join(target, os.path.basename(path))))
+			return True
+		if made:
+			os.rmdir(target)
+		return False
 
 	def finished(self, _number):
 		self.busy = False
 		moved, self.moved = self.moved, []
-		if not moved:
+		failed, self.asked = self.failed if self.asked else 0, False
+		if not moved and not failed:
 			return
 		from .MovieCenter import movieFileCache
 		for old, new in moved:
@@ -195,7 +277,7 @@ class EpisodeSorter:
 				movieFileCache.delPathFromCache(path)
 				movieFileCache.delcacheCountSizeListEntriesOnFileOp(path)
 		for listener in self.listeners[:]:
-			listener(moved)
+			listener(moved, failed)
 
 
 sorter = EpisodeSorter()

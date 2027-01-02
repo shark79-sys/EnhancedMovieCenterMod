@@ -2782,14 +2782,32 @@ msgstr "合并剧集的各集"
 msgid "Offer the next episode"
 msgstr "提供下一集"
 
-msgid "Sort new episodes into the folder of the series"
-msgstr "将新剧集移到该剧的文件夹"
-
 msgid "HELP_Group the episodes of a series"
 msgstr "同一文件夹中一部剧的各集合并为一行。按 OK 打开，按季和集排序，光标停在第一个未观看的剧集上。文件保持原位。专为一部剧建立的文件夹中不会合并。"
 
 msgid "HELP_Offer the next episode"
-msgstr "一集结束后，EMC 提供下一集，也包括其他文件夹中的。“询问”等待一分钟，之后影片照常结束。标题或描述中有集数时才有效。"
+msgstr "一集结束后，EMC 提供下一集，也包括其他文件夹中的。节目结束时，在接收机录制时设置的标记处，询问会显示 15 秒。从该处起，该集视为已观看。标题或描述中有集数时才有效。"
 
-msgid "HELP_Sort new episodes into the folder of the series"
-msgstr "新录像结束后，如果同一磁盘上有以该剧命名的文件夹，就会移到那里。如果其中有该季的文件夹，则移到该季文件夹。EMC 不会创建文件夹，旧录像保持原位。"
+msgid "Automatic"
+msgstr "自动"
+
+msgid "Move series into folders of their own"
+msgstr "将剧集移到各自的文件夹"
+
+msgid "Not all episodes could be moved."
+msgstr "部分剧集无法移动。"
+
+msgid "Move the series into a folder of its own?"
+msgstr "将该剧移到单独的文件夹？"
+
+msgid "%d episodes. New ones are then moved there by themselves."
+msgstr "%d 集。之后新的剧集会自动移到那里。"
+
+msgid "Yes, move them"
+msgstr "是，移动"
+
+msgid "No, do not ask again for this series"
+msgstr "否，不再询问此剧"
+
+msgid "HELP_Move series into folders of their own"
+msgstr "将一部剧的各集放入以剧名命名的文件夹：同一磁盘上已有的，或在录像旁新建的。“询问”对每部剧只问一次，之后新剧集会自动移入。“自动”从不询问，包括您曾拒绝的剧。"

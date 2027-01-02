@@ -2867,14 +2867,32 @@ msgstr "Ryhmitä sarjan jaksot"
 msgid "Offer the next episode"
 msgstr "Tarjoa seuraavaa jaksoa"
 
-msgid "Sort new episodes into the folder of the series"
-msgstr "Siirrä uudet jaksot sarjan kansioon"
-
 msgid "HELP_Group the episodes of a series"
 msgstr "Sarjan samassa kansiossa olevat jaksot näytetään yhtenä rivinä. OK avaa sen kauden ja jakson mukaan järjestettynä, ja kohdistin on ensimmäisessä katsomattomassa. Tiedostot pysyvät paikoillaan. Yhdelle sarjalle tehdyssä kansiossa ei ryhmitellä mitään."
 
 msgid "HELP_Offer the next episode"
-msgstr "Kun jakso päättyy, EMC tarjoaa seuraavaa, myös muista kansioista. \"Kysy\" odottaa vastausta minuutin, sitten elokuva päättyy tavalliseen tapaan. Tämä toimii, jos nimessä tai kuvauksessa on jakson numero."
+msgstr "Kun jakso päättyy, EMC tarjoaa seuraavaa, myös muista kansioista. Kysymys näkyy 15 sekuntia ohjelman päättyessä, merkissä, jonka vastaanotin asettaa tallennuksen aikana. Siitä eteenpäin jakso lasketaan katsotuksi. Tämä toimii, jos nimessä tai kuvauksessa on jakson numero."
 
-msgid "HELP_Sort new episodes into the folder of the series"
-msgstr "Uusi tallenne siirretään sen päätyttyä, jos samalla levyllä on sarjan niminen kansio. Jos siinä on kansio kaudelle, tallenne menee sinne. EMC ei luo kansioita, ja vanhemmat tallenteet pysyvät paikoillaan."
+msgid "Automatic"
+msgstr "Automaattinen"
+
+msgid "Move series into folders of their own"
+msgstr "Siirrä sarjat omiin kansioihin"
+
+msgid "Not all episodes could be moved."
+msgstr "Kaikkia jaksoja ei voitu siirtää."
+
+msgid "Move the series into a folder of its own?"
+msgstr "Siirretäänkö sarja omaan kansioon?"
+
+msgid "%d episodes. New ones are then moved there by themselves."
+msgstr "%d jaksoa. Uudet siirtyvät sitten sinne itsestään."
+
+msgid "Yes, move them"
+msgstr "Kyllä, siirrä"
+
+msgid "No, do not ask again for this series"
+msgstr "Ei, älä kysy enää tästä sarjasta"
+
+msgid "HELP_Move series into folders of their own"
+msgstr "Siirtää sarjan jaksot sen nimiseen kansioon: samalla levyllä jo olevaan tai uuteen tallenteiden vieressä. \"Kysy\" kysyy kerran jokaisesta sarjasta, uudet jaksot siirtyvät sen jälkeen itsestään. \"Automaattinen\" ei kysy koskaan, ei myöskään sarjasta, jonka kohdalla vastasit ei."

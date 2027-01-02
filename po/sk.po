@@ -2885,14 +2885,32 @@ msgstr "Zoskupiť epizódy seriálu"
 msgid "Offer the next episode"
 msgstr "Ponúknuť ďalšiu epizódu"
 
-msgid "Sort new episodes into the folder of the series"
-msgstr "Presúvať nové epizódy do priečinka seriálu"
-
 msgid "HELP_Group the episodes of a series"
 msgstr "Epizódy seriálu v jednom priečinku sa zobrazia ako jeden riadok. OK ho otvorí, zoradený podľa série a epizódy, s kurzorom na prvej nepozretej. Súbory zostanú na svojom mieste. V priečinku určenom pre jeden seriál sa nič nezoskupuje."
 
 msgid "HELP_Offer the next episode"
-msgstr "Na konci epizódy ponúkne EMC ďalšiu, aj z iných priečinkov. \"Opýtať sa\" čaká minútu na odpoveď, potom sa film skončí ako zvyčajne. Funguje to, ak názov alebo popis obsahuje číslo epizódy."
+msgstr "Na konci epizódy ponúkne EMC ďalšiu, aj z iných priečinkov. Otázka sa zobrazí na 15 sekúnd, keď sa relácia skončí, pri značke, ktorú prijímač vloží pri nahrávaní. Od tohto miesta sa epizóda počíta ako pozretá. Funguje to, ak názov alebo popis obsahuje číslo epizódy."
 
-msgid "HELP_Sort new episodes into the folder of the series"
-msgstr "Nová nahrávka sa po skončení presunie, ak je na rovnakom disku priečinok s názvom seriálu. Ak má priečinok pre danú sériu, presunie sa tam. EMC priečinky nevytvára a staršie nahrávky zostanú na svojom mieste."
+msgid "Automatic"
+msgstr "Automaticky"
+
+msgid "Move series into folders of their own"
+msgstr "Presúvať seriály do vlastných priečinkov"
+
+msgid "Not all episodes could be moved."
+msgstr "Niektoré epizódy sa nepodarilo presunúť."
+
+msgid "Move the series into a folder of its own?"
+msgstr "Presunúť seriál do vlastného priečinka?"
+
+msgid "%d episodes. New ones are then moved there by themselves."
+msgstr "Epizódy: %d. Nové sa tam potom presunú samy."
+
+msgid "Yes, move them"
+msgstr "Áno, presunúť"
+
+msgid "No, do not ask again for this series"
+msgstr "Nie, pri tomto seriáli sa už nepýtať"
+
+msgid "HELP_Move series into folders of their own"
+msgstr "Uloží epizódy seriálu do priečinka s jeho názvom: do existujúceho na tom istom disku alebo do nového vedľa nahrávok. \"Opýtať sa\" sa opýta raz pre každý seriál, nové epizódy sa tam potom presúvajú samy. \"Automaticky\" sa nepýta nikdy, ani pri seriáli, ktorý ste odmietli."
